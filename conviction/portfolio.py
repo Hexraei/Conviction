@@ -98,7 +98,14 @@ def _sized(cands: list[dict]) -> list[dict]:
 
 
 def _apply_caps(cands: list[dict]) -> bool:
-    """Clamp the position cap, then the sector cap; True when either moved a weight."""
+    """Clamp the position cap, then the sector cap; True when either moved a weight.
+
+    Every name in an over-cap sector is scaled by the same factor. Scaling only the first
+    name met and then marking the sector as capped leaves the other names untouched, so the
+    sector converges towards its cap over the retry loop instead of reaching it: on the live
+    book that left Financials at 25.26% against a 25% cap, which the Limits panel then
+    printed as BREACHED, correctly.
+    """
     changed = False
     for c in cands:
         if c["weight"] > LIMITS["max_position"]:
@@ -107,11 +114,12 @@ def _apply_caps(cands: list[dict]) -> bool:
     sector_totals: dict[str, float] = {}
     for c in cands:
         sector_totals[c["sector"]] = sector_totals.get(c["sector"], 0.0) + c["weight"]
-    for c in cands:
-        if sector_totals[c["sector"]] > LIMITS["max_sector"]:
-            scale = LIMITS["max_sector"] / sector_totals[c["sector"]]
-            c["weight"] *= scale
-            sector_totals[c["sector"]] = LIMITS["max_sector"]
+    for sector, total in sector_totals.items():
+        if total > LIMITS["max_sector"]:
+            scale = LIMITS["max_sector"] / total
+            for c in cands:
+                if c["sector"] == sector:
+                    c["weight"] *= scale
             changed = True
     return changed
 
@@ -162,16 +170,25 @@ def _holdings(cands: list[dict]) -> list[dict]:
     ]
 
 
+# Holdings are printed to four decimals, so a sector of up to ten names can read up to
+# 0.0005 above its true total from rounding alone. The checks allow that and nothing more:
+# a real breach is at least a tenth of a point and still fails.
+ROUNDING = 1e-3
+
+
 def _limit_checks(holdings: list[dict], cash: float, est_dd: float) -> dict:
     return {
-        "max_position_ok": all(h["weight"] <= LIMITS["max_position"] + 1e-9 for h in holdings),
+        "max_position_ok": all(
+            h["weight"] <= LIMITS["max_position"] + ROUNDING for h in holdings
+        ),
         "max_sector_ok": all(
-            sum(h["weight"] for h in holdings if h["sector"] == s) <= LIMITS["max_sector"] + 1e-9
+            sum(h["weight"] for h in holdings if h["sector"] == s)
+            <= LIMITS["max_sector"] + ROUNDING
             for s in {h["sector"] for h in holdings}
         ),
-        "min_cash_ok": cash >= LIMITS["min_cash"] - 1e-9,
+        "min_cash_ok": cash >= LIMITS["min_cash"] - ROUNDING,
         "max_names_ok": len(holdings) <= LIMITS["max_names"],
-        "drawdown_within_limit": est_dd <= LIMITS["max_drawdown"] + 1e-9,
+        "drawdown_within_limit": est_dd <= LIMITS["max_drawdown"] + ROUNDING,
     }
 
 

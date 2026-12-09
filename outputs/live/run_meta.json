@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T02:37:24",
+  "generated_at": "2026-12-10T03:33:29",
   "as_of": "2026-12-08",
   "horizon_days": 20,
   "dataset": {
@@ -794,20 +794,20 @@
       {
         "company": "HDFCBANK",
         "sector": "Financials",
-        "weight": 0.0426,
+        "weight": 0.069,
         "probability": 0.6095,
         "edge_over_base": 0.1802,
         "annualised_vol": 0.258,
-        "paper_notional_inr": 42637
+        "paper_notional_inr": 68967
       },
       {
         "company": "SBIN",
         "sector": "Financials",
-        "weight": 0.08,
+        "weight": 0.069,
         "probability": 0.5879,
         "edge_over_base": 0.1586,
         "annualised_vol": 0.2362,
-        "paper_notional_inr": 80000
+        "paper_notional_inr": 68967
       },
       {
         "company": "DRREDDY",
@@ -821,20 +821,20 @@
       {
         "company": "AXISBANK",
         "sector": "Financials",
-        "weight": 0.0683,
+        "weight": 0.0589,
         "probability": 0.5335,
         "edge_over_base": 0.1042,
         "annualised_vol": 0.2765,
-        "paper_notional_inr": 68307
+        "paper_notional_inr": 58887
       },
       {
         "company": "ICICIBANK",
         "sector": "Financials",
-        "weight": 0.0617,
+        "weight": 0.0532,
         "probability": 0.5235,
         "edge_over_base": 0.0942,
         "annualised_vol": 0.2768,
-        "paper_notional_inr": 61685
+        "paper_notional_inr": 53178
       },
       {
         "company": "ITC",

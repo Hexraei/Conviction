@@ -22,20 +22,20 @@
     {
       "company": "HDFCBANK",
       "sector": "Financials",
-      "weight": 0.0426,
+      "weight": 0.069,
       "probability": 0.6095,
       "edge_over_base": 0.1802,
       "annualised_vol": 0.258,
-      "paper_notional_inr": 42637
+      "paper_notional_inr": 68967
     },
     {
       "company": "SBIN",
       "sector": "Financials",
-      "weight": 0.08,
+      "weight": 0.069,
       "probability": 0.5879,
       "edge_over_base": 0.1586,
       "annualised_vol": 0.2362,
-      "paper_notional_inr": 80000
+      "paper_notional_inr": 68967
     },
     {
       "company": "DRREDDY",
@@ -49,20 +49,20 @@
     {
       "company": "AXISBANK",
       "sector": "Financials",
-      "weight": 0.0683,
+      "weight": 0.0589,
       "probability": 0.5335,
       "edge_over_base": 0.1042,
       "annualised_vol": 0.2765,
-      "paper_notional_inr": 68307
+      "paper_notional_inr": 58887
     },
     {
       "company": "ICICIBANK",
       "sector": "Financials",
-      "weight": 0.0617,
+      "weight": 0.0532,
       "probability": 0.5235,
       "edge_over_base": 0.0942,
       "annualised_vol": 0.2768,
-      "paper_notional_inr": 61685
+      "paper_notional_inr": 53178
     },
     {
       "company": "ITC",
@@ -92,12 +92,12 @@
       "paper_notional_inr": 31057
     }
   ],
-  "cash_weight": 0.3857,
-  "invested_weight": 0.6143,
-  "expected_excess_return_horizon": 0.0157,
-  "annualised_vol": 0.1031,
-  "estimated_max_drawdown_horizon": 0.0465,
-  "estimated_sharpe": 1.92,
+  "cash_weight": 0.3883,
+  "invested_weight": 0.6117,
+  "expected_excess_return_horizon": 0.0159,
+  "annualised_vol": 0.1025,
+  "estimated_max_drawdown_horizon": 0.0462,
+  "estimated_sharpe": 1.96,
   "de_risked_on_drawdown_limit": false,
   "limits": {
     "max_position": 0.08,
@@ -110,7 +110,7 @@
   },
   "limit_checks": {
     "max_position_ok": true,
-    "max_sector_ok": false,
+    "max_sector_ok": true,
     "min_cash_ok": true,
     "max_names_ok": true,
     "drawdown_within_limit": true
@@ -123,32 +123,32 @@
   "stress_tests": [
     {
       "scenario": "policy rate hike +100bps",
-      "portfolio_impact": -0.0423,
+      "portfolio_impact": -0.0421,
       "impact_pct_of_invested": -0.0689,
       "note": "every holding marked down; high-volatility names marked down harder"
     },
     {
       "scenario": "largest sector -15%",
-      "portfolio_impact": -0.0524,
-      "impact_pct_of_invested": -0.0852,
+      "portfolio_impact": -0.052,
+      "impact_pct_of_invested": -0.085,
       "note": "the book's heaviest sector is shocked on its own"
     },
     {
       "scenario": "momentum reversal",
-      "portfolio_impact": -0.0867,
-      "impact_pct_of_invested": -0.1412,
+      "portfolio_impact": -0.0882,
+      "impact_pct_of_invested": -0.1442,
       "note": "the names the score liked most fall hardest"
     },
     {
       "scenario": "liquidity gap",
-      "portfolio_impact": -0.0307,
+      "portfolio_impact": -0.0306,
       "impact_pct_of_invested": -0.05,
       "note": "a flat 5% exit cost on the whole book"
     },
     {
       "scenario": "fake fraud headline on the largest holding",
-      "portfolio_impact": -0.0307,
-      "impact_pct_of_invested": -0.05,
+      "portfolio_impact": -0.0306,
+      "impact_pct_of_invested": -0.0501,
       "note": "the biggest position is hit and the desk is assumed not to sell instantly"
     }
   ]

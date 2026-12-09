@@ -6,7 +6,7 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 
 | Measure | Figure |
 |---|---|
-| Tests discovered and run | 269 |
+| Tests discovered and run | 270 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 51.5 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | about 176 s, run in three chunks (63 s, 19 s, 94 s) |
@@ -14,11 +14,11 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 33 source files |
 
-## What the 269 tests are
+## What the 270 tests are
 
 | File | Tests | What it checks |
 |---|---|---|
-| `tests/test_pipeline.py` | 32 | The whole desk on the stub: citations, verification refusals, forecast, portfolio limits, stress tests, run diff |
+| `tests/test_pipeline.py` | 33 | The whole desk on the stub: citations, verification refusals, forecast, portfolio limits, stress tests, run diff |
 | `tests/test_certify.py` | 35 | Adversarial certification: attack library, the gate on what counts as an attack, certified number, sizing |
 | `tests/test_security.py` | 36 | Response headers, CSP script-src 'self', 413/400/415/403/500 paths, escaping of hostile text, path handling, no eval, exec, pickle or subprocess |
 | `tests/test_shock.py` | 26 | Handbook shocks, quarantine behaviour, model keys never seen by shock runs |
@@ -82,7 +82,7 @@ Per-module line and branch coverage from the same run, every module in `convicti
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 269 tests, about 50 s
+python3 -m unittest discover -s tests                 # 270 tests, about 50 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

@@ -14,12 +14,12 @@ Price context: +12.8% over the last month, 26% annualised volatility, 0.0% below
 In plain words: the desk gives LT about a 58% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Price context: +1.0% over the last month, 21% annualised volatility, 1.3% below its recent peak.
 
-**HDFCBANK** (Financials), about 4.3% of the paper book.
+**HDFCBANK** (Financials), about 6.9% of the paper book.
 In plain words: the desk gives HDFCBANK about a 61% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "HDFC Bank slips 1% as early gains fade - BusinessLine" (HDFCBANK-NEWS-03#p0).
 Price context: +10.5% over the last month, 26% annualised volatility, 0.4% below its recent peak.
 
-**SBIN** (Financials), about 8.0% of the paper book.
+**SBIN** (Financials), about 6.9% of the paper book.
 In plain words: the desk gives SBIN about a 59% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint" (SBIN-NEWS-05#p0).
 Price context: +10.3% over the last month, 24% annualised volatility, 3.6% below its recent peak.
@@ -29,11 +29,11 @@ In plain words: the desk gives DRREDDY about a 54% chance of doing better than t
 Main reason, from the dataset: "Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox" (DRREDDY-NEWS-03#p0).
 Price context: +5.4% over the last month, 24% annualised volatility, 0.0% below its recent peak.
 
-**AXISBANK** (Financials), about 6.8% of the paper book.
+**AXISBANK** (Financials), about 5.9% of the paper book.
 In plain words: the desk gives AXISBANK about a 53% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Price context: +7.9% over the last month, 28% annualised volatility, 1.9% below its recent peak.
 
-**ICICIBANK** (Financials), about 6.2% of the paper book.
+**ICICIBANK** (Financials), about 5.3% of the paper book.
 In plain words: the desk gives ICICIBANK about a 52% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo" (ICICIBANK-NEWS-02#p0).
 Price context: +6.1% over the last month, 28% annualised volatility, 1.1% below its recent peak.
@@ -53,7 +53,7 @@ In plain words: the desk gives MARUTI about a 48% chance of doing better than th
 Main reason, from the dataset: "Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine" (MARUTI-NEWS-04#p0).
 Price context: +6.9% over the last month, 30% annualised volatility, 6.3% below its recent peak.
 
-Cash left over: 38.6%. Estimated worst dip over the horizon if things go badly: about 4.7% of the paper book.
+Cash left over: 38.8%. Estimated worst dip over the horizon if things go badly: about 4.6% of the paper book.
 
 ## Names the desk looked at and passed on
 

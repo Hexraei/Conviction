@@ -13,7 +13,7 @@ import offline  # noqa: F401 - clears any real key before anything else
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from conviction import pipeline, report
+from conviction import pipeline, portfolio, report
 from conviction.adapter import DatasetError, JsonDatasetAdapter, load_dataset
 from conviction.citations import Claim, verify
 from conviction.corpus import Corpus, chunk_document
@@ -71,6 +71,23 @@ class EndToEnd(unittest.TestCase):
         self.assertGreaterEqual(book["cash_weight"], limits["min_cash"] - 1e-9)
         self.assertLessEqual(len(book["holdings"]), limits["max_names"])
         self.assertTrue(all(book["limit_checks"].values()), book["limit_checks"])
+
+    def test_a_sector_cap_holds_when_many_names_share_one_sector(self):
+        """The live book holds four Financials, so the cap has to bind on more than one name.
+
+        The stub never puts three names in one sector above the cap, which is how a sizing
+        bug that scaled only the first name in an oversubscribed sector survived: the sector
+        converged towards its cap over the retry loop instead of reaching it.
+        """
+        book = portfolio.build(_four_financials(), 0.42)
+        financials = [h for h in book["holdings"] if h["sector"] == "Financials"]
+        self.assertEqual(len(financials), 4)
+        self.assertLessEqual(
+            sum(h["weight"] for h in financials), book["limits"]["max_sector"] + 1e-9
+        )
+        self.assertTrue(book["limit_checks"]["max_sector_ok"], book["limit_checks"])
+        # every name in the sector was scaled, not only the first one the loop met
+        self.assertLess(financials[-1]["weight"], book["limits"]["max_position"])
 
     def test_stress_tests_present(self):
         scenarios = {s["scenario"] for s in self.out["portfolio"]["stress_tests"]}
@@ -534,3 +551,30 @@ class InjectionDepth(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+def _four_financials() -> list[dict]:
+    """Four Financials with the biggest edges, which is the shape the live book has."""
+    rows = []
+    for i, (name, prob, vol) in enumerate(
+        [("BANK1", 0.66, 0.22), ("BANK2", 0.64, 0.25), ("BANK3", 0.62, 0.24), ("BANK4", 0.60, 0.28)]
+    ):
+        rows.append(
+            {
+                "company": name,
+                "sector": "Financials",
+                "probability": prob,
+                "price_context": {"vol_60": vol},
+                "_i": i,
+            }
+        )
+    rows.append(
+        {
+            "company": "OTHER",
+            "sector": "Industrials",
+            "probability": 0.50,
+            "price_context": {"vol_60": 0.25},
+            "_i": 9,
+        }
+    )
+    return rows
+
