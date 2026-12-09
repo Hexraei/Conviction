@@ -122,6 +122,7 @@
   .flag, .hot { color:var(--ink); font-weight:600; }
   .empty { border:1px dashed var(--line); border-radius:8px; padding:16px; margin:12px 0; }
   .empty.err-tone { border-color:var(--down); }
+  .bound { border-left:2px solid var(--down); padding:4px 0 4px 12px; margin:12px 0; font-weight:600; }
   .cards { display:grid; gap:12px; margin-bottom:16px; }
   .qcard { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
   .qcard .hd { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px; }
@@ -282,6 +283,7 @@
     </div>
     <p id="shock-summary" class="hot" aria-live="polite"></p>
     <p class="note" id="shock-tone"></p>
+    <p id="shock-bound" class="bound" hidden></p>
     <div class="cards" id="shock-docs"></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after the shock, scrollable">
     <table id="shock-cos" class="wraptable" aria-label="Probability before and after the shock"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>

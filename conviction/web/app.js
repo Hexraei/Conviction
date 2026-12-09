@@ -271,6 +271,9 @@ function renderReasoning(data) {
 // ---- market shock ----------------------------------------------------------------
 function renderShock(r) {
   $("shock-summary").textContent = r.summary || "";
+  const bd = r.bound || {};
+  $("shock-bound").hidden = !bd.sentence;
+  $("shock-bound").textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
   const t = r.market_tone || {};
   $("shock-tone").textContent = `Market tone ${f4(t.before)} → ${f4(t.after)}. ` +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}, reliability ${s.reliability})`).join(" ");
