@@ -22,9 +22,15 @@ Live NSE data, free and keyless, pulled once per day and cached in the repositor
 | Benchmark | Yahoo Finance, `^NSEI` (NIFTY 50) | same endpoint | as above | daily closes |
 | News and headlines | Google News RSS (aggregator; the publisher is named on every item and the article is linked, never copied) | `news.google.com/rss/search?q=<company> NSE` | Headline, publisher and link only; the article body is not fetched or reproduced | up to 6 items per company, plus 3 macro queries |
 | Macro events | Google News RSS (RBI policy, CPI, market outlook) | as above | as above | 5 items per query |
+| Model replies | Groq, `openai/gpt-oss-120b`, OpenAI-compatible chat completions, key from `CONVICTION_API_KEY` (an optional `CONVICTION_API_KEY_2` is a separate daily budget and takes over on a 429) | `api.groq.com/openai/v1/chat/completions` | Free tier, no card. Prompts are capped at 6 cards of 240 characters each and 900 output tokens, one call per side of the debate per company. | The reply text, keyed by a hash of the prompt, in `.cache/llm/` — committed, so a clone with no key replays the committed run instead of dropping to rules. No key is ever stored |
 
 Universe: 25 NSE large caps across nine sectors (`conviction/live.py` → `UNIVERSE`). Sector labels are maintained in
 code because Yahoo's sector endpoint now requires a cookie/crumb handshake.
+
+**Cached model output, so a clone costs nothing.** The four desk agents call a model, and every reply is stored in
+`.cache/llm/` under a hash of its prompt and committed with the code. A judge who clones the repository and runs with
+no key sees the committed run argued by the model, with the page stating that the replies were replayed; set
+`CONVICTION_API_KEY` and the same prompts are argued live instead. The cache holds reply text only, never a key.
 
 **Every document carries its origin.** Each news and macro item stores the publisher, the article link and the pull
 timestamp, and those travel with the passage into every citation: `outputs/citations.json` shows `source_url` and
@@ -130,7 +136,7 @@ data/stub (demo, tests) ─────────► adapter.py ────�
 | 4 | Manipulation resistance | `manipulation.py` | `outputs/manipulation_report.json`; tests in `class Manipulation`, `class LiveRerun`, `class InjectionDepth` |
 | 5 | Paper portfolio inside limits, stress-tested | `portfolio.py` | `outputs/portfolio.json` → `limit_checks`, `stress_tests` |
 | 6 | Plain language, risk disclosures, education not advice | `explain.py` | `outputs/explain.md` |
-| 7 | Engineering: design, cost | this file, `providers.py`, `live.py` | one pull per day, cache as audit trail, retrieval caps, token ledger |
+| 7 | Engineering: design, cost | this file, `providers.py`, `live.py`, `llm_client.py` | one pull per day, cache as audit trail, retrieval caps, token ledger; model cost is bounded by 4 calls per company, 6 cards per prompt and 900 output tokens, and `.cache/llm/` means a re-run costs nothing |
 | 8 | Judges add a feed item and re-run live | `server.py`, `cli.py add-feed-item`, `wsgi.py` | the UI form, or the CLI line in §2 |
 
 ---

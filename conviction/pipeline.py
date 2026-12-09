@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import explain as explain_mod
+from . import llm
 from .adapter import Doc, load_dataset
 from .agents import (Argument, BearAgent, BullAgent, EvidencePack, JudgeAgent, ResearchAgent,
                      RiskAgent)
@@ -81,9 +82,12 @@ def _reasoning(forecast: Dict, pack: EvidencePack, arguments: Sequence[Argument]
                    "source_url": cards[cid].source_url,
                    "reliability": round(cards[cid].reliability, 2)}
                   for cid in argument.card_ids if cid in cards]
-        return {"stance": argument.stance, "strength": round(argument.strength, 3), "claims": claims}
+        return {"stance": argument.stance, "strength": round(argument.strength, 3),
+                "claims": claims, "text": argument.text,
+                "answers": getattr(argument, "answers", None) or {}}
 
     bull, bear = side("bull"), side("bear")
+    bear["answers"] = _rebuttal(bull, bear)
     risk_argument = next((a for a in arguments if a.agent == "risk"), None)
     points = []
     if risk_argument and risk_argument.text.startswith("Risk flags: "):
@@ -94,11 +98,39 @@ def _reasoning(forecast: Dict, pack: EvidencePack, arguments: Sequence[Argument]
     reason = (f"{stance} at {probability:.1%}: bull {bull['strength']:.2f} against bear "
               f"{bear['strength']:.2f}, with the risk case discounted to {0.3 * risk_strength:.2f}. "
               f"The stance band is 0.58 constructive, 0.42 cautious.")
+    # what would change the desk's mind, when the model did not supply a sentence:
+    # name the topic whose evidence would have to move, never a number we do not have
+    top = max(pack.cards, key=lambda c: abs(c.signal) * c.reliability) if pack.cards else None
+    fallback_flip = (f"A new filing that moves the {top.topic} evidence the other way would "
+                     f"change this call." if top else
+                     "New evidence on this company would change this call; none was usable here.")
     return {"probability": round(probability, 4), "stance": stance, "judge_reason": reason,
+            "change_my_mind": fallback_flip,
             "bull": bull, "bear": bear,
             "risk": {"stance": risk_argument.stance if risk_argument else "none",
                      "strength": round(risk_strength, 3), "points": points},
             "dissent": (forecast.get("thesis") or {}).get("dissent", [])}
+
+
+def _rebuttal(bull: Dict, bear: Dict) -> Dict:
+    """What the bear said back to the bull, and who said it.
+
+    When the model supplies a rebuttal it is used as written. When it does not, the
+    desk does not leave the column empty and does not pretend a debate happened: it
+    sets the bear's own strongest evidence against the bull's, or says plainly that
+    the bear found no counter. Either way the page names which of the two it is.
+    """
+    answers = dict(bear.get("answers") or {})
+    if answers.get("text"):
+        answers["source"] = "model"
+        return answers
+    bull_top = (bull.get("claims") or [{}])[0].get("quote", "")
+    bear_top = (bear.get("claims") or [{}])[0].get("quote", "")
+    if bear_top:
+        return {"target": bull_top, "source": "rules", "no_counter": False,
+                "text": f"Set against it, the bear's own evidence reads: \"{bear_top}\""}
+    return {"target": bull_top, "source": "rules", "no_counter": True,
+            "text": "The bear found no counter to this in the evidence it was given."}
 
 
 def _caught(docs: Sequence[Doc], screened: Dict) -> Dict:
@@ -126,7 +158,15 @@ def _caught(docs: Sequence[Doc], screened: Dict) -> Dict:
 
 def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         as_of: Optional[str] = None, provider_name: Optional[str] = None,
-        refresh: bool = False) -> Dict:
+        refresh: bool = False, model_focus: Optional[Sequence[str]] = None,
+        use_model: bool = True) -> Dict:
+    """One full pass of the desk.
+
+    `model_focus` limits the model-argued debate to those companies, which is what the
+    judge's live re-run uses: one new feed item means four calls for that company, not
+    forty-eight for the book. The other companies still get their deterministic
+    arguments, so the page stays complete and says which is which.
+    """
     adapter = load_dataset(dataset_dir, refresh=refresh)
     as_of = as_of or adapter.as_of()
     docs = adapter.docs() + load_feed(feed_path)
@@ -161,42 +201,30 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         packs[company] = pack
         ledger.spend(sum(provider.estimate_tokens(c.quote) for c in pack.cards))
 
-    # every card becomes a claim, and every claim is re-checked against the corpus
-    claims: List[Claim] = []
-    card_claim: Dict[str, str] = {}
-    for pack in packs.values():
-        for card in pack.cards:
-            cid = f"C-{card.card_id}"
-            card_claim[card.card_id] = cid
-            kind = "number" if any(ch.isdigit() for ch in card.quote) else "statement"
-            claims.append(Claim(claim_id=cid, text=card.quote, doc_id=card.doc_id,
-                                passage_id=card.passage_id, quote=card.quote,
-                                span=card.span, kind=kind,
-                                source_url=card.source_url, fetched_at=card.fetched_at))
-    verification = verify_all(claims, corpus)
-    verified_ids = {c.claim_id for c in verification.verified}
-    for pack in packs.values():
-        before = len(pack.cards)
-        pack.cards = [c for c in pack.cards if card_claim.get(c.card_id) in verified_ids]
-        if len(pack.cards) < before:
-            pack.blocked_claims = [b for b in verification.blocked
-                                   if b["claim_id"].startswith("C-" + pack.company)]
+    verification = _verify_packs(packs, corpus)
 
     theses = []
-    arguments_by_company: Dict[str, List[Argument]] = {}
     forecasts, calibration = build_forecast(adapter, corpus, packs, as_of)
     prob_by_company = {f["company"]: f["probability"] for f in forecasts}
+    # The debate: model first where a model is available, rules as the fallback.
+    model = llm.ChatProvider.from_env()
+    debate = _debate(packs, {"bull": bull, "bear": bear, "risk": risk}, provider,
+                     prob_by_company, model, bool(use_model), model_focus)
     for company, pack in packs.items():
-        args = [bull.argue(pack, provider), bear.argue(pack, provider), risk.argue(pack, provider)]
-        arguments_by_company[company] = args
-        thesis = judge.decide(pack, args, prob_by_company.get(company, 0.5), FORECAST["horizon_days"])
-        theses.append(thesis)
+        args = debate["arguments"][company]
+        theses.append(judge.decide(pack, args, prob_by_company.get(company, 0.5),
+                                   FORECAST["horizon_days"]))
 
     for f in forecasts:
         f["horizon_days"] = FORECAST["horizon_days"]
         f["thesis"] = next((t.to_dict() for t in theses if t.company == f["company"]), None)
-        f["reasoning"] = _reasoning(f, packs[f["company"]],
-                                    arguments_by_company.get(f["company"], []))
+        reasoning = _reasoning(f, packs[f["company"]], debate["arguments"][f["company"]])
+        reasoning["argued_by"] = debate["argued_by"].get(f["company"], "rules")
+        verdict = debate["verdicts"].get(f["company"], {})
+        reasoning["judge_note"] = verdict.get("reason", "")
+        reasoning["moved_by_claim"] = verdict.get("moved_by_claim", "")
+        reasoning["change_my_mind"] = verdict.get("change_my_mind", "")
+        f["reasoning"] = reasoning
 
     book = build_book(forecasts, calibration["base_rate"])
     scenarios = stress(book)
@@ -212,6 +240,7 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
                     "warnings": list(getattr(adapter, "warnings", []))},
         "providers": {"declaration": DECLARATION, "active": provider.name,
                       "token_ledger": ledger.to_dict()},
+        "model": _model_block(model, debate, bool(use_model), model_focus),
         "budget": {
             "stopped_at": budget_stop,
             "message": (f"token budget of {ledger.budget} spent before {budget_stop}; "
@@ -244,6 +273,144 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     outputs["thesis_md"] = _thesis_markdown(outputs)
     outputs["diff_vs_previous"] = _diff(out_dir, outputs)
     return outputs
+
+
+def _verify_packs(packs: Dict[str, EvidencePack], corpus: Corpus):
+    """Every card becomes a claim, and every claim is re-checked against the corpus.
+
+    This is the gate the whole product rests on, so it runs on the deterministic cards
+    and again on anything a model cites: a card whose quote is not found at its passage
+    is removed from the pack before any agent can argue from it.
+    """
+    claims: List[Claim] = []
+    card_claim: Dict[str, str] = {}
+    for pack in packs.values():
+        for card in pack.cards:
+            cid = f"C-{card.card_id}"
+            card_claim[card.card_id] = cid
+            kind = "number" if any(ch.isdigit() for ch in card.quote) else "statement"
+            claims.append(Claim(claim_id=cid, text=card.quote, doc_id=card.doc_id,
+                                passage_id=card.passage_id, quote=card.quote,
+                                span=card.span, kind=kind,
+                                source_url=card.source_url, fetched_at=card.fetched_at))
+    verification = verify_all(claims, corpus)
+    verified_ids = {c.claim_id for c in verification.verified}
+    for pack in packs.values():
+        before = len(pack.cards)
+        pack.cards = [c for c in pack.cards if card_claim.get(c.card_id) in verified_ids]
+        if len(pack.cards) < before:
+            pack.blocked_claims = [b for b in verification.blocked
+                                   if b["claim_id"].startswith("C-" + pack.company)]
+    return verification
+
+
+def _debate(packs: Dict[str, EvidencePack], agents: Dict, provider,
+            probabilities: Dict[str, float], model, use_model: bool,
+            model_focus: Optional[Sequence[str]]) -> Dict:
+    """Run every company's debate: model where it can, rules where it cannot.
+
+    The model may choose which sentences make each case and write the prose around
+    them. It cannot set a strength, a probability or the stance band, and every claim
+    it returns must be a verbatim substring of the card it cites or it is blocked and
+    counted. A refusal or a failure degrades that company to rules; it never leaves a
+    side of the page empty and it never stops the run.
+    """
+    # a committed cache of replies is enough to argue the run: with no key the desk
+    # replays what the model said when it was asked, and says so on the page
+    cache_dir = getattr(model, "cache_dir", None)
+    ready = bool(use_model and (model.available() or (cache_dir and os.path.isdir(cache_dir))))
+    focus = {c.upper() for c in model_focus} if model_focus else None
+    out = {"arguments": {}, "records": [], "blocked": [], "verdicts": {},
+           "argued_by": {}, "stop": ""}
+    failures = 0
+    for company, pack in packs.items():
+        wanted = ready and (focus is None or company in focus) and not out["stop"]
+        if not wanted:
+            out["arguments"][company] = [agents[r].argue(pack, provider) for r in
+                                         ("bull", "bear", "risk")]
+            out["argued_by"][company] = "rules"
+            continue
+        result = llm.debate(pack, agents, model, probabilities.get(company, 0.5))
+        out["arguments"][company] = result["arguments"]
+        out["records"].extend(result["records"])
+        out["blocked"].extend(result["blocked"])
+        if result["verdict"]:
+            out["verdicts"][company] = result["verdict"]
+        out["argued_by"][company] = ("model" if any(r.ok and r.role != "judge"
+                                                   for r in result["records"]) else "rules")
+        if getattr(model, "key_rejected", False):
+            out["stop"] = f"key refused by the provider: {model.last_error}"
+        elif out["argued_by"][company] == "rules":
+            failures += 1
+            if failures >= 2:
+                out["stop"] = (f"provider failing ({model.last_error or 'no reply'}); "
+                               f"remaining companies argued by rules")
+        else:
+            failures = 0
+    return out
+
+
+def _model_block(model, debate: Dict, use_model: bool,
+                 model_focus: Optional[Sequence[str]]) -> Dict:
+    """What the model did on this run, in the terms a judge would ask about.
+
+    The page prints `mode` and `note` verbatim, so these words decide whether a reader
+    can tell a model-argued run from a rules-only one without opening the code.
+    """
+    argued_by = debate["argued_by"]
+    records = debate["records"]
+    by_model = sorted(c for c, how in argued_by.items() if how == "model")
+    by_rules = sorted(c for c, how in argued_by.items() if how != "model")
+    mode = "model" if by_model and not by_rules else ("partial" if by_model else "rules-only")
+    note = _model_note(model, mode, len(by_model), len(by_rules), use_model, debate["stop"])
+    ok = sum(1 for r in records if r.ok)
+    return {
+        "mode": mode,
+        "note": note,
+        "provider": model.name if model.available() else "none",
+        "base_url": model.base_url,
+        "model": model.model,
+        "key_status": ("missing" if not model.available()
+                       else ("refused: " + model.last_error
+                             if getattr(model, "key_rejected", False) else "accepted")),
+        "focused_on": sorted(c.upper() for c in model_focus) if model_focus else [],
+        "companies_argued_by_model": by_model,
+        "companies_rules_only": by_rules,
+        "calls": [r.to_dict() for r in records],
+        "keys_configured": len(getattr(model, "keys", []) or []),
+        "keys_served": {f"key_{i + 1}": n for i, n in sorted(getattr(model, "served", {}).items())},
+        "cache_hits": getattr(model, "cache_hits", 0),
+        "calls_ok": ok,
+        "calls_failed": len(records) - ok,
+        "tokens_in": sum(r.tokens_in for r in records),
+        "tokens_out": sum(r.tokens_out for r in records),
+        "blocked_model_claims": list(debate["blocked"]),
+        "stopped": debate["stop"],
+    }
+
+
+def _model_note(model, mode: str, n_model: int, n_rules: int, use_model: bool,
+                stop: str) -> str:
+    """One sentence, in plain words, that says why the run looks the way it does."""
+    if not use_model:
+        return "rules-only: the model path was switched off for this run"
+    if not model.available():
+        replayed = getattr(model, "cache_hits", 0)
+        if replayed:
+            return (f"{replayed} cached replies replayed: no CONVICTION_API_KEY in the "
+                    f"environment, so the committed run was replayed rather than argued live")
+        return ("rules-only: no CONVICTION_API_KEY in the environment, so every case was "
+                "argued by the deterministic agents")
+    if model.key_rejected:
+        return f"rules-only: the provider refused the key ({model.last_error})"
+    if stop:
+        return f"partial: {stop}"
+    if mode == "model":
+        return f"all {n_model} companies argued by {model.model}"
+    if mode == "partial":
+        return (f"{n_model} of {n_model + n_rules} companies argued by {model.model}, "
+                f"the rest by rules")
+    return "rules-only: the model returned nothing usable"
 
 
 def _thesis_markdown(outputs: Dict) -> str:

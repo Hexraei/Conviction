@@ -1,6 +1,8 @@
 """The deployment entry point answers the same routes as the local server."""
 from __future__ import annotations
 
+import offline  # noqa: F401 - clears any real key before anything else
+
 import io
 import json
 import os
@@ -69,3 +71,4 @@ class WsgiApp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+

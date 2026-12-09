@@ -36,6 +36,10 @@ def _print_summary(out: Dict) -> None:
         print("moved since last run:")
         for d in diff["probability_changes"]:
             print(f"  {d['company']}: {d['before']*100:.1f}% -> {d['after']*100:.1f}%")
+    model = out.get("model", {})
+    print(f"debate: {model.get('mode', 'rules-only')} — {model.get('note', '')}")
+    if model.get("blocked_model_claims"):
+        print(f"model claims blocked by the verifier: {len(model['blocked_model_claims'])}")
     print(f"brier on visible history: calibrated {out['calibration']['brier']['calibrated']} "
           f"vs coin flip {out['calibration']['brier']['coin_flip_0_5']}")
 
@@ -50,6 +54,10 @@ def main(argv: Optional[list] = None) -> int:
         p.add_argument("--feed", default="data/feed_extra.jsonl")
         p.add_argument("--as-of", default=None)
         p.add_argument("--refresh", action="store_true", help="re-pull live data instead of using the cache")
+        p.add_argument("--no-model", action="store_true",
+                       help="argue every case with the deterministic agents, no model calls")
+        p.add_argument("--model-focus", default="",
+                       help="comma-separated companies to argue with the model; the rest use rules")
 
     p_run = sub.add_parser("run", help="run the whole desk once")
     common(p_run)
@@ -94,8 +102,14 @@ def main(argv: Optional[list] = None) -> int:
             os.makedirs(os.path.dirname(args.feed) or ".", exist_ok=True)
             with open(args.feed, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+        focus = [c.strip().upper() for c in args.model_focus.split(",") if c.strip()]
+        if args.cmd == "add-feed-item" and not focus and item.get("company"):
+            # a judge's live re-run is one company's debate, not the whole book: four
+            # calls instead of forty-eight, which is what the free tier can take
+            focus = [str(item["company"]).upper()]
         out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of,
-                           refresh=getattr(args, "refresh", False))
+                           refresh=getattr(args, "refresh", False),
+                           model_focus=focus or None, use_model=not args.no_model)
         written = report.write(out, args.out)
         _print_summary(out)
         print("wrote: " + ", ".join(sorted(written)))
@@ -124,7 +138,8 @@ def main(argv: Optional[list] = None) -> int:
         return 0
 
     if args.cmd == "export":
-        out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of)
+        out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of,
+                           use_model=not args.no_model)
         report.write(out, args.out)
         from .export import export as export_site
         path = export_site(out, args.out, args.site)
