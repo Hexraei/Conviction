@@ -58,8 +58,9 @@ def run_shock(
     """
     from . import shock
 
+    target = company or shock.default_company(dataset, preset, certificate)
     return shock.apply_shock(
-        dataset, [shock.preset(preset, company or None)], certificate=certificate
+        dataset, [shock.preset(preset, target or None)], certificate=certificate
     )
 
 

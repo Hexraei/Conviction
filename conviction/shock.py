@@ -96,6 +96,29 @@ class ShockError(ValueError):
     """The shock itself was unusable (a rejected item, an unknown preset)."""
 
 
+def default_company(dataset: str, name: str, certificate: dict | None = None) -> str:
+    """The name a handbook shock uses on this dataset.
+
+    The presets were written for the stub bundle, where the planted attack sits on A21 and
+    A26. On any other bundle those codes do not exist, and a shock about a company that is
+    not in the book moves nothing and bounds nothing, which reads as a pass when it is
+    really a miss. The stub codes are kept only when the bundle holds them; otherwise the
+    shock uses the bundle's first company.
+    """
+    wanted = DEFAULT_COMPANY.get(name)
+    if not wanted:
+        return ""
+    codes = list(load_dataset(dataset).companies())
+    if wanted in codes:
+        return wanted
+    # a certified name first, so the shock can quote a bound rather than say it has none
+    certified = [row.get("company") for row in (certificate or {}).get("companies", [])]
+    for code in certified:
+        if code in codes:
+            return str(code)
+    return codes[0] if codes else wanted
+
+
 def preset(name: str, company: str | None = None) -> dict[str, Any]:
     """One of the three handbook shocks as a feed item."""
     if name not in PRESETS:

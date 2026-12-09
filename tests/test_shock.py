@@ -291,5 +291,39 @@ class WorstCaseBound(unittest.TestCase):
         self.assertIsNone(result["bound"]["points"])
 
 
+class ShockTargetsTheDataset(unittest.TestCase):
+    """A handbook shock names a company the bundle holds, so the shock moves the book."""
+
+    def test_the_stub_keeps_its_planted_codes(self):
+        self.assertEqual(shock.default_company(STUB, "fraud"), "A21")
+        self.assertEqual(shock.default_company(STUB, "poison"), "A26")
+
+    def test_the_macro_shock_names_no_company(self):
+        self.assertEqual(shock.default_company(STUB, "macro"), "")
+
+    def test_a_bundle_without_the_codes_uses_a_certified_name(self):
+        live = os.path.join(ROOT, "data", "live")
+        if not os.path.exists(os.path.join(live, "manifest.json")):
+            self.skipTest("no committed live bundle")
+        codes = list(shock.load_dataset(live).companies())
+        certificate = export.read_certificate(os.path.join(ROOT_OUTPUTS, "live"))
+        certified = [
+            row["company"] for row in certificate.get("companies", []) if row["company"] in codes
+        ]
+        name = shock.default_company(live, "fraud", certificate)
+        self.assertIn(name, codes)
+        if certified:
+            self.assertEqual(name, certified[0])
+
+    def test_a_shock_on_the_live_bundle_names_a_company_it_holds(self):
+        live = os.path.join(ROOT, "data", "live")
+        if not os.path.exists(os.path.join(live, "manifest.json")):
+            self.skipTest("no committed live bundle")
+        result = export.run_shock(live, "fraud")
+        company = result["documents"][0]["company"]
+        self.assertIn(company, set(shock.load_dataset(live).companies()))
+        self.assertEqual(result["documents"][0]["status"], "blocked_as_evidence")
+
+
 if __name__ == "__main__":
     unittest.main()
