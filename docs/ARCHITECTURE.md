@@ -67,7 +67,7 @@ Live pulls are cached on disk with their URL and fetch time, so a rerun is free 
   the same output on every run.
 - **Retrieval is capped.** Six queries per company, 3 passages per query, at most 24 evidence cards per company
   (`config.py`, `EVIDENCE` and `BUDGET`). One card is one sentence.
-- **Time.** The stub pipeline takes about 0.3 seconds and the 37 tests about 2 seconds. Live data is pulled once per
+- **Time.** The stub pipeline takes about 0.3 seconds and the 127 tests about 25 seconds. Live data is pulled once per
   day and cached; later runs use the cache.
 - **If you switch on a model** (`CONVICTION_PROVIDER`), it is used only to reword arguments. That is at most three
   calls per company (bull, bear, risk). Each sentence it writes must still pass the verifier or it is dropped.

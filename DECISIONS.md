@@ -11,7 +11,7 @@ lost. It is not a record of meetings.
 | Optional model, bounded | A model may only reword arguments, and every sentence it writes must pass the quote check | Giving a model free rein over the thesis | Extra code for a path the shipped outputs never use. |
 | Screen before reading | Injection, rumours and hype are removed before any agent reads text (`manipulation.py`) | Asking agents to ignore bad text | A scanner can miss things. Every removal is reported so a miss is visible. |
 | Quarantine by passage | A poisoned paragraph is dropped, the rest of the document stays usable | Dropping the whole document | More code. A mostly-instruction document is still dropped whole. |
-| Probability, calibrated | Platt scaling fitted walk-forward on the visible history only (`forecast.py`) | Raw scores, or a score fitted with future data | The honest result is modest: Brier 0.2545 against 0.25 for a coin flip (3.10.12). We report it as it is. |
+| Probability, calibrated | Platt scaling fitted walk-forward on the visible history only (`forecast.py`) | Raw scores, or a score fitted with future data | The honest result is modest: Brier 0.2543 against 0.25 for a coin flip (3.10.12). We report it as it is. |
 | Slope floor of 0.2 | The Platt slope cannot go below 0.2 | A free fit, which would put every name at 50% when the score has no skill | A small cost in Brier, which the calibration table shows. |
 | 20-day horizon | About four trading weeks | A shorter or longer window | Overlapping outcomes, so we sample every 10 sessions and scale the effective sample. |
 | Portfolio caps | 8% per name, 25% per sector, 5% cash, 10% drawdown trigger, 10 names (`config.py`) | Sizing by conviction alone | The book is often mostly cash: 38.4% invested in the stub run. |
