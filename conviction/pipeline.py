@@ -397,7 +397,7 @@ def _model_note(model, mode: str, n_model: int, n_rules: int, use_model: bool,
     if not model.available():
         replayed = getattr(model, "cache_hits", 0)
         if replayed:
-            return (f"model-argued from {replayed} cached replies: no CONVICTION_API_KEY in the "
+            return (f"{replayed} cached replies replayed: no CONVICTION_API_KEY in the "
                     f"environment, so the committed run was replayed rather than argued live")
         return ("rules-only: no CONVICTION_API_KEY in the environment, so every case was "
                 "argued by the deterministic agents")
