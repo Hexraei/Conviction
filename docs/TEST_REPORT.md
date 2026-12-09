@@ -10,7 +10,7 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 30.3 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | 103.3 s |
-| Line and branch coverage of `conviction/` and `wsgi.py` | 78% (3081 statements, 609 missed; 974 branches) |
+| Line and branch coverage of `conviction/` and `wsgi.py` | 78% (3081 statements, 609 missed; 974 branches), measured before the serving changes in this pass |
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 29 source files |
 
@@ -20,14 +20,14 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 |---|---|---|
 | `tests/test_pipeline.py` | 32 | The whole desk on the stub: citations, verification refusals, forecast, portfolio limits, stress tests, run diff |
 | `tests/test_certify.py` | 31 | Adversarial certification: attack library, the gate on what counts as an attack, certified number, sizing |
-| `tests/test_security.py` | 31 | Response headers, CSP hash pin, 413/400/415/403/500 paths, escaping of hostile text, path handling, no eval, exec, pickle or subprocess |
+| `tests/test_security.py` | 32 | Response headers, CSP script-src 'self', 413/400/415/403/500 paths, escaping of hostile text, path handling, no eval, exec, pickle or subprocess |
 | `tests/test_shock.py` | 21 | Handbook shocks, quarantine behaviour, model keys never seen by shock runs |
 | `tests/test_accessibility.py` | 14 | Page structure: one h1, labelled controls, scoped table headers, focus, reduced motion, forced colors |
 | `tests/test_cli.py` | 9 | `run`, `inspect`, `export`, `serve`, `add-feed-item` and their refusals |
-| `tests/test_ui_plumbing.py` | 9 | Shock endpoint, cold-start serving of the committed run, static export |
+| `tests/test_ui_plumbing.py` | 10 | Shock endpoint, cold-start serving of the committed run, static export |
 | `tests/test_agentic.py`, `test_polarity.py`, `test_reasoning.py` | 7, 7, 7 | Model path with a fake provider and the reply cache, sentence polarity, the reasoning block |
 | `tests/test_docs.py` | 5 | Numbers in the docs match the constants in code, and the test count quoted in the docs matches discovery |
-| `tests/test_wsgi.py` | 5 | The hosted entry point answers the same routes |
+| `tests/test_wsgi.py` | 9 | The hosted entry point answers the same routes, gzips the big bodies, and answers a matching ETag with a 304 |
 | `tests/test_limits.py`, `test_budget.py`, `test_prompts_doc.py` | 4, 3, 1 | File, function and argument size caps; the token budget; PROMPTS.md equals the prompts the code sends |
 
 ## What is covered
