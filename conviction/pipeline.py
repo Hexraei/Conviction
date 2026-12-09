@@ -315,10 +315,7 @@ def _debate(packs: Dict[str, EvidencePack], agents: Dict, provider,
     counted. A refusal or a failure degrades that company to rules; it never leaves a
     side of the page empty and it never stops the run.
     """
-    # a committed cache of replies is enough to argue the run: with no key the desk
-    # replays what the model said when it was asked, and says so on the page
-    cache_dir = getattr(model, "cache_dir", None)
-    ready = bool(use_model and (model.available() or (cache_dir and os.path.isdir(cache_dir))))
+    ready = bool(use_model and model.available())
     focus = {c.upper() for c in model_focus} if model_focus else None
     out = {"arguments": {}, "records": [], "blocked": [], "verdicts": {},
            "argued_by": {}, "stop": ""}
@@ -395,10 +392,6 @@ def _model_note(model, mode: str, n_model: int, n_rules: int, use_model: bool,
     if not use_model:
         return "rules-only: the model path was switched off for this run"
     if not model.available():
-        replayed = getattr(model, "cache_hits", 0)
-        if replayed:
-            return (f"{replayed} cached replies replayed: no CONVICTION_API_KEY in the "
-                    f"environment, so the committed run was replayed rather than argued live")
         return ("rules-only: no CONVICTION_API_KEY in the environment, so every case was "
                 "argued by the deterministic agents")
     if model.key_rejected:

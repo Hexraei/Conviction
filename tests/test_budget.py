@@ -3,10 +3,7 @@
 Both tests move the configured value to something small, run the desk, and check that
 the run stops cleanly and says so rather than quietly overspending or over-reading.
 """
-
 from __future__ import annotations
-
-import offline  # noqa: F401 - clears any real key before anything else
 
 import os
 import tempfile

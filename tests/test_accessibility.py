@@ -5,10 +5,7 @@ using a screen reader. What they prove is that the structure a screen reader nee
 present and that the CSS carries the focus, motion and forced-colour rules; what they
 cannot prove is the experience. Stated that way on purpose.
 """
-
 from __future__ import annotations
-
-import offline  # noqa: F401 - clears any real key before anything else
 
 import re
 import unittest

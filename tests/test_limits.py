@@ -9,10 +9,7 @@ Run alone to see the table:
 
     python3 -m unittest tests.test_limits -v
 """
-
 from __future__ import annotations
-
-import offline  # noqa: F401 - clears any real key before anything else
 
 import ast
 import sys

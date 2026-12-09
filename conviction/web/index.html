@@ -206,11 +206,9 @@ function renderMode(data) {
   const label = m.mode === "model" ? "Model-argued" :
                 (m.mode === "partial" ? "Partly model-argued" : "Rules only");
   document.getElementById("mode-line").textContent = `${label}: ${m.note || ""}`;
-  const calls = `${m.calls_ok + m.calls_failed || 0} model calls: ${m.calls_ok || 0} produced a usable ` +
-    `case, ${m.calls_failed || 0} fell back to rules` +
-    (m.cache_hits ? `; ${m.cache_hits} replies replayed from the run cache, and with a key set ` +
-                    `the same prompts are argued live instead` : "") +
-    `. Tokens in ${m.tokens_in || 0}, out ${m.tokens_out || 0}.`;
+  const calls = `Calls: ${m.calls_ok || 0} answered, ${m.calls_failed || 0} failed` +
+    (m.cache_hits ? `, ${m.cache_hits} replayed from cache` : "") +
+    `; tokens in ${m.tokens_in || 0}, out ${m.tokens_out || 0}.`;
   const blocked = (m.blocked_model_claims || []).length;
   document.getElementById("mode-detail").textContent =
     calls + (blocked ? ` ${blocked} claim(s) the model made were blocked by the verifier.` : "") +

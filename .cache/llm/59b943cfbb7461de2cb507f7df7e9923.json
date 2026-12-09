@@ -1,1 +1,0 @@
-{"text": "{\n  \"claims\": [],\n  \"argument\": \"The stock closed at 210.29 and shows a positive 20\u2011day momentum of 0.0813, indicating upward price pressure. None of the provided filings comment on the share\u2011price performance, so the evidence does not support any price\u2011based conclusion.\"\n}", "tokens_in": 1215, "tokens_out": 331, "model": "openai/gpt-oss-120b"}

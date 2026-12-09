@@ -1,1 +1,0 @@
-{"text": "{\n  \"claims\": [\n    {\n      \"card_id\": \"A04-FIL-Q3#p2-05\",\n      \"quote\": \"Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation.\"\n    }\n  ],\n  \"argument", "tokens_in": 1173, "tokens_out": 900, "model": "openai/gpt-oss-120b"}

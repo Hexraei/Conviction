@@ -3,10 +3,7 @@
 Each test here corresponds to a line in SECURITY.md. If you change a limit, change
 the reason next to it in SECURITY.md as well.
 """
-
 from __future__ import annotations
-
-import offline  # noqa: F401 - clears any real key before anything else
 
 import io
 import json

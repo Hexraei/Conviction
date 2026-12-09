@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:30:17",
+  "generated_at": "2026-12-09T19:24:04",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -50,11 +50,11 @@
   },
   "model": {
     "mode": "model",
-    "note": "48 cached replies replayed: no CONVICTION_API_KEY in the environment, so the committed run was replayed rather than argued live",
-    "provider": "none",
+    "note": "all 12 companies argued by openai/gpt-oss-120b",
+    "provider": "chat-completions",
     "base_url": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
-    "key_status": "missing",
+    "key_status": "accepted",
     "focused_on": [],
     "companies_argued_by_model": [
       "A03",
@@ -104,8 +104,8 @@
         "company": "A03",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1160,
-        "tokens_out": 658,
+        "tokens_in": 1098,
+        "tokens_out": 664,
         "retries": 0
       },
       {
@@ -140,8 +140,8 @@
         "company": "A04",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1146,
-        "tokens_out": 326,
+        "tokens_in": 1084,
+        "tokens_out": 582,
         "retries": 0
       },
       {
@@ -176,8 +176,8 @@
         "company": "A07",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1163,
-        "tokens_out": 470,
+        "tokens_in": 1101,
+        "tokens_out": 512,
         "retries": 0
       },
       {
@@ -212,8 +212,8 @@
         "company": "A09",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1153,
-        "tokens_out": 653,
+        "tokens_in": 1091,
+        "tokens_out": 396,
         "retries": 0
       },
       {
@@ -248,8 +248,8 @@
         "company": "A11",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1157,
-        "tokens_out": 605,
+        "tokens_in": 1095,
+        "tokens_out": 509,
         "retries": 0
       },
       {
@@ -284,8 +284,8 @@
         "company": "A14",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1197,
-        "tokens_out": 466,
+        "tokens_in": 1135,
+        "tokens_out": 400,
         "retries": 0
       },
       {
@@ -320,8 +320,8 @@
         "company": "A17",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1162,
-        "tokens_out": 483,
+        "tokens_in": 1100,
+        "tokens_out": 639,
         "retries": 0
       },
       {
@@ -356,8 +356,8 @@
         "company": "A21",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1190,
-        "tokens_out": 505,
+        "tokens_in": 1128,
+        "tokens_out": 582,
         "retries": 0
       },
       {
@@ -392,8 +392,8 @@
         "company": "A23",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1156,
-        "tokens_out": 499,
+        "tokens_in": 1094,
+        "tokens_out": 434,
         "retries": 0
       },
       {
@@ -428,8 +428,8 @@
         "company": "A26",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1130,
-        "tokens_out": 516,
+        "tokens_in": 1068,
+        "tokens_out": 311,
         "retries": 0
       },
       {
@@ -464,8 +464,8 @@
         "company": "A28",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1149,
-        "tokens_out": 655,
+        "tokens_in": 1087,
+        "tokens_out": 370,
         "retries": 0
       },
       {
@@ -500,18 +500,18 @@
         "company": "A31",
         "ok": true,
         "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1226,
-        "tokens_out": 738,
+        "tokens_in": 1164,
+        "tokens_out": 665,
         "retries": 0
       }
     ],
-    "keys_configured": 0,
+    "keys_configured": 2,
     "keys_served": {},
     "cache_hits": 48,
     "calls_ok": 41,
     "calls_failed": 7,
-    "tokens_in": 55219,
-    "tokens_out": 32365,
+    "tokens_in": 54475,
+    "tokens_out": 31855,
     "blocked_model_claims": [],
     "stopped": ""
   },
@@ -586,7 +586,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T19:30:01",
+    "previous_run": "2026-12-09T19:24:04",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],

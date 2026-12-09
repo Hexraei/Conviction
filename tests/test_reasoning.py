@@ -5,10 +5,7 @@ judge line, and that every quote shown in the debate is one the citation verifie
 accepted. If a quote in the reasoning view is not in citations.json, the view would be
 claiming something the desk never verified.
 """
-
 from __future__ import annotations
-
-import offline  # noqa: F401 - clears any real key before anything else
 
 import json
 import os

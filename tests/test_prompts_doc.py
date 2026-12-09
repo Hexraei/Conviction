@@ -19,7 +19,3 @@ class PromptsDoc(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-
-import offline  # noqa: F401 - clears any real key before anything else
