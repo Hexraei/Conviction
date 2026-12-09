@@ -221,6 +221,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.7249,
+        "stance": "constructive",
+        "judge_reason": "constructive at 72.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.",
+              "passage_id": "A21-FIL-Q1#p1",
+              "doc_id": "A21-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.",
+              "passage_id": "A21-FIL-Q2#p1",
+              "doc_id": "A21-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.",
+              "passage_id": "A21-FIL-Q3#p1",
+              "doc_id": "A21-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -371,6 +417,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.589,
+        "stance": "constructive",
+        "judge_reason": "constructive at 58.9%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
+              "passage_id": "A26-FIL-Q1#p1",
+              "doc_id": "A26-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.",
+              "passage_id": "A26-FIL-Q2#p1",
+              "doc_id": "A26-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment.",
+              "passage_id": "A26-FIL-Q3#p1",
+              "doc_id": "A26-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -521,6 +613,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5859,
+        "stance": "constructive",
+        "judge_reason": "constructive at 58.6%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+              "passage_id": "A07-FIL-Q1#p1",
+              "doc_id": "A07-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+              "passage_id": "A07-FIL-Q2#p1",
+              "doc_id": "A07-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+              "passage_id": "A07-FIL-Q3#p1",
+              "doc_id": "A07-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -671,6 +809,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5781,
+        "stance": "neutral",
+        "judge_reason": "neutral at 57.8%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+              "passage_id": "A11-FIL-Q1#p1",
+              "doc_id": "A11-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+              "passage_id": "A11-FIL-Q2#p1",
+              "doc_id": "A11-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+              "passage_id": "A11-FIL-Q3#p1",
+              "doc_id": "A11-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -821,6 +1005,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5606,
+        "stance": "neutral",
+        "judge_reason": "neutral at 56.1%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
+              "passage_id": "A23-FIL-Q2#p1",
+              "doc_id": "A23-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.",
+              "passage_id": "A23-FIL-Q1#p1",
+              "doc_id": "A23-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment.",
+              "passage_id": "A23-FIL-Q3#p1",
+              "doc_id": "A23-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -971,6 +1201,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.508,
+        "stance": "neutral",
+        "judge_reason": "neutral at 50.8%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment.",
+              "passage_id": "A14-FIL-Q1#p1",
+              "doc_id": "A14-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment.",
+              "passage_id": "A14-FIL-Q2#p1",
+              "doc_id": "A14-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment.",
+              "passage_id": "A14-FIL-Q3#p1",
+              "doc_id": "A14-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -1121,6 +1397,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5054,
+        "stance": "neutral",
+        "judge_reason": "neutral at 50.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
+              "passage_id": "A17-FIL-Q1#p1",
+              "doc_id": "A17-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.",
+              "passage_id": "A17-FIL-Q2#p1",
+              "doc_id": "A17-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 24.2% year on year to 6425 crore, driven by volume growth in the core segment.",
+              "passage_id": "A17-FIL-Q3#p1",
+              "doc_id": "A17-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -1271,6 +1593,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4882,
+        "stance": "neutral",
+        "judge_reason": "neutral at 48.8%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
+              "passage_id": "A03-FIL-Q1#p1",
+              "doc_id": "A03-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment.",
+              "passage_id": "A03-FIL-Q2#p1",
+              "doc_id": "A03-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment.",
+              "passage_id": "A03-FIL-Q3#p1",
+              "doc_id": "A03-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -1421,6 +1789,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4355,
+        "stance": "neutral",
+        "judge_reason": "neutral at 43.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
+              "passage_id": "A04-FIL-Q1#p1",
+              "doc_id": "A04-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 27.9% year on year to 1158 crore, driven by volume growth in the core segment.",
+              "passage_id": "A04-FIL-Q2#p1",
+              "doc_id": "A04-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 32.9% year on year to 7193 crore, driven by volume growth in the core segment.",
+              "passage_id": "A04-FIL-Q3#p1",
+              "doc_id": "A04-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -1571,6 +1985,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3537,
+        "stance": "cautious",
+        "judge_reason": "cautious at 35.4%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
+              "passage_id": "A28-FIL-Q3#p1",
+              "doc_id": "A28-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment.",
+              "passage_id": "A28-FIL-Q1#p1",
+              "doc_id": "A28-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment.",
+              "passage_id": "A28-FIL-Q2#p1",
+              "doc_id": "A28-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -1721,6 +2181,52 @@
         ],
         "evidence_score": 2.85,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.2901,
+        "stance": "cautious",
+        "judge_reason": "cautious at 29.0%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment.",
+              "passage_id": "A09-FIL-Q1#p1",
+              "doc_id": "A09-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
+              "passage_id": "A09-FIL-Q2#p1",
+              "doc_id": "A09-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 0.1% year on year to 6159 crore, driven by volume growth in the core segment.",
+              "passage_id": "A09-FIL-Q3#p1",
+              "doc_id": "A09-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
       }
     },
     {
@@ -1877,6 +2383,61 @@
         ],
         "evidence_score": 2.61,
         "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.249,
+        "stance": "cautious",
+        "judge_reason": "cautious at 24.9%: bull 2.85 against bear 0.00, with the risk case discounted to 0.24. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
+              "passage_id": "A31-FIL-Q1#p1",
+              "doc_id": "A31-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment.",
+              "passage_id": "A31-FIL-Q2#p1",
+              "doc_id": "A31-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
+              "passage_id": "A31-FIL-Q3#p1",
+              "doc_id": "A31-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.8,
+          "points": [
+            "-21% off its 120-day peak",
+            "thin turnover, so a paper exit would not be a real exit"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.",
+            "card_ids": []
+          }
+        ]
       }
     }
   ]

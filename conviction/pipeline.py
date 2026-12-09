@@ -11,7 +11,7 @@ from .adapter import Doc, load_dataset
 from .agents import (Argument, BearAgent, BullAgent, EvidencePack, JudgeAgent, ResearchAgent,
                      RiskAgent)
 from .citations import Claim, verify_all
-from .config import BUDGET, FORECAST
+from .config import BUDGET, FORECAST, LIMITS
 from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
 from .manipulation import screen
@@ -62,6 +62,45 @@ def _admit_documents(docs: Sequence[Doc]) -> Tuple[List[Doc], int, int]:
     return admitted, dropped, cap
 
 
+def _reasoning(forecast: Dict, pack: EvidencePack, arguments: Sequence[Argument]) -> Dict:
+    """The debate behind one company's probability, with every claim traceable.
+
+    Each side lists the claims it actually argued from, as the exact quote and the
+    passage it came from, so a reader can check the reasoning instead of trusting a
+    number. The judge line says where the probability landed and why, using the same
+    strengths the judge used, and names the band it was compared against.
+    """
+    cards = {c.card_id: c for c in pack.cards}
+
+    def side(name: str) -> Dict:
+        argument = next((a for a in arguments if a.agent == name), None)
+        if argument is None:
+            return {"stance": "none", "strength": 0.0, "claims": []}
+        claims = [{"quote": cards[cid].quote, "passage_id": cards[cid].passage_id,
+                   "doc_id": cards[cid].doc_id, "topic": cards[cid].topic,
+                   "source_url": cards[cid].source_url,
+                   "reliability": round(cards[cid].reliability, 2)}
+                  for cid in argument.card_ids if cid in cards]
+        return {"stance": argument.stance, "strength": round(argument.strength, 3), "claims": claims}
+
+    bull, bear = side("bull"), side("bear")
+    risk_argument = next((a for a in arguments if a.agent == "risk"), None)
+    points = []
+    if risk_argument and risk_argument.text.startswith("Risk flags: "):
+        points = [p.strip(" .") for p in risk_argument.text[len("Risk flags: "):].rstrip(".").split("; ")]
+    probability = forecast["probability"]
+    stance = (forecast.get("thesis") or {}).get("stance", "-")
+    risk_strength = risk_argument.strength if risk_argument else 0.0
+    reason = (f"{stance} at {probability:.1%}: bull {bull['strength']:.2f} against bear "
+              f"{bear['strength']:.2f}, with the risk case discounted to {0.3 * risk_strength:.2f}. "
+              f"The stance band is 0.58 constructive, 0.42 cautious.")
+    return {"probability": round(probability, 4), "stance": stance, "judge_reason": reason,
+            "bull": bull, "bear": bear,
+            "risk": {"stance": risk_argument.stance if risk_argument else "none",
+                     "strength": round(risk_strength, 3), "points": points},
+            "dissent": (forecast.get("thesis") or {}).get("dissent", [])}
+
+
 def _caught(docs: Sequence[Doc], screened: Dict) -> Dict:
     """The two things a demo run should be able to show: what was refused, and why.
 
@@ -72,9 +111,11 @@ def _caught(docs: Sequence[Doc], screened: Dict) -> Dict:
     docs_by_id = {d.doc_id: d for d in docs}
     findings = []
     for group in screened["grouped_findings"]:
+        first = docs_by_id.get(group["doc_ids"][0])
+        # the table on the page can show the text behind a finding, not just its id
+        group["excerpt"] = (first.text[:240] if first else "")
         if group["action"] == "flagged":
             continue
-        first = docs_by_id.get(group["doc_ids"][0])
         findings.append({
             "kind": group["kind"], "action": group["action"], "reason": group["reason"],
             "doc_id": group["doc_ids"][0], "count": len(group["doc_ids"]),
@@ -154,6 +195,8 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     for f in forecasts:
         f["horizon_days"] = FORECAST["horizon_days"]
         f["thesis"] = next((t.to_dict() for t in theses if t.company == f["company"]), None)
+        f["reasoning"] = _reasoning(f, packs[f["company"]],
+                                    arguments_by_company.get(f["company"], []))
 
     book = build_book(forecasts, calibration["base_rate"])
     scenarios = stress(book)
@@ -182,6 +225,10 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         },
         "screening": screened_dict,
         "caught": caught,
+        "policy": {"min_edge_to_act": FORECAST["min_edge_to_act"],
+                   "limits": LIMITS,
+                   "horizon_days": FORECAST["horizon_days"],
+                   "stance_band": {"constructive": 0.58, "cautious": 0.42}},
         "forecasts": forecasts,
         "calibration": calibration,
         "portfolio": book,

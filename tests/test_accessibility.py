@@ -23,7 +23,9 @@ class Structure(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<h1[ >]", PAGE)), 1)
 
     def test_headings_do_not_skip_a_level(self):
-        levels = [int(m) for m in re.findall(r"<h([1-6])[ >]", PAGE)]
+        # only the static document, not the heading tags the script emits at runtime
+        markup = re.sub(r"<script\b.*?</script>", "", PAGE, flags=re.S)
+        levels = [int(m) for m in re.findall(r"<h([1-6])[ >]", markup)]
         previous = 0
         for level in levels:
             self.assertLessEqual(level, previous + 1, f"heading jumps to h{level}")

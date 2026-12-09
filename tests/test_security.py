@@ -173,12 +173,18 @@ class Escaping(unittest.TestCase):
         page = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
         self.assertIn("const esc = ", page)
         self.assertIn("const safeUrl = ", page)
-        for field in ("f.company", "f.sector", "f.thesis.stance", "f.drivers[0].claim",
-                      "f.drivers[0].passage_id", "h.company", "h.sector", "s.scenario",
-                      "f.kind", "f.doc_ids", "f.action", "f.reason", "c.quote",
-                      "c.passage_id", "c.fetched_at"):
-            line = next((ln for ln in page.splitlines() if field in ln), "")
-            self.assertIn("esc(", line, f"{field} reaches the page without esc()")
+        fields = ("f.company", "f.sector", "f.thesis.stance", "f.drivers[0].claim",
+                  "f.drivers[0].passage_id", "h.company", "h.sector", "s.scenario",
+                  "f.kind", "f.doc_ids", "f.action", "f.reason", "c.quote",
+                  "c.passage_id", "c.fetched_at", "claim.quote", "claim.passage_id")
+        for field in fields:
+            self.assertIn("esc(", page, "the page has no escape function at all")
+            # any line that interpolates the field must also escape it
+            for line in page.splitlines():
+                if "${" + field in line or "`${" + field in line:
+                    self.assertIn("esc(", line, f"{field} is interpolated without esc(): {line.strip()[:70]}")
+            self.assertTrue(any(field in ln and "esc(" in ln for ln in page.splitlines()),
+                            f"{field} never appears escaped")
         self.assertIn("safeUrl(c.source_url)", page)
 
     def test_a_link_that_is_not_http_is_not_rendered(self):
