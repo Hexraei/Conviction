@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:51:13",
+  "generated_at": "2026-12-10T00:01:39",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -48,27 +48,27 @@
   },
   "model": {
     "mode": "partial",
-    "note": "24 recorded model replies replayed: this page is a committed run, generated with no CONVICTION_API_KEY set and replayed from the reply cache, not argued live. Sides the model actually wrote, of 12 companies: bull 6, bear 3, risk 6, judge 6; a company counts as model-argued only when it made both bull and bear",
+    "note": "32 recorded model replies replayed: this page is a committed run, generated with no CONVICTION_API_KEY set and replayed from the reply cache, not argued live. Sides the model actually wrote, of 12 companies: bull 8, bear 4, risk 8, judge 8; a company counts as model-argued only when it made both bull and bear",
     "provider": "none",
     "base_url": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
     "key_status": "missing",
     "focused_on": [],
     "sides_by_model": {
-      "bull": 6,
-      "bear": 3,
-      "risk": 6,
-      "judge": 6
+      "bull": 8,
+      "bear": 4,
+      "risk": 8,
+      "judge": 8
     },
     "companies_argued_by_model": [
       "A03",
       "A07",
-      "A11"
+      "A11",
+      "A14"
     ],
     "companies_rules_only": [
       "A04",
       "A09",
-      "A14",
       "A17",
       "A21",
       "A23",
@@ -260,37 +260,37 @@
       {
         "role": "bull",
         "company": "A14",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1050,
+        "tokens_out": 524,
         "retries": 0
       },
       {
         "role": "bear",
         "company": "A14",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "3 verified claim(s)",
+        "tokens_in": 1171,
+        "tokens_out": 1007,
         "retries": 0
       },
       {
         "role": "risk",
         "company": "A14",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1213,
+        "tokens_out": 474,
         "retries": 0
       },
       {
         "role": "judge",
         "company": "A14",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1197,
+        "tokens_out": 466,
         "retries": 0
       },
       {
@@ -328,17 +328,53 @@
         "tokens_in": 1162,
         "tokens_out": 483,
         "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A21",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1044,
+        "tokens_out": 841,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A21",
+        "ok": false,
+        "note": "reply JSON did not parse: Expecting ',' delimiter: line 10 column 6 (char 309)",
+        "tokens_in": 1182,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A21",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1225,
+        "tokens_out": 234,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A21",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1190,
+        "tokens_out": 505,
+        "retries": 0
       }
     ],
     "keys_configured": 0,
     "keys_served": {},
-    "cache_hits": 24,
-    "calls_ok": 21,
-    "calls_failed": 7,
-    "tokens_in": 27521,
-    "tokens_out": 16604,
+    "cache_hits": 32,
+    "calls_ok": 28,
+    "calls_failed": 4,
+    "tokens_in": 36793,
+    "tokens_out": 21555,
     "blocked_model_claims": [],
-    "stopped": "provider failing (no CONVICTION_API_KEY set); remaining companies argued by rules"
+    "stopped": "provider failing (no reply); remaining companies argued by rules"
   },
   "calibration": {
     "platt": {
@@ -413,7 +449,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T20:49:46",
+    "previous_run": "2026-12-10T00:01:27",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],

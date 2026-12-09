@@ -837,14 +837,14 @@
       "fetched_at": null
     },
     {
-      "claim_id": "C-A14-FIL-Q2#p2-03",
-      "text": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
-      "doc_id": "A14-FIL-Q2",
-      "passage_id": "A14-FIL-Q2#p2",
-      "quote": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
+      "claim_id": "C-A14-FIL-Q3#p2-03",
+      "text": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
+      "doc_id": "A14-FIL-Q3",
+      "passage_id": "A14-FIL-Q3#p2",
+      "quote": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
       "span": [
         154,
-        242
+        241
       ],
       "kind": "number",
       "verified": true,
@@ -853,14 +853,14 @@
       "fetched_at": null
     },
     {
-      "claim_id": "C-A14-FIL-Q3#p2-04",
-      "text": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
-      "doc_id": "A14-FIL-Q3",
-      "passage_id": "A14-FIL-Q3#p2",
-      "quote": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
+      "claim_id": "C-A14-FIL-Q2#p2-04",
+      "text": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
+      "doc_id": "A14-FIL-Q2",
+      "passage_id": "A14-FIL-Q2#p2",
+      "quote": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
       "span": [
         154,
-        241
+        242
       ],
       "kind": "number",
       "verified": true,
@@ -1301,14 +1301,14 @@
       "fetched_at": null
     },
     {
-      "claim_id": "C-A23-FIL-Q1#p2-03",
-      "text": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
-      "doc_id": "A23-FIL-Q1",
-      "passage_id": "A23-FIL-Q1#p2",
-      "quote": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
+      "claim_id": "C-A23-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
+      "doc_id": "A23-FIL-Q2",
+      "passage_id": "A23-FIL-Q2#p2",
+      "quote": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
       "span": [
-        154,
-        241
+        153,
+        240
       ],
       "kind": "number",
       "verified": true,
@@ -1317,14 +1317,14 @@
       "fetched_at": null
     },
     {
-      "claim_id": "C-A23-FIL-Q2#p2-04",
-      "text": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
-      "doc_id": "A23-FIL-Q2",
-      "passage_id": "A23-FIL-Q2#p2",
-      "quote": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
+      "claim_id": "C-A23-FIL-Q1#p2-04",
+      "text": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
+      "doc_id": "A23-FIL-Q1",
+      "passage_id": "A23-FIL-Q1#p2",
+      "quote": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
       "span": [
-        153,
-        240
+        154,
+        241
       ],
       "kind": "number",
       "verified": true,

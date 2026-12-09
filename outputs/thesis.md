@@ -35,8 +35,8 @@ Drivers, each quoted from the dataset:
 - "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment." [A23-FIL-Q2#p1] (signal +1.00)
 - "Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment." [A23-FIL-Q1#p1] (signal +1.00)
 - "Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment." [A23-FIL-Q3#p1] (signal +1.00)
-- "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix." [A23-FIL-Q1#p2] (signal +1.00)
 - "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix." [A23-FIL-Q2#p2] (signal +1.00)
+- "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix." [A23-FIL-Q1#p2] (signal +1.00)
 
 ## A11 (Energy), 59%
 
@@ -74,8 +74,11 @@ Drivers, each quoted from the dataset:
 - "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment." [A14-FIL-Q1#p1] (signal +1.00)
 - "Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment." [A14-FIL-Q2#p1] (signal +1.00)
 - "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment." [A14-FIL-Q3#p1] (signal +1.00)
-- "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix." [A14-FIL-Q2#p2] (signal +1.00)
 - "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix." [A14-FIL-Q3#p2] (signal +1.00)
+- "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix." [A14-FIL-Q2#p2] (signal +1.00)
+
+Where the desk disagrees with itself:
+- bear case: Revenue growth, while still double‑digit, fell from 14.8% in Q1 to 11.3% in Q2, indicating a slowdown. Moreover, operating margins remain modest, at just 10.2% in Q3 despite occasional expansions, raising concerns about profitability.
 
 ## A17 (Financials), 51%
 
