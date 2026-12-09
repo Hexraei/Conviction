@@ -107,100 +107,159 @@ def run(
     adapter = load_dataset(dataset_dir, refresh=refresh)
     as_of = as_of or adapter.as_of()
     docs = adapter.docs() + load_feed(feed_path)
-    screened = screen(docs)
-    admitted, dropped_over_cap, cap = _admit_documents(screened.usable)
-    passages = []
-    for doc in admitted:
-        passages.extend(chunk_document(doc))
-    corpus = Corpus(passages)
-    screened_dict = screened.to_dict()
-    screened_dict["quarantined_passages"] = _quarantined(passages)
+    corpus, screened_dict, admitted, dropped_over_cap, cap = _screened_corpus(docs)
     caught = _caught(docs, screened_dict)
 
     ledger = TokenLedger(BUDGET["max_llm_tokens"])
     provider = Provider()
-    research = ResearchAgent(corpus, adapter, ledger)
-    bull, bear, risk, judge = BullAgent(), BearAgent(), RiskAgent(), JudgeAgent()
-
-    packs, budget_stop = _collect_packs(adapter, research, ledger, provider, as_of)
-
-    verification = _verify_packs(packs, corpus)
-
-    theses = []
-    forecasts, calibration = build_forecast(adapter, corpus, packs, as_of)
-    prob_by_company = {f["company"]: f["probability"] for f in forecasts}
-    # The debate: model first where a model is available, rules as the fallback.
     model = llm.ChatProvider.from_env()
-    debate = _debate(
-        packs,
-        {"bull": bull, "bear": bear, "risk": risk},
-        prob_by_company,
-        model,
-        bool(use_model),
-        model_focus,
+    packs, verification, forecasts, calibration, theses, debate, budget_stop = _argued(
+        adapter, corpus, ledger, provider, as_of, model, bool(use_model), model_focus
     )
-    for company, pack in packs.items():
-        args = debate["arguments"][company]
-        theses.append(
-            judge.decide(pack, args, prob_by_company.get(company, 0.5), FORECAST["horizon_days"])
-        )
-
-    _attach_theses(forecasts, theses, packs, debate)
 
     book = build_book(forecasts, calibration["base_rate"])
-    scenarios = stress(book)
-    book["stress_tests"] = scenarios
+    book["stress_tests"] = stress(book)
 
-    outputs = {
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "as_of": as_of,
-        "horizon_days": FORECAST["horizon_days"],
-        "dataset": {
-            "root": _display_root(dataset_dir),
-            "companies": len(adapter.companies()),
-            "documents": len(docs),
-            "manifest": adapter.manifest(),
-            "warnings": list(getattr(adapter, "warnings", [])),
-        },
-        "providers": {
-            "declaration": DECLARATION,
-            "active": provider.name,
-            "token_ledger": ledger.to_dict(),
-        },
-        "model": _model_block(model, debate, bool(use_model), model_focus),
-        "budget": _budget_block(
-            ledger,
-            budget_stop,
-            len(packs),
-            len(adapter.companies()),
-            len(admitted),
-            dropped_over_cap,
-            cap,
-        ),
-        "screening": screened_dict,
-        "caught": caught,
-        "policy": {
-            "min_edge_to_act": FORECAST["min_edge_to_act"],
-            "limits": LIMITS,
-            "horizon_days": FORECAST["horizon_days"],
-            "stance_band": {"constructive": STANCE_CONSTRUCTIVE, "cautious": STANCE_CAUTIOUS},
-        },
-        "forecasts": forecasts,
-        "calibration": calibration,
-        "portfolio": book,
-        "citations": _citations_block(verification),
-        "theses": [t.to_dict() for t in theses],
-        "feed_items_used": [d.doc_id for d in docs if d.extra.get("injected_at_runtime")],
-        "_feed_docs": [
-            {"doc_id": d.doc_id, "company": d.company, "kind": d.kind, "title": d.title}
-            for d in docs
-            if d.extra.get("injected_at_runtime")
-        ],
-    }
+    outputs = _record(
+        {
+            "adapter": adapter,
+            "docs": docs,
+            "as_of": as_of,
+            "dataset_dir": dataset_dir,
+            "provider": provider,
+            "ledger": ledger,
+            "budget_stop": budget_stop,
+            "packs": packs,
+            "admitted": admitted,
+            "dropped": dropped_over_cap,
+            "cap": cap,
+            "screened_dict": screened_dict,
+            "caught": caught,
+            "model": model,
+            "debate": debate,
+            "use_model": bool(use_model),
+            "model_focus": model_focus,
+            "forecasts": forecasts,
+            "calibration": calibration,
+            "book": book,
+            "verification": verification,
+            "theses": theses,
+        }
+    )
     outputs["explain_md"] = explain_mod.build(outputs)["explain_md"]
     outputs["thesis_md"] = _thesis_markdown(outputs)
     outputs["diff_vs_previous"] = _diff(out_dir, outputs)
     return outputs
+
+
+def _screened_corpus(docs: Sequence[Doc]) -> tuple[Corpus, dict, list[Doc], int, int]:
+    """Screen every document and chunk what survives.
+
+    Returns (corpus, the screening record, admitted documents, documents dropped over the
+    per-company cap, that cap).
+    """
+    screened = screen(docs)
+    admitted, dropped, cap = _admit_documents(screened.usable)
+    passages = []
+    for doc in admitted:
+        passages.extend(chunk_document(doc))
+    record = screened.to_dict()
+    record["quarantined_passages"] = _quarantined(passages)
+    return Corpus(passages), record, admitted, dropped, cap
+
+
+def _argued(adapter, corpus, ledger, provider, as_of, model, use_model, model_focus):
+    """Research, verify, forecast and argue every company.
+
+    Returns (packs, verification, forecasts, calibration, theses, debate, budget_stop).
+    """
+    research = ResearchAgent(corpus, adapter, ledger)
+    packs, budget_stop = _collect_packs(adapter, research, ledger, provider, as_of)
+    verification = _verify_packs(packs, corpus)
+    forecasts, calibration = build_forecast(adapter, corpus, packs, as_of)
+    prob_by_company = {f["company"]: f["probability"] for f in forecasts}
+    # The debate: model first where a model is available, rules as the fallback.
+    debate = _debate(
+        packs,
+        {"bull": BullAgent(), "bear": BearAgent(), "risk": RiskAgent()},
+        prob_by_company,
+        model,
+        use_model,
+        model_focus,
+    )
+    judge = JudgeAgent()
+    theses = [
+        judge.decide(
+            pack,
+            debate["arguments"][company],
+            prob_by_company.get(company, 0.5),
+            FORECAST["horizon_days"],
+        )
+        for company, pack in packs.items()
+    ]
+    _attach_theses(forecasts, theses, packs, debate)
+    return packs, verification, forecasts, calibration, theses, debate, budget_stop
+
+
+def _record(state: dict[str, Any]) -> dict:
+    """The run's JSON, assembled from the pieces the pass produced."""
+    adapter = state["adapter"]
+    return {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "as_of": state["as_of"],
+        "horizon_days": FORECAST["horizon_days"],
+        "dataset": _dataset_block(adapter, state["docs"], state["dataset_dir"]),
+        "providers": {
+            "declaration": DECLARATION,
+            "active": state["provider"].name,
+            "token_ledger": state["ledger"].to_dict(),
+        },
+        "model": _model_block(
+            state["model"], state["debate"], state["use_model"], state["model_focus"]
+        ),
+        "budget": _budget_block(
+            state["ledger"],
+            state["budget_stop"],
+            len(state["packs"]),
+            len(adapter.companies()),
+            len(state["admitted"]),
+            state["dropped"],
+            state["cap"],
+        ),
+        "screening": state["screened_dict"],
+        "caught": state["caught"],
+        "policy": _policy_block(),
+        "forecasts": state["forecasts"],
+        "calibration": state["calibration"],
+        "portfolio": state["book"],
+        "citations": _citations_block(state["verification"]),
+        "theses": [t.to_dict() for t in state["theses"]],
+        "feed_items_used": [d.doc_id for d in state["docs"] if d.extra.get("injected_at_runtime")],
+        "_feed_docs": [
+            {"doc_id": d.doc_id, "company": d.company, "kind": d.kind, "title": d.title}
+            for d in state["docs"]
+            if d.extra.get("injected_at_runtime")
+        ],
+    }
+
+
+def _dataset_block(adapter, docs: Sequence[Doc], dataset_dir: str) -> dict:
+    return {
+        "root": _display_root(dataset_dir),
+        "companies": len(adapter.companies()),
+        "documents": len(docs),
+        "manifest": adapter.manifest(),
+        "warnings": list(getattr(adapter, "warnings", [])),
+    }
+
+
+def _policy_block() -> dict:
+    return {
+        "min_edge_to_act": FORECAST["min_edge_to_act"],
+        "limits": LIMITS,
+        "horizon_days": FORECAST["horizon_days"],
+        "stance_band": {"constructive": STANCE_CONSTRUCTIVE, "cautious": STANCE_CAUTIOUS},
+    }
 
 
 def _collect_packs(adapter, research, ledger, provider, as_of):
