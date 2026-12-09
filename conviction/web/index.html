@@ -413,6 +413,8 @@ function renderShock(r) {
     c.entered.slice(0, 3).forEach(q => lines.push(`<p><span class="pill">entered</span> ${esc(c.company)}: ${esc(short(q.quote, 120))} <button type="button" class="lnk mono" data-q="${reg(q)}">${esc(q.passage_id)}</button></p>`));
     c.left.slice(0, 3).forEach(q => lines.push(`<p><span class="pill">left</span> ${esc(c.company)}: ${esc(short(q.quote, 120))} <button type="button" class="lnk mono" data-q="${reg(q)}">${esc(q.passage_id)}</button></p>`));
   });
+  const kept = (r.documents || []).some(x => x.status !== "usable");
+  if (kept && !cos.some(c => c.changed)) lines.unshift('<p class="hot">Nothing moved because the item never got in: the screen kept it out of the evidence, so no agent read it. That is the feature working, not a missing result.</p>');
   $("shock-note").innerHTML = lines.join("") || '<p class="note">No sentence entered or left any company\'s evidence.</p>';
 }
 async function runShock() {
