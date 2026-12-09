@@ -3,11 +3,15 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Dict, Optional
 
-from . import inputs, pipeline, report
+from urllib.parse import parse_qs, urlparse
+
+from . import export, inputs, pipeline, report
+from .shock import ShockError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
@@ -41,7 +45,21 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, fh.read(), "text/html; charset=utf-8")
             return
         if path == "/api/outputs":
-            self._json(200, _STATE or {"empty": True})
+            self._json(200, dict(_STATE, certificate=export.read_certificate(self.out)) if _STATE
+                       else {"empty": True})
+            return
+        if path == "/api/shock":
+            query = parse_qs(urlparse(self.path).query)
+            company = (query.get("company") or [""])[0].upper()
+            if company and not re.fullmatch(r"[A-Z0-9]{1,12}", company):
+                self._json(400, {"error": "company must be a short code such as A21"})
+                return
+            try:
+                result = export.run_shock(self.dataset, (query.get("preset") or [""])[0], company)
+            except ShockError as exc:
+                self._json(400, {"error": str(exc)})
+                return
+            self._json(200, result)
             return
         self._send(404, b"not found", "text/plain")
 
