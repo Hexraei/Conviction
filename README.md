@@ -24,12 +24,16 @@ Live NSE data, free and keyless, pulled once per day and cached in the repositor
 | Macro events | Google News RSS (RBI policy, CPI, market outlook) | as above | as above | 5 items per query |
 | Model replies | Groq, `openai/gpt-oss-120b`, OpenAI-compatible chat completions, key from `CONVICTION_API_KEY` (an optional `CONVICTION_API_KEY_2` is a separate daily budget and takes over on a 429) | `api.groq.com/openai/v1/chat/completions` | Free tier, no card. Prompts are capped at 6 cards of 240 characters each and 900 output tokens, one call per side of the debate per company. | The reply text, keyed by a hash of the prompt, in `.cache/llm/` — committed, so a clone with no key replays the committed run instead of dropping to rules. No key is ever stored |
 
-Universe: 25 NSE large caps across nine sectors (`conviction/live.py` → `UNIVERSE`). Sector labels are maintained in
-code because Yahoo's sector endpoint now requires a cookie/crumb handshake.
+Universe: the committed demo (`data/stub`) is 12 anonymised companies, with codes like A21 rather than NSE tickers and
+its own frozen timeline. The live adapter is a separate path: up to 25 NSE large caps (`conviction/live.py` →
+`UNIVERSE`), or five with `--dataset live5`, which falls back to the stub, and says so on the page, when Yahoo refuses.
+Sector labels are maintained in code because Yahoo's sector endpoint now requires a cookie/crumb handshake.
 
-**Cached model output, so a clone costs nothing.** The four desk agents call a model, and every reply is stored in
-`.cache/llm/` under a hash of its prompt and committed with the code. A judge who clones the repository and runs with
-no key sees the committed run argued by the model, with the page stating that the replies were replayed; set
+**The default run is a committed replay, so a clone costs nothing.** The desk's model calls are stored in `.cache/llm/`
+under a hash of their prompt and committed with the code. A clone with no key replays those recorded replies and the
+page says so. The model did not write every side: on the committed run it wrote bull for 6 of 12 companies, bear for 3,
+risk for 6 and the judge for 6, and a company counts as model-argued only when it made both bull and bear. The
+rule-based agents write every other side from the same verified quotes, so each name still gets all four views. Set
 `CONVICTION_API_KEY` and the same prompts are argued live instead. The cache holds reply text only, never a key.
 
 **Every document carries its origin.** Each news and macro item stores the publisher, the article link and the pull
@@ -199,13 +203,13 @@ manipulation.
 
 ## 6. Models, providers, AI assistants (disclosed as the rules require)
 
-- **Runtime model: none by default.** The shipped pipeline runs a deterministic local engine: no network model calls, no
-  keys, identical output on every run. Judges must be able to re-run it live, so nothing may depend on a provider being
-  up.
-- **Optional providers, declared and bounded:** `CONVICTION_PROVIDER=openai` (`gpt-4o-mini`), `anthropic`
-  (`claude-sonnet`) or `ollama` (local open-weight). Used only to phrase arguments from evidence cards they are handed;
-  every sentence still passes the citation verifier and an unverified one is dropped. Declared in
-  `outputs/run_meta.json → providers`.
+- **Runtime model: none is called by default.** With no key the pipeline replays the committed reply cache for the sides
+  the model wrote and runs the deterministic local engine for the rest: no network model calls, no keys, identical
+  output on every run. Judges must be able to re-run it live, so nothing may depend on a provider being up.
+- **Optional model, declared and bounded:** Groq `openai/gpt-oss-120b` through `CONVICTION_API_KEY` (`conviction/llm.py`),
+  at most four calls per company with six evidence cards per prompt. A claim the model returns must be an exact quote of
+  a card it names or it is blocked and counted; the prose it writes around its quotes is not checked. Declared in
+  `outputs/run_meta.json → model`.
 - **AI coding assistants used during the build:** Claude Code (Anthropic) and the Instinct agent (Anthropic Claude), for
   scaffolding, review and documentation. All code written during the hackathon window.
 - **Data:** Yahoo Finance and Google News RSS, as listed in §1, with per-item provenance. No other market data is used.
@@ -232,7 +236,8 @@ manipulation.
   news that reports filing figures and names the publisher. This is the largest honest gap in the build.
 - **No social feed**, so coordinated-hype detection is exercised by the demo bundle and by items judges add, not by
   live traffic.
-- **Universe of 25 large caps**, chosen for liquidity and news coverage, not a full market screen.
+- **Live universe of up to 25 large caps** (the committed demo is 12 anonymised names), chosen for liquidity and news
+  coverage, not a full market screen.
 - **Sector labels are maintained in code**, not fetched.
 - **Correlation** across names is a stated constant (0.35), not estimated, because two years of daily data is too short
   to estimate a 25×25 matrix honestly.
