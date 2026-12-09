@@ -147,14 +147,17 @@ def forward_outcome(adapter: DataAdapter, company: str, as_of: str, horizon: int
     return 1 if (c1 / c0) > (i1 / i0) else 0
 
 
-def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
-                 as_of: str, horizon: int, step: int = 10, lookback_days: int = 170) -> List[Tuple[float, int]]:
+MIN_TRAIN_PAIRS = 30                     # below this the fit is noise, so no fit is made
+SHRINK_GRID = [i / 20 for i in range(21)]   # 0 = always the base rate, 1 = the fitted curve as it is
+
+
+def walk_forward_blocks(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
+                        as_of: str, horizon: int, step: int = 10,
+                        lookback_days: int = 170) -> List[Tuple[str, List[Tuple[float, int]]]]:
+    """Resolved (score, outcome) pairs grouped by the date the score was computed, oldest first."""
     dates = sorted({r.date for c in companies for r in adapter.prices(c) if r.date <= as_of})
-    if not dates:
-        return []
-    window = dates[-lookback_days:]
-    pairs: List[Tuple[float, int]] = []
-    for date in window[::step]:
+    blocks: List[Tuple[str, List[Tuple[float, int]]]] = []
+    for date in dates[-lookback_days:][::step]:
         feats = {}
         for code in companies:
             f = features_at(adapter, corpus, code, date)
@@ -162,12 +165,19 @@ def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
                 feats[code] = f
         if len(feats) < 4:
             continue
-        sc = scores(feats)
-        for code, s in sc.items():
+        pairs = []
+        for code, score in scores(feats).items():
             y = forward_outcome(adapter, code, date, horizon)
             if y is not None:
-                pairs.append((s, y))
-    return pairs
+                pairs.append((score, y))
+        blocks.append((date, pairs))
+    return blocks
+
+
+def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
+                 as_of: str, horizon: int, step: int = 10, lookback_days: int = 170) -> List[Tuple[float, int]]:
+    blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step, lookback_days)
+    return [pair for _, block in blocks for pair in block]
 
 
 def brier(pairs: Sequence[Tuple[float, int]], fn) -> float:
@@ -177,26 +187,28 @@ def brier(pairs: Sequence[Tuple[float, int]], fn) -> float:
 
 
 def fit_platt(pairs: Sequence[Tuple[float, int]]) -> Dict:
-    """Grid-search the two Platt parameters that minimise Brier on history."""
-    if len(pairs) < 30:
-        a, b = 0.9, 0.0
-        return {"a": a, "b": b, "n": len(pairs), "fitted": False}
-    best = (float("inf"), 0.9, 0.0)
-    a = 0.2
-    while a <= 2.01:
-        b = -1.5
-        while b <= 1.51:
+    """Grid-search the two Platt parameters that minimise Brier on `pairs`.
+
+    The slope may fall to zero: a score with no skill is allowed to say so. How far to trust
+    the fitted curve is decided separately, by `choose_shrinkage`, out of sample.
+    """
+    if len(pairs) < MIN_TRAIN_PAIRS:
+        return {"a": 0.9, "b": 0.0, "n": len(pairs), "fitted": False}
+    best = (float("inf"), 0.0, 0.0)
+    for i in range(21):
+        a = i / 10
+        for j in range(13):
+            b = -1.5 + j * 0.25
             score = brier(pairs, lambda s, a=a, b=b: _sigmoid(a * s + b))
             if score < best[0]:
                 best = (score, a, b)
-            b += 0.25
-        a += 0.1
     return {"a": round(best[1], 2), "b": round(best[2], 2), "n": len(pairs), "fitted": True,
-            "brier": round(best[0], 4),
-            "slope_floor": 0.2,
-            "note": ("slope is floored at 0.2 so a score with no measurable skill still produces a "
-                     "differentiated call instead of collapsing every name to 50%; the Brier numbers "
-                     "above show what that floor costs on the visible history")}
+            "brier": round(best[0], 4)}
+
+
+def shrink(p: float, base_rate: float, k: float) -> float:
+    """Pull a probability toward the base rate: k=1 keeps it, k=0 is the base rate."""
+    return base_rate + k * (p - base_rate)
 
 
 def _mean_sd(values: Sequence[float]) -> Tuple[float, float]:
@@ -208,52 +220,96 @@ def _mean_sd(values: Sequence[float]) -> Tuple[float, float]:
     return mean, math.sqrt(var)
 
 
+def choose_shrinkage(blocks: Sequence[Tuple[str, List[Tuple[float, int]]]], horizon: int, step: int) -> Optional[Dict]:
+    """Pick the shrinkage toward the base rate by walk-forward, out of sample.
+
+    For each date block, the curve and the base rate are fitted on earlier blocks only, and
+    only on blocks whose outcomes had already resolved by that date (an embargo of
+    horizon/step blocks). Every candidate shrinkage is scored on the block it did not see.
+    """
+    lag = -(-horizon // step)
+    errors = {k: [] for k in SHRINK_GRID}
+    coin: List[float] = []
+    for t, (_, test) in enumerate(blocks):
+        train = [pair for _, block in blocks[:max(t - lag + 1, 0)] for pair in block]
+        if len(train) < MIN_TRAIN_PAIRS or not test:
+            continue
+        fit = fit_platt(train)
+        base = sum(y for _, y in train) / len(train)
+        for score, y in test:
+            raw = _sigmoid(fit["a"] * score + fit["b"])
+            coin.append((0.5 - y) ** 2)
+            for k in SHRINK_GRID:
+                errors[k].append((shrink(raw, base, k) - y) ** 2)
+    if not coin:
+        return None
+    means = {k: sum(e) / len(e) for k, e in errors.items()}
+    best = min(SHRINK_GRID, key=lambda k: (round(means[k], 6), k))     # a tie goes to more shrinkage
+    return {"k": best, "errors": errors[best], "coin_errors": coin, "by_k": means}
+
+
 def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
                        as_of: str, horizon: int, step: int = 10) -> Dict:
-    pairs = walk_forward(adapter, corpus, companies, as_of, horizon, step=step)
+    blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step)
+    pairs = [pair for _, block in blocks for pair in block]
+    n = len(pairs)
+    base_rate = (sum(y for _, y in pairs) / n) if n else 0.5
     platt = fit_platt(pairs)
-    base_rate = (sum(y for _, y in pairs) / len(pairs)) if pairs else 0.5
+    chosen = choose_shrinkage(blocks, horizon, step) if platt["fitted"] else None
+    k = chosen["k"] if chosen else 1.0
     a, b = platt["a"], platt["b"]
-    errors_cal = [(_sigmoid(a * s + b) - y) ** 2 for s, y in pairs]
+
+    def calibrated(score: float) -> float:
+        return shrink(_sigmoid(a * score + b), base_rate, k)
+
     errors_raw = [(_sigmoid(s) - y) ** 2 for s, y in pairs]
-    errors_coin = [(0.5 - y) ** 2 for s, y in pairs]
+    errors_in = [(calibrated(s) - y) ** 2 for s, y in pairs]
+    errors_cal = chosen["errors"] if chosen else errors_in         # out of sample whenever it can be
+    errors_coin = chosen["coin_errors"] if chosen else [(0.5 - y) ** 2 for _, y in pairs]
     cal_mean, cal_sd = _mean_sd(errors_cal)
     coin_mean, _ = _mean_sd(errors_coin)
     # Overlapping windows: 20-session outcomes sampled every `step` dates are not independent
     # bets, so the effective sample is scaled down by the overlap factor.
-    n = len(pairs)
-    n_eff = max(n * step / horizon, 1.0) if n else 0.0
+    m = len(errors_cal)
+    n_eff = max(m * step / horizon, 1.0) if m else 0.0
     se = (cal_sd / math.sqrt(n_eff)) if n_eff else float("nan")
     skill = coin_mean - cal_mean
+    where = "out of sample" if chosen else "in sample"
     if not n:
         reading = "no resolved history: the score cannot be checked on this bundle"
     elif skill > se and skill > 0:
-        reading = (f"the score beat a coin flip by {skill:.4f} on this history, about "
+        reading = (f"the calibrated score beat a coin flip {where} by {skill:.4f}, about "
                    f"{skill / se:.1f} standard errors: weak but real evidence of skill")
     else:
-        reading = (f"the score did not beat a coin flip by more than one standard error on this "
-                   f"history ({skill:+.4f} +/- {se:.4f}): no measurable skill, stated rather than hidden")
+        reading = (f"the calibrated score did not beat a coin flip {where} by more than one standard error "
+                   f"({skill:+.4f} +/- {se:.4f}): no measurable skill, stated rather than hidden")
     bins: Dict[str, Dict[str, int]] = {}
     for s, y in pairs:
-        prob = _sigmoid(a * s + b)
-        bucket = f"{min(int(prob * 5) * 20, 80)}-{min(int(prob * 5) * 20 + 20, 100)}%"
+        bucket = f"{min(int(calibrated(s) * 5) * 20, 80)}-{min(int(calibrated(s) * 5) * 20 + 20, 100)}%"
         entry = bins.setdefault(bucket, {"n": 0, "hits": 0})
         entry["n"] += 1
         entry["hits"] += y
-    reliability = [{"bucket": k, "n": v["n"], "observed_rate": round(v["hits"] / v["n"], 3)}
-                   for k, v in sorted(bins.items())]
-    return {"platt": platt, "base_rate": round(base_rate, 4),
-            "observations": n, "effective_sample": round(n_eff, 1),
+    reliability = [{"bucket": key, "n": v["n"], "observed_rate": round(v["hits"] / v["n"], 3)}
+                   for key, v in sorted(bins.items())]
+    platt.update(k=k, base_rate=round(base_rate, 4), oos_observations=m,
+                 shrinkage_by_k={f"{key:.2f}": round(v, 4) for key, v in chosen["by_k"].items()} if chosen else None,
+                 brier_in_sample=round(sum(errors_in) / n, 4) if n else None)
+    return {"platt": platt, "base_rate": round(base_rate, 4), "shrinkage": k,
+            "observations": n, "effective_sample": round(n * step / horizon, 1) if n else 0.0,
+            "oos_observations": m,
             "brier": {"coin_flip_0_5": round(coin_mean, 4) if n else None,
                       "uncalibrated": round(sum(errors_raw) / n, 4) if n else None,
-                      "calibrated": round(cal_mean, 4) if n else None},
+                      "calibrated": round(cal_mean, 4) if n else None,
+                      "calibrated_in_sample": round(sum(errors_in) / n, 4) if n else None},
             "brier_standard_error": round(se, 4) if n else None,
             "skill_vs_coin_flip": round(skill, 4) if n else None,
             "reading": reading,
             "reliability_buckets": reliability,
             "method": (f"walk-forward over history available at the run date only: score computed at each date "
                        f"with data up to that date, outcome resolved {horizon} sessions later against the "
-                       f"NIFTY 50, dates sampled every {step} sessions")}
+                       f"NIFTY 50, dates sampled every {step} sessions. The curve and the shrinkage toward the "
+                       f"base rate are fitted on earlier dates whose outcomes had resolved, and scored on the "
+                       f"date they did not see; the calibrated Brier is that out-of-sample figure.")}
 
 
 def build_forecast(adapter: DataAdapter, corpus: Corpus, packs: Dict[str, EvidencePack],
@@ -267,7 +323,7 @@ def build_forecast(adapter: DataAdapter, corpus: Corpus, packs: Dict[str, Eviden
             feats[code] = f
     sc = scores(feats)
     cal = calibration_report(adapter, corpus, companies, as_of, horizon)
-    a, b = cal["platt"]["a"], cal["platt"]["b"]
+    a, b, k, base = cal["platt"]["a"], cal["platt"]["b"], cal["shrinkage"], cal["base_rate"]
     tone, macro_sources = macro_tone(corpus, as_of)
     tilt = round(0.45 * tone, 4)
     cal["macro_tone"] = {"tone": round(tone, 4), "tilt_applied_to_every_score": tilt,
@@ -276,7 +332,7 @@ def build_forecast(adapter: DataAdapter, corpus: Corpus, packs: Dict[str, Eviden
                                   "direction; relative ranking is unchanged, the book de-risks")}
     records = []
     for code, s in sc.items():
-        p = min(max(_sigmoid(a * (s + tilt) + b), FORECAST["min_prob"]), FORECAST["max_prob"])
+        p = min(max(shrink(_sigmoid(a * (s + tilt) + b), base, k), FORECAST["min_prob"]), FORECAST["max_prob"])
         pack = packs[code]
         records.append({
             "company": code, "sector": pack.sector, "score": round(s, 4),
