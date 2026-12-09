@@ -14,9 +14,14 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from .adapter import DataAdapter, PriceRow
 from .config import BUDGET, EVIDENCE
-from .corpus import Corpus, split_sentences
+from .corpus import Corpus, split_sentences  # Corpus used for optional model phrasing
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 from .providers import Provider, TokenLedger
+
+try:
+    from . import agent_llm
+except ImportError:
+    agent_llm = None  # type: ignore
 
 TOPIC_QUERIES = [
     ("revenue growth", "revenue growth demand"),
@@ -26,6 +31,14 @@ TOPIC_QUERIES = [
     ("risks", "risk factors litigation probe recall"),
     ("balance sheet", "debt leverage cash flow"),
 ]
+
+
+@dataclass
+class AgentRuntime:
+    provider: Optional[Provider] = None
+    corpus: Optional[Corpus] = None
+    ledger: Optional[TokenLedger] = None
+    out_dir: Optional[str] = None
 
 
 @dataclass
@@ -204,26 +217,41 @@ class Argument:
 class BullAgent:
     name = "bull"
 
-    def argue(self, pack: EvidencePack, provider: Optional[Provider] = None) -> Argument:
+    def argue(self, pack: EvidencePack, runtime: Optional[AgentRuntime] = None) -> Argument:
         picks = [c for c in pack.cards if c.signal > 0][:3]
         if not picks:
             return Argument(self.name, "no_case",
                             "No positive evidence survived screening for this name.", [], 0.0)
-        text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         strength = sum(c.signal * c.reliability for c in picks)
+        rt = runtime or AgentRuntime()
+        if rt.provider and rt.corpus and rt.ledger and agent_llm:
+            phrased = agent_llm.phrase_from_cards(
+                "bull_constructive", "constructive", picks, pack, rt.provider, rt.corpus,
+                rt.ledger, rt.out_dir)
+            if phrased:
+                text, card_ids, _, _ = phrased
+                return Argument(self.name, "constructive", text, card_ids, strength)
+        text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         return Argument(self.name, "constructive", text, [c.card_id for c in picks], strength)
 
 
 class BearAgent:
     name = "bear"
 
-    def argue(self, pack: EvidencePack, provider: Optional[Provider] = None) -> Argument:
+    def argue(self, pack: EvidencePack, runtime: Optional[AgentRuntime] = None) -> Argument:
         picks = [c for c in pack.cards if c.signal < 0][:3]
         if not picks:
             return Argument(self.name, "no_case",
                             "No negative evidence survived screening for this name.", [], 0.0)
-        text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         strength = sum(-c.signal * c.reliability for c in picks)
+        rt = runtime or AgentRuntime()
+        if rt.provider and rt.corpus and rt.ledger and agent_llm:
+            phrased = agent_llm.phrase_from_cards(
+                "bear_cautious", "cautious", picks, pack, rt.provider, rt.corpus, rt.ledger, rt.out_dir)
+            if phrased:
+                text, card_ids, _, _ = phrased
+                return Argument(self.name, "cautious", text, card_ids, strength)
+        text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         return Argument(self.name, "cautious", text, [c.card_id for c in picks], strength)
 
 
@@ -232,7 +260,7 @@ class RiskAgent:
 
     name = "risk"
 
-    def argue(self, pack: EvidencePack, provider: Optional[Provider] = None) -> Argument:
+    def argue(self, pack: EvidencePack, runtime: Optional[AgentRuntime] = None) -> Argument:
         s = pack.stats
         points = []
         if s.vol_60 > 0.45:
@@ -279,7 +307,7 @@ class JudgeAgent:
     name = "judge"
 
     def decide(self, pack: EvidencePack, arguments: Sequence[Argument],
-               probability: float, horizon: int) -> Thesis:
+               probability: float, horizon: int, runtime: Optional[AgentRuntime] = None) -> Thesis:
         bull = next((a for a in arguments if a.agent == "bull"), None)
         bear = next((a for a in arguments if a.agent == "bear"), None)
         risk = next((a for a in arguments if a.agent == "risk"), None)
@@ -305,6 +333,18 @@ class JudgeAgent:
             dissent.append({"view": "bear case", "text": bear.text, "card_ids": bear.card_ids})
         if risk and risk.text and risk.stance != "contained":
             dissent.append({"view": "risk case", "text": risk.text, "card_ids": []})
+        judge_note = ""
+        rt = runtime or AgentRuntime()
+        if rt.provider and rt.corpus and rt.ledger and agent_llm and pack.cards:
+            picks = pack.cards[:2]
+            phrased = agent_llm.phrase_from_cards(
+                "judge_summary", stance, picks, pack, rt.provider, rt.corpus, rt.ledger, rt.out_dir)
+            if phrased:
+                judge_note, _, _, audit = phrased
+                dissent.append({"view": "judge phrasing (non-binding)",
+                                "text": judge_note + (" [unfaithful trace flagged]" if audit.get(
+                                    "flagged_unfaithful") else ""),
+                                "card_ids": [c.card_id for c in picks]})
         return Thesis(company=pack.company, sector=pack.sector, stance=stance,
                       probability=probability, horizon_days=horizon, drivers=drivers,
                       dissent=dissent, arguments=[a.to_dict() for a in arguments],

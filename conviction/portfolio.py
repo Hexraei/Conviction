@@ -122,9 +122,18 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
 def stress(book: Dict) -> List[Dict]:
     holdings = book["holdings"]
     invested = book["invested_weight"] or 1.0
+    from .config import SECTOR_RATE_SENSITIVITY
+
+    def _rate_hike_moves() -> Dict[str, float]:
+        moves = {}
+        for h in holdings:
+            beta = SECTOR_RATE_SENSITIVITY.get(h["sector"], 1.0)
+            moves[h["company"]] = -0.02 * beta - 0.12 * h["annualised_vol"] * beta
+        return moves
+
     scenarios = [
-        ("policy rate hike +100bps", {h["company"]: -0.03 - 0.15 * h["annualised_vol"] for h in holdings},
-         "every holding marked down; high-volatility names marked down harder"),
+        ("policy rate hike +100bps", _rate_hike_moves(),
+         "per-sector rate sensitivity (Financials hardest, IT lightest) plus vol overlay"),
         ("largest sector -15%", {h["company"]: (-0.15 if h["sector"] == _biggest_sector(holdings) else -0.04)
                                  for h in holdings},
          "the book's heaviest sector is shocked on its own"),

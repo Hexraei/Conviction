@@ -289,6 +289,24 @@ class LiveAdapter(DataAdapter):
     def _cache_complete(self) -> bool:
         return all(os.path.exists(os.path.join(self._dir, n)) for n in self._expected_files())
 
+    def _index_from_older_cache(self) -> List[PriceRow]:
+        """If today's index fetch failed, reuse the last non-empty index.json on disk."""
+        parent = os.path.dirname(self._dir)
+        if not os.path.isdir(parent):
+            return []
+        for day in sorted(os.listdir(parent), reverse=True):
+            path = os.path.join(parent, day, "index.json")
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                rows = (json.load(fh).get("rows") or [])
+            if rows:
+                self.warnings.append(f"live index was empty in {self._dir}; reusing index from {day}")
+                return [PriceRow(date=r["date"], open=float(r["open"]), high=float(r["high"]),
+                                 low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"]))
+                        for r in rows]
+        return []
+
     def _fetch_all(self) -> None:
         if self._meta.get("fetched_at") and not self.refresh and self._cache_complete():
             return
@@ -359,6 +377,8 @@ class LiveAdapter(DataAdapter):
         self._index = [PriceRow(date=r["date"], open=float(r["open"]), high=float(r["high"]),
                                 low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"]))
                        for r in idx.get("rows", [])]
+        if not self._index:
+            self._index = self._index_from_older_cache()
 
     def prices(self, code: str) -> List[PriceRow]:
         self._load_prices()

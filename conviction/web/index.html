@@ -78,6 +78,8 @@
 <header>
   <h1>Conviction</h1>
   <div class="sub" id="sub" aria-live="polite">loading…</div>
+  <p class="note" id="cap" style="margin:8px 0 0"></p>
+  <p class="note" id="ai-disc" style="margin:4px 0 0;color:#5b6675"></p>
 </header>
 <main id="main">
   <section id="sec-mode" hidden>
@@ -346,6 +348,15 @@ async function load() {
     `${d.citations.counts.verified} claims verified word for word against their passage · ` +
     `${d.citations.counts.blocked} unsupported claims in the thesis · ` +
     `${keptOut} manipulation findings kept out of the evidence pool`;
+  const cap = d.desk_capabilities || {};
+  document.getElementById("cap").textContent =
+    (cap.calibrated_probability ? "Calibrated per-stock probability · " : "") +
+    (cap.verbatim_quote_check ? "verbatim quote check on every claim · " : "") +
+    (cap.rumour_and_injection_screen ? "rumour and prompt-injection screen before any model sees text" : "");
+  const ai = d.ai_disclosure || {};
+  document.getElementById("ai-disc").textContent =
+    `AI disclosure (education only, not advice): models at runtime: ${esc((ai.models_at_runtime || []).join(", "))}` +
+    (ai.traces_may_be_unfaithful ? " · reasoning traces may be unfaithful" : "");
   const fcb = document.querySelector("#fc tbody");
   fcb.innerHTML = d.forecasts.map(f => row([
     `<b>${esc(f.company)}</b>`, esc(f.sector),

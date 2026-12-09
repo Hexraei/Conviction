@@ -42,3 +42,18 @@ MANIPULATION = {
 }
 
 SECTORS_FALLBACK = "Unclassified"
+
+SECTOR_RATE_SENSITIVITY = {
+    "Financials": 1.45,
+    "Real Estate": 1.35,
+    "Materials": 1.15,
+    "Industrials": 1.10,
+    "Energy": 1.05,
+    "Utilities": 0.95,
+    "Consumer Discretionary": 1.00,
+    "Consumer Staples": 0.85,
+    "Health Care": 0.90,
+    "Information Technology": 0.80,
+    "Telecom": 1.00,
+    "Unclassified": 1.00,
+}

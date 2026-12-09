@@ -4,20 +4,22 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from . import explain as explain_mod
 from . import llm
 from .adapter import Doc, load_dataset
-from .agents import (Argument, BearAgent, BullAgent, EvidencePack, JudgeAgent, ResearchAgent,
-                     RiskAgent)
+from .agents import (AgentRuntime, Argument, BearAgent, BullAgent, EvidencePack, JudgeAgent,
+                     ResearchAgent, RiskAgent)
 from .citations import Claim, verify_all
-from .config import BUDGET, FORECAST, LIMITS
+from .config import BUDGET, FORECAST, LIMITS, SECTOR_RATE_SENSITIVITY
 from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
 from .manipulation import screen
 from .portfolio import build as build_book, stress
 from .providers import DECLARATION, TokenLedger, get_provider
+
+CACHE_FILE = ".pipeline_cache.json"
 
 
 def load_feed(path: Optional[str]) -> List[Doc]:
@@ -61,6 +63,113 @@ def _admit_documents(docs: Sequence[Doc]) -> Tuple[List[Doc], int, int]:
         per_company[key] = per_company.get(key, 0) + 1
         admitted.append(doc)
     return admitted, dropped, cap
+
+
+def _load_cache(out_dir: str) -> Optional[Dict]:
+    path = os.path.join(out_dir, CACHE_FILE)
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except json.JSONDecodeError:
+        return None
+
+
+def _save_cache(out_dir: str, packs: Dict[str, EvidencePack]) -> None:
+    os.makedirs(out_dir, exist_ok=True)
+    payload = {}
+    for code, pack in packs.items():
+        payload[code] = {
+            "company": pack.company,
+            "sector": pack.sector,
+            "stats": pack.stats.to_dict(),
+            "cards": [c.to_dict() for c in pack.cards],
+        }
+    with open(os.path.join(out_dir, CACHE_FILE), "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+
+
+def _pack_from_cache(entry: Dict) -> EvidencePack:
+    from .agents import EvidenceCard, EvidencePack, PriceStats
+    cards = []
+    for c in entry.get("cards", []):
+        span = c.get("span", [0, 0])
+        cards.append(EvidenceCard(
+            card_id=c["card_id"], company=c["company"], doc_id=c["doc_id"],
+            passage_id=c["passage_id"], date=c["date"], source=c["source"], kind=c["kind"],
+            reliability=c["reliability"], quote=c["quote"], span=(span[0], span[1]),
+            signal=c["signal"], topic=c["topic"], source_url=c.get("source_url"),
+            fetched_at=c.get("fetched_at")))
+    st = entry.get("stats", {})
+    return EvidencePack(company=entry["company"], sector=entry["sector"],
+                        stats=PriceStats(**st), cards=cards)
+
+
+def _affected_by_new_feed(feed_docs: Sequence[Doc], prev_feed_ids: Set[str],
+                          all_companies: Sequence[str]) -> Optional[Set[str]]:
+    new_docs = [d for d in feed_docs if d.doc_id not in prev_feed_ids]
+    if not new_docs:
+        return None
+    touched: Set[str] = set()
+    market_wide = False
+    for d in new_docs:
+        if d.kind == "macro" or not d.company:
+            market_wide = True
+        else:
+            touched.add(d.company)
+    if market_wide:
+        return set(all_companies)
+    return touched
+
+
+def _gather_packs(research: ResearchAgent, as_of: str, companies: List[str],
+                  provider, ledger: TokenLedger, out_dir: str,
+                  affected: Optional[Set[str]]) -> Tuple[Dict[str, EvidencePack], Optional[str], bool]:
+    packs: Dict[str, EvidencePack] = {}
+    budget_stop = None
+    cache = _load_cache(out_dir)
+    reuse = bool(cache and affected and len(affected) < len(companies))
+    if reuse:
+        for code, entry in cache.items():
+            if code in companies:
+                packs[code] = _pack_from_cache(entry)
+    for company in companies:
+        if reuse and affected and company not in affected and company in packs:
+            continue
+        if not ledger.can_spend(1):
+            budget_stop = company
+            break
+        pack = research.run(company, as_of)
+        packs[company] = pack
+        ledger.spend(sum(provider.estimate_tokens(c.quote) for c in pack.cards))
+    _save_cache(out_dir, packs)
+    return packs, budget_stop, reuse
+
+
+def _rate_hike_view(prev_probs: Dict[str, float], forecasts: List[Dict],
+                    macro: Dict) -> Optional[Dict]:
+    tilt = macro.get("tilt_applied_to_every_score", 0.0)
+    if tilt >= -0.01:
+        return None
+    rows = []
+    for f in forecasts:
+        code = f["company"]
+        sector = f["sector"]
+        beta = SECTOR_RATE_SENSITIVITY.get(sector, 1.0)
+        before = prev_probs.get(code, f["probability"])
+        after = f["probability"]
+        implied = before + beta * tilt
+        rows.append({"company": code, "sector": sector, "sensitivity": beta,
+                     "probability_before": round(before, 4), "probability_after": round(after, 4),
+                     "macro_tilt": tilt, "implied_from_sensitivity": round(implied, 4)})
+    return {
+        "scenario": "policy rate hike (macro feed or negative macro tone)",
+        "per_sector_sensitivity": SECTOR_RATE_SENSITIVITY,
+        "companies": rows,
+        "note": ("Probabilities move together on macro shocks; sector sensitivity states how many "
+                 "probability points a 0.01 macro tilt tends to move each sector relative to the book."),
+    }
 
 
 def _reasoning(forecast: Dict, pack: EvidencePack, arguments: Sequence[Argument]) -> Dict:
@@ -169,7 +278,18 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     """
     adapter = load_dataset(dataset_dir, refresh=refresh)
     as_of = as_of or adapter.as_of()
-    docs = adapter.docs() + load_feed(feed_path)
+    feed_docs = load_feed(feed_path)
+    docs = adapter.docs() + feed_docs
+    prev_meta_path = os.path.join(out_dir, "run_meta.json")
+    prev_meta: Dict = {}
+    if os.path.exists(prev_meta_path):
+        try:
+            with open(prev_meta_path, encoding="utf-8") as fh:
+                prev_meta = json.load(fh)
+        except json.JSONDecodeError:
+            prev_meta = {}
+    prev_feed_ids = set(prev_meta.get("feed_items_used", []))
+    affected = _affected_by_new_feed(feed_docs, prev_feed_ids, adapter.companies())
     screened = screen(docs)
     admitted, dropped_over_cap, cap = _admit_documents(screened.usable)
     passages = []
@@ -187,33 +307,25 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     provider = get_provider()
     research = ResearchAgent(corpus, adapter, ledger)
     bull, bear, risk, judge = BullAgent(), BearAgent(), RiskAgent(), JudgeAgent()
-
-    packs: Dict[str, EvidencePack] = {}
-    budget_stop = None
-    for company in adapter.companies():
-        # The ledger is charged for the phrasing work the desk does, so the declared
-        # token budget bounds a run even with the deterministic engine: when it is
-        # gone the run stops cleanly and says where, instead of quietly overspending.
-        if not ledger.can_spend(1):
-            budget_stop = company
-            break
-        pack = research.run(company, as_of)
-        packs[company] = pack
-        ledger.spend(sum(provider.estimate_tokens(c.quote) for c in pack.cards))
+    companies = adapter.companies()
+    packs, budget_stop, reuse = _gather_packs(research, as_of, companies, provider, ledger, out_dir,
+                                              affected)
 
     verification = _verify_packs(packs, corpus)
 
     theses = []
     forecasts, calibration = build_forecast(adapter, corpus, packs, as_of)
     prob_by_company = {f["company"]: f["probability"] for f in forecasts}
+    runtime = AgentRuntime(provider=provider, corpus=corpus, ledger=ledger, out_dir=out_dir)
+    models_used = [provider.name] if provider.name != "deterministic" else []
     # The debate: model first where a model is available, rules as the fallback.
     model = llm.ChatProvider.from_env()
-    debate = _debate(packs, {"bull": bull, "bear": bear, "risk": risk}, provider,
+    debate = _debate(packs, {"bull": bull, "bear": bear, "risk": risk}, runtime,
                      prob_by_company, model, bool(use_model), model_focus)
     for company, pack in packs.items():
         args = debate["arguments"][company]
         theses.append(judge.decide(pack, args, prob_by_company.get(company, 0.5),
-                                   FORECAST["horizon_days"]))
+                                   FORECAST["horizon_days"], runtime))
 
     for f in forecasts:
         f["horizon_days"] = FORECAST["horizon_days"]
@@ -229,6 +341,8 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     book = build_book(forecasts, calibration["base_rate"])
     scenarios = stress(book)
     book["stress_tests"] = scenarios
+    prev_probs = {f["company"]: f["probability"] for f in prev_meta.get("forecasts", [])}
+    rate_view = _rate_hike_view(prev_probs, forecasts, calibration.get("macro_tone") or {})
 
     outputs = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -239,7 +353,25 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
                     "manifest": adapter.manifest(),
                     "warnings": list(getattr(adapter, "warnings", []))},
         "providers": {"declaration": DECLARATION, "active": provider.name,
+                      "models_used": models_used,
                       "token_ledger": ledger.to_dict()},
+        "desk_capabilities": {
+            "calibrated_probability": True,
+            "verbatim_quote_check": True,
+            "rumour_and_injection_screen": True,
+            "competitor_gap": ("Per-stock calibrated probability, verbatim quote verification, and "
+                               "rumour/injection screening before any model prompt"),
+        },
+        "ai_disclosure": {
+            "models_at_runtime": models_used or ["deterministic-local-engine (no API)"],
+            "purpose": "research and education only, not investment advice or a recommendation",
+            "traces_may_be_unfaithful": True,
+        },
+        "incremental_rerun": {
+            "recomputed_companies": sorted(affected) if affected else companies,
+            "used_cache": bool(reuse),
+        },
+        "rate_shock_view": rate_view,
         "model": _model_block(model, debate, bool(use_model), model_focus),
         "budget": {
             "stopped_at": budget_stop,
@@ -304,7 +436,7 @@ def _verify_packs(packs: Dict[str, EvidencePack], corpus: Corpus):
     return verification
 
 
-def _debate(packs: Dict[str, EvidencePack], agents: Dict, provider,
+def _debate(packs: Dict[str, EvidencePack], agents: Dict, runtime: AgentRuntime,
             probabilities: Dict[str, float], model, use_model: bool,
             model_focus: Optional[Sequence[str]]) -> Dict:
     """Run every company's debate: model where it can, rules where it cannot.
@@ -326,7 +458,7 @@ def _debate(packs: Dict[str, EvidencePack], agents: Dict, provider,
     for company, pack in packs.items():
         wanted = ready and (focus is None or company in focus) and not out["stop"]
         if not wanted:
-            out["arguments"][company] = [agents[r].argue(pack, provider) for r in
+            out["arguments"][company] = [agents[r].argue(pack, runtime) for r in
                                          ("bull", "bear", "risk")]
             out["argued_by"][company] = "rules"
             continue
