@@ -1,0 +1,80 @@
+# Every number that changes the desk's behaviour
+
+Each entry gives the value, where it lives, and why it is that value. Nothing here is
+tuned per company or per run; the same numbers apply to every name in every run, which is
+what makes two runs comparable.
+
+## Evidence intake (`conviction/config.py`, `EVIDENCE`)
+
+| Value | Setting | Why |
+| --- | --- | --- |
+| 3 | `per_query` | Passages retrieved per topical question. Three is enough to find the sentence that answers it without padding the pack with near-duplicates. |
+| 6 | `top_k` | Cards kept per company after scoring. Caps how much a single company can influence the judge. |
+| 0.50 | `min_reliability` | Floor for a document to support a claim. A source below half reliability cannot become evidence even if it is the only one on the topic. |
+| 120 days | `recency_half_life_days` | Age weight on a passage. A filing from two quarters back still counts, at half weight. |
+| 1400 chars | `max_passage_chars` | Passage size. Long enough for a full sentence with its qualifiers, short enough that a quote is checkable by eye. |
+
+## Budget (`conviction/config.py`, `BUDGET`)
+
+| Value | Setting | Why |
+| --- | --- | --- |
+| 24 | `max_evidence_cards` | Ceiling on cards per company, enforced so a verbose document set cannot crowd out the rest of the book. |
+| 12 | `max_docs_per_company` | Document cap per company, same reason. |
+| 60,000 | `max_llm_tokens` | Token ceiling for a run when an optional provider is enabled. The ledger stops the run rather than quietly overspending. |
+
+## Forecast (`conviction/config.py`, `FORECAST`; `conviction/forecast.py`)
+
+| Value | Setting | Why |
+| --- | --- | --- |
+| 20 trading days | `horizon_days` | About four weeks: long enough for a thesis to resolve, short enough that the outcome is still attributable to it. |
+| 0.05 / 0.95 | `min_prob` / `max_prob` | Probability clamp. The desk never claims certainty it cannot have. |
+| 0.03 | `min_edge_to_act` | Edge over the base rate before a name can be held. Below this the signal is inside the noise, so the book stays in cash. |
+| 0.58 / 0.42 | stance thresholds (`JudgeAgent.decide`) | Constructive above 0.58, cautious below 0.42. The dead band stops the desk flipping stance on a rounding difference. |
+| 0.3 | risk weight in the judge's balance | The risk case is about tradability, not direction, so it is discounted relative to bull and bear. |
+| 0.9 / 0.7 / 0.8 / -0.6 / 0.3 / 0.2 / 0.6 | `FEATURE_WEIGHTS` for 20-day momentum, 60-day momentum, relative strength, volatility, drawdown, volume trend, sentiment | Cross-sectional weights, applied after each feature is standardised, so no feature wins by having a bigger unit. |
+| 0.2 | Platt slope floor (`fit_platt`) | Without a floor, a score with no measurable skill collapses every name to 50% and the desk says nothing. The floor keeps calls differentiated and the calibration table shows what the floor costs. |
+| 30 pairs | minimum for a fitted Platt scale | Below 30 resolved observations the fit is noise, so the default a=0.9, b=0.0 is used and `fitted` is reported as false. |
+| a in 0.2..2.0 step 0.1, b in -1.5..1.5 step 0.25 | Platt grid | Coarse grid, stated so the fit can be reproduced exactly rather than depending on a solver. |
+| 0.45 | macro tilt multiplier (`build_forecast`) | A market-wide tone moves every name's probability in the same direction; relative ranking is unchanged and the book de-risks. Half-weight keeps a macro read from dominating single-name evidence. |
+| 90 days | sentiment half-life (`sentiment_by_company`) | Tone decays faster than a filing's factual content, so it gets a shorter half-life than the 120-day evidence weight. |
+| step 10 sessions | walk-forward sampling (`calibration_report`) | Overlapping 20-day outcomes sampled every 10 sessions; the effective sample is scaled by step/horizon so the standard error is not overstated. |
+
+## Portfolio (`conviction/config.py`, `LIMITS`; `conviction/portfolio.py`)
+
+| Value | Setting | Why |
+| --- | --- | --- |
+| 0.08 | `max_position` | Single-name cap. At 12 names, no single thesis can take the book down on its own. |
+| 0.25 | `max_sector` | Sector cap, so a sector-wide shock cannot arrive through four names at once. |
+| 0.05 | `min_cash` | Always some dry powder; a paper book with no cash cannot be rebalanced. |
+| 0.10 | `max_drawdown` | De-risk trigger on estimated peak-to-trough. Crossing it scales every position by `risk_scale_on_breach`. |
+| 0.60 | `risk_scale_on_breach` | How much of the book survives a drawdown breach. |
+| 10 | `max_names` | Position count cap, so the book stays explainable line by line. |
+| 0.85 | `gross_target` | Invested fraction before caps bite. |
+| 0.35 | `CORRELATION` | Stated pairwise correlation assumption for a single-market book. Deliberately conservative: it makes the estimated worst dip larger than an independence assumption would. |
+| 0.30 / vol | risk-parity sizing | Position size scales with edge and inversely with realised volatility, so a volatile name gets a smaller position for the same conviction. |
+| 0.005 | minimum weight | Positions below half a percent are dropped as noise rather than shown as holdings. |
+| 0.20, capped at 0.08 | expected excess per position | Deliberately conservative conversion from probability edge to expected return. |
+
+## Stress tests (`conviction/portfolio.py`, `stress`)
+
+Five scenarios, each a named shock applied to the current book: policy rate +100bps,
+largest sector -15%, momentum reversal, liquidity gap (flat 5% exit cost on the whole
+book), and a fraud headline on the largest holding (-25% there, -2% elsewhere). Each
+reports its impact as a fraction of the book. The point is a number the reader can argue
+with, not a reassurance.
+
+## Manipulation (`conviction/config.py`, `MANIPULATION`)
+
+| Value | Setting | Why |
+| --- | --- | --- |
+| 0.55 | `similarity_threshold` | Jaccard similarity for near-identical wording. High enough that two people writing about the same filing in their own words do not trip it. |
+| 8 hours | `coordination_window_hours` | Window in which near-duplicate posts count as one push. |
+| 3 accounts | `coordination_min_accounts` | Two accounts agreeing is a conversation; three or more in a window is a pattern. |
+| 3.0 | `hype_velocity_multiple` | Mentions must hit three times the company's own baseline, not an absolute number, so a quiet name and a busy name are judged the same way. |
+| 0.35 | `unverified_reliability` | Reliability ceiling for unverified social chatter. Combined with rumour wording, it is what blocks a claim as evidence. |
+
+## Risk agent thresholds (`conviction/agents.py`, `RiskAgent.argue`)
+
+Realised 60-day volatility above 45%, drawdown beyond -20% from the 120-day peak, volume
+more than 25% below its 60-day average, average turnover below 5,000,000, or no usable
+filing evidence. Each is a tradability flag, not a view on the business.
