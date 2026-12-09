@@ -10,7 +10,7 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 30.3 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | 103.3 s |
-| Line and branch coverage of `conviction/` and `wsgi.py` | 78% (3081 statements, 609 missed; 974 branches), measured before the serving changes in this pass |
+| Line and branch coverage of `conviction/` and `wsgi.py` | 79.73% (3342 statements, 602 missed; 1034 branches), re-measured on 10 December 2026; CI now fails under 79 |
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 29 source files |
 
