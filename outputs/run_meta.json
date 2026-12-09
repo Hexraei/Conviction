@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:06:22",
+  "generated_at": "2026-12-09T19:24:04",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -47,6 +47,473 @@
       "spent_tokens": 5888,
       "utilisation": 0.0981
     }
+  },
+  "model": {
+    "mode": "model",
+    "note": "all 12 companies argued by openai/gpt-oss-120b",
+    "provider": "chat-completions",
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "key_status": "accepted",
+    "focused_on": [],
+    "companies_argued_by_model": [
+      "A03",
+      "A04",
+      "A07",
+      "A09",
+      "A11",
+      "A14",
+      "A17",
+      "A21",
+      "A23",
+      "A26",
+      "A28",
+      "A31"
+    ],
+    "companies_rules_only": [],
+    "calls": [
+      {
+        "role": "bull",
+        "company": "A03",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1048,
+        "tokens_out": 799,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A03",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1173,
+        "tokens_out": 1097,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A03",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1200,
+        "tokens_out": 394,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A03",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1098,
+        "tokens_out": 664,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A04",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1048,
+        "tokens_out": 837,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A04",
+        "ok": false,
+        "note": "reply JSON did not parse: Expecting ',' delimiter: line 6 column 6 (char 161)",
+        "tokens_in": 1173,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A04",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1186,
+        "tokens_out": 333,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A04",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1084,
+        "tokens_out": 582,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A07",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1048,
+        "tokens_out": 575,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A07",
+        "ok": true,
+        "note": "3 verified claim(s)",
+        "tokens_in": 1172,
+        "tokens_out": 1507,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A07",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1202,
+        "tokens_out": 252,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A07",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1101,
+        "tokens_out": 512,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A09",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1045,
+        "tokens_out": 835,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A09",
+        "ok": false,
+        "note": "reply contained no JSON object",
+        "tokens_in": 1192,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A09",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1205,
+        "tokens_out": 347,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A09",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1091,
+        "tokens_out": 396,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A11",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1050,
+        "tokens_out": 604,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A11",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1185,
+        "tokens_out": 1022,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A11",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1215,
+        "tokens_out": 331,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A11",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1095,
+        "tokens_out": 509,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A14",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1050,
+        "tokens_out": 524,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A14",
+        "ok": true,
+        "note": "3 verified claim(s)",
+        "tokens_in": 1171,
+        "tokens_out": 1007,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A14",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1213,
+        "tokens_out": 474,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A14",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1135,
+        "tokens_out": 400,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A17",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1052,
+        "tokens_out": 798,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A17",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 1197,
+        "tokens_out": 1452,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A17",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1189,
+        "tokens_out": 426,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A17",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1100,
+        "tokens_out": 639,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A21",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1044,
+        "tokens_out": 841,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A21",
+        "ok": false,
+        "note": "reply JSON did not parse: Expecting ',' delimiter: line 10 column 6 (char 309)",
+        "tokens_in": 1182,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A21",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1225,
+        "tokens_out": 234,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A21",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1128,
+        "tokens_out": 582,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A23",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1053,
+        "tokens_out": 708,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A23",
+        "ok": false,
+        "note": "reply JSON did not parse: Expecting ',' delimiter: line 10 column 6 (char 396)",
+        "tokens_in": 1205,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A23",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1197,
+        "tokens_out": 381,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A23",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1094,
+        "tokens_out": 434,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A26",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1052,
+        "tokens_out": 847,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A26",
+        "ok": false,
+        "note": "reply contained no JSON object",
+        "tokens_in": 1177,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A26",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1169,
+        "tokens_out": 341,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A26",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1068,
+        "tokens_out": 311,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A28",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1047,
+        "tokens_out": 682,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A28",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1172,
+        "tokens_out": 1365,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A28",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1203,
+        "tokens_out": 222,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A28",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1087,
+        "tokens_out": 370,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "A31",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1044,
+        "tokens_out": 738,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "A31",
+        "ok": false,
+        "note": "reply contained no JSON object",
+        "tokens_in": 1181,
+        "tokens_out": 900,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "A31",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1265,
+        "tokens_out": 418,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "A31",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1164,
+        "tokens_out": 665,
+        "retries": 0
+      }
+    ],
+    "keys_configured": 2,
+    "keys_served": {},
+    "cache_hits": 48,
+    "calls_ok": 41,
+    "calls_failed": 7,
+    "tokens_in": 54475,
+    "tokens_out": 31855,
+    "blocked_model_claims": [],
+    "stopped": ""
   },
   "calibration": {
     "platt": {
@@ -119,7 +586,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T19:06:18",
+    "previous_run": "2026-12-09T19:24:04",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],

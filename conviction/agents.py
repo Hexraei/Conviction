@@ -190,10 +190,15 @@ class Argument:
     text: str
     card_ids: List[str]
     strength: float
+    # how this side answered the other side's strongest point, when a debate ran
+    answers: Optional[Dict] = None
 
     def to_dict(self) -> Dict:
-        return {"agent": self.agent, "stance": self.stance, "text": self.text,
-                "card_ids": self.card_ids, "strength": round(self.strength, 3)}
+        out = {"agent": self.agent, "stance": self.stance, "text": self.text,
+               "card_ids": self.card_ids, "strength": round(self.strength, 3)}
+        if self.answers:
+            out["answers"] = self.answers
+        return out
 
 
 class BullAgent:

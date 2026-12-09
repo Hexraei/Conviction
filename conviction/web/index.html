@@ -80,6 +80,12 @@
   <div class="sub" id="sub" aria-live="polite">loading…</div>
 </header>
 <main id="main">
+  <section id="sec-mode" hidden>
+    <h2>How this run was argued</h2>
+    <p class="judge" id="mode-line"></p>
+    <p class="note" id="mode-detail"></p>
+  </section>
+
   <section id="sec-forecasts">
     <h2>Forecasts (probability of beating the index over the horizon)</h2>
     <table id="fc" aria-label="Forecasts"><thead><tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Probability</th><th scope="col">Score</th><th scope="col">Stance</th><th scope="col">Top cited driver</th></tr></thead><tbody></tbody></table>
@@ -192,6 +198,23 @@ function claimHtml(claim) {
          `${esc(claim.doc_id)} · reliability ${esc(claim.reliability)}${source}</p></div>`;
 }
 
+function renderMode(data) {
+  const m = (data && data.model) || null;
+  if (!m) return;
+  const box = document.getElementById("sec-mode");
+  box.hidden = false;
+  const label = m.mode === "model" ? "Model-argued" :
+                (m.mode === "partial" ? "Partly model-argued" : "Rules only");
+  document.getElementById("mode-line").textContent = `${label}: ${m.note || ""}`;
+  const calls = `Calls: ${m.calls_ok || 0} answered, ${m.calls_failed || 0} failed` +
+    (m.cache_hits ? `, ${m.cache_hits} replayed from cache` : "") +
+    `; tokens in ${m.tokens_in || 0}, out ${m.tokens_out || 0}.`;
+  const blocked = (m.blocked_model_claims || []).length;
+  document.getElementById("mode-detail").textContent =
+    calls + (blocked ? ` ${blocked} claim(s) the model made were blocked by the verifier.` : "") +
+    " Every quote on this page is still checked against its passage: the model may argue, it may not assert.";
+}
+
 function renderReasoning(data) {
   const picker = document.getElementById("pick-company");
   if (!picker || !data.forecasts) return;
@@ -206,7 +229,16 @@ function renderReasoning(data) {
   const show = code => {
     const f = byCode[code] || {};
     const r = f.reasoning || {bull: {}, bear: {}, risk: {}, judge_reason: ""};
-    document.getElementById("judge-line").textContent = `${code}: ${r.judge_reason || ""}`;
+    const moved = r.moved_by_claim
+      ? ` Moved by: "${esc(r.moved_by_claim)}".` : "";
+    const flip = r.change_my_mind ? ` What would change the desk's mind: ${esc(r.change_my_mind)}` : "";
+    document.getElementById("judge-line").innerHTML =
+      `<strong>${esc(code)}</strong> ${esc(r.judge_note || r.judge_reason || "")}` +
+      `${r.judge_note ? `<br><span class="note">${esc(r.judge_reason || "")}</span>` : ""}` +
+      `${moved ? `<br><span class="note">${moved}</span>` : ""}` +
+      `${flip ? `<br><span class="note">${flip}</span>` : ""}`;
+    const argued = r.argued_by === "model" ? "argued by the model" : "argued by rules";
+    const pill = `<p class="note"><span class="pill">${esc(argued)}</span></p>`;
     const fill = (id, claims, empty) => {
       const node = document.getElementById(id);
       node.innerHTML = (claims && claims.length)
@@ -215,6 +247,16 @@ function renderReasoning(data) {
     };
     fill("side-bull", r.bull.claims, "No positive evidence survived screening for this company.");
     fill("side-bear", r.bear.claims, "No negative evidence survived screening for this company.");
+    document.getElementById("side-bull").innerHTML += pill;
+    const answers = (r.bear && r.bear.answers) || {};
+    const who = answers.source === "model" ? "the bear, answering directly"
+              : "the desk, from the bear's own evidence";
+    const rebuttal = answers.text
+      ? `<div class="claim"><h4>Answering the bull <span class="pill">${esc(who)}</span></h4>` +
+        (answers.target ? `<blockquote>${esc(answers.target)}</blockquote>` : "") +
+        `<p class="${answers.no_counter ? "flag" : "note"}">${esc(answers.text)}</p></div>`
+      : `<p class="note">No rebuttal round ran for this company.</p>`;
+    document.getElementById("side-bear").innerHTML += rebuttal + pill;
     const risk = r.risk || {};
     document.getElementById("side-risk").innerHTML = (risk.points && risk.points.length)
       ? `<ul>${risk.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` +
@@ -358,6 +400,7 @@ async function load() {
   }).join("") || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
   document.getElementById("cit").textContent =
     `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
+  renderMode(d);
   renderReasoning(d);
 
   const caught = d.caught || {findings: [], passages: []};
