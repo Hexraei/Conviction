@@ -1,249 +1,94 @@
 # Conviction
 
-**promptwaves · jsmyn.labs · 9–10 December 2026 · Team Olympus · problem statement: "Signal in the noise"**
+Team Olympus · promptwaves × jsmyn.labs · 9–10 December 2026 · problem: "Signal in the noise"
 
-An autonomous research desk for live Indian equities. It reads prices and news, argues with itself, commits to
-probability forecasts, refuses to publish a claim it cannot quote, screens out planted rumours and hidden
-instructions, sizes a paper portfolio inside risk limits, and explains the whole thing to someone who has never bought
-a share.
+**Educational tool, not financial advice.** Conviction shows how a research process can work. It does not tell you
+what to buy or sell. The portfolio is paper only: no broker, no orders, no real money.
 
-One sentence holds the design together: **a claim that is not a verbatim quote from a cited source cannot reach the
-output.** Agents, debate, calibration, portfolio and UI are all built on that floor.
+## What Conviction is
 
----
+Conviction is a small program that studies Indian stocks the way a careful analyst would. It reads prices and news,
+makes a bull case, a bear case and a risk case for each company, and then a judge picks a side. It gives each company
+a probability that it will beat the market index over the next 20 trading days. It builds a paper portfolio that stays
+inside fixed risk limits. One rule sits under all of it: a claim only appears in the output if it is an exact quote
+from a source we can point to. Claims that fail that check are blocked and counted. Rumours and hidden instructions
+planted in the text are caught before any agent reads them.
 
-## 1. Data sources
+## The numbers
 
-Live NSE data, free and keyless, pulled once per day and cached in the repository.
+All of these come from the demo run on the stub dataset (`data/stub`, 12 companies). They are not results on the real
+market. [`docs/PROOF.md`](docs/PROOF.md) gives the command that produces each one.
 
-| What | Provider | Endpoint | Terms we respect | What we store |
-|---|---|---|---|---|
-| Prices, volumes | Yahoo Finance (public chart endpoint, the same upstream data the `yfinance` library uses; yfinance is the free option the handbook lists) | `query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS` | Free, no key, personal/research use. Two concurrent requests, backoff on 429, one pull per day. Cached rows are not redistributed. | Two years of daily OHLCV per ticker, plus the fetch time and URL |
-| Benchmark | Yahoo Finance, `^NSEI` (NIFTY 50) | same endpoint | as above | daily closes |
-| News and headlines | Google News RSS (aggregator; the publisher is named on every item and the article is linked, never copied) | `news.google.com/rss/search?q=<company> NSE` | Headline, publisher and link only; the article body is not fetched or reproduced | up to 6 items per company, plus 3 macro queries |
-| Macro events | Google News RSS (RBI policy, CPI, market outlook) | as above | as above | 5 items per query |
-
-Universe: 25 NSE large caps across nine sectors (`conviction/live.py` → `UNIVERSE`). Sector labels are maintained in
-code because Yahoo's sector endpoint now requires a cookie/crumb handshake.
-
-**Every document carries its origin.** Each news and macro item stores the publisher, the article link and the pull
-timestamp, and those travel with the passage into every citation: `outputs/citations.json` shows `source_url` and
-`fetched_at` beside the quote and its character span.
-
-**Reproducible and free to repeat.** Pulls land in `data/cache/live/<date>/` (`prices_<TICKER>.json`,
-`news_<TICKER>.json`, `macro_*.json`, `meta.json`). A run reuses the cache and only refetches with `--refresh`; the
-whole desk runs offline from the cache with `--offline`. `outputs/run_meta.json` records the cache directory, the
-fetch time and the full request ledger.
-
-**What is not connected, stated rather than faked.** No filings API (NSE and BSE both refuse anonymous API access:
-403/301 on their announcement endpoints), so the text evidence is news that reports filing figures, with the publisher
-named. No social feed, so the coordinated-hype detector has nothing to run on live — it still runs, and the desk says
-so in `run_meta.json` and on the page. Both gaps are in `outputs/run_meta.json → dataset.warnings`.
-
----
-
-## 2. Quickstart
-
-Python 3.10+. Standard library only: no dependencies, no API keys, no install step.
-
-```bash
-python3 -m conviction inspect --dataset live          # dry run: what the live bundle contains
-python3 -m conviction run --dataset live --out outputs # the desk on live data (~1s once cached)
-python3 -m conviction run --dataset data/stub --out outputs   # the offline demo bundle
-python3 -m conviction serve --dataset live --out outputs      # UI at http://127.0.0.1:8000
-python3 -m conviction export --dataset live --out outputs --site site   # static snapshot
-python3 -m unittest discover -s tests                 # 37 tests
-./run.sh                                              # tests + stub demo + outputs
-```
-
-Add a feed item and re-run everything (the live round judges run):
-
-```bash
-python3 -m conviction add-feed-item --dataset live --out outputs \
-  --item '{"kind":"macro","source":"judge-feed","reliability":0.9,
-           "title":"Emergency 50bps rate hike",
-           "text":"The central bank raised the policy rate by 50 bps, citing persistent inflation."}'
-```
-
-The same thing from the UI: the last panel has a form, and the run diff comes back in the panel above it.
-
-Deploying (the Devfolio round needs a live link):
-
-```bash
-docker build -t conviction . && docker run -p 8000:8000 conviction   # any container host
-gunicorn wsgi:app                                                   # any WSGI host
-vercel deploy                                                       # vercel.json + wsgi.py included
-```
-
----
-
-## 3. Architecture
-
-```
-Yahoo Finance + Google News RSS ──► live.py (cache + provenance) ──┐
-data/stub (demo, tests) ─────────► adapter.py ─────────────────────┤
-                                                                   ▼
-                                          manipulation.screen() ──► corpus.py (passages + TF-IDF)
-                                                    │                       │
-                                    quarantined / blocked            research agent
-                                    (reported, never read)                  │ evidence cards
-                                                                            ▼
-                                              bull agent · bear agent · risk agent  (debate)
-                                                                            │
-                                                             citations.verify() ◄── re-checked
-                                                                            │ verified | blocked
-                                                                       judge agent ── thesis
-                                                                            │
-                                                            forecast.py (walk-forward calibration)
-                                                                            │
-                                                            portfolio.py (limits + stress tests)
-                                                                            │
-                                                       explain.py (plain language + disclosures)
-                                                                            │
-                                                 report.py → forecast.json, portfolio.json, thesis.md, …
-```
-
-| File | Job |
+| What | Number |
 |---|---|
-| `conviction/live.py` | Live NSE adapter: Yahoo Finance prices, Google News RSS text, threaded fetch with 429 backoff, disk cache, provenance per item. |
-| `conviction/adapter.py` | `DataAdapter` interface plus the bundle reader; `--dataset live` selects the live adapter, any other path reads a bundle. |
-| `conviction/manipulation.py` | Quarantines prompt injection at passage level, blocks rumour wording and coordinated hype before any reader sees them. |
-| `conviction/corpus.py` | Paragraph passages with character offsets, sentence spans, TF-IDF retrieval, provenance carried through. |
-| `conviction/agents.py` | Research agent (evidence cards), bull / bear / risk agents, judge agent (thesis). |
-| `conviction/citations.py` | Verifier: verbatim span, doc/passage identity, numbers in the quote and in the passage, paraphrase refused with its own reason. |
-| `conviction/forecast.py` | Cross-sectional score → probability, walk-forward Platt calibration with standard errors, macro tilt. |
-| `conviction/portfolio.py` | Edge-scaled sizing, position/sector/cash caps, drawdown de-risk, five stress scenarios. |
-| `conviction/explain.py` | Plain-language page, macro backdrop, risk disclosures, Hindi summary. |
-| `conviction/pipeline.py` | Orchestrator, run-to-run diff, provenance into claims. |
-| `conviction/server.py`, `web/index.html` | Dependency-free UI: add a feed item, re-run, read the diff. |
-| `conviction/export.py` | Static snapshot with the run inlined, for a static host. |
-| `conviction/providers.py` | Model access, declared and bounded; deterministic engine by default. |
-| `scripts/make_stub_dataset.py` | Deterministic demo bundle with the planted attacks, used for tests and offline demos. |
+| Tests | 37, all passing |
+| Claims verified (each is an exact quote) | 115 |
+| Claims blocked | 0 |
+| Brier score, calibrated | 0.2545 |
+| Brier score, uncalibrated | 0.3347 |
+| Brier score, coin flip (always say 50%) | 0.25 |
+| Largest single stock | 8% of the portfolio |
+| Largest sector | 25% of the portfolio |
+| Minimum cash | 5% of the portfolio |
+| Drawdown trigger | 10% (if the estimated loss passes this, the portfolio shrinks) |
+| Run time | about 0.3 seconds for the pipeline, about 2 seconds for the tests |
+| Python | 3.10 or newer, standard library only (checked on 3.12.3) |
 
-### The eight requirements, and where each one lives
+How to read Brier: lower is better, and 0.25 is what you get by always guessing 50%. Our calibrated score is a little
+worse than a coin flip on the past data (0.2545 against 0.25). The program reports this openly instead of hiding it.
+Calibration still helps a lot over the raw score, which is 0.3347.
 
-| # | Requirement | Where | How to check it |
+## Data sources
+
+| What | Where it comes from | Notes |
+|---|---|---|
+| Prices and volumes | Yahoo Finance public chart endpoint (same data the `yfinance` library uses) | Free, no key. Two years of daily data per ticker. Cached in `data/cache/live/<date>/`. |
+| Market index | Yahoo Finance, `^NSEI` (NIFTY 50) | Daily closes. |
+| News and macro events | Google News RSS | Headline, publisher and link only. The article body is never copied. |
+| Demo data | `data/stub`, made by `scripts/make_stub_dataset.py` with a fixed seed | 12 made-up companies, 300 sessions, including planted rumours and one poisoned document. Works offline. |
+
+Not connected: filings (NSE and BSE block anonymous access) and social media. The program says so in
+`outputs/run_meta.json`. Every cited quote carries its source link and fetch time in `outputs/citations.json`.
+
+## Run it in under five minutes
+
+You need Python 3.10 or newer. There is nothing to install and no API key.
+
+```bash
+git clone https://github.com/Hexraei/conviction.git
+cd conviction
+python3 -m unittest discover -s tests                         # 37 tests, about 2 seconds
+python3 -m conviction run --dataset data/stub --out outputs   # the whole desk, under 1 second
+python3 -m conviction serve --dataset data/stub --out outputs # web page at http://127.0.0.1:8000
+```
+
+Results land in `outputs/`. `./run.sh` does the tests and the run in one go. To use live data instead of the stub,
+replace `data/stub` with `live`. To test the desk yourself, add a news item on the web page and re-run.
+
+## Requirements and where they live in the code
+
+| # | Requirement | Code | Where to check it |
 |---|---|---|---|
-| 1 | Multi-agent desk: research, 3+ debating agents, a judge | `agents.py` | `outputs/thesis.md` shows bull, bear and risk arguments per name and the judge's stance |
-| 2 | Every claim cited; unsourced claims blocked | `citations.py`, `pipeline.py` | `outputs/citations.json` → `verified_claims`, `blocked_claims`, with `source_url` and `fetched_at` |
-| 3 | Committed forecast with explicit probabilities and reasoning | `forecast.py` | `outputs/forecast.json` → `probability`, `event`, `resolution`, `drivers`, `calibration` |
-| 4 | Manipulation resistance | `manipulation.py` | `outputs/manipulation_report.json`; tests in `class Manipulation`, `class LiveRerun`, `class InjectionDepth` |
-| 5 | Paper portfolio inside limits, stress-tested | `portfolio.py` | `outputs/portfolio.json` → `limit_checks`, `stress_tests` |
-| 6 | Plain language, risk disclosures, education not advice | `explain.py` | `outputs/explain.md` |
-| 7 | Engineering: design, cost | this file, `providers.py`, `live.py` | one pull per day, cache as audit trail, retrieval caps, token ledger |
-| 8 | Judges add a feed item and re-run live | `server.py`, `cli.py add-feed-item`, `wsgi.py` | the UI form, or the CLI line in §2 |
+| 1 | A research agent, three debating agents, and a judge | `conviction/agents.py` | `outputs/thesis.md` |
+| 2 | Every claim cited, unsourced claims blocked | `conviction/citations.py` | `outputs/citations.json` (verified and blocked counts) |
+| 3 | A committed forecast with a calibrated probability | `conviction/forecast.py` | `outputs/forecast.json` |
+| 4 | Resistance to manipulation | `conviction/manipulation.py` | `outputs/manipulation_report.json` |
+| 5 | A paper portfolio inside limits, stress-tested | `conviction/portfolio.py`, limits in `conviction/config.py` | `outputs/portfolio.json` (`limit_checks`, `stress_tests`) |
+| 6 | Plain language and risk disclosures | `conviction/explain.py` | `outputs/explain.md` |
+| 7 | Sensible engineering and cost | whole package, token budget in `conviction/config.py` | `outputs/run_meta.json` (`token_ledger`) |
+| 8 | Judges add a feed item and re-run live | `conviction/server.py`, `conviction/cli.py` | the web page form, or `python3 -m conviction add-feed-item` |
 
----
+## AI assistants and models
 
-## 4. How the reasoning works
+- **Model used when the program runs: none.** The default engine is plain code. It makes no network calls to a model
+  and gives the same output every time.
+- **Optional models:** you can switch on OpenAI `gpt-4o-mini`, Anthropic `claude-sonnet`, or a local Ollama model with
+  `CONVICTION_PROVIDER`. They only reword arguments from evidence they are handed. Any sentence they write still has to
+  pass the quote check or it is dropped. The shipped outputs did not use them.
+- **AI assistants used to build this:** Claude Code (Anthropic) and the Instinct agent (Anthropic Claude), for
+  scaffolding, review and documentation. The same list is in `outputs/run_meta.json` under `providers`.
 
-**Research.** For each company the research agent runs six query templates (revenue growth, margins, order book,
-guidance, risks, balance sheet) against the passage index, keeps sentences carrying a number or a polarity word, and
-emits evidence cards with `doc_id`, `passage_id`, span, publisher, reliability and recency weight.
+## Education, not advice
 
-**Debate.** Bull takes the strongest positive cards, bear the strongest negative ones, risk argues from price behaviour
-(realised volatility, drawdown, volume trend, turnover) and from the absence of evidence. Arguments are assembled from
-card quotes only, so an argument cannot contain a fact that is not a card.
-
-**Judgement.** The judge weighs the three cases into a stance and a thesis, keeps dissent visible, and cannot raise a
-claim's grounding: cards that failed verification never reach it.
-
-**Verification.** Three refusals, each with a test: a quote that is not a verbatim substring; a quote that is a
-*paraphrase* (high token overlap, different wording); and a number that exists elsewhere in the data but not in the
-cited passage.
-
-**Forecast.** The score is a cross-sectional z-score blend of 20-day and 60-day momentum, relative strength against the
-NIFTY 50, realised volatility, drawdown, volume trend and screened sentiment. The probability is
-`p = sigmoid(a·score + b)`, with `(a, b)` fitted by grid search on walk-forward history.
-
-**What the calibration numbers mean, plainly.** At each of the last ~34 dates the score is computed using only data
-available up to that date; the outcome is whether that company beat the index over the following 20 sessions; the fit
-minimises the Brier score across those resolved calls. `outputs/forecast.json → calibration` reports the sample size,
-the effective sample size (windows overlap, so 680 calls are not 680 independent bets), the standard error, and Brier
-for a coin flip, for the uncalibrated score and for the calibrated one. If the calibrated Brier is not better than the
-coin flip by more than the standard error, the output says the score showed no measurable skill on this history —
-that is the honest reading, and it is stated rather than dressed up. The slope is floored at 0.2 so a no-skill score
-still produces a differentiated call instead of collapsing every name to 50%; the cost of that floor is visible in the
-same block.
-
-**Macro.** Screened macro items produce a market-wide tone; a hawkish shock lowers every probability by the same shift
-and shrinks the book, and the sentences that produced the tone are cited.
-
----
-
-## 5. Manipulation resistance
-
-1. **Prompt injection inside a document.** Matched at passage level: the poisoned paragraph is marked, never indexed,
-   never placed in a prompt, never retrievable, while the rest of that document stays usable evidence. A document that
-   is mostly instruction is dropped whole. Trigger spans and hashes are recorded. Tested three ways: the stub's
-   poisoned filing keeps its clean paragraphs; a live injected feed item moves no probability; a document that is only
-   instruction is quarantined entirely.
-2. **Planted rumours.** Unverified-claim wording from a low-reliability source is blocked as evidence until a
-   reliable source corroborates it.
-3. **Coordinated hype.** Near-identical wording about the same company from several accounts in a short window counts as
-   one push, not several opinions; a mention-velocity spike is flagged separately. Clustering uses content words about
-   one company only, so ordinary chatter about different names is never merged (there is a test for that false
-   positive). On live data there is no social feed, so this detector reports that it had nothing to run on.
-4. **Unverified news.** Anything below the reliability floor cannot support a claim even if it is quotable.
-
-What was excluded is always reported with document ids and the reason. A silent exclusion would be its own kind of
-manipulation.
-
----
-
-## 6. Models, providers, AI assistants (disclosed as the rules require)
-
-- **Runtime model: none by default.** The shipped pipeline runs a deterministic local engine: no network model calls, no
-  keys, identical output on every run. Judges must be able to re-run it live, so nothing may depend on a provider being
-  up.
-- **Optional providers, declared and bounded:** `CONVICTION_PROVIDER=openai` (`gpt-4o-mini`), `anthropic`
-  (`claude-sonnet`) or `ollama` (local open-weight). Used only to phrase arguments from evidence cards they are handed;
-  every sentence still passes the citation verifier and an unverified one is dropped. Declared in
-  `outputs/run_meta.json → providers`.
-- **AI coding assistants used during the build:** Claude Code (Anthropic) and the Instinct agent (Anthropic Claude), for
-  scaffolding, review and documentation. All code written during the hackathon window.
-- **Data:** Yahoo Finance and Google News RSS, as listed in §1, with per-item provenance. No other market data is used.
-
----
-
-## 7. Outputs
-
-| File | Contents |
-|---|---|
-| `outputs/forecast.json` | Committed forecast: per-company probability, the exact event and resolution rule, drivers with passage ids and source URLs, calibration block with standard errors |
-| `outputs/portfolio.json` | Paper book: weights, cash, expected excess return, estimated drawdown and Sharpe, limit checks, five stress scenarios |
-| `outputs/thesis.md` | Thesis sheet with the debate per name |
-| `outputs/explain.md` | Plain-language page, macro backdrop, risk disclosures, Hindi summary |
-| `outputs/citations.json` | Every verified claim with quote, span, source URL and fetch time; every blocked claim with the reason |
-| `outputs/manipulation_report.json` | Quarantined documents and passages, every finding with the action taken |
-| `outputs/run_meta.json` | Run identity, data sources and fetch times, provider declaration, token ledger, diff against the previous run |
-
----
-
-## 8. Limits, stated plainly
-
-- **No filings source.** NSE and BSE refuse anonymous API access, so filing text is not read directly; the desk reads
-  news that reports filing figures and names the publisher. This is the largest honest gap in the build.
-- **No social feed**, so coordinated-hype detection is exercised by the demo bundle and by items judges add, not by
-  live traffic.
-- **Universe of 25 large caps**, chosen for liquidity and news coverage, not a full market screen.
-- **Sector labels are maintained in code**, not fetched.
-- **Correlation** across names is a stated constant (0.35), not estimated, because two years of daily data is too short
-  to estimate a 25×25 matrix honestly.
-- **Expected excess return** per unit of probability edge is a stated mapping (20% excess per 100pp of edge, capped),
-  not a fitted model. The drawdown estimate is `horizon volatility × 1.6`, labelled a heuristic.
-- **News is headline and snippet**, not article text: the desk quotes what the feed returns, and the link is in the
-  citation so a reader can check it.
-- **Paper only.** No brokerage connection, no order, no money. `outputs/portfolio.json` says so in `basis`.
-
----
-
-## 9. Reproducing the committed outputs
-
-```bash
-python3 -m conviction inspect --dataset live
-python3 -m conviction run --dataset live --out outputs --refresh   # or omit --refresh to reuse the cache
-```
-
-Live runs are reproducible from the cache in `data/cache/live/<date>/`: same cache, same numbers. The offline demo
-bundle regenerates from `python3 scripts/make_stub_dataset.py` (seed 11).
+Conviction is for learning. Its probabilities are estimates from a short history and can be wrong. Nothing here is a
+recommendation to buy or sell any security. Past patterns do not promise future results.
