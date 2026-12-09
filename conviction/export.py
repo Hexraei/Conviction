@@ -57,7 +57,12 @@ def hosted_extras(out_dir: str) -> Dict:
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
             shocks = json.load(fh)
-    return {"certificate": read_certificate(out_dir), "shocks": shocks}
+    meta = os.path.join(out_dir, "run_meta.json")
+    committed = None
+    if os.path.exists(meta):
+        with open(meta, encoding="utf-8") as fh:
+            committed = ((json.load(fh).get("model") or {}).get("sides_by_model"))
+    return {"certificate": read_certificate(out_dir), "shocks": shocks, "committed_sides": committed}
 
 
 def _shocks(outputs: Dict) -> Dict:

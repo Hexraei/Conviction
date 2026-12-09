@@ -92,6 +92,7 @@ class HostedApp(unittest.TestCase):
         self.assertTrue(status.startswith("200"))
         self.assertEqual(sorted(data["shocks"]), ["fraud", "macro", "poison"])
         self.assertTrue(data["certificate"].get("companies"))
+        self.assertEqual(data["committed_sides"]["bull"], 6)
 
     def test_there_is_no_shock_route_and_the_page_survives_that(self):
         self.assertTrue(self.get("/api/shock")[0].startswith("404"))

@@ -290,7 +290,11 @@ function renderHonesty(d) {
   const label = m.mode === "model" ? "MODEL" : (m.mode === "partial" ? "PARTLY MODEL" : "RULES ONLY");
   $("h-desk").innerHTML = `<span class="hot">${esc(label)}</span><br>` + (s
     ? `bull ${esc(s.bull)} · bear ${esc(s.bear)} · risk ${esc(s.risk)} · judge ${esc(s.judge)} of ${esc(n)}<br>` +
-      `<span class="note">Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.</span>`
+      `<span class="note">Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.</span>` +
+      (m.key_status === "accepted"
+        ? `<br><span class="hot">This hosted run argued live with a model key.</span> <span class="note">The committed outputs in the repo are a cached replay` +
+          (d.committed_sides ? `: bull ${esc(d.committed_sides.bull)}, bear ${esc(d.committed_sides.bear)}, risk ${esc(d.committed_sides.risk)}, judge ${esc(d.committed_sides.judge)}.` : ".") + `</span>`
+        : "")
     : esc(m.note || "no model record in this run"));
   const c = d.calibration || {}, b = c.brier || {};
   const none = /no measurable skill/.test(c.reading || "");
