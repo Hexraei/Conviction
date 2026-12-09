@@ -6,7 +6,7 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 
 | Measure | Figure |
 |---|---|
-| Tests discovered and run | 185 |
+| Tests discovered and run | 186 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 30.3 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | 103.3 s |
@@ -14,13 +14,13 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 29 source files |
 
-## What the 185 tests are
+## What the 186 tests are
 
 | File | Tests | What it checks |
 |---|---|---|
 | `tests/test_pipeline.py` | 32 | The whole desk on the stub: citations, verification refusals, forecast, portfolio limits, stress tests, run diff |
 | `tests/test_certify.py` | 31 | Adversarial certification: attack library, the gate on what counts as an attack, certified number, sizing |
-| `tests/test_security.py` | 30 | Response headers, CSP hash pin, 413/400/415/403/500 paths, escaping of hostile text, path handling, no eval, exec, pickle or subprocess |
+| `tests/test_security.py` | 31 | Response headers, CSP hash pin, 413/400/415/403/500 paths, escaping of hostile text, path handling, no eval, exec, pickle or subprocess |
 | `tests/test_shock.py` | 21 | Handbook shocks, quarantine behaviour, model keys never seen by shock runs |
 | `tests/test_accessibility.py` | 14 | Page structure: one h1, labelled controls, scoped table headers, focus, reduced motion, forced colors |
 | `tests/test_cli.py` | 9 | `run`, `inspect`, `export`, `serve`, `add-feed-item` and their refusals |
@@ -78,7 +78,7 @@ Per-module line and branch coverage from the same run, every module in `convicti
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 185 tests, about 30 s
+python3 -m unittest discover -s tests                 # 186 tests, about 30 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

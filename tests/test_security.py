@@ -154,6 +154,15 @@ class RequestGate(unittest.TestCase):
         self.assertIn("429", captured["status"])
         wsgi._HITS.clear()
 
+    def test_a_spoofed_forwarded_header_cannot_lift_the_global_cap(self):
+        wsgi._HITS.clear()
+        wsgi._HITS.update(
+            {f"10.0.0.{i}": [__import__("time").monotonic()] for i in range(wsgi.FEED_GLOBAL_LIMIT)}
+        )
+        captured, _ = wsgi_call("POST", "/api/feed", b"{not json", keep_limit=True)
+        self.assertIn("429", captured["status"])
+        wsgi._HITS.clear()
+
     def test_health_names_no_path(self):
         captured, body = wsgi_call("GET", "/api/health")
         text = body.decode()

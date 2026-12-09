@@ -46,6 +46,7 @@ COMPANY_CODE = re.compile(r"[A-Z0-9]{1,12}")
 JSON = "application/json"
 FEED_LIMIT = 10  # feed posts per client per window: each one re-runs the whole desk
 FEED_WINDOW_SECONDS = 60
+FEED_GLOBAL_LIMIT = 60  # feed posts per window across all clients
 _HITS: dict[str, list[float]] = {}
 
 # Every response carries these. They are cheap, they close the obvious holes
@@ -250,19 +251,23 @@ def _shock(payload: object, start_response):
 
 
 def _over_limit(environ: dict) -> bool:
-    """True when this client has posted FEED_LIMIT feed items in the last window."""
-    client = (environ.get("HTTP_X_FORWARDED_FOR") or environ.get("REMOTE_ADDR") or "?").split(",")[
-        0
-    ]
+    """True when this client, or the app as a whole, has hit the feed-post cap in the window.
+
+    The per-client key is the last X-Forwarded-For entry (the one the host's proxy added)
+    or REMOTE_ADDR; a client-supplied header cannot lower the global cap, which bounds the
+    number of whole-desk re-runs whatever identity a caller claims.
+    """
+    forwarded = environ.get("HTTP_X_FORWARDED_FOR") or environ.get("REMOTE_ADDR") or "?"
+    client = forwarded.split(",")[-1].strip()
     now = time.monotonic()
     with _LOCK:
+        for key in [k for k, v in _HITS.items() if not v or now - v[-1] >= FEED_WINDOW_SECONDS]:
+            del _HITS[key]  # expired clients only: an active one is never evicted
         recent = [t for t in _HITS.get(client, []) if now - t < FEED_WINDOW_SECONDS]
-        if len(recent) >= FEED_LIMIT:
-            _HITS[client] = recent
+        total = sum(len(v) for v in _HITS.values())
+        if len(recent) >= FEED_LIMIT or total >= FEED_GLOBAL_LIMIT:
             return True
         _HITS[client] = recent + [now]
-        if len(_HITS) > 1000:  # a bounded table: drop the oldest clients
-            _HITS.pop(next(iter(_HITS)))
     return False
 
 
