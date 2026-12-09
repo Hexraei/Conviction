@@ -24,7 +24,7 @@ SOURCES = sorted((ROOT / "conviction").glob("*.py")) + [ROOT / "wsgi.py", ROOT /
 
 # limit, in the same order the report prints them
 MAX_FILE_LINES = 500  # measured 496 (conviction/manipulation.py)
-MAX_FUNCTION_LINES = 120  # measured 114 (manipulation.screen)
+MAX_FUNCTION_LINES = 94  # measured 94 (cli.main)
 MAX_COMPLEXITY = 35  # measured 32  (portfolio.build)
 MAX_ARGUMENTS = 8  # measured 8   (certify._run_attack)
 
