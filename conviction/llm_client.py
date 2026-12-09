@@ -158,13 +158,16 @@ class ChatProvider:
         budget thinking and returned nothing, which is a budget problem, not a
         provider problem.
         """
-        if not self.available():
-            self.last_error = "no CONVICTION_API_KEY set"
-            return None
+        # the cache is read before the key is checked: a judge with no key still sees
+        # the committed run argued, replayed from stored replies, instead of a page that
+        # silently drops to rules because the shell had no secret in it
         cached = self._cache_read(system, user)
         if cached is not None:
             self.cache_hits += 1
             return cached
+        if not self.available():
+            self.last_error = "no CONVICTION_API_KEY set"
+            return None
         budget = self.max_tokens
         for _ in range(2):
             reply = self._attempt(system, user, budget)

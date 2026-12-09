@@ -162,3 +162,22 @@ class _FakeResponse:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CachedReplies(unittest.TestCase):
+    """A clone with no key must still see the committed run, replayed."""
+
+    def test_cache_is_read_before_the_key_is_checked(self):
+        with tempfile.TemporaryDirectory() as cache:
+            os.environ["CONVICTION_CACHE_DIR"] = cache
+            try:
+                writer = llm.ChatProvider(api_key="key")
+                writer._cache_write("s", "u", llm.ModelReply(text='{"ok": true}', tokens_in=3, tokens_out=4))
+                reader = llm.ChatProvider(api_key="")
+                self.assertFalse(reader.available())
+                reply = reader.complete("s", "u")
+                self.assertIsNotNone(reply)
+                self.assertEqual(reply.text, '{"ok": true}')
+                self.assertEqual(reader.cache_hits, 1)
+            finally:
+                os.environ["CONVICTION_CACHE_DIR"] = ""
