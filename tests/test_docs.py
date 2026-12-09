@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import offline  # noqa: E402, F401 - clears any real key and fixes the working directory
+
 from conviction import config, inputs  # noqa: E402
 
 PARAMS = ROOT / "docs" / "parameters"

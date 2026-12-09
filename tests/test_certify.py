@@ -10,6 +10,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import offline  # noqa: F401 - clears any real key and fixes the working directory
+
 from conviction import certify, shock
 from conviction.adapter import load_dataset
 from conviction.inputs import validate_item

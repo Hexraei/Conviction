@@ -7,6 +7,8 @@ being reproducible for a judge with no key at all.
 
 import os
 
+import support  # noqa: F401 - repo root on sys.path, working directory, scratch output paths
+
 for _name in ("CONVICTION_API_KEY", "CONVICTION_API_KEY_2"):
     os.environ[_name] = ""
 os.environ["CONVICTION_CACHE_DIR"] = ""

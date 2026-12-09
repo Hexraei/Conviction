@@ -11,6 +11,8 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import offline  # noqa: F401 - clears any real key and fixes the working directory
+
 from conviction import pipeline, shock
 
 STUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "stub")

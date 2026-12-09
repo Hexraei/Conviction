@@ -23,10 +23,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = sorted((ROOT / "conviction").glob("*.py")) + [ROOT / "wsgi.py", ROOT / "api" / "index.py"]
 
 # limit, in the same order the report prints them
-MAX_FILE_LINES = 500  # measured 446 (conviction/live.py)
-MAX_FUNCTION_LINES = 120  # measured 111 (pipeline.run)
-MAX_COMPLEXITY = 35  # measured 34  (portfolio.build)
-MAX_ARGUMENTS = 8  # measured 7   (forecast.walk_forward)
+MAX_FILE_LINES = 500  # measured 496 (conviction/manipulation.py)
+MAX_FUNCTION_LINES = 120  # measured 114 (manipulation.screen)
+MAX_COMPLEXITY = 35  # measured 32  (portfolio.build)
+MAX_ARGUMENTS = 8  # measured 8   (certify._run_attack)
 
 
 def complexity(node: ast.AST) -> int:
