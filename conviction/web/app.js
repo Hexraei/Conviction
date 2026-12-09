@@ -260,14 +260,18 @@ function renderReasoning(data) {
         (own.length ? `<p class="note">Verified quotes this name does have:</p>${own.join("")}`
                     : `<p class="note">No verified quote exists for this name in this run.</p>`);
     }
-    fill("side-bull", r.bull, "No positive evidence survived screening for this company.");
-    fill("side-bear", r.bear, "No negative evidence survived screening for this company.");
+    const own3 = (f.drivers || []).length > 0;
+    const said = who => silent && own3
+      ? `No ${who} case was made. The verified quotes above are what this name has, not a case the ${who} argued.`
+      : `No ${who === "bull" ? "positive" : "negative"} evidence survived screening for this company.`;
+    fill("side-bull", r.bull, said("bull"));
+    fill("side-bear", r.bear, said("bear"));
     const answers = (r.bear && r.bear.answers) || {};
     const who = answers.source === "model" ? "the bear, answering directly" : "the desk, from the bear's own evidence";
     $("side-bear").innerHTML += answers.text
       ? `<div class="claim"><h3>Answering the bull <span class="pill">${esc(who)}</span></h3>` +
         (answers.target ? `<blockquote>${esc(answers.target)}</blockquote>` : "") +
-        `<p class="${answers.no_counter ? "flag" : "note"}">${esc(answers.text)}</p></div>`
+        `<p class="${answers.no_counter ? "flag" : "note"}">${esc(silent && own3 && answers.no_counter ? "No counter was screened: there was no bull case to answer." : answers.text)}</p></div>`
       : `<p class="note">No rebuttal round ran for this company.</p>`;
     const risk = r.risk || {};
     $("side-risk").innerHTML = head(risk) + ((risk.points && risk.points.length)
