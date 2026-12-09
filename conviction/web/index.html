@@ -99,7 +99,9 @@
       <div class="side"><h3>Risk case</h3><div id="side-risk"></div></div>
     </div>
     <p class="note">Every quote above is a verbatim substring of its passage; the span, source and fetch time
-      are in <a href="citations.json">citations.json</a>.</p>
+      are in <a href="citations.json">citations.json</a>. A claim's direction comes from a fixed word list in
+      <code>conviction/manipulation.py</code>, not from a model, and a negative percentage decides the
+      direction on its own, so the same sentence always lands on the same side.</p>
   </section>
 
   <section id="sec-portfolio">

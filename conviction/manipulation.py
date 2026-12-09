@@ -59,16 +59,23 @@ HYPE_MARKERS = [
     "act fast", "before it's too late",
 ]
 
+# The direction of a claim comes from these two fixed lists and nothing else: no
+# model reads a sentence to decide whether it is good or bad news. The lists hold
+# words that carry a direction on their own. Topic nouns such as "margin", "order"
+# or "guidance" are deliberately absent, because "operating margin contracted" and
+# "operating margin expanded" are opposite news that share every one of them.
 POSITIVE_WORDS = {
     "growth", "grew", "grow", "expanded", "expansion", "improved", "improvement",
     "record", "strong", "beat", "beats", "upgrade", "wins", "won", "profitable",
-    "margin", "order", "orders", "demand", "capacity", "guidance", "highest",
+    "outperformed", "accelerated",
 }
 NEGATIVE_WORDS = {
     "decline", "declined", "fell", "fall", "weak", "loss", "losses", "downgrade",
     "probe", "investigation", "recall", "litigation", "penalty", "default",
-    "pressure", "missed", "miss", "shortfall", "delay", "delayed", "resignation",
-    "fraud", "warning", "cut", "lowered", "impairment",
+    "pressure", "pressured", "missed", "miss", "shortfall", "delay", "delayed",
+    "resignation", "fraud", "warning", "cut", "lowered", "impairment",
+    "contracted", "contraction", "compressed", "slowed", "softened", "eroded",
+    "worsened", "underperformed", "headwind", "headwinds", "weakness",
 }
 
 

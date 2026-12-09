@@ -118,6 +118,10 @@ def _polarity(sentence: str) -> float:
     toks = set(re.findall(r"[a-z]+", sentence.lower()))
     pos = len(toks & POSITIVE_WORDS)
     neg = len(toks & NEGATIVE_WORDS)
+    # A falling number is the news; the verb around it is grammar. "Revenue grew
+    # -0.8%" is a decline, so a negative percentage decides the direction on its own.
+    if re.search(r"-\s?\d+(\.\d+)?\s?%", sentence):
+        return -1.0
     if pos == neg:
         return 0.0
     return (pos - neg) / max(pos + neg, 1)

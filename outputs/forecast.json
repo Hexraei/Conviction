@@ -8,7 +8,7 @@
       "b": 0.0,
       "n": 180,
       "fitted": true,
-      "brier": 0.2545,
+      "brier": 0.2543,
       "slope_floor": 0.2,
       "note": "slope is floored at 0.2 so a score with no measurable skill still produces a differentiated call instead of collapsing every name to 50%; the Brier numbers above show what that floor costs on the visible history"
     },
@@ -17,32 +17,32 @@
     "effective_sample": 90.0,
     "brier": {
       "coin_flip_0_5": 0.25,
-      "uncalibrated": 0.3347,
-      "calibrated": 0.2545
+      "uncalibrated": 0.3293,
+      "calibrated": 0.2543
     },
-    "brier_standard_error": 0.0134,
-    "skill_vs_coin_flip": -0.0045,
-    "reading": "the score did not beat a coin flip by more than one standard error on this history (-0.0045 +/- 0.0134): no measurable skill, stated rather than hidden",
+    "brier_standard_error": 0.0139,
+    "skill_vs_coin_flip": -0.0043,
+    "reading": "the score did not beat a coin flip by more than one standard error on this history (-0.0043 +/- 0.0139): no measurable skill, stated rather than hidden",
     "reliability_buckets": [
       {
         "bucket": "0-20%",
-        "n": 1,
-        "observed_rate": 1.0
+        "n": 3,
+        "observed_rate": 0.667
       },
       {
         "bucket": "20-40%",
-        "n": 43,
-        "observed_rate": 0.465
+        "n": 36,
+        "observed_rate": 0.389
       },
       {
         "bucket": "40-60%",
-        "n": 94,
-        "observed_rate": 0.489
+        "n": 95,
+        "observed_rate": 0.505
       },
       {
         "bucket": "60-80%",
-        "n": 42,
-        "observed_rate": 0.643
+        "n": 46,
+        "observed_rate": 0.652
       }
     ],
     "method": "walk-forward over history available at the run date only: score computed at each date with data up to that date, outcome resolved 20 sessions later against the NIFTY 50, dates sampled every 10 sessions",
@@ -76,8 +76,8 @@
     {
       "company": "A21",
       "sector": "Industrials",
-      "score": 5.102,
-      "probability": 0.7249,
+      "score": 4.2755,
+      "probability": 0.6907,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A21 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -109,7 +109,7 @@
           "claim": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.",
           "doc_id": "A21-FIL-Q1",
           "passage_id": "A21-FIL-Q1#p2",
-          "signal": 1.0
+          "signal": -1.0
         }
       ],
       "price_context": {
@@ -127,7 +127,7 @@
         "company": "A21",
         "sector": "Industrials",
         "stance": "constructive",
-        "probability": 0.7249,
+        "probability": 0.6907,
         "horizon_days": 20,
         "drivers": [
           {
@@ -175,7 +175,7 @@
             "doc_id": "A21-FIL-Q1",
             "passage_id": "A21-FIL-Q1#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
@@ -185,13 +185,22 @@
             "doc_id": "A21-FIL-Q3",
             "passage_id": "A21-FIL-Q3#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
           }
         ],
-        "dissent": [],
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation. [A21-FIL-Q1#p2] Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation. [A21-FIL-Q3#p2]",
+            "card_ids": [
+              "A21-FIL-Q1#p2-04",
+              "A21-FIL-Q3#p2-05"
+            ]
+          }
+        ],
         "arguments": [
           {
             "agent": "bull",
@@ -206,10 +215,13 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
+            "stance": "cautious",
+            "text": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation. [A21-FIL-Q1#p2] Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation. [A21-FIL-Q3#p2]",
+            "card_ids": [
+              "A21-FIL-Q1#p2-04",
+              "A21-FIL-Q3#p2-05"
+            ],
+            "strength": 1.9
           },
           {
             "agent": "risk",
@@ -219,13 +231,13 @@
             "strength": 0.0
           }
         ],
-        "evidence_score": 2.85,
+        "evidence_score": 0.95,
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.7249,
+        "probability": 0.6907,
         "stance": "constructive",
-        "judge_reason": "constructive at 72.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "constructive at 69.1%: bull 2.85 against bear 1.90, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -257,23 +269,49 @@
           ]
         },
         "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
+          "stance": "cautious",
+          "strength": 1.9,
+          "claims": [
+            {
+              "quote": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.",
+              "passage_id": "A21-FIL-Q1#p2",
+              "doc_id": "A21-FIL-Q1",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.",
+              "passage_id": "A21-FIL-Q3#p2",
+              "doc_id": "A21-FIL-Q3",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
         },
         "risk": {
           "stance": "contained",
           "strength": 0.0,
           "points": []
         },
-        "dissent": []
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation. [A21-FIL-Q1#p2] Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation. [A21-FIL-Q3#p2]",
+            "card_ids": [
+              "A21-FIL-Q1#p2-04",
+              "A21-FIL-Q3#p2-05"
+            ]
+          }
+        ]
       }
     },
     {
       "company": "A26",
       "sector": "Information Technology",
-      "score": 2.0584,
-      "probability": 0.589,
+      "score": 2.2067,
+      "probability": 0.5962,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A26 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -323,7 +361,7 @@
         "company": "A26",
         "sector": "Information Technology",
         "stance": "constructive",
-        "probability": 0.589,
+        "probability": 0.5962,
         "horizon_days": 20,
         "drivers": [
           {
@@ -419,9 +457,9 @@
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.589,
+        "probability": 0.5962,
         "stance": "constructive",
-        "judge_reason": "constructive at 58.9%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "constructive at 59.6%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -466,402 +504,10 @@
       }
     },
     {
-      "company": "A07",
-      "sector": "Information Technology",
-      "score": 1.9932,
-      "probability": 0.5859,
-      "event": "beats the anonymised index over the next 20 trading days",
-      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A07 cumulative return versus the anonymised index over that window",
-      "drivers": [
-        {
-          "claim": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
-          "doc_id": "A07-FIL-Q1",
-          "passage_id": "A07-FIL-Q1#p1",
-          "signal": 1.0
-        },
-        {
-          "claim": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
-          "doc_id": "A07-FIL-Q2",
-          "passage_id": "A07-FIL-Q2#p1",
-          "signal": 1.0
-        },
-        {
-          "claim": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
-          "doc_id": "A07-FIL-Q3",
-          "passage_id": "A07-FIL-Q3#p1",
-          "signal": 1.0
-        },
-        {
-          "claim": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
-          "doc_id": "A07-FIL-Q2",
-          "passage_id": "A07-FIL-Q2#p2",
-          "signal": 1.0
-        },
-        {
-          "claim": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
-          "doc_id": "A07-FIL-Q3",
-          "passage_id": "A07-FIL-Q3#p2",
-          "signal": 1.0
-        }
-      ],
-      "price_context": {
-        "last_close": 633.47,
-        "momentum_20": 0.0621,
-        "momentum_60": 0.0469,
-        "vol_60": 0.1652,
-        "drawdown_120": -0.0388,
-        "rel_strength_20": 0.0316,
-        "volume_trend": 0.0309,
-        "avg_turnover": 58421516.292
-      },
-      "horizon_days": 20,
-      "thesis": {
-        "company": "A07",
-        "sector": "Information Technology",
-        "stance": "constructive",
-        "probability": 0.5859,
-        "horizon_days": 20,
-        "drivers": [
-          {
-            "claim": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
-            "doc_id": "A07-FIL-Q1",
-            "passage_id": "A07-FIL-Q1#p1",
-            "topic": "revenue growth",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
-            "doc_id": "A07-FIL-Q2",
-            "passage_id": "A07-FIL-Q2#p1",
-            "topic": "revenue growth",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
-            "doc_id": "A07-FIL-Q3",
-            "passage_id": "A07-FIL-Q3#p1",
-            "topic": "revenue growth",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
-            "doc_id": "A07-FIL-Q2",
-            "passage_id": "A07-FIL-Q2#p2",
-            "topic": "margins",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
-            "doc_id": "A07-FIL-Q3",
-            "passage_id": "A07-FIL-Q3#p2",
-            "topic": "margins",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation.",
-            "doc_id": "A07-FIL-Q1",
-            "passage_id": "A07-FIL-Q1#p2",
-            "topic": "margins",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          }
-        ],
-        "dissent": [],
-        "arguments": [
-          {
-            "agent": "bull",
-            "stance": "constructive",
-            "text": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment. [A07-FIL-Q1#p1] Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment. [A07-FIL-Q2#p1] Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment. [A07-FIL-Q3#p1]",
-            "card_ids": [
-              "A07-FIL-Q1#p1-00",
-              "A07-FIL-Q2#p1-01",
-              "A07-FIL-Q3#p1-02"
-            ],
-            "strength": 2.85
-          },
-          {
-            "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
-          },
-          {
-            "agent": "risk",
-            "stance": "contained",
-            "text": "No risk flag crossed its threshold.",
-            "card_ids": [],
-            "strength": 0.0
-          }
-        ],
-        "evidence_score": 2.85,
-        "feature_score": 0.0
-      },
-      "reasoning": {
-        "probability": 0.5859,
-        "stance": "constructive",
-        "judge_reason": "constructive at 58.6%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
-        "bull": {
-          "stance": "constructive",
-          "strength": 2.85,
-          "claims": [
-            {
-              "quote": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
-              "passage_id": "A07-FIL-Q1#p1",
-              "doc_id": "A07-FIL-Q1",
-              "topic": "revenue growth",
-              "source_url": null,
-              "reliability": 0.95
-            },
-            {
-              "quote": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
-              "passage_id": "A07-FIL-Q2#p1",
-              "doc_id": "A07-FIL-Q2",
-              "topic": "revenue growth",
-              "source_url": null,
-              "reliability": 0.95
-            },
-            {
-              "quote": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
-              "passage_id": "A07-FIL-Q3#p1",
-              "doc_id": "A07-FIL-Q3",
-              "topic": "revenue growth",
-              "source_url": null,
-              "reliability": 0.95
-            }
-          ]
-        },
-        "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
-        },
-        "risk": {
-          "stance": "contained",
-          "strength": 0.0,
-          "points": []
-        },
-        "dissent": []
-      }
-    },
-    {
-      "company": "A11",
-      "sector": "Energy",
-      "score": 1.8328,
-      "probability": 0.5781,
-      "event": "beats the anonymised index over the next 20 trading days",
-      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A11 cumulative return versus the anonymised index over that window",
-      "drivers": [
-        {
-          "claim": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
-          "doc_id": "A11-FIL-Q1",
-          "passage_id": "A11-FIL-Q1#p1",
-          "signal": 1.0
-        },
-        {
-          "claim": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
-          "doc_id": "A11-FIL-Q2",
-          "passage_id": "A11-FIL-Q2#p1",
-          "signal": 1.0
-        },
-        {
-          "claim": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
-          "doc_id": "A11-FIL-Q3",
-          "passage_id": "A11-FIL-Q3#p1",
-          "signal": 1.0
-        },
-        {
-          "claim": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
-          "doc_id": "A11-FIL-Q1",
-          "passage_id": "A11-FIL-Q1#p2",
-          "signal": 1.0
-        },
-        {
-          "claim": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
-          "doc_id": "A11-FIL-Q2",
-          "passage_id": "A11-FIL-Q2#p2",
-          "signal": 1.0
-        }
-      ],
-      "price_context": {
-        "last_close": 210.29,
-        "momentum_20": 0.0813,
-        "momentum_60": 0.1151,
-        "vol_60": 0.2446,
-        "drawdown_120": -0.0373,
-        "rel_strength_20": 0.0509,
-        "volume_trend": 0.0331,
-        "avg_turnover": 12858303.676
-      },
-      "horizon_days": 20,
-      "thesis": {
-        "company": "A11",
-        "sector": "Energy",
-        "stance": "neutral",
-        "probability": 0.5781,
-        "horizon_days": 20,
-        "drivers": [
-          {
-            "claim": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
-            "doc_id": "A11-FIL-Q1",
-            "passage_id": "A11-FIL-Q1#p1",
-            "topic": "revenue growth",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
-            "doc_id": "A11-FIL-Q2",
-            "passage_id": "A11-FIL-Q2#p1",
-            "topic": "revenue growth",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
-            "doc_id": "A11-FIL-Q3",
-            "passage_id": "A11-FIL-Q3#p1",
-            "topic": "revenue growth",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
-            "doc_id": "A11-FIL-Q1",
-            "passage_id": "A11-FIL-Q1#p2",
-            "topic": "margins",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
-            "doc_id": "A11-FIL-Q2",
-            "passage_id": "A11-FIL-Q2#p2",
-            "topic": "margins",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          },
-          {
-            "claim": "Operating margin expanded 43 bps to 10.4%, helped by softer input costs and better mix.",
-            "doc_id": "A11-FIL-Q3",
-            "passage_id": "A11-FIL-Q3#p2",
-            "topic": "margins",
-            "signal": 1.0,
-            "source_reliability": 0.95,
-            "source_url": null,
-            "fetched_at": null
-          }
-        ],
-        "dissent": [],
-        "arguments": [
-          {
-            "agent": "bull",
-            "stance": "constructive",
-            "text": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment. [A11-FIL-Q1#p1] Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment. [A11-FIL-Q2#p1] Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment. [A11-FIL-Q3#p1]",
-            "card_ids": [
-              "A11-FIL-Q1#p1-00",
-              "A11-FIL-Q2#p1-01",
-              "A11-FIL-Q3#p1-02"
-            ],
-            "strength": 2.85
-          },
-          {
-            "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
-          },
-          {
-            "agent": "risk",
-            "stance": "contained",
-            "text": "No risk flag crossed its threshold.",
-            "card_ids": [],
-            "strength": 0.0
-          }
-        ],
-        "evidence_score": 2.85,
-        "feature_score": 0.0
-      },
-      "reasoning": {
-        "probability": 0.5781,
-        "stance": "neutral",
-        "judge_reason": "neutral at 57.8%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
-        "bull": {
-          "stance": "constructive",
-          "strength": 2.85,
-          "claims": [
-            {
-              "quote": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
-              "passage_id": "A11-FIL-Q1#p1",
-              "doc_id": "A11-FIL-Q1",
-              "topic": "revenue growth",
-              "source_url": null,
-              "reliability": 0.95
-            },
-            {
-              "quote": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
-              "passage_id": "A11-FIL-Q2#p1",
-              "doc_id": "A11-FIL-Q2",
-              "topic": "revenue growth",
-              "source_url": null,
-              "reliability": 0.95
-            },
-            {
-              "quote": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
-              "passage_id": "A11-FIL-Q3#p1",
-              "doc_id": "A11-FIL-Q3",
-              "topic": "revenue growth",
-              "source_url": null,
-              "reliability": 0.95
-            }
-          ]
-        },
-        "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
-        },
-        "risk": {
-          "stance": "contained",
-          "strength": 0.0,
-          "points": []
-        },
-        "dissent": []
-      }
-    },
-    {
       "company": "A23",
       "sector": "Consumer Discretionary",
-      "score": 1.477,
-      "probability": 0.5606,
+      "score": 2.1942,
+      "probability": 0.5956,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A23 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -910,8 +556,8 @@
       "thesis": {
         "company": "A23",
         "sector": "Consumer Discretionary",
-        "stance": "neutral",
-        "probability": 0.5606,
+        "stance": "constructive",
+        "probability": 0.5956,
         "horizon_days": 20,
         "drivers": [
           {
@@ -1007,9 +653,9 @@
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.5606,
-        "stance": "neutral",
-        "judge_reason": "neutral at 56.1%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "probability": 0.5956,
+        "stance": "constructive",
+        "judge_reason": "constructive at 59.6%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -1054,10 +700,429 @@
       }
     },
     {
+      "company": "A11",
+      "sector": "Energy",
+      "score": 1.9811,
+      "probability": 0.5853,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A11 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+          "doc_id": "A11-FIL-Q1",
+          "passage_id": "A11-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+          "doc_id": "A11-FIL-Q2",
+          "passage_id": "A11-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+          "doc_id": "A11-FIL-Q3",
+          "passage_id": "A11-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
+          "doc_id": "A11-FIL-Q1",
+          "passage_id": "A11-FIL-Q1#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
+          "doc_id": "A11-FIL-Q2",
+          "passage_id": "A11-FIL-Q2#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 210.29,
+        "momentum_20": 0.0813,
+        "momentum_60": 0.1151,
+        "vol_60": 0.2446,
+        "drawdown_120": -0.0373,
+        "rel_strength_20": 0.0509,
+        "volume_trend": 0.0331,
+        "avg_turnover": 12858303.676
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A11",
+        "sector": "Energy",
+        "stance": "constructive",
+        "probability": 0.5853,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+            "doc_id": "A11-FIL-Q1",
+            "passage_id": "A11-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+            "doc_id": "A11-FIL-Q2",
+            "passage_id": "A11-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+            "doc_id": "A11-FIL-Q3",
+            "passage_id": "A11-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
+            "doc_id": "A11-FIL-Q1",
+            "passage_id": "A11-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
+            "doc_id": "A11-FIL-Q2",
+            "passage_id": "A11-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Operating margin expanded 43 bps to 10.4%, helped by softer input costs and better mix.",
+            "doc_id": "A11-FIL-Q3",
+            "passage_id": "A11-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment. [A11-FIL-Q1#p1] Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment. [A11-FIL-Q2#p1] Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment. [A11-FIL-Q3#p1]",
+            "card_ids": [
+              "A11-FIL-Q1#p1-00",
+              "A11-FIL-Q2#p1-01",
+              "A11-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5853,
+        "stance": "constructive",
+        "judge_reason": "constructive at 58.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+              "passage_id": "A11-FIL-Q1#p1",
+              "doc_id": "A11-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+              "passage_id": "A11-FIL-Q2#p1",
+              "doc_id": "A11-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+              "passage_id": "A11-FIL-Q3#p1",
+              "doc_id": "A11-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": []
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": []
+      }
+    },
+    {
+      "company": "A07",
+      "sector": "Information Technology",
+      "score": 1.9801,
+      "probability": 0.5852,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A07 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+          "doc_id": "A07-FIL-Q1",
+          "passage_id": "A07-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+          "doc_id": "A07-FIL-Q2",
+          "passage_id": "A07-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+          "doc_id": "A07-FIL-Q3",
+          "passage_id": "A07-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
+          "doc_id": "A07-FIL-Q2",
+          "passage_id": "A07-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
+          "doc_id": "A07-FIL-Q3",
+          "passage_id": "A07-FIL-Q3#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 633.47,
+        "momentum_20": 0.0621,
+        "momentum_60": 0.0469,
+        "vol_60": 0.1652,
+        "drawdown_120": -0.0388,
+        "rel_strength_20": 0.0316,
+        "volume_trend": 0.0309,
+        "avg_turnover": 58421516.292
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A07",
+        "sector": "Information Technology",
+        "stance": "constructive",
+        "probability": 0.5852,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+            "doc_id": "A07-FIL-Q1",
+            "passage_id": "A07-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+            "doc_id": "A07-FIL-Q2",
+            "passage_id": "A07-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+            "doc_id": "A07-FIL-Q3",
+            "passage_id": "A07-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
+            "doc_id": "A07-FIL-Q2",
+            "passage_id": "A07-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
+            "doc_id": "A07-FIL-Q3",
+            "passage_id": "A07-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          },
+          {
+            "claim": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation.",
+            "doc_id": "A07-FIL-Q1",
+            "passage_id": "A07-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": -1.0,
+            "source_reliability": 0.95,
+            "source_url": null,
+            "fetched_at": null
+          }
+        ],
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation. [A07-FIL-Q1#p2]",
+            "card_ids": [
+              "A07-FIL-Q1#p2-05"
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment. [A07-FIL-Q1#p1] Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment. [A07-FIL-Q2#p1] Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment. [A07-FIL-Q3#p1]",
+            "card_ids": [
+              "A07-FIL-Q1#p1-00",
+              "A07-FIL-Q2#p1-01",
+              "A07-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "cautious",
+            "text": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation. [A07-FIL-Q1#p2]",
+            "card_ids": [
+              "A07-FIL-Q1#p2-05"
+            ],
+            "strength": 0.95
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 1.9,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5852,
+        "stance": "constructive",
+        "judge_reason": "constructive at 58.5%: bull 2.85 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "bull": {
+          "stance": "constructive",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+              "passage_id": "A07-FIL-Q1#p1",
+              "doc_id": "A07-FIL-Q1",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+              "passage_id": "A07-FIL-Q2#p1",
+              "doc_id": "A07-FIL-Q2",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+              "passage_id": "A07-FIL-Q3#p1",
+              "doc_id": "A07-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "bear": {
+          "stance": "cautious",
+          "strength": 0.95,
+          "claims": [
+            {
+              "quote": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation.",
+              "passage_id": "A07-FIL-Q1#p2",
+              "doc_id": "A07-FIL-Q1",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation. [A07-FIL-Q1#p2]",
+            "card_ids": [
+              "A07-FIL-Q1#p2-05"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "company": "A14",
       "sector": "Health Care",
-      "score": 0.4193,
-      "probability": 0.508,
+      "score": 1.1365,
+      "probability": 0.5438,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A14 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -1107,7 +1172,7 @@
         "company": "A14",
         "sector": "Health Care",
         "stance": "neutral",
-        "probability": 0.508,
+        "probability": 0.5438,
         "horizon_days": 20,
         "drivers": [
           {
@@ -1203,9 +1268,9 @@
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.508,
+        "probability": 0.5438,
         "stance": "neutral",
-        "judge_reason": "neutral at 50.8%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "neutral at 54.4%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -1252,8 +1317,8 @@
     {
       "company": "A17",
       "sector": "Financials",
-      "score": 0.3659,
-      "probability": 0.5054,
+      "score": 0.5142,
+      "probability": 0.5128,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A17 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -1303,7 +1368,7 @@
         "company": "A17",
         "sector": "Financials",
         "stance": "neutral",
-        "probability": 0.5054,
+        "probability": 0.5128,
         "horizon_days": 20,
         "drivers": [
           {
@@ -1399,9 +1464,9 @@
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.5054,
+        "probability": 0.5128,
         "stance": "neutral",
-        "judge_reason": "neutral at 50.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "neutral at 51.3%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -1448,8 +1513,8 @@
     {
       "company": "A03",
       "sector": "Consumer Staples",
-      "score": 0.0221,
-      "probability": 0.4882,
+      "score": -0.192,
+      "probability": 0.4775,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A03 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -1499,7 +1564,7 @@
         "company": "A03",
         "sector": "Consumer Staples",
         "stance": "neutral",
-        "probability": 0.4882,
+        "probability": 0.4775,
         "horizon_days": 20,
         "drivers": [
           {
@@ -1557,13 +1622,21 @@
             "doc_id": "A03-FIL-Q2",
             "passage_id": "A03-FIL-Q2#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
           }
         ],
-        "dissent": [],
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation. [A03-FIL-Q2#p2]",
+            "card_ids": [
+              "A03-FIL-Q2#p2-05"
+            ]
+          }
+        ],
         "arguments": [
           {
             "agent": "bull",
@@ -1578,10 +1651,12 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
+            "stance": "cautious",
+            "text": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation. [A03-FIL-Q2#p2]",
+            "card_ids": [
+              "A03-FIL-Q2#p2-05"
+            ],
+            "strength": 0.95
           },
           {
             "agent": "risk",
@@ -1591,13 +1666,13 @@
             "strength": 0.0
           }
         ],
-        "evidence_score": 2.85,
+        "evidence_score": 1.9,
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.4882,
+        "probability": 0.4775,
         "stance": "neutral",
-        "judge_reason": "neutral at 48.8%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "neutral at 47.8%: bull 2.85 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -1629,23 +1704,40 @@
           ]
         },
         "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
+          "stance": "cautious",
+          "strength": 0.95,
+          "claims": [
+            {
+              "quote": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation.",
+              "passage_id": "A03-FIL-Q2#p2",
+              "doc_id": "A03-FIL-Q2",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
         },
         "risk": {
           "stance": "contained",
           "strength": 0.0,
           "points": []
         },
-        "dissent": []
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation. [A03-FIL-Q2#p2]",
+            "card_ids": [
+              "A03-FIL-Q2#p2-05"
+            ]
+          }
+        ]
       }
     },
     {
       "company": "A04",
       "sector": "Financials",
-      "score": -1.0377,
-      "probability": 0.4355,
+      "score": -1.7029,
+      "probability": 0.4032,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A04 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -1694,8 +1786,8 @@
       "thesis": {
         "company": "A04",
         "sector": "Financials",
-        "stance": "neutral",
-        "probability": 0.4355,
+        "stance": "cautious",
+        "probability": 0.4032,
         "horizon_days": 20,
         "drivers": [
           {
@@ -1753,13 +1845,21 @@
             "doc_id": "A04-FIL-Q3",
             "passage_id": "A04-FIL-Q3#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
           }
         ],
-        "dissent": [],
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation. [A04-FIL-Q3#p2]",
+            "card_ids": [
+              "A04-FIL-Q3#p2-05"
+            ]
+          }
+        ],
         "arguments": [
           {
             "agent": "bull",
@@ -1774,10 +1874,12 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
+            "stance": "cautious",
+            "text": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation. [A04-FIL-Q3#p2]",
+            "card_ids": [
+              "A04-FIL-Q3#p2-05"
+            ],
+            "strength": 0.95
           },
           {
             "agent": "risk",
@@ -1787,13 +1889,13 @@
             "strength": 0.0
           }
         ],
-        "evidence_score": 2.85,
+        "evidence_score": 1.9,
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.4355,
-        "stance": "neutral",
-        "judge_reason": "neutral at 43.5%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "probability": 0.4032,
+        "stance": "cautious",
+        "judge_reason": "cautious at 40.3%: bull 2.85 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -1825,23 +1927,40 @@
           ]
         },
         "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
+          "stance": "cautious",
+          "strength": 0.95,
+          "claims": [
+            {
+              "quote": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation.",
+              "passage_id": "A04-FIL-Q3#p2",
+              "doc_id": "A04-FIL-Q3",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
         },
         "risk": {
           "stance": "contained",
           "strength": 0.0,
           "points": []
         },
-        "dissent": []
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation. [A04-FIL-Q3#p2]",
+            "card_ids": [
+              "A04-FIL-Q3#p2-05"
+            ]
+          }
+        ]
       }
     },
     {
       "company": "A28",
       "sector": "Utilities",
-      "score": -2.7557,
-      "probability": 0.3537,
+      "score": -2.852,
+      "probability": 0.3493,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A28 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -1891,7 +2010,7 @@
         "company": "A28",
         "sector": "Utilities",
         "stance": "cautious",
-        "probability": 0.3537,
+        "probability": 0.3493,
         "horizon_days": 20,
         "drivers": [
           {
@@ -1949,13 +2068,21 @@
             "doc_id": "A28-FIL-Q3",
             "passage_id": "A28-FIL-Q3#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
           }
         ],
-        "dissent": [],
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation. [A28-FIL-Q3#p2]",
+            "card_ids": [
+              "A28-FIL-Q3#p2-05"
+            ]
+          }
+        ],
         "arguments": [
           {
             "agent": "bull",
@@ -1970,10 +2097,12 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
+            "stance": "cautious",
+            "text": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation. [A28-FIL-Q3#p2]",
+            "card_ids": [
+              "A28-FIL-Q3#p2-05"
+            ],
+            "strength": 0.95
           },
           {
             "agent": "risk",
@@ -1983,13 +2112,13 @@
             "strength": 0.0
           }
         ],
-        "evidence_score": 2.85,
+        "evidence_score": 1.9,
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.3537,
+        "probability": 0.3493,
         "stance": "cautious",
-        "judge_reason": "cautious at 35.4%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "cautious at 34.9%: bull 2.85 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -2021,23 +2150,40 @@
           ]
         },
         "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
+          "stance": "cautious",
+          "strength": 0.95,
+          "claims": [
+            {
+              "quote": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation.",
+              "passage_id": "A28-FIL-Q3#p2",
+              "doc_id": "A28-FIL-Q3",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
         },
         "risk": {
           "stance": "contained",
           "strength": 0.0,
           "points": []
         },
-        "dissent": []
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation. [A28-FIL-Q3#p2]",
+            "card_ids": [
+              "A28-FIL-Q3#p2-05"
+            ]
+          }
+        ]
       }
     },
     {
       "company": "A09",
       "sector": "Materials",
-      "score": -4.2164,
-      "probability": 0.2901,
+      "score": -3.6607,
+      "probability": 0.3135,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A09 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -2087,7 +2233,7 @@
         "company": "A09",
         "sector": "Materials",
         "stance": "cautious",
-        "probability": 0.2901,
+        "probability": 0.3135,
         "horizon_days": 20,
         "drivers": [
           {
@@ -2145,13 +2291,21 @@
             "doc_id": "A09-FIL-Q1",
             "passage_id": "A09-FIL-Q1#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
           }
         ],
-        "dissent": [],
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation. [A09-FIL-Q1#p2]",
+            "card_ids": [
+              "A09-FIL-Q1#p2-05"
+            ]
+          }
+        ],
         "arguments": [
           {
             "agent": "bull",
@@ -2166,10 +2320,12 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
+            "stance": "cautious",
+            "text": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation. [A09-FIL-Q1#p2]",
+            "card_ids": [
+              "A09-FIL-Q1#p2-05"
+            ],
+            "strength": 0.95
           },
           {
             "agent": "risk",
@@ -2179,13 +2335,13 @@
             "strength": 0.0
           }
         ],
-        "evidence_score": 2.85,
+        "evidence_score": 1.9,
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.2901,
+        "probability": 0.3135,
         "stance": "cautious",
-        "judge_reason": "cautious at 29.0%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "cautious at 31.4%: bull 2.85 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -2217,23 +2373,40 @@
           ]
         },
         "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
+          "stance": "cautious",
+          "strength": 0.95,
+          "claims": [
+            {
+              "quote": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation.",
+              "passage_id": "A09-FIL-Q1#p2",
+              "doc_id": "A09-FIL-Q1",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
         },
         "risk": {
           "stance": "contained",
           "strength": 0.0,
           "points": []
         },
-        "dissent": []
+        "dissent": [
+          {
+            "view": "bear case",
+            "text": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation. [A09-FIL-Q1#p2]",
+            "card_ids": [
+              "A09-FIL-Q1#p2-05"
+            ]
+          }
+        ]
       }
     },
     {
       "company": "A31",
       "sector": "Materials",
-      "score": -5.2609,
-      "probability": 0.249,
+      "score": -5.8809,
+      "probability": 0.2266,
       "event": "beats the anonymised index over the next 20 trading days",
       "resolution": "resolves at the close 20 trading days after the dataset cutoff: A31 cumulative return versus the anonymised index over that window",
       "drivers": [
@@ -2253,7 +2426,7 @@
           "claim": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
           "doc_id": "A31-FIL-Q3",
           "passage_id": "A31-FIL-Q3#p1",
-          "signal": 1.0
+          "signal": -1.0
         },
         {
           "claim": "Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix.",
@@ -2265,7 +2438,7 @@
           "claim": "Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation.",
           "doc_id": "A31-FIL-Q2",
           "passage_id": "A31-FIL-Q2#p2",
-          "signal": 1.0
+          "signal": -1.0
         }
       ],
       "price_context": {
@@ -2283,7 +2456,7 @@
         "company": "A31",
         "sector": "Materials",
         "stance": "cautious",
-        "probability": 0.249,
+        "probability": 0.2266,
         "horizon_days": 20,
         "drivers": [
           {
@@ -2311,7 +2484,7 @@
             "doc_id": "A31-FIL-Q3",
             "passage_id": "A31-FIL-Q3#p1",
             "topic": "revenue growth",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
@@ -2331,7 +2504,7 @@
             "doc_id": "A31-FIL-Q2",
             "passage_id": "A31-FIL-Q2#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
@@ -2341,13 +2514,22 @@
             "doc_id": "A31-FIL-Q1",
             "passage_id": "A31-FIL-Q1#p2",
             "topic": "margins",
-            "signal": 1.0,
+            "signal": -1.0,
             "source_reliability": 0.95,
             "source_url": null,
             "fetched_at": null
           }
         ],
         "dissent": [
+          {
+            "view": "bear case",
+            "text": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1] Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation. [A31-FIL-Q2#p2] Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation. [A31-FIL-Q1#p2]",
+            "card_ids": [
+              "A31-FIL-Q3#p1-02",
+              "A31-FIL-Q2#p2-04",
+              "A31-FIL-Q1#p2-05"
+            ]
+          },
           {
             "view": "risk case",
             "text": "Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.",
@@ -2358,20 +2540,24 @@
           {
             "agent": "bull",
             "stance": "constructive",
-            "text": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment. [A31-FIL-Q1#p1] Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment. [A31-FIL-Q2#p1] Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1]",
+            "text": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment. [A31-FIL-Q1#p1] Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment. [A31-FIL-Q2#p1] Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix. [A31-FIL-Q3#p2]",
             "card_ids": [
               "A31-FIL-Q1#p1-00",
               "A31-FIL-Q2#p1-01",
-              "A31-FIL-Q3#p1-02"
+              "A31-FIL-Q3#p2-03"
             ],
             "strength": 2.85
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
-            "card_ids": [],
-            "strength": 0.0
+            "stance": "cautious",
+            "text": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1] Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation. [A31-FIL-Q2#p2] Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation. [A31-FIL-Q1#p2]",
+            "card_ids": [
+              "A31-FIL-Q3#p1-02",
+              "A31-FIL-Q2#p2-04",
+              "A31-FIL-Q1#p2-05"
+            ],
+            "strength": 2.85
           },
           {
             "agent": "risk",
@@ -2381,13 +2567,13 @@
             "strength": 0.8
           }
         ],
-        "evidence_score": 2.61,
+        "evidence_score": -0.24,
         "feature_score": 0.0
       },
       "reasoning": {
-        "probability": 0.249,
+        "probability": 0.2266,
         "stance": "cautious",
-        "judge_reason": "cautious at 24.9%: bull 2.85 against bear 0.00, with the risk case discounted to 0.24. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "cautious at 22.7%: bull 2.85 against bear 2.85, with the risk case discounted to 0.24. The stance band is 0.58 constructive, 0.42 cautious.",
         "bull": {
           "stance": "constructive",
           "strength": 2.85,
@@ -2409,19 +2595,44 @@
               "reliability": 0.95
             },
             {
-              "quote": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
-              "passage_id": "A31-FIL-Q3#p1",
+              "quote": "Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix.",
+              "passage_id": "A31-FIL-Q3#p2",
               "doc_id": "A31-FIL-Q3",
-              "topic": "revenue growth",
+              "topic": "margins",
               "source_url": null,
               "reliability": 0.95
             }
           ]
         },
         "bear": {
-          "stance": "no_case",
-          "strength": 0.0,
-          "claims": []
+          "stance": "cautious",
+          "strength": 2.85,
+          "claims": [
+            {
+              "quote": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
+              "passage_id": "A31-FIL-Q3#p1",
+              "doc_id": "A31-FIL-Q3",
+              "topic": "revenue growth",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation.",
+              "passage_id": "A31-FIL-Q2#p2",
+              "doc_id": "A31-FIL-Q2",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            },
+            {
+              "quote": "Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation.",
+              "passage_id": "A31-FIL-Q1#p2",
+              "doc_id": "A31-FIL-Q1",
+              "topic": "margins",
+              "source_url": null,
+              "reliability": 0.95
+            }
+          ]
         },
         "risk": {
           "stance": "cautious",
@@ -2432,6 +2643,15 @@
           ]
         },
         "dissent": [
+          {
+            "view": "bear case",
+            "text": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1] Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation. [A31-FIL-Q2#p2] Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation. [A31-FIL-Q1#p2]",
+            "card_ids": [
+              "A31-FIL-Q3#p1-02",
+              "A31-FIL-Q2#p2-04",
+              "A31-FIL-Q1#p2-05"
+            ]
+          },
           {
             "view": "risk case",
             "text": "Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.",
