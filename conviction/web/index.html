@@ -47,7 +47,8 @@
   .flag { font-weight:700; }
   button, .lnk { font:inherit; cursor:pointer; }
   .lnk { background:none; border:0; padding:0; color:var(--accent); text-align:left; text-decoration:underline; text-decoration-color:currentColor;
-         text-decoration-color:var(--line); text-underline-offset:3px; }
+         text-underline-offset:3px; }
+  .lnk:hover { text-decoration-color:var(--accent); }
   button.act { background:var(--accent); color:var(--bg); border:0; padding:6px 14px; font:700 12px var(--mono);
                letter-spacing:.08em; text-transform:uppercase; }
   input, select, textarea { background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:5px 8px;
@@ -97,7 +98,6 @@
     header { position:static; }
     .honesty > div { padding:5px 12px; }
     td { overflow-wrap:normal; }
-    .scroll td:not(:last-child) { white-space:nowrap; }
     .scroll td:last-child { min-width:240px; }
   }
 </style>
@@ -572,13 +572,19 @@ function openDrawer(q) {
     (hit && safeUrl(hit.source_url) ? `<p><a href="${safeUrl(hit.source_url)}" target="_blank" rel="noopener">open the source</a> ${esc((hit.fetched_at || "").slice(0, 16).replace("T", " "))}</p>`
       : `<p class="note">Source: a document in the submitted bundle, not a web page.</p>`);
   OPENER = document.activeElement;
+  setBackgroundInert(true);
   $("drawer").hidden = false;
   $("drawer").focus();
 }
 let OPENER = null;
+// while the modal drawer is open the page behind it must not be reachable by keyboard or screen reader
+function setBackgroundInert(on) {
+  document.querySelectorAll("header, main").forEach(el => { el.inert = on; });
+}
 function closeDrawer() {
   if ($("drawer").hidden) return;
   $("drawer").hidden = true;
+  setBackgroundInert(false);
   if (OPENER && document.contains(OPENER)) OPENER.focus();
   OPENER = null;
 }

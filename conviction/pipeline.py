@@ -79,6 +79,14 @@ def _admit_documents(docs: Sequence[Doc]) -> tuple[list[Doc], int, int]:
     return admitted, dropped, cap
 
 
+def _display_root(path: str) -> str:
+    """The dataset path as the page shows it: never an absolute path from the host machine."""
+    if not os.path.isabs(path):
+        return path
+    rel = os.path.relpath(path)
+    return os.path.basename(path) if rel.startswith("..") else rel
+
+
 def run(
     dataset_dir: str,
     out_dir: str,
@@ -149,7 +157,7 @@ def run(
         "as_of": as_of,
         "horizon_days": FORECAST["horizon_days"],
         "dataset": {
-            "root": dataset_dir,
+            "root": _display_root(dataset_dir),
             "companies": len(adapter.companies()),
             "documents": len(docs),
             "manifest": adapter.manifest(),

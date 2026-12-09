@@ -3,7 +3,7 @@
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
-    "root": "/home/hexraei/Projects/conviction/data/stub",
+    "root": "data/stub",
     "companies": 12,
     "documents": 99,
     "manifest": {

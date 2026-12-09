@@ -138,6 +138,19 @@ class HostedApp(unittest.TestCase):
         self.assertNotIn("<!--NOSCRIPT-->", page)
         self.assertIn("Brier", page)
 
+    def test_the_payload_holds_no_absolute_path(self):
+        import re
+
+        import wsgi
+
+        wsgi._STATE.clear()
+        text = self.get("/api/outputs")[1].decode()
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        self.assertNotIn(root, text)
+        self.assertIsNone(re.search(r"/(home|Users|tmp|var)/\w", text))
+        out = pipeline.run(os.path.abspath("data/stub"), tempfile.mkdtemp())
+        self.assertEqual(out["dataset"]["root"], "data/stub")
+
     def test_the_shock_route_takes_post_only_and_the_page_has_a_fallback(self):
         self.assertTrue(self.get("/api/shock")[0].startswith("404"))
         page = open("conviction/web/index.html", encoding="utf-8").read()

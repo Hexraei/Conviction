@@ -11,11 +11,11 @@ Live page: https://conviction-tau.vercel.app/
 | Parameter | What we do | The file that proves it | The number |
 |---|---|---|---|
 | Code Quality | Standard library only. `ruff` (E, F, I, B, UP, 100 columns) and `mypy` run in CI. A test caps files at 500 lines, functions at 120 and calls at 8 arguments. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/test_limits.py` | 0 ruff findings, 0 mypy errors, 29 source files |
-| Problem Statement Alignment | One probability per company with its event and resolution rule; every claim quoted from a source; planted rumours and injected instructions kept out of the evidence. | `conviction/forecast.py`, `citations.py`, `manipulation.py` | 12 forecasts, 115 verified claims, 0 blocked |
+| Problem Statement Alignment | Meets handbook requirements 1, 2, 4, 5, 6 and 8 on the committed stub run, and the form of 3 and 7. Does not meet: a filings source on live runs (2), a live social feed (4), or a forecast with demonstrated skill (3, see Evidence). | `conviction/agents.py`, `citations.py`, `forecast.py`, `manipulation.py`, `portfolio.py`; the eight-row table below | 6 of 8 met in full, 2 partly |
 | Security | Hash-pinned CSP, same-origin JSON-only POSTs, size and field limits, HTML escaping, no eval, exec, pickle or subprocess. | `wsgi.py`, `conviction/inputs.py`, `SECURITY.md`, `tests/test_security.py` | 29 security tests |
 | Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/` | stub run 0.23 s, 27 MB peak memory (`/usr/bin/time -v`); `/api/outputs` 0.5 to 0.7 s on production |
-| Testing | Unit, integration, adversarial and documentation-drift tests, all offline. | `tests/`, `docs/TEST_REPORT.md` | 183 tests, about 30 s, 78% line and branch coverage |
-| Accessibility | One h1, labelled controls, scoped table headers, keyboard-reachable scroll regions, a focus-trapped dialog, reduced-motion and forced-colors styles. | `conviction/web/index.html`, `tests/test_accessibility.py` | 14 tests; checked at 390 px and 1280 px, screenshots in `docs/screenshots/` |
+| Testing | Unit, integration, adversarial and documentation-drift tests, all offline. | `tests/`, `docs/TEST_REPORT.md` | 184 tests, about 30 s, 78% line and branch coverage |
+| Accessibility | One h1, labelled controls, scoped table headers, keyboard-reachable scroll regions, a focus-trapped dialog, reduced-motion and forced-colors styles. | `conviction/web/index.html`, `tests/test_accessibility.py` | 14 tests; checked at 1280 px, screenshots in `docs/screenshots/` |
 
 ## What it does
 
@@ -27,15 +27,17 @@ A manipulation screen runs before any agent reads a document, and a certificatio
 
 ## Data sources
 
-| Source | What the desk takes | Which run uses it |
-|---|---|---|
-| `data/stub` (committed, built by `scripts/make_stub_dataset.py`, seed 11) | 12 anonymised companies, two years of daily prices and a benchmark, 99 documents (filings, news, social posts, macro items) including planted attacks | The committed outputs, the hosted page, the tests and the default run. Codes like A21, not NSE tickers; its own timeline, cutoff 2027-02-26 |
-| Yahoo Finance chart endpoint (`query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS`, `^NSEI` as benchmark) | Daily OHLCV, two years per ticker | Live runs only |
-| Google News RSS (`news.google.com/rss`) | Headline, publisher and link per company, plus RBI, CPI and market-outlook queries | Live runs only |
-| Publisher feeds with direct links (Economic Times, Mint, Moneycontrol) | Article paragraphs, fetched over https from those hosts only (`conviction/articles.py`, branch `live-citations`) | Not on main: headline and snippet only |
-| Filings | Not connected: NSE and BSE refuse anonymous API access | Live runs read news that reports filing figures |
+The desk reads four kinds of source. The committed demo uses only the first; the rest are the live path.
 
-Live is a separate path: `--dataset live` reads up to 25 NSE large caps (`conviction/live.py`), `--dataset live5` reads five and falls back to the stub, loudly and on the page, if Yahoo refuses. Pulls are cached under `data/cache/live/<date>/` with the URL and fetch time, so a live run is repeatable and every citation can name its source. Both providers are free and keyless; we make two concurrent requests, back off on HTTP 429 and pull once per day.
+| Source | Provider and endpoint | Terms we respect | What we store | Run that uses it |
+|---|---|---|---|---|
+| Frozen bundle | `data/stub`, built by `scripts/make_stub_dataset.py` (seed 11): 12 anonymised companies, 99 documents (filings, news, social posts, macro items) with planted attacks | Our own data, MIT licence | Prices, documents and a benchmark as CSV and JSONL in the repo | The committed outputs, the hosted page, the tests and the default run. Codes like A21, not NSE tickers; own timeline, cutoff 2027-02-26 |
+| Prices and volumes | Yahoo Finance public chart endpoint `query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS`, the same upstream data `yfinance` uses; `^NSEI` (NIFTY 50) as benchmark | Free, no key, personal and research use. Two concurrent requests, backoff on HTTP 429, one pull per day; cached rows are not redistributed | Two years of daily OHLCV per ticker, with the URL and fetch time, in `data/cache/live/<date>/` (git-ignored) | Live runs only |
+| News and macro | Google News RSS, `news.google.com/rss/search?q=<company> NSE`, plus RBI, CPI and market-outlook queries | Headline, publisher and link only; the publisher is named on every item and the article is linked, not copied | Up to 6 items per company and 5 per macro query, with publisher, link and fetch time | Live runs only |
+| Filings | Not connected: NSE and BSE refuse anonymous API access | n/a | n/a | Live runs read news that reports filing figures, and say so in `outputs/run_meta.json` -> `dataset.warnings` |
+| Model replies | Groq `openai/gpt-oss-120b`, OpenAI-compatible chat completions, key from `CONVICTION_API_KEY` (optional second key `CONVICTION_API_KEY_2`) | Free tier; prompts capped at 6 cards of 240 characters and 900 output tokens | Reply text keyed by a hash of the prompt in `.cache/llm/`; no key is stored | With a key, or replayed from the committed cache without one |
+
+Live is a separate path: `--dataset live` reads up to 25 NSE large caps (`conviction/live.py`), `--dataset live5` reads five and falls back to the stub, loudly and on the page, if Yahoo refuses. A live run reuses its cache and only refetches with `--refresh`, so it is repeatable, and every citation carries its `source_url` and `fetched_at`. Sector labels are kept in code. Article-body fetching from publisher feeds (Economic Times, Mint, Moneycontrol) exists only on the `live-citations` branch, not on main.
 
 ## Market Shock round
 
@@ -52,10 +54,10 @@ A shock that moves nothing is the correct result for the first two: the page say
 ## Testing
 
 ```bash
-python3 -m unittest discover -s tests     # 183 tests, about 30 s, no network, no key
+python3 -m unittest discover -s tests     # 184 tests, about 30 s, no network, no key
 ```
 
-Measured on 9 December 2026: 183 tests, 0 failures, 30.3 s plain and 102.7 s under coverage; 78% line and branch coverage of `conviction/` and `wsgi.py`. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the live fetchers `live.py` and `live_fetch.py` (0%; the suite is offline), the real HTTP call to a model provider (`providers.py` 53%, `llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
+Measured on 9 December 2026: 184 tests, 0 failures, 30.3 s plain and 102.7 s under coverage; 78% line and branch coverage of `conviction/` and `wsgi.py`. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the live fetchers `live.py` and `live_fetch.py` (0%; the suite is offline), the real HTTP call to a model provider (`providers.py` 53%, `llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
 
 ## Accessibility
 
@@ -63,7 +65,7 @@ What is in the page (`conviction/web/index.html`): a skip link to `main`, one h1
 
 Keyboard map: Tab and Shift+Tab move through tabs, links and controls; Enter follows a tab link; Enter or Space presses a passage id or a company button; the wide tables are scroll regions you can focus and scroll with the arrow keys; Escape closes the drawer; Tab cycles inside the drawer while it is open.
 
-Contrast, WCAG ratios computed from the page's colours: body text 13.48:1, secondary text 6.21:1 on the page and 5.88:1 on panels, accent (amber) text 9.68:1, dark text on the amber active tab and buttons 9.68:1. Hairline borders are 1.30:1 and are decoration only. Checked in a real browser at 390 px and 1280 px (`docs/screenshots/`).
+Contrast, WCAG ratios computed from the page's colours: body text 13.48:1, secondary text 6.21:1 on the page and 5.88:1 on panels, accent (amber) text 9.68:1, dark text on the amber active tab and buttons 9.68:1. Hairline borders are 1.30:1 and are decoration only. Checked in a real browser at 1280 px (`docs/screenshots/`). At 390 px the page reflows to one column and the wide tables scroll sideways inside a labelled, focusable region; that layout has not been through a full visual review.
 
 ## Assumptions
 
@@ -130,7 +132,7 @@ Each row is a committed output or a command you can run.
 
 | Claim | Number | Where to read it |
 |---|---|---|
-| Tests | 183, all passing, about 30 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
+| Tests | 184, all passing, about 30 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
 | Verified claims | 115 verified, 0 blocked | `outputs/citations.json` -> `counts` |
 | Documents screened | 99 documents, 90 usable, 7 findings in 5 groups, 4 groups kept out of the evidence, 1 passage quarantined | `outputs/manipulation_report.json` |
 | Limit checks | max position, max sector, min cash, max names, drawdown: all true | `outputs/portfolio.json` -> `limit_checks` |
@@ -156,7 +158,7 @@ Each item says what the desk does about the gap, then the gap.
 - **Filings.** The desk reads news that reports filing figures and names the publisher, because NSE and BSE refuse anonymous access. The gap is the largest in the build: no filing text is read directly on live runs.
 - **Social data.** The coordinated-hype detector runs on the stub and on items a judge adds, and says so when it has nothing to run on. There is no live social feed.
 - **News depth.** Quotes come from the headline and snippet the feed returns, with the link in the citation so a reader can check; article bodies are not on main.
-- **Hosted demo.** A cold start serves the committed run so it answers in under a second. The gap: custom shocks and feed re-runs execute the whole desk and are slow there.
+- **Hosted demo.** A cold start serves the committed run, so `/api/outputs` answers in about 0.6 s. A feed item re-runs the whole desk: 0.14 s measured end to end on a local server with no key, and with a key set the added network time is at most four model calls for that company. The hosted instance keeps the re-run in memory only, so it resets on a cold start.
 - **Paper only.** The book is sized and stress-tested on paper. There is no broker connection and no order.
 
 ## Security and manipulation handling
@@ -173,7 +175,7 @@ Python 3.10 or newer, standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out   # about 0.2 s
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                     # 183 tests
+python3 -m unittest discover -s tests                                     # 184 tests
 ```
 
 You should see a summary ending in `brier on visible history: calibrated 0.2582 vs coin flip 0.25` (the out-of-sample figure), then in the browser an honesty strip (what the data is, who wrote the arguments, how good the numbers are) above 12 forecast rows. A clone with no key replays the committed model replies in `.cache/llm/`. Setting `CONVICTION_API_KEY` argues the sides live with Groq `openai/gpt-oss-120b` (declared in `outputs/run_meta.json`). Add a feed item and re-run with `python3 -m conviction add-feed-item --item '{"kind":"macro","source":"judge-feed","reliability":0.9,"title":"Emergency 50bps rate hike","text":"The central bank raised the policy rate by 50 bps."}'`.

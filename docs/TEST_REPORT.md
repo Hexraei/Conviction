@@ -6,7 +6,7 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 
 | Measure | Figure |
 |---|---|
-| Tests discovered and run | 183 |
+| Tests discovered and run | 184 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 30.3 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | 102.7 s |
@@ -14,7 +14,7 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 29 source files |
 
-## What the 183 tests are
+## What the 184 tests are
 
 | File | Tests | What it checks |
 |---|---|---|
@@ -24,7 +24,7 @@ Every figure below comes from a real run on 9 December 2026: Python 3.12.3, Linu
 | `tests/test_shock.py` | 21 | Handbook shocks, quarantine behaviour, model keys never seen by shock runs |
 | `tests/test_accessibility.py` | 14 | Page structure: one h1, labelled controls, scoped table headers, focus, reduced motion, forced colors |
 | `tests/test_cli.py` | 9 | `run`, `inspect`, `export`, `serve`, `add-feed-item` and their refusals |
-| `tests/test_ui_plumbing.py` | 8 | Shock endpoint, cold-start serving of the committed run, static export |
+| `tests/test_ui_plumbing.py` | 9 | Shock endpoint, cold-start serving of the committed run, static export |
 | `tests/test_agentic.py`, `test_polarity.py`, `test_reasoning.py` | 7, 7, 7 | Model path with a fake provider and the reply cache, sentence polarity, the reasoning block |
 | `tests/test_docs.py` | 5 | Numbers in the docs match the constants in code, and the test count quoted in the docs matches discovery |
 | `tests/test_wsgi.py` | 5 | The hosted entry point answers the same routes |
@@ -56,7 +56,7 @@ Per-module line and branch coverage from the same run:
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 183 tests, about 30 s
+python3 -m unittest discover -s tests                 # 184 tests, about 30 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report
