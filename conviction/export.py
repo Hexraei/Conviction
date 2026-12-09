@@ -40,8 +40,7 @@ def export(outputs: Dict, out_dir: str, site_dir: str) -> str:
     data = _collect(out_dir, outputs)
     with open(TEMPLATE, encoding="utf-8") as fh:
         html = fh.read()
-    # Angle brackets in inlined JSON must not appear literally or they break the HTML script.
-    blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     inject = f"<script>window.__DATA__={blob};window.__STATIC__=true;</script>\n<script>\n"
     html = html.replace("<script>\n", inject, 1)
     path = os.path.join(site_dir, "index.html")

@@ -58,7 +58,7 @@ python3 -m conviction run --dataset live --out outputs # the desk on live data (
 python3 -m conviction run --dataset data/stub --out outputs   # the offline demo bundle
 python3 -m conviction serve --dataset live --out outputs      # UI at http://127.0.0.1:8000
 python3 -m conviction export --dataset live --out outputs --site site   # static snapshot
-python3 -m unittest discover -s tests                 # 127 tests
+python3 -m unittest discover -s tests                 # 140 tests
 ./run.sh                                              # tests + stub demo + outputs
 ```
 
