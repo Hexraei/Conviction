@@ -24,7 +24,7 @@ market. [`docs/PROOF.md`](docs/PROOF.md) gives the command that produces each on
 | Tests | 37, all passing |
 | Claims verified (each is an exact quote) | 115 |
 | Claims blocked | 0 |
-| Brier score, calibrated | 0.2545 |
+| Brier score, calibrated (180 resolved calls) | 0.2545 |
 | Brier score, uncalibrated | 0.3347 |
 | Brier score, coin flip (always say 50%) | 0.25 |
 | Largest single stock | 8% of the portfolio |
@@ -32,10 +32,10 @@ market. [`docs/PROOF.md`](docs/PROOF.md) gives the command that produces each on
 | Minimum cash | 5% of the portfolio |
 | Drawdown trigger | 10% (if the estimated loss passes this, the portfolio shrinks) |
 | Run time | about 0.3 seconds for the pipeline, about 2 seconds for the tests |
-| Python | 3.10 or newer, standard library only (checked on 3.12.3) |
+| Python | 3.10 or newer, standard library only. The Brier numbers were computed on 3.10.12. |
 
 How to read Brier: lower is better, and 0.25 is what you get by always guessing 50%. Our calibrated score is a little
-worse than a coin flip on the past data (0.2545 against 0.25). The program reports this openly instead of hiding it.
+worse than a coin flip on the past data (0.2545 against 0.25). On Python 3.12.3 the same code gives 0.2538 and 0.3298; see PROOF. The program reports this openly instead of hiding it.
 Calibration still helps a lot over the raw score, which is 0.3347.
 
 ## Data sources

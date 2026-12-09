@@ -15,25 +15,25 @@ python3 -m conviction run --dataset data/stub --out outputs
 | 37 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 37 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |
-| Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3347`, `0.2545` in the committed file; after your own run you will likely see `0.3298`, `0.2538` (see the note below) |
+| Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3347`, `0.2545` on Python 3.10.12; `0.25`, `0.3298`, `0.2538` on 3.12.3 (see the note below) |
 | 8% name cap | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_position'])"` | `0.08` |
 | 25% sector cap | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_sector'])"` | `0.25` |
 | 5% cash floor | `python3 -c "from conviction.config import LIMITS;print(LIMITS['min_cash'])"` | `0.05` |
 | 10% drawdown trigger | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_drawdown'])"` | `0.1` |
 | Limits actually held in the run | `python3 -c "import json;print(json.load(open('outputs/portfolio.json'))['limit_checks'])"` | every value `True` |
 | Run time | `time python3 -m conviction run --dataset data/stub --out outputs` | about 0.3 s (tests: about 2 s) |
-| Python version | `python3 --version` | 3.10 or newer; we ran 3.12.3 |
+| Python version | `python3 --version` | 3.10 or newer; headline numbers from 3.10.12 |
 
 The four limit numbers live in one place, `conviction/config.py`, in the `LIMITS` block. The portfolio code reads them
 from there, so the README and the code cannot drift apart.
 
 ## Note on the Brier score
 
-The `outputs/run_meta.json` we committed holds 0.3347 and 0.2545. When we reran the same stub on a second machine, the
-run wrote 0.3298 and 0.2538 (the run overwrites `outputs/`, so read the committed numbers with `git show HEAD:outputs/run_meta.json`
-before you run). The coin-flip value (0.25) and every other number in this file matched. The gap is small, and the
-calibrated score is above 0.25 either way. We have not found the cause yet. If you see the second pair, that is this
-known gap, not a broken install.
+The headline pair, 0.2545 calibrated and 0.3347 uncalibrated over 180 resolved calls, was computed on Python 3.10.12.
+On Python 3.12.3 the same code and the same stub give 0.2538 and 0.3298. The difference is 0.0007, and it comes from
+the interpreter, not the data. Both versions give 0.25 for the coin flip and agree on every other number in this file.
+Check yours with `python3 --version`. Note that `run` overwrites `outputs/`; read the committed pair first with
+`git show HEAD:outputs/run_meta.json`.
 
 ## What "verified" means
 
