@@ -13,7 +13,7 @@ Live page: https://conviction-tau.vercel.app/
 | Code Quality | Standard library only. `ruff` (E, F, I, B, UP, 100 columns) and `mypy` run in CI. A test caps files at 500 lines, functions at 94 and calls at 8 arguments. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/test_limits.py` | 0 ruff findings, 0 mypy errors, 29 source files |
 | Problem Statement Alignment | Meets handbook requirements 1, 2, 4, 5, 6 and 8 on the committed stub run, and the form of 3 and 7. Does not meet: a filings source on live runs (2), a live social feed (4), or a forecast with demonstrated skill (3, see Evidence). | `conviction/agents.py`, `citations.py`, `forecast.py`, `manipulation.py`, `portfolio.py`; the eight-row table below | 6 of 8 met in full, 2 partly |
 | Security | Hash-pinned CSP, same-origin JSON-only POSTs, size and field limits, HTML escaping, no eval, exec, pickle or subprocess. | `wsgi.py`, `conviction/inputs.py`, `SECURITY.md`, `tests/test_security.py` | 31 security tests |
-| Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing, reads the page, its script and the committed extras once at import, and returns the big bodies gzipped with an ETag so a repeat is a 304. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/`, `wsgi.py` | stub run 0.23 s and 27 MB peak RSS (`/usr/bin/time -v`), 0.36 s and 26 MB re-measured here with `resource.getrusage`; on production `/api/outputs` 180 KB -> 18.5 KB gzipped in 0.37 s and a repeat is a 0.16 s 304, the page is 17.7 KB (5.0 KB gzipped), the script 29.5 KB (9.9 KB gzipped); live mode in a throwaway clone 0.41 s warm from cache and 7.35 s when 28 Google News requests had to be made, with the 26 price payloads served from a recorded cache because Yahoo answered 429 to that host, so it is not a fully cold pull |
+| Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing, reads the page, its script and the committed extras once at import, and returns the big bodies gzipped with an ETag so a repeat is a 304. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/`, `wsgi.py` | stub run 0.28 s and 26 MB peak RSS (`resource.getrusage`, re-timed after the certified shortlist added its walk-forward call); on production `/api/outputs` 180 KB -> 18.5 KB gzipped in 0.37 s and a repeat is a 0.16 s 304, the page is 17.7 KB (5.0 KB gzipped), the script 29.5 KB (9.9 KB gzipped); live mode in a throwaway clone 0.41 s warm from cache and 7.35 s when 28 Google News requests had to be made, with the 26 price payloads served from a recorded cache because Yahoo answered 429 to that host, so it is not a fully cold pull |
 | Testing | Unit, integration, adversarial and documentation-drift tests, all offline. | `tests/`, `docs/TEST_REPORT.md` | 222 tests, about 30 s, 78% line and branch coverage |
 | Accessibility | One h1, labelled controls, scoped table headers, keyboard-reachable scroll regions, a focus-trapped dialog, reduced-motion and forced-colors styles. | `conviction/web/index.html`, `conviction/web/app.js`, `tests/test_accessibility.py` | 14 tests; checked at 1280 px, screenshots in `docs/screenshots/` |
 
@@ -51,6 +51,28 @@ The judge adds one feed item; the desk re-runs with and without it and reports w
 
 A shock that moves nothing is the correct result for the first two: the page says the item never got in. `conviction/certify.py` goes further and tries six kinds of fake evidence on each held name (zero-cost fraud, single social post, fabricated article, five coordinated posts, poisoned filing, edited negative number), reports which ones count and the certified probability under the worst: fragility is 1.35 to 2.21 pt across the 5 held names (`docs/CERTIFICATION.md`).
 
+## Certified shortlist
+
+`conviction/select.py` (standard library only) asks a stricter question than the probability column: which names can the desk certify at a stated error rate? Each name gets a conformal p-value for the null "this call does not beat the index", by ranking its score against the scores of earlier resolved calls that did not (with the same embargo `forecast.py` uses). A Benjamini-Hochberg step across the names on that date keeps the survivors at a stated alpha; Benjamini-Yekutieli is also implemented. When nothing survives, the section says "nothing published". `python3 scripts/select_study.py` reproduces every figure below and writes `docs/select_study.json`.
+
+What the committed panel says (12 names, 180 scored calls on 17 dates, 132 calls on 11 dates once there is enough earlier history to calibrate against):
+
+| alpha | dates that publish, of 11 | names published | realised FDR, BH | shuffled outcomes: mean names published, mean FDR | naive top-3 realised FDR |
+|---|---|---|---|---|---|
+| 0.05 | 0 | 0 | 0 (nothing published) | 0.00, 0.000 | 0.394 |
+| 0.10 | 0 | 0 | 0 (nothing published) | 0.07, 0.001 | 0.394 |
+| 0.20 | 0 | 0 | 0 (nothing published) | 1.70, 0.040 | 0.394 |
+| 0.30 | 0 | 0 | 0 (nothing published) | 3.31, 0.074 | 0.394 |
+| 0.40 | 2 | 4 (2 false) | 0.091 | 6.64, 0.142 | 0.394 |
+| 0.50 | 5 | 13 (7 false) | 0.264 | 9.14, 0.186 | 0.394 |
+
+- The shortlist is empty at every alpha up to 0.30, and for Benjamini-Yekutieli at every alpha up to 0.50. At a stated alpha of 0.10 it never published on this panel. That is the result, not a bug: with 86 earlier non-winners the smallest possible p-value is 1/87, and among 12 names the first step needs p of at most alpha/12, so no name can be published below alpha of about 0.14.
+- Where it does publish (alpha 0.40 and 0.50) the count is no more than shuffled outcomes give: at 0.50, 16% of shuffles publish at least as many names as the real run did. The score has no demonstrated signal here, consistent with the skill figure in the Evidence table, so a published name at those alphas is not evidence of skill.
+- Picking the top 3 by score each date, with no error control, was wrong 13 of 33 times (0.394), far above any alpha a page would state beside it.
+- Shuffling outcomes keeps the realised FDR under alpha times the non-winner share at every alpha tried, which is what the procedure promises.
+
+What it claims: the names listed passed a conformal test and a false-discovery-rate step at the stated alpha on this panel. What it does not claim: that any listed name will beat the index; that the guarantee holds on the market, because it assumes the new score is exchangeable with earlier ones and the names on a date are not independent (the walk-forward windows also overlap); or that the 11 tested dates are enough to estimate a rate, which they are not. The pipeline section is `selection.json`.
+
 ## Testing
 
 ```bash
@@ -80,7 +102,7 @@ These are stated constants, chosen and disclosed, not fitted to data (`convictio
 
 ## AI and model disclosure
 
-- **Models in the desk.** By default none is called. With no key the pipeline replays the 24 recorded model replies committed in `.cache/llm/` (keyed by a hash of the prompt, no key stored) and the deterministic agents write every other side. The committed outputs and the hosted page are that replay, generated with `CONVICTION_API_KEY` unset: the model wrote bull for 6 of 12 companies, bear for 3, risk for 6, judge for 6 (`outputs/run_meta.json` -> `model.sides_by_model`; a company counts as model-argued only when it wrote both bull and bear).
+- **Models in the desk.** By default none is called. With no key the pipeline replays the 32 recorded model replies committed in `.cache/llm/` (keyed by a hash of the prompt, no key stored) and the deterministic agents write every other side. The committed outputs and the hosted page are that replay, generated with `CONVICTION_API_KEY` unset: the model wrote bull for 8 of 12 companies, bear for 4, risk for 8, judge for 8 (`outputs/run_meta.json` -> `model.sides_by_model`; a company counts as model-argued only when it wrote both bull and bear).
 - **With a key** (`CONVICTION_API_KEY`) the same prompts run live on Groq `openai/gpt-oss-120b`: at most four calls per company, six evidence cards of 240 characters per prompt, 900 output tokens. A claim the model returns must be a verbatim quote of a card it names or it is blocked and counted; the prose around its quotes is not checked. A deployment with a key set shows its own side counts on the page.
 - **AI coding assistants used in the build:** Claude Code (Anthropic) for implementation, tests and review; the Instinct agent (Anthropic Claude) for task management and review. All code was written during the hackathon window.
 - **Prompts** are in `docs/PROMPTS.md`, generated from the code by `docs/build_prompts.py` and checked by a test.
@@ -154,7 +176,7 @@ Each item says what the desk does about the gap, then the gap.
 
 - **Forecast skill.** The desk reports the out-of-sample Brier next to every forecast and labels the in-sample figure as in-sample. The finding itself is in the Evidence table; the probabilities are not a trading edge, and the value of the desk is its audit trail.
 - **Stub versus live.** The committed outputs, the hosted page and the tests all run the stub, and the page says so in its first strip. The stub is 12 anonymised companies on a frozen timeline, not NSE tickers and not today's date. The live adapter is a separate path that this repo's committed outputs do not exercise; `live5` falls back to the stub and says so when Yahoo refuses.
-- **Who wrote the debate.** Where the model did not write a side, rules write it from the same verified quotes, and the page prints the counts (6, 3, 6, 6 of 12). The gap: the prose around a model's quotes is not verified, and the committed run is a replay, not a live argument.
+- **Who wrote the debate.** Where the model did not write a side, rules write it from the same verified quotes, and the page prints the counts (8, 4, 8, 8 of 12). The gap: the prose around a model's quotes is not verified, and the committed run is a replay, not a live argument.
 - **Filings.** The desk reads news that reports filing figures and names the publisher, because NSE and BSE refuse anonymous access. The gap is the largest in the build: no filing text is read directly on live runs.
 - **Social data.** The coordinated-hype detector runs on the stub and on items a judge adds, and says so when it has nothing to run on. There is no live social feed.
 - **News depth.** Quotes come from the headline and snippet the feed returns, with the link in the citation so a reader can check; article bodies are not on main.
