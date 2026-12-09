@@ -57,7 +57,7 @@ A shock that moves nothing is the correct result for the first two: the page say
 python3 -m unittest discover -s tests     # 184 tests, about 30 s, no network, no key
 ```
 
-Measured on 9 December 2026: 184 tests, 0 failures, 30.3 s plain and 102.7 s under coverage; 78% line and branch coverage of `conviction/` and `wsgi.py`. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the live fetchers `live.py` and `live_fetch.py` (0%; the suite is offline), the real HTTP call to a model provider (`providers.py` 53%, `llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
+Measured on 9 December 2026: 184 tests, 0 failures, 30.3 s plain and 103.3 s under coverage; 78% line and branch coverage of `conviction/` and `wsgi.py`. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the live fetchers `live.py` and `live_fetch.py` (0%; the suite is offline), the real HTTP call to the model provider (`llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
 
 ## Accessibility
 
