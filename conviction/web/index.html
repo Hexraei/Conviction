@@ -5,120 +5,216 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conviction</title>
 <style>
-  :root { --bg:#0c0e11; --panel:#12151a; --line:#232830; --ink:#d3d8de; --muted:#8a939e; --accent:#f2a93b;
+  :root { --bg:#0c0e11; --panel:#12151a; --line:#232830; --hair:#1b2027; --ink:#d3d8de; --muted:#8a939e; --accent:#f2a93b;
+          --up:#4cc38a; --down:#f0616d; --amber-bg:#2a2118; --amber-line:#4a3a1e;
           --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
           --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
   * { box-sizing:border-box; }
-  html { background:var(--bg); }
-  body { margin:0; font:13px/1.45 var(--sans); color:var(--ink); background:var(--bg); }
-  a { color:var(--accent); }
-  code, .n, .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
-  .n { text-align:right; white-space:nowrap; }
+  html { background:var(--bg); scroll-padding-top:72px; }
+  body { margin:0; font:400 14px/20px var(--sans); color:var(--ink); background:var(--bg); }
+  a { color:var(--ink); text-decoration-color:var(--muted); text-underline-offset:3px; }
+  a:hover { text-decoration-color:var(--ink); }
+  code, .mono { font-family:var(--mono); font-size:12px; }
+  .n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; line-height:1.2; }
+  .num { font-variant-numeric:tabular-nums; font-weight:600; line-height:1.2; }
+  .wrap { max-width:1400px; margin:0 auto; padding:0 24px; }
+  /* A. run bar */
   header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
-  .top { display:flex; align-items:baseline; gap:18px; padding:8px 16px 4px; flex-wrap:wrap; }
-  h1 { margin:0; font:700 15px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
-  .sub { color:var(--muted); font:12px var(--mono); }
-  .honesty { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-top:1px solid var(--line); }
-  .honesty > div { padding:6px 16px; border-right:1px solid var(--line); font:12px/1.4 var(--mono); }
-  .honesty > div:last-child { border-right:0; }
-  .honesty b { display:block; color:var(--muted); font-weight:400; letter-spacing:.12em; font-size:10px; }
-  nav { display:flex; overflow-x:auto; border-top:1px solid var(--line); }
-  nav a { padding:7px 16px; color:var(--muted); text-decoration:none; font:12px var(--mono); letter-spacing:.06em;
-          text-transform:uppercase; border-right:1px solid var(--line); white-space:nowrap; }
-  nav a[aria-current="page"] { color:var(--bg); background:var(--accent); }
-  main { padding:0 0 64px; max-width:1280px; }
-  section { padding:14px 16px; border-bottom:1px solid var(--line); }
-  h2 { margin:0 0 8px; font:700 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
-  h3 { margin:0 0 6px; font:700 12px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+  .runbar { height:56px; display:flex; align-items:center; gap:16px; }
+  h1 { margin:0; font:600 18px/24px var(--sans); white-space:nowrap; }
+  #sub { color:var(--muted); font-size:14px; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chips { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+  .chip { display:inline-block; font:600 12px/20px var(--sans); padding:0 8px; border:1px solid var(--line); background:var(--line);
+          color:var(--ink); white-space:nowrap; border-radius:4px; }
+  .chip.amber { color:var(--accent); background:var(--amber-bg); border-color:var(--amber-line); }
+  .chip.muted { color:var(--muted); }
+  .chip.up { color:var(--up); background:transparent; }
+  .chip.down { color:var(--down); background:transparent; }
+  nav { display:flex; flex-wrap:wrap; gap:4px; padding:12px 0 0; }
+  nav a { padding:6px 12px; color:var(--muted); text-decoration:none; font:600 13px/20px var(--sans); border-bottom:2px solid transparent; }
+  nav a:hover { color:var(--ink); }
+  nav a[aria-current="page"] { color:var(--accent); border-bottom-color:var(--accent); }
+  main#main { max-width:1400px; margin:0 auto; padding:32px 24px 48px; }
+  section { padding:0 0 32px; }
+  h2 { margin:0 0 12px; font:600 16px/24px var(--sans); }
+  h3 { margin:0 0 8px; font:600 14px/20px var(--sans); }
   p { margin:4px 0; }
-  .note { color:var(--muted); font-size:12px; }
-  .hint { display:none; }
+  .note { color:var(--muted); font-size:13px; }
   .scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; font-size:12.5px; }
-  th { text-align:left; font:400 10.5px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
-       padding:4px 8px; border-bottom:1px solid var(--ink); white-space:nowrap; }
+  .dash { color:var(--muted); }
+  /* B. verdict card */
+  .vcard { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:24px; }
+  .vrow { display:flex; align-items:flex-end; gap:32px; flex-wrap:wrap; }
+  .vmain .num { font-size:44px; line-height:1.2; display:block; }
+  .vmain .cap, .vk .cap { display:block; color:var(--muted); font-size:12px; line-height:16px; }
+  .vk .num { font-size:24px; display:block; }
+  .vfoot { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:16px; }
+  .vfoot p { margin:0; }
+  .sk { display:inline-block; background:var(--line); border-radius:4px; vertical-align:middle; }
+  /* delta numbers */
+  .up { color:var(--up); } .down { color:var(--down); } .flat { color:var(--muted); }
+  /* C. forecast table */
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  th { text-align:left; font:600 11px/16px var(--sans); letter-spacing:.04em; text-transform:uppercase; color:var(--muted);
+       padding:0 12px; height:40px; background:var(--panel); border-bottom:1px solid var(--line); white-space:nowrap; }
   th.n { text-align:right; }
-  td, tbody th { padding:3px 8px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
-  tbody th { font:inherit; font-size:12.5px; letter-spacing:0; text-transform:none; color:inherit; white-space:normal; }
-  tbody tr:hover { background:var(--panel); }
-  .meter { display:inline-block; width:64px; height:6px; background:var(--line); vertical-align:middle; }
-  .meter > i { display:block; height:100%; background:var(--accent); }
-  .pill { font:11px var(--mono); padding:0 5px; border:1px solid var(--line); color:var(--muted); }
-  .flag, .hot { color:var(--accent); }
-  .flag { font-weight:700; }
+  td, tbody th { padding:0 12px; height:40px; border-bottom:1px solid var(--hair); vertical-align:middle;
+                 overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  tbody th { font:600 14px/20px var(--sans); letter-spacing:0; text-transform:none; color:var(--ink); background:none; text-align:left; }
+  tbody tr:hover > * { background:var(--panel); }
+  tbody tr.sel > :first-child { box-shadow:inset 2px 0 0 var(--accent); }
+  #fc thead th { position:sticky; top:56px; z-index:2; }
+  td.wrapok, td.wrapok *, .wraptable td { white-space:normal; overflow:visible; }
+  .wraptable td, .wraptable tbody th { height:auto; padding-top:8px; padding-bottom:8px; vertical-align:top; }
+  .sortbtn { all:unset; cursor:pointer; display:inline-flex; gap:4px; align-items:center; color:inherit; }
+  .sortbtn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .sortbtn i { font-style:normal; opacity:0; font-size:10px; }
+  .sortbtn:hover i { opacity:.4; }
+  th[aria-sort="ascending"] .sortbtn, th[aria-sort="descending"] .sortbtn { color:var(--accent); }
+  th[aria-sort="ascending"] .sortbtn i, th[aria-sort="descending"] .sortbtn i { opacity:1; }
+  .bar { display:inline-block; position:relative; width:72px; height:8px; background:var(--line); vertical-align:middle; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; }
+  .bar.above > i { background:var(--accent); } .bar.below > i { background:var(--muted); }
+  .bar > b { position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:var(--ink); }
+  .qc { display:flex; gap:8px; align-items:center; min-width:0; }
+  .q { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:0 1 auto; }
   button, .lnk { font:inherit; cursor:pointer; }
-  .lnk { background:none; border:0; padding:0; color:var(--accent); text-align:left; text-decoration:underline; text-decoration-color:currentColor;
-         text-underline-offset:3px; }
-  .lnk:hover { text-decoration-color:var(--accent); }
-  button.act { background:var(--accent); color:var(--bg); border:0; padding:6px 14px; font:700 12px var(--mono);
-               letter-spacing:.08em; text-transform:uppercase; }
-  input, select, textarea { background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:5px 8px;
-                            font:12.5px var(--mono); max-width:100%; }
-  textarea { width:100%; min-height:70px; }
-  label { display:block; color:var(--muted); font:10.5px var(--mono); letter-spacing:.1em; text-transform:uppercase;
-          margin-bottom:3px; }
-  .ctl { display:flex; gap:14px; align-items:end; flex-wrap:wrap; margin-bottom:10px; }
-  blockquote { margin:4px 0; padding:2px 0 2px 10px; border-left:2px solid var(--accent); }
+  .lnk { background:none; border:0; padding:0; color:var(--ink); text-align:left; text-decoration:underline;
+         text-decoration-color:var(--muted); text-underline-offset:3px; white-space:nowrap; }
+  .lnk:hover { text-decoration-color:var(--ink); }
+  .lnk.num { font-size:14px; }
+  .lnk.mono { font:12px var(--mono); }
+  button.act { background:var(--accent); color:var(--bg); border:0; border-radius:4px; padding:6px 16px; font:600 13px/20px var(--sans); }
+  button.act[disabled] { opacity:.6; cursor:default; }
+  button.ghost { background:none; color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:4px 12px; font:600 13px/20px var(--sans); }
+  .sortsel { display:none; }
+  /* D. paper book, E. stress band */
+  .twocol { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:32px; align-items:start; }
+  .checks { list-style:none; margin:0; padding:0; }
+  .checks li { display:flex; gap:12px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--hair); }
+  .checks .tick { width:16px; flex-shrink:0; font-weight:600; }
+  .band { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); border:1px solid var(--line); }
+  .cell { padding:12px 16px; border-right:1px solid var(--line); }
+  .cell:last-child { border-right:0; }
+  .cell .nm { color:var(--muted); font-size:12px; line-height:16px; min-height:32px; }
+  .cell .imp { font:600 20px/24px var(--sans); font-variant-numeric:tabular-nums; margin:4px 0 8px; }
+  .cell .lim { height:4px; background:var(--line); position:relative; }
+  .cell .lim i { position:absolute; left:0; top:0; bottom:0; background:var(--down); }
+  /* forms */
+  label { display:block; color:var(--muted); font:600 12px/16px var(--sans); margin-bottom:4px; }
+  input, select, textarea { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:6px 8px;
+                            font:14px/20px var(--sans); max-width:100%; }
+  textarea { width:100%; min-height:72px; }
+  .ctl { display:flex; gap:16px; align-items:end; flex-wrap:wrap; margin-bottom:12px; }
+  .err { color:var(--down); font-size:12px; line-height:16px; margin:4px 0 0; }
+  blockquote { margin:4px 0; padding:2px 0 2px 12px; border-left:2px solid var(--line); }
+  /* views: debate, shock, certify */
   .debate { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:1px solid var(--line); }
-  .side { padding:10px 12px; border-right:1px solid var(--line); }
+  .side { padding:12px 16px; border-right:1px solid var(--line); }
   .side:last-child { border-right:0; }
-  .claim { border-top:1px solid var(--line); padding-top:6px; margin-top:6px; }
+  .claim { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; }
   .claim:first-of-type { border-top:0; padding-top:0; margin-top:0; }
-  .verdict { display:flex; gap:18px; align-items:baseline; margin:0 0 8px; flex-wrap:wrap; }
-  .big { font:700 28px var(--mono); }
-  .kv { display:flex; gap:22px; flex-wrap:wrap; font:12px var(--mono); margin:0 0 8px; }
-  .kv span b { color:var(--muted); font-weight:400; margin-right:6px; }
+  .verdict { display:flex; gap:16px; align-items:baseline; margin:0 0 8px; flex-wrap:wrap; }
+  .big { font:600 32px/1.2 var(--sans); font-variant-numeric:tabular-nums; }
+  .kv { display:flex; gap:24px; flex-wrap:wrap; font-size:13px; margin:0 0 8px; }
+  .kv span b { color:var(--muted); font-weight:400; margin-right:8px; }
+  .pill { font:12px var(--mono); padding:0 4px; border:1px solid var(--line); color:var(--muted); }
+  .flag, .hot { color:var(--ink); font-weight:600; }
+  .empty { border:1px dashed var(--line); border-radius:8px; padding:16px; margin:12px 0; }
+  .empty.err-tone { border-color:var(--down); }
+  .cards { display:grid; gap:12px; margin-bottom:16px; }
+  .qcard { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  .qcard .hd { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px; }
+  .frag { display:flex; gap:8px; align-items:center; justify-content:flex-end; }
+  .frag .bar { width:48px; }
+  .frag .bar > i { background:var(--down); }
   .prose { max-width:78ch; font:15px/1.6 Georgia,"Times New Roman",serif; }
-  .prose h3 { font:700 12px var(--mono); margin:18px 0 4px; color:var(--accent); }
-  .prose p { margin:6px 0; }
-  .prose ul { padding-left:18px; }
-  .plain-box { border:1px solid var(--accent); padding:10px 14px; margin-bottom:14px; max-width:78ch; font:14px/1.55 var(--sans); }
-  #drawer { position:fixed; right:0; top:0; bottom:0; width:min(440px, 100vw); background:var(--panel);
-            border-left:1px solid var(--accent); padding:14px 16px; overflow:auto; z-index:20; }
+  .prose h3 { font:600 14px/20px var(--sans); margin:20px 0 4px; }
+  .prose p { margin:8px 0; }
+  .plain-box { border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:16px; max-width:78ch; font:14px/1.55 var(--sans); }
+  /* G. method footer */
+  footer { border-top:1px solid var(--line); padding:24px 0 48px; }
+  .method { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; font-size:12px; line-height:16px; color:var(--muted); }
+  .method b { display:block; color:var(--ink); font:600 12px/16px var(--sans); margin-bottom:4px; }
+  .method .note { font-size:12px; }
+  #fresh { margin-top:16px; font-size:12px; color:var(--muted); }
+  /* debate panel and passage drawer */
+  #scrim { position:fixed; inset:0; background:rgba(12,14,17,.6); z-index:18; }
+  #scrim[hidden] { display:none; }
+  #sec-reasoning.panel { display:block !important; position:fixed; right:0; top:0; bottom:0; width:min(480px,100vw); z-index:19;
+      background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:0 24px 24px; }
+  #sec-reasoning.panel .debate { grid-template-columns:1fr; }
+  #sec-reasoning.panel .side { border-right:0; border-bottom:1px solid var(--line); }
+  #sec-reasoning.panel #debate-title { display:none; }
+  .phead { display:none; }
+  #sec-reasoning.panel .phead { display:flex; position:sticky; top:0; background:var(--panel); padding:16px 0 12px; justify-content:space-between;
+      align-items:center; border-bottom:1px solid var(--line); margin-bottom:16px; z-index:1; }
+  #sec-reasoning.panel .phead h2 { margin:0; }
+  #drawer { position:fixed; right:0; top:0; bottom:0; width:min(480px, 100vw); background:var(--panel);
+            border-left:1px solid var(--accent); padding:0 24px 24px; overflow:auto; z-index:20; }
   #drawer[hidden] { display:none; }
-  #drawer h2 { color:var(--accent); }
+  #drawer .dhead { position:sticky; top:0; background:var(--panel); display:flex; justify-content:space-between; align-items:center;
+                   padding:16px 0 12px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+  #drawer h2 { margin:0; }
   pre { white-space:pre-wrap; font:12px var(--mono); background:var(--panel); border:1px solid var(--line); padding:8px; }
-  .skip { position:absolute; left:-9999px; top:0; padding:8px 14px; background:var(--accent); color:var(--bg); z-index:30; }
+  .skip { position:absolute; left:-9999px; top:0; padding:8px 16px; background:var(--accent); color:var(--bg); z-index:30; }
   .skip:focus { left:0; }
   details > summary { cursor:pointer; color:var(--muted); }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   @media (forced-colors: active) {
-    header, section, td, th, .side, .debate, .honesty > div, nav a, #drawer { border-color:CanvasText; }
-    .meter { border:1px solid CanvasText; } .meter > i { background:Highlight; }
+    header, section, td, th, .side, .debate, .cell, .vcard, nav a, #drawer { border-color:CanvasText; }
+    .bar { border:1px solid CanvasText; } .bar > i { background:Highlight; }
     nav a[aria-current="page"] { outline:2px solid Highlight; }
   }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
-  summary:focus-visible, .scroll:focus-visible, #drawer:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  @media (max-width: 760px) {
-    .honesty { grid-template-columns:1fr; }
-    .honesty > div { border-right:0; border-bottom:1px solid var(--line); }
-    .debate { grid-template-columns:1fr; }
-    .side { border-right:0; border-bottom:1px solid var(--line); }
-    section { padding:12px; }
-    .top { padding:8px 12px 4px; gap:8px; }
+  summary:focus-visible, .scroll:focus-visible, #drawer:focus-visible, #sec-reasoning:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  @media (max-width: 1100px) {
+    #fc .c-sector, #fc .c-ev { display:none; }
+    .twocol { grid-template-columns:1fr; }
+    .method { grid-template-columns:1fr; gap:16px; }
+  }
+  @media (max-width: 760px) { .debate { grid-template-columns:1fr; } .side { border-right:0; border-bottom:1px solid var(--line); } }
+  @media (max-width: 640px) {
+    .wrap { padding:0 16px; }
+    main#main { padding:24px 16px 32px; }
     header { position:static; }
-    .honesty > div { padding:5px 12px; }
-    /* Narrow screens reflow the tables instead of pushing columns off the edge: every
-       cell and header wraps, so score, weight and stance stay on screen. Where a table is
-       still wider than the viewport, the line above it says so and the box scrolls. */
-    .scroll table { width:auto; min-width:100%; }
-    th { white-space:normal; }
-    td { overflow-wrap:normal; }
-    /* the quote column keeps a readable width instead of collapsing to a sliver */
-    .scroll td:last-child { min-width:240px; }
-    .hint { display:block; }
+    .runbar { height:auto; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; gap:8px; }
+    #sub { flex-basis:100%; white-space:normal; order:3; }
+    .chips { flex-wrap:wrap; }
+    .vcard { padding:16px; } .vrow { gap:16px; }
+    .vmain { flex-basis:100%; }
+    .sortsel { display:block; margin-bottom:12px; }
+    #fc thead { display:none; }
+    #fc, #fc tbody { display:block; }
+    #fc tbody tr { display:grid; grid-template-columns:1fr auto auto; grid-template-areas:"nm nm pr" "se st wt"; padding:8px 0;
+                   border-bottom:1px solid var(--hair); gap:2px 12px; }
+    #fc tbody tr > * { border:0; height:auto; padding:0; }
+    #fc tbody tr:hover > * { background:none; }
+    #fc .c-rank, #fc .c-bar, #fc .c-score, #fc .c-ev { display:none; }
+    #fc .c-sector { display:block; grid-area:se; color:var(--muted); font-size:13px; }
+    #fc .c-name { grid-area:nm; } #fc .c-prob { grid-area:pr; font-size:16px; }
+    #fc .c-stance { grid-area:st; } #fc .c-weight { grid-area:wt; align-self:center; }
+    #fc tbody tr.sel { box-shadow:inset 2px 0 0 var(--accent); padding-left:8px; }
+    #fc tbody tr.sel > :first-child { box-shadow:none; }
+    .cell { border-right:0; border-bottom:1px solid var(--line); }
+    #sec-reasoning.panel, #drawer { width:100vw; }
+    .scroll table { table-layout:auto; width:auto; min-width:100%; }
+    th { white-space:normal; height:auto; padding:8px 12px; }
+    td { white-space:normal; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <div class="top"><h1>Conviction</h1><span class="sub" id="sub" aria-live="polite">loading</span> <button class="act" type="button" id="retry" hidden>Retry</button></div>
-  <div class="honesty" role="group" aria-label="What this run is, stated up front">
-    <div><b>DATA</b><span id="h-data">loading</span></div>
-    <div><b>WHO WROTE THE ARGUMENTS</b><span id="h-desk">loading</span></div>
-    <div><b>HOW GOOD ARE THE NUMBERS</b><span id="h-brier">loading</span></div>
+  <div class="wrap runbar">
+    <h1>Conviction</h1>
+    <span id="sub" aria-live="polite">loading</span>
+    <button class="act" type="button" id="retry" hidden>Retry</button>
+    <div class="chips" id="chips" aria-label="What this run is"></div>
   </div>
+</header>
+<div class="wrap">
   <nav aria-label="Views" id="tabs">
     <a href="#forecast" data-view="forecast">Forecast</a>
     <a href="#debate" data-view="debate">Debate</a>
@@ -127,33 +223,43 @@
     <a href="#plain" data-view="plain">Plain English</a>
     <a href="#evidence" data-view="evidence">Evidence</a>
   </nav>
-</header>
+</div>
 <!--NOSCRIPT-->
 <main id="main">
+  <section id="sec-verdict" data-tab="forecast" aria-label="Verdict">
+    <div class="vcard" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
+  </section>
+
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast: chance each name beats the index over the horizon</h2>
-    <p class="note hint">Wider than a phone screen: scroll the table sideways for every column.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Forecasts, scrollable">
-    <table id="fc" aria-label="Forecasts"><thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">P(beat)</th><th scope="col">Bar</th><th scope="col" class="n">Score</th><th scope="col" class="n">Weight</th><th scope="col">Stance</th><th scope="col">Lead quote and its passage</th></tr></thead><tbody></tbody></table>
-    </div>
+    <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
+    <table id="fc" aria-label="Forecasts">
+      <colgroup><col style="width:40px"><col style="width:112px"><col style="width:132px"><col style="width:96px"><col style="width:88px"><col style="width:64px"><col style="width:64px"><col style="width:112px"><col></colgroup>
+      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cal"></p>
-    <p class="note">Click a probability for the debate behind it. Click a passage id for the exact sentence, where it
-      sits in its document, and the check it passed.</p>
+    <p class="note">P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.</p>
   </section>
 
   <section id="sec-portfolio" data-tab="forecast">
     <h2>Paper book</h2>
-    <div class="scroll" tabindex="0" role="region" aria-label="Paper portfolio, scrollable">
-    <table id="pf" aria-label="Paper portfolio"><thead><tr><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">Weight</th><th scope="col" class="n">P(beat)</th><th scope="col" class="n">Edge over base</th><th scope="col" class="n">Paper notional INR</th></tr></thead><tbody></tbody></table>
+    <div class="twocol">
+      <div class="scroll" tabindex="0" role="region" aria-label="Paper portfolio, scrollable">
+        <table id="pf" aria-label="Paper portfolio"><thead><tr><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">Weight</th><th scope="col" class="n">P(beat)</th><th scope="col" class="n">Edge</th><th scope="col" class="n">Notional INR</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div><h3>Limits</h3><ul class="checks" id="limits"></ul></div>
     </div>
     <p class="note" id="pfnote"></p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Stress tests, scrollable">
-    <table id="st" aria-label="Stress tests"><thead><tr><th scope="col">Stress scenario</th><th scope="col" class="n">Impact on book</th></tr></thead><tbody></tbody></table>
-    </div>
   </section>
 
-  <section id="sec-reasoning" data-tab="debate">
-    <h2>The debate behind one probability</h2>
+  <section id="sec-stress" data-tab="forecast">
+    <h2>Stress tests</h2>
+    <div class="band" id="st" role="list" aria-label="Stress tests"></div>
+    <p class="note" id="stnote"></p>
+  </section>
+
+  <section id="sec-reasoning" data-tab="debate" aria-labelledby="debate-title">
+    <div class="phead"><h2 id="panel-title">Debate</h2><button class="ghost" type="button" id="panel-close">Close</button></div>
+    <h2 id="debate-title">The debate behind one probability</h2>
     <div class="ctl"><div><label for="pick-company">Company</label><select id="pick-company"></select></div></div>
     <div class="verdict" id="verdict"></div>
     <p id="judge-line"></p>
@@ -174,13 +280,11 @@
       <div><label for="shock-company">Company code (blank for the default)</label><input id="shock-company" placeholder="A21" size="8"></div>
       <button class="act" type="button" id="shock-run">Run shock</button>
     </div>
-    <p id="shock-summary" class="hot"></p>
+    <p id="shock-summary" class="hot" aria-live="polite"></p>
     <p class="note" id="shock-tone"></p>
-    <div class="scroll" tabindex="0" role="region" aria-label="What happened to the shock item, scrollable">
-    <table id="shock-docs" aria-label="What happened to the shock item"><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
-    </div>
+    <div class="cards" id="shock-docs"></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after the shock, scrollable">
-    <table id="shock-cos" aria-label="Probability before and after the shock"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
+    <table id="shock-cos" class="wraptable" aria-label="Probability before and after the shock"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
     </div>
     <div id="shock-note"></div>
   </section>
@@ -189,11 +293,11 @@
     <h2>Certification: the probability that survives cheap fakes</h2>
     <p id="cert-lead"></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Honest and certified probability, scrollable">
-    <table id="cert" aria-label="Honest and certified probability"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Fragility</th><th scope="col">Worst attack</th><th scope="col">Stance</th></tr></thead><tbody></tbody></table>
+    <table id="cert" class="wraptable" aria-label="Honest and certified probability"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Change</th><th scope="col" class="n">Fragility</th><th scope="col">Worst attack</th><th scope="col">Stance</th></tr></thead><tbody></tbody></table>
     </div>
-    <div class="ctl"><div><label for="pick-cert">Attacks on</label><select id="pick-cert"></select></div></div>
+    <div class="ctl" style="margin-top:16px"><div><label for="pick-cert">Attacks on</label><select id="pick-cert"></select></div></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Every attack tried on one name, scrollable">
-    <table id="cert-attacks" aria-label="Every attack tried on one name"><thead><tr><th scope="col">Attack</th><th scope="col">Cost to fake</th><th scope="col">Counted</th><th scope="col" class="n">Probability</th><th scope="col" class="n">Change</th></tr></thead><tbody></tbody></table>
+    <table id="cert-attacks" class="wraptable" aria-label="Every attack tried on one name"><thead><tr><th scope="col">Attack</th><th scope="col">Cost to fake</th><th scope="col">Counted</th><th scope="col" class="n">Probability</th><th scope="col" class="n">Change</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cert-note"></p>
   </section>
@@ -207,14 +311,14 @@
   <section id="sec-manipulation" data-tab="evidence">
     <h2>Manipulation screen</h2>
     <div class="scroll" tabindex="0" role="region" aria-label="Manipulation screen, scrollable">
-    <table id="man" aria-label="Manipulation screen"><thead><tr><th scope="col">Finding</th><th scope="col">Documents</th><th scope="col">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
+    <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" style="width:160px">Finding</th><th scope="col" style="width:200px">Documents</th><th scope="col" style="width:200px">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cit"></p>
   </section>
 
   <section id="sec-caught" data-tab="evidence">
     <h2>Caught on this run</h2>
-    <div id="caught"></div>
+    <div class="cards" id="caught"></div>
     <p class="note">Full record: <a href="manipulation_report.json">manipulation_report.json</a> and
       <a href="citations.json">citations.json</a>.</p>
   </section>
@@ -224,33 +328,45 @@
     <div class="ctl"><div><label for="pick-citation">Company</label><select id="pick-citation"></select></div></div>
     <p class="note" id="cit-pick"></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Verified citations, scrollable">
-    <table id="ct" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col">Passage</th><th scope="col">Source</th></tr></thead><tbody></tbody></table>
+    <table id="ct" class="wraptable" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col" style="width:200px">Passage</th><th scope="col" style="width:200px">Source</th></tr></thead><tbody></tbody></table>
     </div>
+    <p><button class="ghost" type="button" id="cit-all" hidden>Show all</button></p>
     <p class="note" id="cit-summary"></p>
   </section>
 
   <section id="sec-feed" data-tab="evidence">
     <h2>Add a document and re-run</h2>
-    <form id="feed">
+    <form id="feed" novalidate>
       <div class="ctl">
         <div><label for="f-kind">Kind</label>
           <select id="f-kind" name="kind"><option value="news">news</option><option value="filing">filing</option><option value="social">social</option><option value="macro">macro</option></select></div>
         <div><label for="f-company">Company code (blank for macro)</label><input id="f-company" name="company" placeholder="A17" size="8"></div>
         <div><label for="f-source">Source</label><input id="f-source" name="source" value="judge-feed"></div>
-        <div><label for="f-reliability">Reliability 0-1</label><input id="f-reliability" name="reliability" value="0.7" size="5"></div>
+        <div><label for="f-reliability">Reliability 0-1</label><input id="f-reliability" name="reliability" value="0.7" size="5"><p class="err" id="e-reliability" role="alert"></p></div>
       </div>
-      <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"></div>
-      <div><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea></div>
-      <p><button class="act" type="submit">Re-run the whole desk</button></p>
+      <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"><p class="err" id="e-title" role="alert"></p></div>
+      <div style="margin-top:12px"><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea><p class="err" id="e-text" role="alert"></p></div>
+      <p><button class="act" type="submit" id="feed-go">Re-run the whole desk</button></p>
     </form>
     <pre id="diff" aria-live="polite">No run yet.</pre>
   </section>
 </main>
 
+<footer id="method">
+  <div class="wrap">
+    <div class="method" role="group" aria-label="What this run is, stated plainly">
+      <div><b>Data</b><span id="h-data">loading</span></div>
+      <div><b>Who wrote the arguments</b><span id="h-desk">loading</span></div>
+      <div><b>How good are the numbers</b><span id="h-brier">loading</span></div>
+    </div>
+    <p id="fresh"></p>
+  </div>
+</footer>
+
+<div id="scrim" hidden></div>
 <aside id="drawer" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-  <h2 id="drawer-title">Source: where this number comes from</h2>
+  <div class="dhead"><h2 id="drawer-title">Source: where this number comes from</h2><button class="ghost" type="button" id="drawer-close">Close</button></div>
   <div id="drawer-body"></div>
-  <p><button class="act" type="button" id="drawer-close">Close</button></p>
 </aside>
 <script type="module" src="app.js"></script>
 </body>

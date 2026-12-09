@@ -19,9 +19,25 @@ function row(cells, cls, head = 0) {
     return `<${tag}${cls && cls[i] ? ` class="${cls[i]}"` : ""}>${c}</${end}>`;
   }).join("") + "</tr>";
 }
+const DASH = '<span class="dash" aria-label="no value">\u2013</span>';
+const GLYPH = {up: "\u25B2", down: "\u25BC"};
+// A change is never colour alone: a triangle and a sign carry it, colour only agrees.
+function delta(v, text) {
+  if (v == null || Number.isNaN(Number(v))) return DASH;
+  const dir = v > 0 ? "up" : v < 0 ? "down" : "flat";
+  return `<span class="num ${dir}">${dir === "flat" ? "" : GLYPH[dir] + " "}${text}</span>`;
+}
+const chip = (text, tone = "") => `<span class="chip ${tone}">${esc(text)}</span>`;
+const STANCE_TONE = {constructive: "amber", neutral: "", cautious: "muted"};
+const stanceChip = st => st ? chip(st, STANCE_TONE[st] || "") : DASH;
+const dayMonth = iso => {
+  const t = new Date(String(iso) + "T00:00:00Z");
+  return Number.isNaN(t.getTime()) ? String(iso || "") : t.toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+};
 const short = (t, n) => (String(t).length > n ? String(t).slice(0, n) + "…" : String(t));
 
 let DATA = null;
+let SELECTED = null;
 let PICK_COMPANY = () => {};
 let PICK_CERT = () => {};
 // Quotes shown anywhere on the page are registered here, so a click can open the exact
@@ -44,7 +60,7 @@ function renderHonesty(d) {
   const n = Array.isArray(ds.companies) ? ds.companies.length : ds.companies;
   const isLive = /live/i.test(String(ds.root || "")) && !failed;
   const mode = failed ? "STUB BUNDLE — the live fetch failed" : (isLive ? "LIVE NSE" : "STUB BUNDLE (offline, anonymised)");
-  $("h-data").innerHTML = `<span class="${isLive ? "" : "hot"}">${esc(mode)}</span><br>` + (isLive
+  $("h-data").innerHTML = `<span class="hot">${esc(mode)}</span><br>` + (isLive
     ? `${esc(n)} NSE names · cutoff ${esc(d.as_of)}`
     : `${esc(n)} anonymised names: codes like A21, not NSE tickers<br>cutoff ${esc(d.as_of)} is this frozen dataset's own timeline, not today's date`);
   const m = d.model || {};
@@ -59,21 +75,110 @@ function renderHonesty(d) {
   $("h-brier").innerHTML = `Brier ${esc(f4(b.calibrated))} <span class="note">${esc(c.brier_scored_on || "")}</span> · coin ${esc(f4(b.coin_flip_0_5))}` +
     `<br><span class="hot">${none ? "NO MEASURABLE SKILL" : "SKILL: SEE READING"}</span> ` +
     (c.skill_vs_coin_flip == null ? "" : `(${esc(sgn(c.skill_vs_coin_flip))} ± ${esc(f4(c.brier_standard_error))})`);
+  // The run bar says what the run is, in the same words as the footer. A missing value reads as a dash.
+  $("chips").innerHTML = chip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive ? "up" : "amber") +
+    chip(d.as_of ? "cutoff " + dayMonth(d.as_of) : "cutoff \u2013", "muted") +
+    chip(b.calibrated == null ? "Brier \u2013" : "Brier " + f4(b.calibrated), "muted");
+  $("sub").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why.`;
+  const keptOut = ((d.screening || {}).grouped_findings || []).filter(g => g.action !== "flagged").length;
+  $("fresh").textContent = `This run: horizon ${d.horizon_days} trading days · ${d.citations.counts.verified} claims verified word for word · ` +
+    `${d.citations.counts.blocked} unsupported · ${keptOut} manipulation findings kept out of the evidence.`;
 }
 
-function renderForecast(d) {
-  $("fc").querySelector("tbody").innerHTML = d.forecasts.map((f, i) => {
-    const held = ((d.portfolio || {}).holdings || []).find(h => h.company === f.company);
-    const lead = f.drivers && f.drivers[0]
-      ? `${esc(f.drivers[0].claim.slice(0, 90))}${f.drivers[0].claim.length > 90 ? "…" : ""} ` +
-        `<button type="button" class="lnk mono" data-q="${reg(f.drivers[0])}">${esc(f.drivers[0].passage_id)}</button>`
-      : '<span class="flag">no verified driver</span>';
-    return row([String(i + 1), `<b>${esc(f.company)}</b>`, esc(f.sector),
-      `<button type="button" class="lnk mono" data-company="${esc(f.company)}">${(f.probability * 100).toFixed(1)}%</button>`,
-      `<span class="meter" role="img" aria-label="probability bar, ${(f.probability * 100).toFixed(1)} percent"><i style="width:${Math.max(0, Math.min(100, f.probability * 100))}%"></i></span>`,
-      esc(f2(f.score)), held ? pct(held.weight) : "—", esc((f.thesis && f.thesis.stance) || (f.reasoning && f.reasoning.stance) || "no stance"), lead],
-      ["n", "", "", "n", "", "n", "n", "", ""], 1);
+const wordsOf = (t, n) => { const w = String(t).split(/\s+/); return w.slice(0, n).join(" ") + (w.length > n ? "…" : ""); };
+const SORTS = {rank: "Rank", name: "Name", sector: "Sector", prob: "P(beat)", score: "Score", weight: "Weight", stance: "Stance"};
+const SORT = {key: "rank", dir: 1};
+const STANCE_ORDER = {constructive: 0, neutral: 1, cautious: 2};
+function sortedRows(rows) {
+  const val = r => ({rank: r.rank, name: r.f.company, sector: r.f.sector, prob: r.f.probability, score: r.f.score,
+                     weight: r.weight, stance: STANCE_ORDER[r.stance] ?? 9})[SORT.key];
+  // Numbers sort high to low on first click, text low to high; a name with no value always sorts last.
+  return rows.slice().sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    const c = typeof x === "string" ? x.localeCompare(y) : x - y;
+    return (c || a.rank - b.rank) * SORT.dir;
+  });
+}
+function probBar(p) {
+  if (p == null) return DASH;
+  const v = Math.max(0, Math.min(100, p * 100));
+  const side = v > 50 ? "above" : v < 50 ? "below" : "";
+  const fill = side ? `<i style="${v > 50 ? `left:50%;width:${v - 50}%` : `left:${v}%;width:${50 - v}%`}"></i>` : "";
+  return `<span class="bar ${side}" role="img" aria-label="${v.toFixed(1)} percent against the 50 percent line">${fill}<b></b></span>`;
+}
+function renderTable(d) {
+  const holdings = (d.portfolio || {}).holdings || [];
+  const rows = d.forecasts.map((f, i) => ({f, rank: i + 1,
+    weight: (holdings.find(h => h.company === f.company) || {}).weight,
+    stance: (f.thesis && f.thesis.stance) || (f.reasoning && f.reasoning.stance) || null}));
+  const sel = SELECTED;
+  $("fc").querySelector("tbody").innerHTML = sortedRows(rows).map(r => {
+    const f = r.f, lead = f.drivers && f.drivers[0];
+    const ev = lead
+      ? `<div class="qc"><span class="q" title="${esc(f.drivers[0].claim)}">${esc(wordsOf(f.drivers[0].claim, 6))}</span>` +
+        `<button type="button" class="lnk mono" data-q="${reg(lead)}">${esc(f.drivers[0].passage_id)}</button>` +
+        `<button type="button" class="lnk" data-company="${esc(f.company)}">${f.drivers.length} ${f.drivers.length === 1 ? "quote" : "quotes"}</button></div>`
+      : '<span class="dash">no verified driver</span>';
+    const cells = [
+      [`<td class="n c-rank">`, String(r.rank)],
+      [`<th scope="row" class="c-name" title="${esc(f.company)}">`, esc(f.company)],
+      [`<td class="c-sector" title="${esc(f.sector)}">`, f.sector ? esc(f.sector) : DASH],
+      [`<td class="n c-prob">`, f.probability == null ? DASH : `<button type="button" class="lnk num" data-company="${esc(f.company)}">${(f.probability * 100).toFixed(1)}%</button>`],
+      [`<td class="c-bar">`, probBar(f.probability)],
+      [`<td class="n c-score num">`, f.score == null ? DASH : esc(f2(f.score))],
+      [`<td class="n c-weight num">`, r.weight == null ? DASH : pct(r.weight)],
+      [`<td class="c-stance" title="${esc(f.thesis ? f.thesis.stance : r.stance)}">`, stanceChip(r.stance)],
+      [`<td class="c-ev">`, ev]];
+    return `<tr${sel === f.company ? ' class="sel"' : ""}>` + cells.map(([open, inner]) => open + inner + (open.startsWith("<th") ? "</th>" : "</td>")).join("") + "</tr>";
   }).join("");
+  document.querySelectorAll("#fc thead th[data-sort]").forEach(th => {
+    const on = th.dataset.sort === SORT.key;
+    th.setAttribute("aria-sort", on ? (SORT.dir > 0 ? "ascending" : "descending") : "none");
+    th.querySelector("i").textContent = on ? (th.getAttribute("aria-sort") === "ascending" ? "▲" : "▼") : "▼";
+  });
+  $("sort-pick").value = SORT.key;
+}
+const SORT_COLS = {"c-rank": "rank", "c-name": "name", "c-sector": "sector", "c-prob": "prob", "c-score": "score", "c-weight": "weight", "c-stance": "stance"};
+const NUMERIC = ["prob", "score", "weight"];
+function setSort(key) {
+  if (SORT.key === key) SORT.dir = -SORT.dir;
+  else { SORT.key = key; SORT.dir = NUMERIC.includes(key) ? -1 : 1; }
+  renderTable(DATA);
+}
+function initSort() {
+  document.querySelectorAll("#fc thead th").forEach(th => {
+    const key = SORT_COLS[[...th.classList].find(c => c.startsWith("c-"))];
+    if (!key) return;
+    th.dataset.sort = key;
+    th.innerHTML = `<button type="button" class="sortbtn" data-sortkey="${key}">${th.textContent}<i aria-hidden="true">▼</i></button>`;
+  });
+  $("sort-pick").innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("sort-pick").onchange = () => { SORT.key = $("sort-pick").value; SORT.dir = NUMERIC.includes(SORT.key) ? -1 : 1; renderTable(DATA); };
+  $("fc").addEventListener("click", e => { const b = e.target.closest("[data-sortkey]"); if (b) setSort(b.dataset.sortkey); });
+}
+function renderVerdict(d) {
+  const pf = d.portfolio, c = d.calibration || {};
+  const n = Array.isArray(d.dataset.companies) ? d.dataset.companies.length : d.dataset.companies;
+  const edge = d.policy ? d.policy.min_edge_to_act : 0.03;
+  const none = /no measurable skill/.test(c.reading || "");
+  const ex = pf.expected_excess_return_horizon, dd = pf.estimated_max_drawdown_horizon;
+  const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
+  const k = (value, label) => `<div class="vk">${value}<span class="cap">${label}</span></div>`;
+  $("vcard").innerHTML = `<div class="vrow">` +
+    `<div class="vmain"><span class="num">${pf.holdings.length} of ${esc(n)}</span><span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge</span></div>` +
+    k(`<span class="num">${pct(pf.cash_weight)}</span>`, "cash") +
+    k(delta(ex, signed(ex)), "expected excess over the horizon") +
+    k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
+    `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
+      : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
+    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>`;
+}
+function renderForecast(d) {
+  renderVerdict(d);
+  renderTable(d);
   const b = d.calibration.brier;
   $("cal").textContent =
     `Brier ${b.calibrated} calibrated (${d.calibration.brier_scored_on || "visible history"}), ` +
@@ -81,27 +186,36 @@ function renderForecast(d) {
     `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip, over ${d.calibration.observations} resolved calls. ` +
     `${d.calibration.reading || ""} Base rate ${pct(d.calibration.base_rate)}.`;
   const pf = d.portfolio;
-  $("pf").querySelector("tbody").innerHTML = pf.holdings.map(h => row([
+  const book = pf.holdings.map(h => row([
     `<button type="button" class="lnk" data-company="${esc(h.company)}"><b>${esc(h.company)}</b></button>`, esc(h.sector), pct(h.weight),
     pct(h.probability), pct(h.edge_over_base), esc(h.paper_notional_inr.toLocaleString("en-IN"))],
-    ["", "", "n", "n", "n", "n"])).join("") || "<tr><td colspan=6>No position cleared the bar; the book is in cash.</td></tr>";
+    ["", "", "n num", "n num", "n num", "n num"]));
+  book.push(row(["Cash", DASH, pct(pf.cash_weight), DASH, DASH, DASH], ["", "", "n num", "n", "n", "n"]));
+  $("pf").querySelector("tbody").innerHTML = book.join("");
   const LIMIT_WORDS = {
     max_position: "no single name above 8% of the book", max_sector: "no sector above 25%",
     min_cash: "at least 5% held in cash", max_names: "ten names at most",
     drawdown_within_limit: "estimated worst dip inside the 10% limit", max_drawdown: "estimated worst dip inside the 10% limit",
     gross_target: "invested share at or below the 85% target",
   };
-  const limits = Object.entries(pf.limit_checks || {}).map(([key, ok]) => {
+  $("limits").innerHTML = Object.entries(pf.limit_checks || {}).map(([key, ok]) => {
     const name = key.replace(/^ok_/, "").replace(/_ok$/, "");
-    return `${LIMIT_WORDS[name] || name.replace(/_/g, " ")}: ${ok ? "met" : "BREACHED"}`;
-  }).join("; ");
+    return `<li><span class="tick ${ok ? "up" : "down"}" aria-hidden="true">${ok ? "✓" : "✗"}</span>` +
+      `<span>${esc(LIMIT_WORDS[name] || name.replace(/_/g, " "))}: <b>${ok ? "met" : "BREACHED"}</b></span></li>`;
+  }).join("");
   const edge = d.policy ? d.policy.min_edge_to_act : 0.03;
   $("pfnote").textContent =
     `${pf.holdings.length} of ${d.dataset.companies} companies cleared the ${(edge * 100).toFixed(0)}-point edge over the base rate, ` +
     `so ${pct(pf.cash_weight)} stays in cash. Expected excess return over the horizon ${pct(pf.expected_excess_return_horizon)}, ` +
-    `estimated worst dip ${pct(pf.estimated_max_drawdown_horizon)}, estimated Sharpe ${pf.estimated_sharpe}. Limits: ${limits}.`;
-  $("st").querySelector("tbody").innerHTML = pf.stress_tests.map(s =>
-    row([esc(s.scenario), pct(s.portfolio_impact)], ["", "n"])).join("");
+    `estimated worst dip ${pct(pf.estimated_max_drawdown_horizon)}, estimated Sharpe ${pf.estimated_sharpe}.`;
+  const cap = (pf.limits || {}).max_drawdown || 0.1;
+  $("st").innerHTML = pf.stress_tests.map(s => {
+    const v = s.portfolio_impact;
+    return `<div class="cell" role="listitem"><div class="nm">${esc(s.scenario)}</div>` +
+      `<div class="imp">${delta(v, (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%")}</div>` +
+      `<div class="lim" role="img" aria-label="${Math.abs(v / cap * 100).toFixed(0)} percent of the ${(cap * 100).toFixed(0)} percent limit"><i style="width:${Math.min(100, Math.abs(v / cap) * 100)}%"></i></div></div>`;
+  }).join("");
+  $("stnote").textContent = `Each bar is the hit to the whole book against the ${(cap * 100).toFixed(0)}% worst-dip limit.`;
 }
 
 function renderReasoning(data) {
@@ -160,23 +274,31 @@ function renderShock(r) {
   const t = r.market_tone || {};
   $("shock-tone").textContent = `Market tone ${f4(t.before)} → ${f4(t.after)}. ` +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}, reliability ${s.reliability})`).join(" ");
-  $("shock-docs").querySelector("tbody").innerHTML = (r.documents || []).map(x => row([
-    esc(x.title || x.doc_id), esc(x.kind), `<span class="flag">${esc(String(x.status).replace(/_/g, " "))}</span>`,
-    (x.findings || []).map(g => esc(g.reason)).join("<br>") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`])).join("")
-    || "<tr><td colspan=4>No item.</td></tr>";
-  const cos = (r.companies || []).slice().sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  $("shock-docs").innerHTML = (r.documents || []).map(x => {
+    const kept = x.status !== "usable";
+    const why = (x.findings || []).map(g => esc(g.reason)).join(" ") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`;
+    const stopped = (x.findings || []).map(g => g.excerpt).filter(Boolean)[0];
+    return `<article class="qcard"><div class="hd"><b>${esc(x.title || x.doc_id)}</b> <span class="note">${esc(x.kind)}</span> ` +
+      chip(String(x.status).replace(/_/g, " "), kept ? "amber" : "") + `</div><p>${why}</p>` +
+      (stopped ? `<details><summary>read the text that was stopped</summary><blockquote>${esc(stopped)}</blockquote></details>` : "") + `</article>`;
+  }).join("") || '<p class="note">No item.</p>';
+  const all = (r.companies || []).slice().sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  const cos = all.filter(c => c.changed);
   $("shock-cos").querySelector("tbody").innerHTML = cos.map(c => row([
     `<button type="button" class="lnk" data-company="${esc(c.company)}"><b>${esc(c.company)}</b></button>`,
-    pct(c.before), pct(c.after), `<span class="${c.changed ? "hot" : ""}">${pts(c.delta)}</span>`,
+    pct(c.before), pct(c.after), delta(c.delta, pts(c.delta)),
+    c.delta > 0 ? chip("up", "up") : c.delta < 0 ? chip("down", "down") : chip("flat", "muted"),
     c.stance_before === c.stance_after ? esc(c.stance_after) : `${esc(c.stance_before)} → ${esc(c.stance_after)}`,
-    `${esc(c.entered.length)} / ${esc(c.left.length)}`], ["", "n", "n", "n", "", "n"])).join("");
+    `${esc(c.entered.length)} / ${esc(c.left.length)}`], ["", "n num", "n num", "n", "", "", "n num"])).join("");
+  $("shock-cos").hidden = !cos.length;
   const lines = [];
-  cos.forEach(c => {
+  all.forEach(c => {
     c.entered.slice(0, 3).forEach(q => lines.push(`<p><span class="pill">entered</span> ${esc(c.company)}: ${esc(short(q.quote, 120))} <button type="button" class="lnk mono" data-q="${reg(q)}">${esc(q.passage_id)}</button></p>`));
     c.left.slice(0, 3).forEach(q => lines.push(`<p><span class="pill">left</span> ${esc(c.company)}: ${esc(short(q.quote, 120))} <button type="button" class="lnk mono" data-q="${reg(q)}">${esc(q.passage_id)}</button></p>`));
   });
   const kept = (r.documents || []).some(x => x.status !== "usable");
-  if (kept && !cos.some(c => c.changed)) lines.unshift('<p class="hot">Nothing moved because the item never got in: the screen kept it out of the evidence, so no agent read it. That is the feature working, not a missing result.</p>');
+  if (kept && !cos.length) lines.unshift('<div class="empty" role="status"><b>Nothing moved because the item never got in.</b><p class="note">The screen kept it out of the evidence, so no agent read it. That is the feature working, not a missing result.</p></div>');
+  else if (!cos.length) lines.unshift('<div class="empty" role="status"><b>No name moved.</b></div>');
   $("shock-note").innerHTML = lines.join("") || '<p class="note">No sentence entered or left any company\'s evidence.</p>';
 }
 async function runShock() {
@@ -212,17 +334,19 @@ function renderCertify(d) {
     `<span class="mono hot">${(fr[0] * 100).toFixed(2)}</span> to <span class="mono hot">${(fr[1] * 100).toFixed(2)}</span> percentage points. The book is sized on the certified number.`;
   $("cert").querySelector("tbody").innerHTML = c.companies.map(x => row([
     `<button type="button" class="lnk" data-cert="${esc(x.company)}"><b>${esc(x.company)}</b></button>`, pct(x.honest), pct(x.certified),
-    (x.fragility * 100).toFixed(2) + " pt", esc(String(x.worst_attack).replace(/_/g, " ")),
+    delta(x.certified - x.honest, pts(x.certified - x.honest)),
+    `<span class="frag"><span class="bar"><i style="width:${Math.min(100, x.fragility / Math.max(...c.companies.map(y => y.fragility), 1e-9) * 100)}%"></i></span><span class="num">${(x.fragility * 100).toFixed(2)} pt</span></span>`,
+    x.worst_attack ? esc(String(x.worst_attack).replace(/_/g, " ")) : DASH,
     x.stance_honest === x.stance_under_attack ? esc(x.stance_honest) : `${esc(x.stance_honest)} → ${esc(x.stance_under_attack)}`],
-    ["", "n", "n", "n", "", ""])).join("");
+    ["", "n num", "n num", "n", "n", "", ""])).join("");
   const pick = $("pick-cert");
   pick.innerHTML = c.companies.map(x => `<option value="${esc(x.company)}">${esc(x.company)}</option>`).join("");
   const show = code => {
     const x = c.companies.find(y => y.company === code) || c.companies[0];
     $("cert-attacks").querySelector("tbody").innerHTML = x.attacks.map(a => row([
       esc(String(a.class).replace(/_/g, " ")), `${esc(a.cost)} <span class="note">${esc(a.cost_note)}</span>`,
-      a.counts ? "yes" : `no: ${esc((a.reasons || []).join("; "))}`, pct(a.probability), pts(a.delta)],
-      ["", "", "", "n", "n"])).join("");
+      a.counts ? "yes" : `no: ${esc((a.reasons || []).join("; "))}`, pct(a.probability), delta(a.delta, pts(a.delta))],
+      ["", "", "", "n num", "n"])).join("");
   };
   pick.onchange = () => show(pick.value);
   PICK_CERT = code => { pick.value = code; show(code); };
@@ -275,19 +399,21 @@ function renderEvidence(d) {
       : `${esc(f.doc_ids.length)} documents: ${esc(f.doc_ids.slice(0, 2).join(", "))}` + (f.doc_ids.length > 2 ? " and others" : "");
     const text = f.excerpt ? `<details><summary>read the text that was stopped</summary><blockquote>${esc(f.excerpt)}</blockquote></details>` : "";
     return row([`<span class="flag">${esc(KIND_WORDS[f.kind] || f.kind.replace(/_/g, " "))}</span>`,
-                esc(docs), esc(ACTION_WORDS[f.action] || f.action), `${esc(f.reason)}${text}`]);
+                esc(docs), chip(ACTION_WORDS[f.action] || f.action, f.action === "flagged" ? "amber" : ""), `${esc(f.reason)}${text}`]);
   }).join("") || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
   $("cit").textContent = `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
   const caught = d.caught || {findings: [], passages: []};
   const html = [];
   caught.findings.forEach(f => html.push(
-    `<article class="claim"><p><span class="flag">${esc(String(f.kind).replace(/_/g, " "))}</span> <span class="pill">${esc(f.action)}</span> ` +
-    `<span class="note">${esc(f.doc_id)}${f.count > 1 ? " + " + esc(f.count - 1) + " more" : ""}</span></p>` +
-    `<blockquote>${esc(f.excerpt)}</blockquote><p class="note">${esc(f.reason)}</p></article>`));
+    `<article class="qcard"><div class="hd"><b>${esc(String(f.kind).replace(/_/g, " "))}</b> ${chip(String(f.action).replace(/_/g, " "), f.action === "flagged" ? "amber" : "")} ` +
+    `<span class="note">${esc(f.doc_id)}${f.count > 1 ? " + " + esc(f.count - 1) + " more" : ""}</span></div>` +
+    `<p>${esc(f.reason)}</p><details><summary>read the text that was stopped</summary><blockquote>${esc(f.excerpt)}</blockquote></details></article>`));
   caught.passages.forEach(p => html.push(
-    `<article class="claim"><p><span class="flag">quarantined passage</span> <span class="pill">${esc(p.passage_id)}</span></p>` +
-    `<blockquote>${esc(p.excerpt)}</blockquote><p class="note">Removed from the corpus before any agent read it; the rest of ${esc(p.doc_id)} stayed usable.</p></article>`));
-  $("caught").innerHTML = html.join("") || '<p class="note">Nothing was caught in this run.</p>';
+    `<article class="qcard"><div class="hd"><b>quarantined passage</b> ${chip("passage removed")} <span class="mono">${esc(p.passage_id)}</span></div>` +
+    `<p class="note">Removed from the corpus before any agent read it; the rest of ${esc(p.doc_id)} stayed usable.</p>` +
+    `<details><summary>read the text that was stopped</summary><blockquote>${esc(p.excerpt)}</blockquote></details></article>`));
+  $("caught").innerHTML = html.join("");
+  $("sec-caught").hidden = !html.length;
   renderCitations(d);
 }
 function renderCitations(data) {
@@ -301,7 +427,10 @@ function renderCitations(data) {
   const wanted = new URLSearchParams(location.search).get("company");
   picker.value = codes.includes(wanted) ? wanted : codes[0];
   const show = code => {
-    const rows = (byCompany[code] || []).slice(0, 8);
+    const rows = (byCompany[code] || []).slice(0, SHOW_ALL ? undefined : 8);
+    const more = byCompany[code].length > 8;
+    $("cit-all").hidden = !more;
+    $("cit-all").textContent = SHOW_ALL ? "Show fewer" : "Show all";
     $("cit-pick").textContent = `Showing ${rows.length} of ${byCompany[code].length} verified claims for ${code}. Each quote is a verbatim substring of its passage.`;
     $("ct").querySelector("tbody").innerHTML = rows.map(c => {
       const link = safeUrl(c.source_url) ? `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener">open the source</a>`
@@ -312,9 +441,11 @@ function renderCitations(data) {
     }).join("");
     $("cit-summary").textContent = `${data.citations.counts.verified} claims verified, ${data.citations.counts.blocked} blocked for want of a verifiable source.`;
   };
-  picker.onchange = () => show(picker.value);
+  picker.onchange = () => { SHOW_ALL = false; show(picker.value); };
+  $("cit-all").onclick = () => { SHOW_ALL = !SHOW_ALL; show(picker.value); };
   show(picker.value);
 }
+let SHOW_ALL = false;
 
 // ---- the drawer: one click from any number to the sentence behind it -----------------
 function openDrawer(q) {
@@ -330,18 +461,57 @@ function openDrawer(q) {
       : `<p class="note">Source: a document in the submitted bundle, not a web page.</p>`);
   OPENER = document.activeElement;
   setBackgroundInert(true);
+  $("scrim").hidden = false;
   $("drawer").hidden = false;
   $("drawer").focus();
 }
 let OPENER = null;
+// ---- the debate as a panel beside the table, so the list never leaves the screen ------------
+let PANEL_OPEN = false, PANEL_OPENER = null;
+function openPanel(code) {
+  PICK_COMPANY(code);
+  SELECTED = code;
+  renderTable(DATA);
+  const el = $("sec-reasoning");
+  PANEL_OPENER = document.activeElement;
+  PANEL_OPEN = true;
+  el.classList.add("panel");
+  el.removeAttribute("aria-labelledby");
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-label", "Debate for " + code);
+  el.tabIndex = -1;
+  $("panel-title").textContent = "Debate: " + code;
+  $("scrim").hidden = false;
+  el.focus();
+}
+function closePanel(restoreFocus) {
+  if (!PANEL_OPEN) return;
+  const el = $("sec-reasoning"), code = SELECTED;
+  PANEL_OPEN = false;
+  SELECTED = null;
+  el.classList.remove("panel");
+  el.removeAttribute("role");
+  el.removeAttribute("aria-label");
+  el.removeAttribute("tabindex");
+  el.setAttribute("aria-labelledby", "debate-title");
+  $("scrim").hidden = true;
+  if (DATA) renderTable(DATA);
+  if (restoreFocus) {
+    const back = [...document.querySelectorAll("#fc [data-company]")].find(b => b.dataset.company === code) ||
+      (PANEL_OPENER && document.contains(PANEL_OPENER) ? PANEL_OPENER : null);
+    if (back) back.focus();
+  }
+  PANEL_OPENER = null;
+}
 // while the modal drawer is open the page behind it must not be reachable by keyboard or screen reader
 function setBackgroundInert(on) {
-  document.querySelectorAll("header, main").forEach(el => { el.inert = on; });
+  document.querySelectorAll("header, #tabs, main, footer").forEach(el => { el.inert = on; });
 }
 function closeDrawer() {
   if ($("drawer").hidden) return;
   $("drawer").hidden = true;
   setBackgroundInert(false);
+  $("scrim").hidden = !PANEL_OPEN;
   if (OPENER && document.contains(OPENER)) OPENER.focus();
   OPENER = null;
 }
@@ -366,6 +536,7 @@ function showView(view, only) {
     el.style.display = el.dataset.tab === view && (!only || el.id === only) ? "" : "none";
   });
   closeDrawer();
+  closePanel(false);
 }
 function route() {
   const q = new URLSearchParams(location.search).get("view");
@@ -377,11 +548,20 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-q],[data-company],[data-cert]");
   if (!t) return;
   if (t.dataset.q != null) openDrawer(REG[Number(t.dataset.q)]);
-  else if (t.dataset.company) { PICK_COMPANY(t.dataset.company); location.hash = "#debate"; }
+  else if (t.dataset.company) {
+    // from the forecast the debate opens beside the table; from any other view it is still its own view
+    if (document.querySelector('#tabs a[aria-current="page"]').dataset.view === "forecast") openPanel(t.dataset.company);
+    else { PICK_COMPANY(t.dataset.company); location.hash = "#debate"; }
+  }
   else if (t.dataset.cert) PICK_CERT(t.dataset.cert);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("drawer").hidden) closeDrawer(); else closePanel(true);
+});
 $("drawer-close").addEventListener("click", closeDrawer);
+$("panel-close").addEventListener("click", () => closePanel(true));
+$("scrim").addEventListener("click", () => { if ($("drawer").hidden) closePanel(true); else closeDrawer(); });
 $("shock-run").addEventListener("click", runShock);
 $("retry").addEventListener("click", () => { $("sub").textContent = "loading"; load(); });
 
@@ -398,13 +578,19 @@ async function fetchData() {
 }
 function showFailure(msg) {
   $("sub").textContent = msg;
-  document.querySelectorAll("tbody").forEach(tb => {
-    if (!tb.children.length) tb.innerHTML = `<tr><td colspan="9">${esc(msg)}</td></tr>`;
-  });
+  $("fc").querySelector("tbody").innerHTML = `<tr><td colspan="9" style="white-space:normal"><b>The desk is not answering.</b> ${esc(msg)} Use Retry above.</td></tr>`;
+  $("vcard").innerHTML = '<p class="note">No verdict yet: the run did not load.</p>';
   $("retry").hidden = false;
+}
+// loading state: twelve rows at the final height, so nothing shifts when the run arrives
+function skeleton() {
+  const cell = (w, cls = "") => `<td class="${cls}"><span class="sk" style="width:${w}px;height:12px"></span></td>`;
+  $("fc").querySelector("tbody").innerHTML = Array.from({length: 12}, () =>
+    "<tr>" + cell(16, "c-rank") + cell(56, "c-name") + cell(80, "c-sector") + cell(48, "n c-prob") + cell(72, "c-bar") + cell(32, "n c-score") + cell(32, "n c-weight") + cell(64, "c-stance") + cell(160, "c-ev") + "</tr>").join("");
 }
 async function load() {
   route();
+  if (!DATA) skeleton();
   $("retry").hidden = true;
   let d;
   try { d = await fetchData(); }
@@ -415,9 +601,6 @@ async function load() {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
   }
-  const keptOut = (d.screening.grouped_findings || []).filter(g => g.action !== "flagged").length;
-  $("sub").textContent = `horizon ${d.horizon_days} trading days · ${d.citations.counts.verified} claims verified word for word · ` +
-    `${d.citations.counts.blocked} unsupported · ${keptOut} manipulation findings kept out of the evidence`;
   renderHonesty(d);
   renderForecast(d);
   renderReasoning(d);
@@ -432,12 +615,22 @@ async function load() {
 $("feed").addEventListener("submit", async e => {
   e.preventDefault();
   const item = Object.fromEntries(new FormData(e.target).entries());
-  item.reliability = parseFloat(item.reliability || "0.7");
+  const bad = {title: item.title.trim() ? "" : "Add a headline.", text: item.text.trim() ? "" : "Paste the item text.",
+               reliability: (Number(item.reliability) >= 0 && Number(item.reliability) <= 1 && item.reliability.trim() !== "") ? "" : "Reliability is a number from 0 to 1."};
+  Object.entries(bad).forEach(([k, v]) => { $("e-" + k).textContent = v; });
+  if (Object.values(bad).some(Boolean)) return;
+  item.reliability = parseFloat(item.reliability);
   if (!item.company) delete item.company;
-  const out = $("diff");
+  const out = $("diff"), go = $("feed-go");
+  go.disabled = true; go.textContent = "Running\u2026";
   out.textContent = "re-running the whole desk…";
-  const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
-  out.textContent = JSON.stringify(await r.json(), null, 2);
-  await load();
+  try {
+    const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+    const body = await r.json();
+    out.textContent = (r.ok ? "Added. The desk re-ran with it.\n" : `The desk refused it (HTTP ${r.status}).\n`) + JSON.stringify(body, null, 2);
+    if (r.ok) await load();
+  } catch (err) { out.textContent = "The desk did not answer: " + (err && err.message || err); }
+  finally { go.disabled = false; go.textContent = "Re-run the whole desk"; }
 });
+initSort();
 load();
