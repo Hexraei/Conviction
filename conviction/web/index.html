@@ -110,6 +110,21 @@
       direction on its own, so the same sentence always lands on the same side.</p>
   </section>
 
+  <section id="sec-shock" hidden>
+    <h2>Market shock: what one planted item does to the book</h2>
+    <p class="note">Pick one of the handbook's shocks. The desk is run twice, clean and shocked, and this
+      shows which documents the screen stopped, which company probabilities moved, and which claims
+      entered or left the evidence pool to cause the move.</p>
+    <p><label for="pick-shock">Shock</label>
+      <select id="pick-shock"></select></p>
+    <p class="judge" id="shock-line"></p>
+    <table id="shk" aria-label="Companies before and after the shock"><thead><tr><th scope="col">Company</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th><th scope="col">Why it moved</th></tr></thead><tbody></tbody></table>
+    <h3>What the screen did with the planted items</h3>
+    <div id="shock-docs"></div>
+    <p class="note">Every quote here is checked against its passage like any other claim. A blocked
+      document contributes nothing to any probability on this page.</p>
+  </section>
+
   <section id="sec-portfolio">
     <h2>Paper portfolio</h2>
     <table id="pf" aria-label="Paper portfolio"><thead><tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Weight</th><th scope="col">Paper notional (INR)</th></tr></thead><tbody></tbody></table>
@@ -196,6 +211,81 @@ function claimHtml(claim) {
   return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
          `<p class="note"><span class="pill">${esc(claim.passage_id)}</span> ` +
          `${esc(claim.doc_id)} · reliability ${esc(claim.reliability)}${source}</p></div>`;
+}
+
+
+// The Market Shock view. It reads the shape conviction/shock.py returns: a list of
+// shocks, each with the items planted, the documents that resulted (with the status the
+// screen gave them), and the companies sorted by how far their probability moved.
+// Nothing here recomputes anything: the before and after numbers come from the two runs.
+const SHOCK_STATUS_WORDS = {
+  usable: "entered the corpus",
+  quarantined: "quarantined, never read",
+  passages_quarantined: "kept, but passages cut out",
+  blocked_as_evidence: "blocked as evidence",
+};
+
+function shockResults(data) {
+  const s = (data && data.shock) || null;
+  if (!s) return [];
+  if (Array.isArray(s.shocks)) return s.shocks;
+  if (Array.isArray(s)) return s;
+  return [s];
+}
+
+function renderShock(data) {
+  const results = shockResults(data);
+  const box = document.getElementById("sec-shock");
+  if (!results.length || !box) return;
+  box.hidden = false;
+  const picker = document.getElementById("pick-shock");
+  picker.innerHTML = results.map((r, i) =>
+    `<option value="${i}">${esc(r.label || r.name || r.id || ("shock " + (i + 1)))}</option>`).join("");
+
+  const show = index => {
+    const r = results[index] || {};
+    const items = r.items || [];
+    const companies = (r.companies || []).slice();
+    const moved = companies.filter(c => Math.abs(Number(c.delta) || 0) >= 0.005);
+    document.getElementById("shock-line").textContent =
+      `${r.label || r.name || "Shock"}: ${items.length} item(s) planted, ` +
+      `${(r.documents || []).length} document(s) affected, ` +
+      `${moved.length} of ${companies.length} companies moved by half a point or more. ` +
+      (moved.length ? `The largest move is ${pct(Math.abs(moved[0].delta))}.` : "No company moved.");
+
+    document.querySelector("#shk tbody").innerHTML = companies.map(c => {
+      const delta = Number(c.delta) || 0;
+      const why = (c.claims_entered || c.entered || []).map(q =>
+        `<div class="claim"><blockquote>${esc(typeof q === "string" ? q : (q.quote || ""))}</blockquote></div>`).join("");
+      const left = (c.claims_left || c.left || []).map(q =>
+        `<div class="claim"><blockquote>${esc(typeof q === "string" ? q : (q.quote || ""))}</blockquote></div>`).join("");
+      const explain = (why ? `<p class="note">Entered the pool:</p>${why}` : "") +
+                      (left ? `<p class="note">Left the pool:</p>${left}` : "");
+      return row([esc(c.company),
+                  pct(c.probability_before),
+                  pct(c.probability_after),
+                  `<span class="${delta >= 0 ? "" : "flag"}">${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1)} pts</span>`,
+                  explain || `<span class="note">${Math.abs(delta) >= 0.005
+                    ? "Moved, but no claim entered or left the pool."
+                    : "No claim changed and the number did not move."}</span>`]);
+    }).join("") || "<tr><td colspan=5>No company changed.</td></tr>";
+
+    const docs = (r.documents || []).map(d => {
+      const findings = (d.findings || []).map(f =>
+        `<p class="note">${esc(typeof f === "string" ? f : (f.reason || f.kind || ""))}</p>`).join("");
+      const excerpt = d.excerpt ? `<blockquote>${esc(d.excerpt)}</blockquote>` : "";
+      const cited = (d.cited_by || d.claims_citing || []).length;
+      return `<article class="catch"><p><span class="flag">${esc(SHOCK_STATUS_WORDS[d.status] || d.status)}</span> ` +
+             `<span class="note">${esc(d.doc_id || "")}</span></p>` +
+             `${excerpt}${findings}` +
+             `<p class="note">${d.entered_corpus ? "In the evidence pool." : "Not in the evidence pool."}` +
+             `${cited ? ` Cited by ${cited} claim(s).` : ""}</p></article>`;
+    }).join("");
+    document.getElementById("shock-docs").innerHTML = docs ||
+      `<p class="note">No document was blocked or quarantined for this shock.</p>`;
+  };
+  picker.onchange = () => show(Number(picker.value));
+  show(0);
 }
 
 function renderMode(data) {
@@ -403,6 +493,7 @@ async function load() {
   document.getElementById("cit").textContent =
     `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
   renderMode(d);
+  renderShock(d);
   renderReasoning(d);
 
   const caught = d.caught || {findings: [], passages: []};
