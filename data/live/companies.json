@@ -1,0 +1,102 @@
+[
+ {
+  "code": "RELIANCE",
+  "sector": "Energy"
+ },
+ {
+  "code": "ONGC",
+  "sector": "Energy"
+ },
+ {
+  "code": "COALINDIA",
+  "sector": "Energy"
+ },
+ {
+  "code": "TCS",
+  "sector": "Information Technology"
+ },
+ {
+  "code": "INFY",
+  "sector": "Information Technology"
+ },
+ {
+  "code": "HCLTECH",
+  "sector": "Information Technology"
+ },
+ {
+  "code": "WIPRO",
+  "sector": "Information Technology"
+ },
+ {
+  "code": "HDFCBANK",
+  "sector": "Financials"
+ },
+ {
+  "code": "ICICIBANK",
+  "sector": "Financials"
+ },
+ {
+  "code": "SBIN",
+  "sector": "Financials"
+ },
+ {
+  "code": "AXISBANK",
+  "sector": "Financials"
+ },
+ {
+  "code": "BAJFINANCE",
+  "sector": "Financials"
+ },
+ {
+  "code": "ITC",
+  "sector": "Consumer Staples"
+ },
+ {
+  "code": "HINDUNILVR",
+  "sector": "Consumer Staples"
+ },
+ {
+  "code": "LT",
+  "sector": "Industrials"
+ },
+ {
+  "code": "BHARTIARTL",
+  "sector": "Telecom"
+ },
+ {
+  "code": "MARUTI",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "code": "TMPV",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "code": "SUNPHARMA",
+  "sector": "Health Care"
+ },
+ {
+  "code": "DRREDDY",
+  "sector": "Health Care"
+ },
+ {
+  "code": "TATASTEEL",
+  "sector": "Materials"
+ },
+ {
+  "code": "JSWSTEEL",
+  "sector": "Materials"
+ },
+ {
+  "code": "ULTRACEMCO",
+  "sector": "Materials"
+ },
+ {
+  "code": "NTPC",
+  "sector": "Utilities"
+ },
+ {
+  "code": "POWERGRID",
+  "sector": "Utilities"
+ }
+]

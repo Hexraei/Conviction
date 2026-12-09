@@ -1,0 +1,2832 @@
+{
+  "as_of": "2026-12-08",
+  "horizon_days": 20,
+  "event_template": "beats the NIFTY 50 over the next 20 trading days",
+  "calibration": {
+    "platt": {
+      "a": 0.2,
+      "b": -0.25,
+      "n": 375,
+      "fitted": true,
+      "brier": 0.2801,
+      "slope_floor": 0.2,
+      "note": "slope is floored at 0.2 so a score with no measurable skill still produces a differentiated call instead of collapsing every name to 50%; the Brier numbers above show what that floor costs on the visible history"
+    },
+    "base_rate": 0.4293,
+    "observations": 375,
+    "effective_sample": 150.0,
+    "brier": {
+      "coin_flip_0_5": 0.25,
+      "uncalibrated": 0.4255,
+      "calibrated": 0.2824,
+      "calibrated_in_sample": 0.2801
+    },
+    "brier_scored_on": "300 calls out of sample",
+    "brier_standard_error": 0.0121,
+    "skill_vs_coin_flip": -0.0324,
+    "reading": "no measurable skill: the score did not beat a coin flip out of sample by more than one standard error (-0.0324 +/- 0.0121), stated rather than hidden",
+    "reliability_buckets": [
+      {
+        "bucket": "0-20%",
+        "n": 5,
+        "observed_rate": 0.6
+      },
+      {
+        "bucket": "20-40%",
+        "n": 142,
+        "observed_rate": 0.507
+      },
+      {
+        "bucket": "40-60%",
+        "n": 198,
+        "observed_rate": 0.414
+      },
+      {
+        "bucket": "60-80%",
+        "n": 30,
+        "observed_rate": 0.133
+      }
+    ],
+    "method": "walk-forward over history available at the run date only: score computed at each date with data up to that date, outcome resolved 20 sessions later against the NIFTY 50, dates sampled every 10 sessions",
+    "macro_tone": {
+      "tone": -0.4821,
+      "tilt_applied_to_every_score": -0.217,
+      "sources": [
+        {
+          "doc_id": "MACRO-1-04",
+          "passage_id": "MACRO-1-04#p0",
+          "quote": "India's October consumer inflation likely nears top of RBI target on food costs - Reuters.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-1-02",
+          "passage_id": "MACRO-1-02#p0",
+          "quote": "Petrochemical News - India’s CPI inflation surges to two-year high of 6.09% in October on rising food prices - Polymerupdate.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-1-03",
+          "passage_id": "MACRO-1-03#p0",
+          "quote": "India's October CPI inflation hits 2-year high of 6.09%, breaches RBI's upper limit - CNBC TV18.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-1-01",
+          "passage_id": "MACRO-1-01#p0",
+          "quote": "India Inflation Hits 6.09% for the Ninth Month in a Row: Will Your Loan EMI Go Up Again?",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-0-04",
+          "passage_id": "MACRO-0-04#p0",
+          "quote": "RBI repo rate hike impact on home loans and deposits - Kalkine India.",
+          "signal": -1.0
+        }
+      ],
+      "note": "a market-wide shock moves every name's probability in the same direction; relative ranking is unchanged, the book de-risks"
+    }
+  },
+  "forecasts": [
+    {
+      "company": "HINDUNILVR",
+      "sector": "Consumer Staples",
+      "score": 3.9083,
+      "probability": 0.6197,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: HINDUNILVR cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 2253.3,
+        "momentum_20": 0.1276,
+        "momentum_60": 0.138,
+        "vol_60": 0.2589,
+        "drawdown_120": 0.0,
+        "rel_strength_20": 0.0914,
+        "volume_trend": 0.2775,
+        "avg_turnover": 4749784994.6193
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "HINDUNILVR",
+        "sector": "Consumer Staples",
+        "stance": "constructive",
+        "probability": 0.6197,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.6197,
+        "stance": "constructive",
+        "judge_reason": "constructive at 62.0%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "HDFCBANK",
+      "sector": "Financials",
+      "score": 3.6928,
+      "probability": 0.6095,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: HDFCBANK cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "HDFC Bank slips 1% as early gains fade - BusinessLine",
+          "doc_id": "HDFCBANK-NEWS-03",
+          "passage_id": "HDFCBANK-NEWS-03#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo",
+          "doc_id": "HDFCBANK-NEWS-04",
+          "passage_id": "HDFCBANK-NEWS-04#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 870.9,
+        "momentum_20": 0.1049,
+        "momentum_60": 0.2388,
+        "vol_60": 0.258,
+        "drawdown_120": -0.0039,
+        "rel_strength_20": 0.0687,
+        "volume_trend": 0.0903,
+        "avg_turnover": 32392774628.396
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "HDFCBANK",
+        "sector": "Financials",
+        "stance": "constructive",
+        "probability": 0.6095,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "HDFC Bank slips 1% as early gains fade - BusinessLine",
+            "doc_id": "HDFCBANK-NEWS-03",
+            "passage_id": "HDFCBANK-NEWS-03#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0JjNkFBNDBNaUVhVC1OQlR2N0hsUWxRcFVLbE9qTUhaNndkSDhIQmpPMWNtMjdaUHpFMDhCRlNfSFAwZzFhM0FGR0R0UG9ONFk2cFNXNWpCUnNVS3h4bUU5NXB2ajN6VldhemJNUFFkRzJRUEEwcmlZakV2aGFjZFh5VnRZNThnSzBGbEUxYThIb0xrSUtVSmVSMXlPVFFLTGJpNUJWeVRFTDBRNnh0ZXBWR3pqVWZHVUxtWGdR0gG-AUFVX3lxTE1PQmM2QUE0ME1pRWFULU5CVHY3SGxRbFFwVUtsT2pNSFo2d2RIOEhCak8xY20yN1pQekUwOEJGU19IUDBnMWEzQUZHRHRQb040WTZwU1c1akJSc1VLeHhtRTk1cHZqM3pWV2F6Yk1QUWRHMlFQQTByaVlqRXZoYWNkWHlWdFk1OGdLMEZsRTFhOEhvTGtJS1VKZVIxeU9UUUtMYmk1QlZ5VEVMMFE2eHRlcFZHempVZkdVTG1YZ1E?oc=5",
+            "fetched_at": "2026-12-10T00:45:31+05:30"
+          },
+          {
+            "claim": "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo",
+            "doc_id": "HDFCBANK-NEWS-04",
+            "passage_id": "HDFCBANK-NEWS-04#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOemZocGxCUkJLNFNJWlNlejNNQTViOTNtSkkxMU9zXzFFaW1zOUZSWG5zRl9sQUFReC1KR2w2d01iTG0zTmVyUmZGaDR1VmxnWEZKRndhS3YxN0NxT3hESWo2Y05wVlhlbG1CTGktb3Fob1F2TmRGTGxVWVI0SktrNXRvaTZPUzEzUlN4c3IzWWxrN1dYbVl2LUdhRkk4X2Q2T1pjUlhtdW02aDNVdGJ6VE9vNDFaUGpqVldkTGptV3JhQXJqRV9QaDBUWFNBVDZzcnY3R0p0WHdMaFhmcVE?oc=5",
+            "fetched_at": "2026-12-10T00:45:31+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.6095,
+        "stance": "constructive",
+        "judge_reason": "constructive at 61.0%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "SBIN",
+      "sector": "Financials",
+      "score": 3.2428,
+      "probability": 0.5879,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: SBIN cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint",
+          "doc_id": "SBIN-NEWS-05",
+          "passage_id": "SBIN-NEWS-05#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
+          "doc_id": "SBIN-NEWS-00",
+          "passage_id": "SBIN-NEWS-00#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1123.0,
+        "momentum_20": 0.1026,
+        "momentum_60": 0.1141,
+        "vol_60": 0.2362,
+        "drawdown_120": -0.0361,
+        "rel_strength_20": 0.0664,
+        "volume_trend": 0.3313,
+        "avg_turnover": 17903903813.2688
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "SBIN",
+        "sector": "Financials",
+        "stance": "constructive",
+        "probability": 0.5879,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint",
+            "doc_id": "SBIN-NEWS-05",
+            "passage_id": "SBIN-NEWS-05#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQc2ZEMFI2X2ZGVFFtZmNtbjM2Y1BvLVV1ZDBRTF95Nm5MRFdmTHY3Mm5SbFVERnl3cDR3d3M5V19wTkh1UnNwOVdCUDhLc3pnX3RrQkxGdGtURkNhWE45M3R3dTRlR1JDVTR5NjZaSEdJbVFkYlJvUmhhRjBwNHZMZ2hwdDAwWkJLa0Y1Mw?oc=5",
+            "fetched_at": "2026-12-10T00:45:32+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5879,
+        "stance": "constructive",
+        "judge_reason": "constructive at 58.8%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "LT",
+      "sector": "Industrials",
+      "score": 3.1311,
+      "probability": 0.5824,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: LT cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 4160.0,
+        "momentum_20": 0.0103,
+        "momentum_60": 0.0542,
+        "vol_60": 0.2119,
+        "drawdown_120": -0.0134,
+        "rel_strength_20": -0.0259,
+        "volume_trend": -0.0814,
+        "avg_turnover": 7404705006.9083
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "LT",
+        "sector": "Industrials",
+        "stance": "constructive",
+        "probability": 0.5824,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5824,
+        "stance": "constructive",
+        "judge_reason": "constructive at 58.2%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "DRREDDY",
+      "sector": "Health Care",
+      "score": 2.3445,
+      "probability": 0.5438,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: DRREDDY cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox",
+          "doc_id": "DRREDDY-NEWS-03",
+          "passage_id": "DRREDDY-NEWS-03#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1446.8,
+        "momentum_20": 0.0538,
+        "momentum_60": 0.257,
+        "vol_60": 0.2421,
+        "drawdown_120": 0.0,
+        "rel_strength_20": 0.0176,
+        "volume_trend": -0.0985,
+        "avg_turnover": 2699840986.1377
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "DRREDDY",
+        "sector": "Health Care",
+        "stance": "neutral",
+        "probability": 0.5438,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5438,
+        "stance": "neutral",
+        "judge_reason": "neutral at 54.4%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "AXISBANK",
+      "sector": "Financials",
+      "score": 2.1372,
+      "probability": 0.5335,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: AXISBANK cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 1427.0,
+        "momentum_20": 0.0787,
+        "momentum_60": 0.1463,
+        "vol_60": 0.2765,
+        "drawdown_120": -0.0186,
+        "rel_strength_20": 0.0425,
+        "volume_trend": 0.1622,
+        "avg_turnover": 11502084286.7466
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "AXISBANK",
+        "sector": "Financials",
+        "stance": "neutral",
+        "probability": 0.5335,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5335,
+        "stance": "neutral",
+        "judge_reason": "neutral at 53.3%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "ICICIBANK",
+      "sector": "Financials",
+      "score": 1.9364,
+      "probability": 0.5235,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: ICICIBANK cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
+          "doc_id": "ICICIBANK-NEWS-02",
+          "passage_id": "ICICIBANK-NEWS-02#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard",
+          "doc_id": "ICICIBANK-NEWS-01",
+          "passage_id": "ICICIBANK-NEWS-01#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1666.5,
+        "momentum_20": 0.0607,
+        "momentum_60": 0.1909,
+        "vol_60": 0.2768,
+        "drawdown_120": -0.011,
+        "rel_strength_20": 0.0245,
+        "volume_trend": 0.1627,
+        "avg_turnover": 25905139381.5709
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "ICICIBANK",
+        "sector": "Financials",
+        "stance": "neutral",
+        "probability": 0.5235,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard",
+            "doc_id": "ICICIBANK-NEWS-01",
+            "passage_id": "ICICIBANK-NEWS-01#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZ0w4WmY1Qm5aZ1U2dnpVb2pMZmtvcGtUZXQ2U05YcmFFdmF4OGJCUTZnZmZsUDNKWU9CbFM4RkpzNGZGTDBPM0VTM1VkTXNMdHpGQzlZU3FIb0FyN1RWdks3R25INmljYURwT1JubmFDckZteVhvRlduZWdfQkY4ck9Yck9pUTM2SlN3UHlxQnVNQk9hQnJnREZTM25rbFNuRmF2OVU1OERPRFY2c0NBVVVoQnFtUS0xMzB4MllmTW9vYTBWVUlsdndTN1ZDSzYwalcxN9IB2gFBVV95cUxPMnNfa25pUHlNdlQ0OW9TR25Kd2tsSGo4bGZMZGdSOFYzai1SNG9MZUQxY2NZUl9XaGNoSHVFZk80WS1QTk9lVHBuOE1JbnE5SW0yYmxaVFRGTnlzR0tncWdlclFrS1F3bmNoeGRDOWdkVFczX3lyT2RHQmM2ZHdneFphZ3haUmt0Vm1vc3QweG50UkpaRU9iTEpNVXJmM0E0enFJUDYwRTkyOXZQT0c0WXM3SUJFbTdQeXN3dHlnRFBNdUxrcEtIWllpLW0wSmZkODdvZW81aWxNQQ?oc=5",
+            "fetched_at": "2026-12-10T00:45:32+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5235,
+        "stance": "neutral",
+        "judge_reason": "neutral at 52.3%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "ITC",
+      "sector": "Consumer Staples",
+      "score": 1.7149,
+      "probability": 0.5124,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: ITC cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard",
+          "doc_id": "ITC-NEWS-05",
+          "passage_id": "ITC-NEWS-05#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "ITC HOTELS LIMITED Share Price - Live NSE: ITCHOTELS Stock Price & Chart - Upstox",
+          "doc_id": "ITC-NEWS-04",
+          "passage_id": "ITC-NEWS-04#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Eternal becomes 22nd largest firm by m-cap, surpassing ITC, Bajaj Auto; shares hit 52-week high | Buy, sell or hold?",
+          "doc_id": "ITC-NEWS-01",
+          "passage_id": "ITC-NEWS-01#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 301.8,
+        "momentum_20": 0.0659,
+        "momentum_60": 0.1454,
+        "vol_60": 0.2655,
+        "drawdown_120": -0.0282,
+        "rel_strength_20": 0.0297,
+        "volume_trend": 0.0328,
+        "avg_turnover": 6029545328.3512
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "ITC",
+        "sector": "Consumer Staples",
+        "stance": "neutral",
+        "probability": 0.5124,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Eternal becomes 22nd largest firm by m-cap, surpassing ITC, Bajaj Auto; shares hit 52-week high | Buy, sell or hold?",
+            "doc_id": "ITC-NEWS-01",
+            "passage_id": "ITC-NEWS-01#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOVTVzNWROdDdoOEh1ZktyWEFQdnVUVm9PUTNGb0J0UnVzc0plYW56elRzdW1yUjlkNlZtTF8xZVZ3YmxwMWtuMHRZdFROc2Q4V0Q3R3pLbmdKaDVNQkZIWGx6aUM2TWlOLWdFZXk4LUc0TF9pQkgyTWpoWkw0NDJSbTVxYzhrWDdoMk9iSWk3SUJZYzAtbEJJWm9ZNmFnLUFFYkw0ZGJFS3VBOE0yM001TFpKT3Q5VmVDZW10R1czdzd1MzZzaDBZQ0JieHRwcUI5RE1jS0poUThzTlBjYm93ZDlHZHJ4TnBsb1l3QlpPSmJ5LXJGMGdQR09XQlcyRG5QSEtUdVY1ODVIdDjSAZACQVVfeXFMUGhQU3p6c2lrN3hVeERhbWYxb1NZWGRiNzNZU2JXMXBDMmV2RktRNzFlbGgwbnpldlQyMEttZDRyTmlBQTRPUGw1bHFmd0NkZC1BQnRwOGhBd0t1TmpkSFpyVGdWdzFpSko1YlpTajBKOGFZbFhINi1sNFJFRXVFN1AtTjNBMXZUSnFJVWtKRm1OcFBUaGVKRlVyOUV5LXZOQ0ZaN0cwZTk3Y1ZBcnR1cVJjdjh0Sk5IU2NMUlpobW1FUi0yUG4tQzUxZnFIZGpRTHhRdjdVLXZUTWJidzJsLXE4OVFyU0psQWtFNEZxc3pfV25Odm01YWtkcmRYVnB4akt5amRidU54eTU2c1lFeXg?oc=5",
+            "fetched_at": "2026-12-10T00:45:33+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.5124,
+        "stance": "neutral",
+        "judge_reason": "neutral at 51.2%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "HCLTECH",
+      "sector": "Information Technology",
+      "score": 1.4031,
+      "probability": 0.4968,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: HCLTECH cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com",
+          "doc_id": "HCLTECH-NEWS-05",
+          "passage_id": "HCLTECH-NEWS-05#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Xtranet Technologies Ltd (XTRANET) Share Price - Business Today",
+          "doc_id": "HCLTECH-NEWS-03",
+          "passage_id": "HCLTECH-NEWS-03#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1555.0,
+        "momentum_20": 0.0799,
+        "momentum_60": 0.2177,
+        "vol_60": 0.3606,
+        "drawdown_120": 0.0,
+        "rel_strength_20": 0.0437,
+        "volume_trend": -0.054,
+        "avg_turnover": 5049320805.8065
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "HCLTECH",
+        "sector": "Information Technology",
+        "stance": "neutral",
+        "probability": 0.4968,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com",
+            "doc_id": "HCLTECH-NEWS-05",
+            "passage_id": "HCLTECH-NEWS-05#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPVjVnUkxrQ3F6bzNQdnZHUTRHUndNOVBNQ2FabENUVHhubERiNW52MExQOFdlOW8tMURJZnJSNV9XNUxjMUhLR3lXYVdkYzVfc1VfenZjUDVrUTVtckVVeTZVLThNYkczcHFPcjJHdWxocUtyTktld0ozVV81dTlhOEY0N01ETVVjQkwxNEYyY1pKTm8ybnQ1LWhJTEpLS2lReUpEdGpjc29jOVlhal9lVmM1OUlUOGdOeGZSZWdsTlNXVHY5OGpEZmp1UFdZM2tiQWNTUXRzTUU3YjNfc08xUDJsMTZXU05vcDhOQ0I5SjFFUTTSAfgBQVVfeXFMTXk0VE1MeExLSkpvQWNfLWh1cW45VEFVTlJMN19KVlJ0ekFlZ1hkbzhDX3VzbDVoREI4SHBXRGxIdmo4X2w0Y0NCd2h3dTJyUEFmaDFTOUZaVW4wempjc1lkVGIyN082OU5sanB4UW51M0NPVVZHeWFFM0dFck95NXFnanJvN1VTVWNiYnlQZGNEUGdhTWNVeDA0VktPdGwzYlJVenJqaVptTW9Ha2tRNEtYMXFQQTlQTnpYNmlLVmw4S3gwYlhSV2ZaNFhoTm1sVmJQNGF2Q25hRnpwTGY4QmxaSXg4VVktNkJaZjdDZzlsNnJfb19GeVQ?oc=5",
+            "fetched_at": "2026-12-10T00:45:31+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4968,
+        "stance": "neutral",
+        "judge_reason": "neutral at 49.7%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "MARUTI",
+      "sector": "Consumer Discretionary",
+      "score": 1.067,
+      "probability": 0.48,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: MARUTI cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine",
+          "doc_id": "MARUTI-NEWS-04",
+          "passage_id": "MARUTI-NEWS-04#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit",
+          "doc_id": "MARUTI-NEWS-02",
+          "passage_id": "MARUTI-NEWS-02#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 13625.0,
+        "momentum_20": 0.0686,
+        "momentum_60": 0.0778,
+        "vol_60": 0.2959,
+        "drawdown_120": -0.0628,
+        "rel_strength_20": 0.0325,
+        "volume_trend": 0.2313,
+        "avg_turnover": 8911283432.1
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "MARUTI",
+        "sector": "Consumer Discretionary",
+        "stance": "neutral",
+        "probability": 0.48,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine",
+            "doc_id": "MARUTI-NEWS-04",
+            "passage_id": "MARUTI-NEWS-04#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxPb1UzTUxxb0pKcVpuSk5CYWw0TXNLSWFKX2l3cHBCNUNzVVQ0NzhneWdORnBJTk5jdUkwRm5WdUl6ZmtaVkRqNlNfRmxIOW5ybGwzaFpBT1Vva0MybUhuYTJteGFwRVNOSDBPMXo2aFdzTWR1SzBabmNyVTJxNS1FZlRZdGR5Mk9nXzg2Q29acS12OVVjZHRzUG9ZZGlmblBJb0ZnTTNhZm5vaFFqVVFKZ0Jjb1FyVWF5QnVvV0o4RFpXeDNrNFFnaGxwS0c4aElMNW4xTnUyZk5lX2hyam02cUZpWDBlcWJaQTRGd3VtdHJ6SVJZM0t0bm8tRXpVWHNPVGhzMWs3VDlGemJ3UGNCeW5Fa3FXMXRWY0IxMlZTOHNLdVZHeDZYX2tnRWF5LU15dkJJMVNmSlVqX2daUHhxYWphWjV4TnlhUVY2djhEN0R3VkxOM1h3VDBwN3lzSzlL0gHnAkFVX3lxTE9iWFlKZjZUV19BbEIzaHJMc1VaN3pTd3pqN093NnU5SmhfZkxyRFFiZUU3V3dKUnBPbEFLc0M5WDlmOUxmeDJmNWk0Mk8tNGdJZ3RkN2JZNE1ncHYtdklUMThOVzE5SXBoMXRURFV6T1hZME9Xa20zM1NrYWU0Zl9tN3VyM0tfQzJyZTk2ck1qZEpiMjFhdk5Ld3l5QkJwMmtPTzUtQzJKYzM0UUJwLXdWX1VhdFA1alRSX2d0dU83ajRlQ2NZM3I2b05MU0Rwdm9XRW1KVE1xSGUwZl8zT1hfTDVGYXNDUnh1UXdPMzFzWXJ3WW5YLVNwUWlkNlgyUi1CV1NRX1hBMzZoZmZkSUE2R29CdUdDVlJrdVRTY00zenBIdThla1dfTzRXaml2MnNiMVhWbjI4eGN1R1o4eVQxRGYyWjdWS2lxQXp5OFJLMTJvRkJ2X0FkNmlVVDhZRzZ6SncxY19Z?oc=5",
+            "fetched_at": "2026-12-10T00:45:34+05:30"
+          },
+          {
+            "claim": "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit",
+            "doc_id": "MARUTI-NEWS-02",
+            "passage_id": "MARUTI-NEWS-02#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPazdyUkdHeG1iU1pFTlV3NXJtWkR3VFVhelhYZUNuMGpLeGJmc202M0hzdEJscWRDT1l3MFlrQnM0WUNQXzYxOFhPRFBoSEd3LVgyRkVvMWZiQ1JXaTFMazVzeWRsRDVMVlRPeEZid01YYzN5aTBtemZ1UHo5VXphUTFqLWU5aVlLWC1BY0JtNl9NMXZvaW01cHBxejMxcWVESU10T3AzbEtCM0plVkRFMk9JQzhkNWFmcXFZSHV2emF6X2duOWpPdXdEcTdJb1ZxV3d0VWdpRWNYYUpXVEkzQklGNTJiUWd4MWJPNVJLUHM0a0c0U0tsd0Mtajk4SWRxcGZ2S1NQOWZYMXM4QUs2VU8tWTl6UdIBngJBVV95cUxOdjIyZ3Y1VkJPT2ROSmdLbEVpcy02ZTBKQVNqMmpabjJjNVg3Y214Um5meENybHVqbUI5b2dhVkptbEJMbjljSUoyN3FkNUZjNG1EQkRnZ3lFQWw5cWVfLUZUSlJQWTNEZGlySU5YVFEzcE91czhGdkZHTXpJS2lDSDQ0dnBxbm5aSmlIQ2h1T1NwZjdJTVVSVlZCbnRONzJhVFBXcEVUYi1wMUF5dGFNd3pTSldxQmFQYmxtUDhZX2dXSzFLdU1KRE5wdE04WW9xRTJHT1lLcEdEamNHcmV6alVzbzQ1ZmdXT2ZsM2FzclMzU0RxY1luYnItVmhaZmIzZkN6SWZiNzh6RzEwU1NsN1RKVXp4YU1odDlFaGd3?oc=5",
+            "fetched_at": "2026-12-10T00:45:34+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.48,
+        "stance": "neutral",
+        "judge_reason": "neutral at 48.0%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "TCS",
+      "sector": "Information Technology",
+      "score": 1.0029,
+      "probability": 0.4768,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: TCS cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox",
+          "doc_id": "TCS-NEWS-05",
+          "passage_id": "TCS-NEWS-05#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "TCS Share Price - Upstox",
+          "doc_id": "TCS-NEWS-02",
+          "passage_id": "TCS-NEWS-02#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 2667.1001,
+        "momentum_20": 0.0675,
+        "momentum_60": 0.1825,
+        "vol_60": 0.3356,
+        "drawdown_120": 0.0,
+        "rel_strength_20": 0.0313,
+        "volume_trend": -0.1681,
+        "avg_turnover": 9260091176.5799
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "TCS",
+        "sector": "Information Technology",
+        "stance": "neutral",
+        "probability": 0.4768,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4768,
+        "stance": "neutral",
+        "judge_reason": "neutral at 47.7%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "SUNPHARMA",
+      "sector": "Health Care",
+      "score": 0.7089,
+      "probability": 0.4622,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: SUNPHARMA cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 1920.0,
+        "momentum_20": 0.0323,
+        "momentum_60": 0.0181,
+        "vol_60": 0.2037,
+        "drawdown_120": -0.0405,
+        "rel_strength_20": -0.0039,
+        "volume_trend": 0.0815,
+        "avg_turnover": 3993226726.8578
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "SUNPHARMA",
+        "sector": "Health Care",
+        "stance": "neutral",
+        "probability": 0.4622,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4622,
+        "stance": "neutral",
+        "judge_reason": "neutral at 46.2%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "WIPRO",
+      "sector": "Information Technology",
+      "score": -0.0564,
+      "probability": 0.4244,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: WIPRO cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...",
+          "doc_id": "WIPRO-NEWS-01",
+          "passage_id": "WIPRO-NEWS-01#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "- Moneycontrol.com",
+          "doc_id": "WIPRO-NEWS-01",
+          "passage_id": "WIPRO-NEWS-01#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 202.36,
+        "momentum_20": 0.022,
+        "momentum_60": 0.1799,
+        "vol_60": 0.2993,
+        "drawdown_120": 0.0,
+        "rel_strength_20": -0.0141,
+        "volume_trend": -0.3386,
+        "avg_turnover": 2353589363.0365
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "WIPRO",
+        "sector": "Information Technology",
+        "stance": "neutral",
+        "probability": 0.4244,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: traded volume down 34% against its 60-day average.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: traded volume down 34% against its 60-day average.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4244,
+        "stance": "neutral",
+        "judge_reason": "neutral at 42.4%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "traded volume down 34% against its 60-day average"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: traded volume down 34% against its 60-day average.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "INFY",
+      "sector": "Information Technology",
+      "score": -0.1435,
+      "probability": 0.4202,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: INFY cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox",
+          "doc_id": "INFY-NEWS-01",
+          "passage_id": "INFY-NEWS-01#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo",
+          "doc_id": "INFY-NEWS-02",
+          "passage_id": "INFY-NEWS-02#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1228.9,
+        "momentum_20": 0.0402,
+        "momentum_60": 0.1358,
+        "vol_60": 0.3438,
+        "drawdown_120": 0.0,
+        "rel_strength_20": 0.0041,
+        "volume_trend": -0.1329,
+        "avg_turnover": 12839967733.7064
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "INFY",
+        "sector": "Information Technology",
+        "stance": "neutral",
+        "probability": 0.4202,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo",
+            "doc_id": "INFY-NEWS-02",
+            "passage_id": "INFY-NEWS-02#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPR0FtRXBRSmlxSFctbm5VTV9KaUp2YWo0TExWTk83TWlQXzJrWThwbzlEMW1tSnhaODhUX0FnU0JHWUlLMzFKOU4zTkNZLU9tLS1fbEdNWXVKUjF0MUJ2cEhCazBIbng3cWRyY0gwY1RKOHdrRUNnTGx0QTlUVjhOM1ZpWUt0b25pVWg5eERVb2wxcEVVbndkM3Z4SEswQkdtbVNmS2plbGV6dkxYYXRUUEdjZU9tSHM?oc=5",
+            "fetched_at": "2026-12-10T00:45:31+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.4202,
+        "stance": "neutral",
+        "judge_reason": "neutral at 42.0%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "ULTRACEMCO",
+      "sector": "Materials",
+      "score": -0.8025,
+      "probability": 0.3884,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: ULTRACEMCO cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com",
+          "doc_id": "ULTRACEMCO-NEWS-05",
+          "passage_id": "ULTRACEMCO-NEWS-05#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 12307.0,
+        "momentum_20": -0.0115,
+        "momentum_60": 0.1179,
+        "vol_60": 0.255,
+        "drawdown_120": -0.0488,
+        "rel_strength_20": -0.0476,
+        "volume_trend": -0.1194,
+        "avg_turnover": 3064466680.7
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "ULTRACEMCO",
+        "sector": "Materials",
+        "stance": "cautious",
+        "probability": 0.3884,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com",
+            "doc_id": "ULTRACEMCO-NEWS-05",
+            "passage_id": "ULTRACEMCO-NEWS-05#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZTJyWDdlNFJmbzVsTm4xNjZxdjJVZGhDVmpDX1ZFQ1N3c1h2OGJhMUJ4dC1DZU1KT2d5c19fYjFwdnIxTWRtREJ6ZWhBT2UzUE9za1RHRTZiSGpjblBRMkw0NG5hMXQ5NUl4QnRaVWo2NE5ucm9sWmxySWtTVk5OdDBBOFNxZGhtVm1zcHhfUzlsWVJ4X0pmS2t1ZUF4a1FsYlN3VGdraGFYYWxQVkh5VFNjWkw0U2JtV09PZllUQnoxYXVmZTE2Nm1JdTNobF9Bb2RaMlp3bUZSemQ5UnN1WVZKQ3dRQ01wbnJJ0gHwAUFVX3lxTFBCSmhsZC1QS2JVVFdrVlBxdksxbW9aZm1KeXlmLV9vamR0YUdxdV9TNEI1SnhzQm9SbTZITHlpNERMRzdkM20xVmtCOXlUTEE4WGNkclE0eU01eXhSanU1Q0xaZEFaOXFoTUZ1NDlYY0xWUDNYZWRNMkhxc0JvVUY2Nnk1bEN0ZUIzUndMNG9lbUlaTlNoaWwyTGlJS2RHMWIyOE9mMnpRWEk3NS1aODlERDg0N0NLVFBqMjcwVWtHRmNha284Rnc1VTdNRkt2bnJKX2RSVU5IMHF5ZTI4WEl4TV9sNEl5UTlic2V0cjhqeg?oc=5",
+            "fetched_at": "2026-12-10T00:45:35+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3884,
+        "stance": "cautious",
+        "judge_reason": "cautious at 38.8%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "JSWSTEEL",
+      "sector": "Materials",
+      "score": -0.9928,
+      "probability": 0.3794,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: JSWSTEEL cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express",
+          "doc_id": "JSWSTEEL-NEWS-00",
+          "passage_id": "JSWSTEEL-NEWS-00#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1353.3,
+        "momentum_20": -0.0028,
+        "momentum_60": 0.0432,
+        "vol_60": 0.2844,
+        "drawdown_120": -0.0028,
+        "rel_strength_20": -0.039,
+        "volume_trend": 0.0821,
+        "avg_turnover": 2835207056.2931
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "JSWSTEEL",
+        "sector": "Materials",
+        "stance": "cautious",
+        "probability": 0.3794,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express",
+            "doc_id": "JSWSTEEL-NEWS-00",
+            "passage_id": "JSWSTEEL-NEWS-00#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPNUU5dU9pOTJCTnNIaEx5MVRxUVNZd21aSXp4Z2pXa1ZLQl9PLVVPa2JnbC12TEZIeDdLRVhIdjN1dEViWFNaYlVCblV5ZDYzaGpxVnQ3czlRZmR1b3dkVzZ0OFNIcW5ZdnQ3d2o1RnE2aUZUTDZhc1BGVTNJWUw0UkNJMGN4dC12QThLTUhLVDk5N3RPSS1waDV4bEQxMk1xMWo4VVU2U3BmZnhyb2w4SFhqUWw1X0luX1JnaWVwNVVFMERacjBKUFJtczRBX0pYdEtKWklnMVJfZXhaVElfUXFjUDJ4a1preHhGajNBdElLUHUtM1lWY0lpZzRQYmZyemQ0bEVWZjNtSnZYRjRXN1M3NVAwcjFy0gGYAkFVX3lxTE81RTl1T2k5MkJOc0hoTHkxVHFRU1l3bVpJenhnaldrVktCX08tVU9rYmdsLXZMRkh4N0tFWEh2M3V0RWJYU1piVUJuVXlkNjNoanFWdDdzOVFmZHVvd2RXNnQ4U0hxbll2dDd3ajVGcTZpRlRMNmFzUEZVM0lZTDRSQ0kwY3h0LXZBOEtNSEtUOTk3dE9JLXBoNXhsRDEyTXExajhVVTZTcGZmeHJvbDhIWGpRbDVfSW5fUmdpZXA1VUUwRFpyMEpQUm1zNEFfSlh0S0paSWcxUl9leFpUSV9RcWNQMnhrWmt4eEZqM0F0SUtQdS0zWVZjSWlnNFBiZnJ6ZDRsRVZmM21KdlhGNFc3Uzc1UDByMXI?oc=5",
+            "fetched_at": "2026-12-10T00:45:35+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3794,
+        "stance": "cautious",
+        "judge_reason": "cautious at 37.9%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "POWERGRID",
+      "sector": "Utilities",
+      "score": -1.041,
+      "probability": 0.3772,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: POWERGRID cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox",
+          "doc_id": "POWERGRID-NEWS-04",
+          "passage_id": "POWERGRID-NEWS-04#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 262.6,
+        "momentum_20": 0.0104,
+        "momentum_60": -0.0119,
+        "vol_60": 0.2561,
+        "drawdown_120": -0.1015,
+        "rel_strength_20": -0.0258,
+        "volume_trend": 0.052,
+        "avg_turnover": 3012978239.499
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "POWERGRID",
+        "sector": "Utilities",
+        "stance": "cautious",
+        "probability": 0.3772,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox",
+            "doc_id": "POWERGRID-NEWS-04",
+            "passage_id": "POWERGRID-NEWS-04#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOTDgwNlRMdk8zeVB2V2JIWGtGS2ZLd1Y2QXljdFozQVJzUGRrUHpCMk9HOU16WHR2WnpWQk40U1ZBWHJsT0VDSjRjU2xaNmhoLTIyeVhRcVA3bTVvRFlXcnhLY09XbkRDN29qaDJTVmFYckFzdUFibkcybkg2Sm12Qnd2UkpsLXU0WE84WnEyOW1hWm5NdGUzcnctR21HaU1ib1QweUxJeHduNGJ6WHRNU1lwek5xNGRkbVJ5WWdNVGdUdWJNMGFOMG5zWmdaTzhoblBqMXVrWHV6WEtidGhidjA2MDY2T1NiRVhyX0ZNT0pXSjEwc0Z1Qm1Vdk1Mdw?oc=5",
+            "fetched_at": "2026-12-10T00:45:35+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3772,
+        "stance": "cautious",
+        "judge_reason": "cautious at 37.7%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "NTPC",
+      "sector": "Utilities",
+      "score": -1.1189,
+      "probability": 0.3735,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: NTPC cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 322.5,
+        "momentum_20": -0.0029,
+        "momentum_60": -0.0251,
+        "vol_60": 0.2236,
+        "drawdown_120": -0.1214,
+        "rel_strength_20": -0.0391,
+        "volume_trend": 0.105,
+        "avg_turnover": 3330009441.4594
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "NTPC",
+        "sector": "Utilities",
+        "stance": "cautious",
+        "probability": 0.3735,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3735,
+        "stance": "cautious",
+        "judge_reason": "cautious at 37.4%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "RELIANCE",
+      "sector": "Energy",
+      "score": -1.541,
+      "probability": 0.354,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: RELIANCE cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com - NSE India",
+          "doc_id": "RELIANCE-NEWS-02",
+          "passage_id": "RELIANCE-NEWS-02#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Reliance Industries Ltd Share/Stock Price Live Today | The HinduBusinessLine - BusinessLine",
+          "doc_id": "RELIANCE-NEWS-03",
+          "passage_id": "RELIANCE-NEWS-03#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?",
+          "doc_id": "RELIANCE-NEWS-05",
+          "passage_id": "RELIANCE-NEWS-05#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1327.1,
+        "momentum_20": 0.0054,
+        "momentum_60": 0.0249,
+        "vol_60": 0.314,
+        "drawdown_120": -0.0495,
+        "rel_strength_20": -0.0308,
+        "volume_trend": -0.0113,
+        "avg_turnover": 22683840279.6681
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "RELIANCE",
+        "sector": "Energy",
+        "stance": "cautious",
+        "probability": 0.354,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?",
+            "doc_id": "RELIANCE-NEWS-05",
+            "passage_id": "RELIANCE-NEWS-05#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSDAyRVh3YnYwLXR2blU1X3NOSXlQT1VzQ01xTjQ1MzVkWHk1WlRFd2ZVbk9jY0FVWmZWZVg4a0dGc2s1ZUNsZVZCejYxUTYwdWI1TXdZRG9GTWZPZ2MzQ19MSVNzQVlhdXpmaU95SGJlY1lHSnhHZEM5eUhWeGQ0dExWNmdFTWc5WUlpVnZnUXNlVWpjMTNFOGt0cXAyZXZ1Y0xzYWppQ1gxWFoxUHEtZ09CbmRWbG43dU9QUk45c1FITWplSXBNa09nS1dPN0lhTk9sWlZUWmZZY0ZxQUhIR1dGWGZuVHBaNTliajlLMXJ2UzZtUGpVRzh1UWlYZHF5QkZWZ2s5NTBVRlFC0gGSAkFVX3lxTE1TSzhLN1dVUzZMOURjdHl2TS1vWDNTY3hqWmpBbG5kdS1LaDYyTkJXczFycVp1ZjFqZmNRNS03eW9kVDFyYW1NdVNXOEttVklUTzFMejRkbjh1N3Q1U3NsVE5IRUk2eTdNY3BjMFdxbmxtcEgxWkx3bXBHZUVNSjk5WHNEZXJ2VHV0N2dzUHZsZERrVFR1N3lKT0c0ay1Tb29uRHF3OEgtUWVxLXBqcG5Fd2N5clJiaWljQndRdkNONnRhX3Fub0xHNWJuYU9LNm9XSXNUeHBPSnJiVTgwRlVEVlFuM3Y1UUdzRHA5MUtLVVZ0NG1oalA4Wml3RnFkZVl0Y21jUFhqWVE4TVp0SWR0V1E?oc=5",
+            "fetched_at": "2026-12-10T00:45:30+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.354,
+        "stance": "cautious",
+        "judge_reason": "cautious at 35.4%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "BHARTIARTL",
+      "sector": "Telecom",
+      "score": -1.6615,
+      "probability": 0.3485,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: BHARTIARTL cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "India's Most Valuable Brands 2026: Airtel Takes No.",
+          "doc_id": "BHARTIARTL-NEWS-04",
+          "passage_id": "BHARTIARTL-NEWS-04#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo",
+          "doc_id": "BHARTIARTL-NEWS-04",
+          "passage_id": "BHARTIARTL-NEWS-04#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 2033.8,
+        "momentum_20": -0.0348,
+        "momentum_60": 0.1029,
+        "vol_60": 0.2552,
+        "drawdown_120": -0.0592,
+        "rel_strength_20": -0.071,
+        "volume_trend": -0.1635,
+        "avg_turnover": 13515623138.7247
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "BHARTIARTL",
+        "sector": "Telecom",
+        "stance": "cautious",
+        "probability": 0.3485,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "India's Most Valuable Brands 2026: Airtel Takes No.",
+            "doc_id": "BHARTIARTL-NEWS-04",
+            "passage_id": "BHARTIARTL-NEWS-04#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeTNLcS1YTnd2bFFLWnVSSE1YVDBCcm9nRGFMWFZ2dm1JOHM1dHAxZzRuM21Ham9Dckpfa2ZuSDVVSVl3NzZFTVVHSFlzSWNjbUxvQWVnT0VsMW12Rko0N1VYdnhhRC1TUGpiY0c1VEdhTkdLRjUtVmJQc045MnZ6aWJzcjFfdWNmLUNOVGw4Mko?oc=5",
+            "fetched_at": "2026-12-10T00:45:34+05:30"
+          },
+          {
+            "claim": "1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo",
+            "doc_id": "BHARTIARTL-NEWS-04",
+            "passage_id": "BHARTIARTL-NEWS-04#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeTNLcS1YTnd2bFFLWnVSSE1YVDBCcm9nRGFMWFZ2dm1JOHM1dHAxZzRuM21Ham9Dckpfa2ZuSDVVSVl3NzZFTVVHSFlzSWNjbUxvQWVnT0VsMW12Rko0N1VYdnhhRC1TUGpiY0c1VEdhTkdLRjUtVmJQc045MnZ6aWJzcjFfdWNmLUNOVGw4Mko?oc=5",
+            "fetched_at": "2026-12-10T00:45:34+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3485,
+        "stance": "cautious",
+        "judge_reason": "cautious at 34.8%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "ONGC",
+      "sector": "Energy",
+      "score": -1.7829,
+      "probability": 0.343,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: ONGC cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine",
+          "doc_id": "ONGC-NEWS-05",
+          "passage_id": "ONGC-NEWS-05#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "ONGC Share Price - Upstox",
+          "doc_id": "ONGC-NEWS-03",
+          "passage_id": "ONGC-NEWS-03#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 225.0,
+        "momentum_20": -0.0292,
+        "momentum_60": -0.0466,
+        "vol_60": 0.2082,
+        "drawdown_120": -0.1085,
+        "rel_strength_20": -0.0653,
+        "volume_trend": 0.0898,
+        "avg_turnover": 2924465724.5963
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "ONGC",
+        "sector": "Energy",
+        "stance": "cautious",
+        "probability": 0.343,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.343,
+        "stance": "cautious",
+        "judge_reason": "cautious at 34.3%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "COALINDIA",
+      "sector": "Energy",
+      "score": -1.9878,
+      "probability": 0.3338,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: COALINDIA cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 391.1,
+        "momentum_20": -0.0222,
+        "momentum_60": -0.0694,
+        "vol_60": 0.2237,
+        "drawdown_120": -0.1419,
+        "rel_strength_20": -0.0584,
+        "volume_trend": 0.1507,
+        "avg_turnover": 3688121423.3874
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "COALINDIA",
+        "sector": "Energy",
+        "stance": "cautious",
+        "probability": 0.3338,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.4
+          }
+        ],
+        "evidence_score": -0.12,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3338,
+        "stance": "cautious",
+        "judge_reason": "cautious at 33.4%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.4,
+          "points": [
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "BAJFINANCE",
+      "sector": "Financials",
+      "score": -2.3129,
+      "probability": 0.3195,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: BAJFINANCE cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox",
+          "doc_id": "BAJFINANCE-NEWS-00",
+          "passage_id": "BAJFINANCE-NEWS-00#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Bajaj Finance Ltd.",
+          "doc_id": "BAJFINANCE-NEWS-01",
+          "passage_id": "BAJFINANCE-NEWS-01#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Share Price Today - Bajaj Finance Ltd.",
+          "doc_id": "BAJFINANCE-NEWS-01",
+          "passage_id": "BAJFINANCE-NEWS-01#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Stock Price Live NSE/BSE - CNBC TV18",
+          "doc_id": "BAJFINANCE-NEWS-01",
+          "passage_id": "BAJFINANCE-NEWS-01#p0",
+          "signal": 0.0
+        },
+        {
+          "claim": "Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com",
+          "doc_id": "BAJFINANCE-NEWS-02",
+          "passage_id": "BAJFINANCE-NEWS-02#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1080.5,
+        "momentum_20": -0.0067,
+        "momentum_60": 0.025,
+        "vol_60": 0.3465,
+        "drawdown_120": -0.0676,
+        "rel_strength_20": -0.0428,
+        "volume_trend": 0.0313,
+        "avg_turnover": 9622994176.7344
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "BAJFINANCE",
+        "sector": "Financials",
+        "stance": "cautious",
+        "probability": 0.3195,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Stock Price Live NSE/BSE - CNBC TV18",
+            "doc_id": "BAJFINANCE-NEWS-01",
+            "passage_id": "BAJFINANCE-NEWS-01#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5",
+            "fetched_at": "2026-12-10T00:45:33+05:30"
+          },
+          {
+            "claim": "Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com",
+            "doc_id": "BAJFINANCE-NEWS-02",
+            "passage_id": "BAJFINANCE-NEWS-02#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.9,
+            "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaFR2WkFGZk4tLVdud2MyT1BPUVdmT3oyVnVydjVTenk5S2VVRjNWeXRtYjVUSW50Ykp3Y3o4TlZVVEdLTjZhaFp6UEhmVWdkNDlITVV1R2pfZF8zNi1COXRlcEJjX0tBQm9KM2VZM1VDSE5NbnItbmxnYzB0MmdOdEJ0Zmh6MUFpZDNHU3FHZlBnZmtManYxMHROUkRUSU1JUWxtR1hYdzlnQmFTUHFSMzBSRFpveDlMSWpn?oc=5",
+            "fetched_at": "2026-12-10T00:45:33+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.3195,
+        "stance": "cautious",
+        "judge_reason": "cautious at 31.9%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "TATASTEEL",
+      "sector": "Materials",
+      "score": -5.6952,
+      "probability": 0.1927,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: TATASTEEL cumulative return versus the NIFTY 50 over that window",
+      "drivers": [
+        {
+          "claim": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo",
+          "doc_id": "TATASTEEL-NEWS-00",
+          "passage_id": "TATASTEEL-NEWS-00#p0",
+          "signal": 0.0
+        }
+      ],
+      "price_context": {
+        "last_close": 165.6,
+        "momentum_20": -0.1111,
+        "momentum_60": -0.1007,
+        "vol_60": 0.3145,
+        "drawdown_120": -0.1741,
+        "rel_strength_20": -0.1473,
+        "volume_trend": 0.4138,
+        "avg_turnover": 7300365411.222
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "TATASTEEL",
+        "sector": "Materials",
+        "stance": "cautious",
+        "probability": 0.1927,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo",
+            "doc_id": "TATASTEEL-NEWS-00",
+            "passage_id": "TATASTEEL-NEWS-00#p0",
+            "topic": "headlines",
+            "signal": 0.0,
+            "source_reliability": 0.7,
+            "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb0N1dFZXei1WV2VseEtqSlZuWDVtaUJyTE02ajFiWlIwSjV1RVFiU2lya2NaS001MUdwdGFHUGJob3dXTloySV9tbWVSX29xRl80eDRjcWhrbUVOcHg1b2h3UWhudjkyOElmMHN1VEl6UlNfWUlSTGlJZHgzRko4cWhmZU5yanFHTUpiQXlxMWZBTVc2M09UTHFvMVU4MVF2Q09FMGRacndzdmhZNHpjRjVwQjJBZ0dDcXdFUXo2RzN4cWpfMGtFMVU3aUxRaUZ3M2xFa0lYSWRnU0dCMlNtMlFn?oc=5",
+            "fetched_at": "2026-12-10T00:45:35+05:30"
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 0.0,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.1927,
+        "stance": "cautious",
+        "judge_reason": "cautious at 19.3%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "contained",
+          "strength": 0.0,
+          "points": []
+        },
+        "dissent": [],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    },
+    {
+      "company": "TMPV",
+      "sector": "Consumer Discretionary",
+      "score": -7.1535,
+      "probability": 0.1513,
+      "event": "beats the NIFTY 50 over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: TMPV cumulative return versus the NIFTY 50 over that window",
+      "drivers": [],
+      "price_context": {
+        "last_close": 262.15,
+        "momentum_20": -0.1022,
+        "momentum_60": -0.1446,
+        "vol_60": 0.3577,
+        "drawdown_120": -0.334,
+        "rel_strength_20": -0.1384,
+        "volume_trend": 0.191,
+        "avg_turnover": 3447335998.4942
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "TMPV",
+        "sector": "Consumer Discretionary",
+        "stance": "cautious",
+        "probability": 0.1513,
+        "horizon_days": 20,
+        "drivers": [],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: -33% off its 120-day peak; no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "no_case",
+            "text": "No positive evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: -33% off its 120-day peak; no usable filing evidence at all.",
+            "card_ids": [],
+            "strength": 0.8
+          }
+        ],
+        "evidence_score": -0.24,
+        "feature_score": 0.0
+      },
+      "reasoning": {
+        "probability": 0.1513,
+        "stance": "cautious",
+        "judge_reason": "cautious at 15.1%: bull 0.00 against bear 0.00, with the risk case discounted to 0.24. The stance band is 0.58 constructive, 0.42 cautious.",
+        "change_my_mind": "",
+        "bull": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No positive evidence survived screening for this name.",
+          "answers": {}
+        },
+        "bear": {
+          "stance": "no_case",
+          "strength": 0.0,
+          "claims": [],
+          "text": "No negative evidence survived screening for this name.",
+          "answers": {
+            "target": "",
+            "source": "rules",
+            "no_counter": true,
+            "text": "The bear found no counter to this in the evidence it was given."
+          }
+        },
+        "risk": {
+          "stance": "cautious",
+          "strength": 0.8,
+          "points": [
+            "-33% off its 120-day peak",
+            "no usable filing evidence at all"
+          ]
+        },
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: -33% off its 120-day peak; no usable filing evidence at all.",
+            "card_ids": []
+          }
+        ],
+        "argued_by": "rules",
+        "judge_note": "",
+        "moved_by_claim": ""
+      }
+    }
+  ]
+}

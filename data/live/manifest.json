@@ -1,0 +1,478 @@
+{
+ "name": "live-nse",
+ "as_of": "2026-12-08",
+ "index_code": "NIFTY 50 (^NSEI)",
+ "companies": [
+  "RELIANCE",
+  "ONGC",
+  "COALINDIA",
+  "TCS",
+  "INFY",
+  "HCLTECH",
+  "WIPRO",
+  "HDFCBANK",
+  "ICICIBANK",
+  "SBIN",
+  "AXISBANK",
+  "BAJFINANCE",
+  "ITC",
+  "HINDUNILVR",
+  "LT",
+  "BHARTIARTL",
+  "MARUTI",
+  "TMPV",
+  "SUNPHARMA",
+  "DRREDDY",
+  "TATASTEEL",
+  "JSWSTEEL",
+  "ULTRACEMCO",
+  "NTPC",
+  "POWERGRID"
+ ],
+ "note": "a frozen live NSE pull: real tickers, real trading dates, prices from Yahoo Finance's public chart endpoint and headlines from Google News RSS, both cached with their URL and fetch time. No filings feed and no social feed are connected, so filings.jsonl and social.jsonl are empty on purpose.",
+ "fetched_at": "2026-12-10T00:45:37+05:30",
+ "cache_dir": "data/cache/live/2026-12-10",
+ "sources": [
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/ONGC.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/COALINDIA.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/TCS.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/INFY.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/HCLTECH.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/WIPRO.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/HDFCBANK.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/ICICIBANK.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/SBIN.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/AXISBANK.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/BAJFINANCE.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/ITC.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/HINDUNILVR.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/LT.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/BHARTIARTL.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/MARUTI.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/TMPV.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/SUNPHARMA.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/DRREDDY.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/TATASTEEL.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/JSWSTEEL.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/ULTRACEMCO.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/NTPC.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/POWERGRID.NS?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 495,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Yahoo Finance chart API",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?range=2y&interval=1d",
+   "http_status": 200,
+   "items": 494,
+   "fetched_at": "2026-12-10T00:45:28+05:30",
+   "note": "recorded 2026-12-10 through a cloud browser session: the chart endpoint answers HTTP 429 to this host"
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Reliance+Industries+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:30+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=ONGC+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:30+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Coal+India+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:30+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Tata+Consultancy+Services+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:31+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Infosys+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:31+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=HCL+Technologies+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:31+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=HDFC+Bank+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:31+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Wipro+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:31+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=ICICI+Bank+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:32+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=State+Bank+of+India+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:32+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Axis+Bank+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:32+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Bajaj+Finance+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:33+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=ITC+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:33+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Hindustan+Unilever+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:33+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Larsen+Toubro+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:33+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Bharti+Airtel+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:34+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Maruti+Suzuki+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:34+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Tata+Motors+Passenger+Vehicles+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:34+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Sun+Pharmaceutical+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:34+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Dr+Reddys+Laboratories+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:34+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Tata+Steel+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:35+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=JSW+Steel+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:35+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=UltraTech+Cement+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:35+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=NTPC+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:35+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Power+Grid+Corporation+NSE&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 6,
+   "fetched_at": "2026-12-10T00:45:35+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=RBI+repo+rate+decision&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 5,
+   "fetched_at": "2026-12-10T00:45:36+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=India+CPI+inflation+latest&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 5,
+   "fetched_at": "2026-12-10T00:45:36+05:30",
+   "note": ""
+  },
+  {
+   "provider": "Google News RSS",
+   "url": "https://news.google.com/rss/search?q=Nifty+50+market+outlook&hl=en-IN&gl=IN&ceid=IN:en",
+   "http_status": 200,
+   "items": 5,
+   "fetched_at": "2026-12-10T00:45:37+05:30",
+   "note": ""
+  }
+ ],
+ "terms": {
+  "prices": "Yahoo Finance public chart endpoint, the same upstream data the yfinance library uses; free, no key, personal/research use. Pulled and cached by this repository, not redistributed.",
+  "news": "Google News RSS: headlines, publisher and links are kept per item; the article itself is never copied, only the headline and snippet the feed returns, with the publisher named."
+ },
+ "recording": {
+  "script": "scripts/seed_live_cache.py",
+  "note": "price payloads were recorded through an out-of-band web fetch because the chart endpoint answered HTTP 429 to the machine that prepared this run; each source entry keeps the URL it was recorded from. News and macro requests are made by the run itself and recorded beside these.",
+  "price_requests_recorded": 26
+ }
+}
