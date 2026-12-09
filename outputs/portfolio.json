@@ -5,53 +5,53 @@
       "company": "A21",
       "sector": "Industrials",
       "weight": 0.08,
-      "probability": 0.7249,
-      "edge_over_base": 0.2027,
+      "probability": 0.6907,
+      "edge_over_base": 0.1685,
       "annualised_vol": 0.205,
-      "paper_notional_inr": 80000
-    },
-    {
-      "company": "A07",
-      "sector": "Information Technology",
-      "weight": 0.08,
-      "probability": 0.5859,
-      "edge_over_base": 0.0637,
-      "annualised_vol": 0.1652,
       "paper_notional_inr": 80000
     },
     {
       "company": "A26",
       "sector": "Information Technology",
       "weight": 0.08,
-      "probability": 0.589,
-      "edge_over_base": 0.0668,
+      "probability": 0.5962,
+      "edge_over_base": 0.074,
       "annualised_vol": 0.1849,
+      "paper_notional_inr": 80000
+    },
+    {
+      "company": "A07",
+      "sector": "Information Technology",
+      "weight": 0.08,
+      "probability": 0.5852,
+      "edge_over_base": 0.063,
+      "annualised_vol": 0.1652,
+      "paper_notional_inr": 80000
+    },
+    {
+      "company": "A23",
+      "sector": "Consumer Discretionary",
+      "weight": 0.08,
+      "probability": 0.5956,
+      "edge_over_base": 0.0734,
+      "annualised_vol": 0.2416,
       "paper_notional_inr": 80000
     },
     {
       "company": "A11",
       "sector": "Energy",
       "weight": 0.08,
-      "probability": 0.5781,
-      "edge_over_base": 0.0559,
+      "probability": 0.5853,
+      "edge_over_base": 0.0631,
       "annualised_vol": 0.2446,
       "paper_notional_inr": 80000
-    },
-    {
-      "company": "A23",
-      "sector": "Consumer Discretionary",
-      "weight": 0.0636,
-      "probability": 0.5606,
-      "edge_over_base": 0.0384,
-      "annualised_vol": 0.2416,
-      "paper_notional_inr": 63632
     }
   ],
-  "cash_weight": 0.6164,
-  "invested_weight": 0.3836,
-  "expected_excess_return_horizon": 0.0067,
-  "annualised_vol": 0.0551,
-  "estimated_max_drawdown_horizon": 0.0248,
+  "cash_weight": 0.6,
+  "invested_weight": 0.4,
+  "expected_excess_return_horizon": 0.0071,
+  "annualised_vol": 0.0579,
+  "estimated_max_drawdown_horizon": 0.0261,
   "estimated_sharpe": 1.54,
   "de_risked_on_drawdown_limit": false,
   "limits": {
@@ -78,32 +78,32 @@
   "stress_tests": [
     {
       "scenario": "policy rate hike +100bps",
-      "portfolio_impact": -0.0234,
-      "impact_pct_of_invested": -0.061,
+      "portfolio_impact": -0.0245,
+      "impact_pct_of_invested": -0.0612,
       "note": "every holding marked down; high-volatility names marked down harder"
     },
     {
       "scenario": "largest sector -15%",
-      "portfolio_impact": -0.0329,
-      "impact_pct_of_invested": -0.0859,
+      "portfolio_impact": -0.0336,
+      "impact_pct_of_invested": -0.084,
       "note": "the book's heaviest sector is shocked on its own"
     },
     {
       "scenario": "momentum reversal",
-      "portfolio_impact": -0.0535,
-      "impact_pct_of_invested": -0.1396,
+      "portfolio_impact": -0.056,
+      "impact_pct_of_invested": -0.14,
       "note": "the names the score liked most fall hardest"
     },
     {
       "scenario": "liquidity gap",
-      "portfolio_impact": -0.0192,
+      "portfolio_impact": -0.02,
       "impact_pct_of_invested": -0.05,
       "note": "a flat 5% exit cost on the whole book"
     },
     {
       "scenario": "fake fraud headline on the largest holding",
-      "portfolio_impact": -0.0261,
-      "impact_pct_of_invested": -0.068,
+      "portfolio_impact": -0.0264,
+      "impact_pct_of_invested": -0.066,
       "note": "the biggest position is hit and the desk is assumed not to sell instantly"
     }
   ]

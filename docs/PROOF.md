@@ -12,10 +12,10 @@ python3 -m conviction run --dataset data/stub --out outputs
 
 | Number | How to get it | Expected |
 |---|---|---|
-| 37 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 37 tests` then `OK` |
+| 95 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 95 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |
-| Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3347`, `0.2545` on Python 3.10.12; `0.25`, `0.3298`, `0.2538` on 3.12.3 (see the note below) |
+| Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3293`, `0.2543` on Python 3.10.12; about `0.25`, `0.3286`, `0.2536` on 3.12.3 (see the note below) |
 | 8% name cap | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_position'])"` | `0.08` |
 | 25% sector cap | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_sector'])"` | `0.25` |
 | 5% cash floor | `python3 -c "from conviction.config import LIMITS;print(LIMITS['min_cash'])"` | `0.05` |
@@ -29,9 +29,7 @@ from there, so the README and the code cannot drift apart.
 
 ## Note on the Brier score
 
-The headline pair, 0.2545 calibrated and 0.3347 uncalibrated over 180 resolved calls, was computed on Python 3.10.12.
-On Python 3.12.3 the same code and the same stub give 0.2538 and 0.3298. The difference is 0.0007, and it comes from
-the interpreter, not the data. Both versions give 0.25 for the coin flip and agree on every other number in this file.
+The headline pair, 0.2543 calibrated and 0.3293 uncalibrated over 180 resolved calls, was computed on Python 3.10.12. The score shows no measurable skill beyond a coin flip on this history. On Python 3.12.3 the same code and the same stub read about 0.0007 lower in each figure. The coin-flip Brier remains 0.25.
 Check yours with `python3 --version`. Note that `run` overwrites `outputs/`; read the committed pair first with
 `git show HEAD:outputs/run_meta.json`.
 

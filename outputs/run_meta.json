@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:49:46",
+  "generated_at": "2026-12-09T19:06:22",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -54,7 +54,7 @@
       "b": 0.0,
       "n": 180,
       "fitted": true,
-      "brier": 0.2545,
+      "brier": 0.2543,
       "slope_floor": 0.2,
       "note": "slope is floored at 0.2 so a score with no measurable skill still produces a differentiated call instead of collapsing every name to 50%; the Brier numbers above show what that floor costs on the visible history"
     },
@@ -63,32 +63,32 @@
     "effective_sample": 90.0,
     "brier": {
       "coin_flip_0_5": 0.25,
-      "uncalibrated": 0.3347,
-      "calibrated": 0.2545
+      "uncalibrated": 0.3293,
+      "calibrated": 0.2543
     },
-    "brier_standard_error": 0.0134,
-    "skill_vs_coin_flip": -0.0045,
-    "reading": "the score did not beat a coin flip by more than one standard error on this history (-0.0045 +/- 0.0134): no measurable skill, stated rather than hidden",
+    "brier_standard_error": 0.0139,
+    "skill_vs_coin_flip": -0.0043,
+    "reading": "the score did not beat a coin flip by more than one standard error on this history (-0.0043 +/- 0.0139): no measurable skill, stated rather than hidden",
     "reliability_buckets": [
       {
         "bucket": "0-20%",
-        "n": 1,
-        "observed_rate": 1.0
+        "n": 3,
+        "observed_rate": 0.667
       },
       {
         "bucket": "20-40%",
-        "n": 43,
-        "observed_rate": 0.465
+        "n": 36,
+        "observed_rate": 0.389
       },
       {
         "bucket": "40-60%",
-        "n": 94,
-        "observed_rate": 0.489
+        "n": 95,
+        "observed_rate": 0.505
       },
       {
         "bucket": "60-80%",
-        "n": 42,
-        "observed_rate": 0.643
+        "n": 46,
+        "observed_rate": 0.652
       }
     ],
     "method": "walk-forward over history available at the run date only: score computed at each date with data up to that date, outcome resolved 20 sessions later against the NIFTY 50, dates sampled every 10 sessions",
@@ -119,7 +119,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T18:49:45",
+    "previous_run": "2026-12-09T19:06:18",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],
@@ -134,54 +134,71 @@
     "documents_dropped_over_cap": 0,
     "max_docs_per_company": 12
   },
+  "policy": {
+    "min_edge_to_act": 0.03,
+    "limits": {
+      "max_position": 0.08,
+      "max_sector": 0.25,
+      "min_cash": 0.05,
+      "max_drawdown": 0.1,
+      "max_names": 10,
+      "gross_target": 0.85,
+      "risk_scale_on_breach": 0.6
+    },
+    "horizon_days": 20,
+    "stance_band": {
+      "constructive": 0.58,
+      "cautious": 0.42
+    }
+  },
   "forecasts": [
     {
       "company": "A21",
-      "probability": 0.7249
+      "probability": 0.6907
     },
     {
       "company": "A26",
-      "probability": 0.589
-    },
-    {
-      "company": "A07",
-      "probability": 0.5859
-    },
-    {
-      "company": "A11",
-      "probability": 0.5781
+      "probability": 0.5962
     },
     {
       "company": "A23",
-      "probability": 0.5606
+      "probability": 0.5956
+    },
+    {
+      "company": "A11",
+      "probability": 0.5853
+    },
+    {
+      "company": "A07",
+      "probability": 0.5852
     },
     {
       "company": "A14",
-      "probability": 0.508
+      "probability": 0.5438
     },
     {
       "company": "A17",
-      "probability": 0.5054
+      "probability": 0.5128
     },
     {
       "company": "A03",
-      "probability": 0.4882
+      "probability": 0.4775
     },
     {
       "company": "A04",
-      "probability": 0.4355
+      "probability": 0.4032
     },
     {
       "company": "A28",
-      "probability": 0.3537
+      "probability": 0.3493
     },
     {
       "company": "A09",
-      "probability": 0.2901
+      "probability": 0.3135
     },
     {
       "company": "A31",
-      "probability": 0.249
+      "probability": 0.2266
     }
   ],
   "portfolio": {
@@ -190,46 +207,46 @@
         "company": "A21",
         "sector": "Industrials",
         "weight": 0.08,
-        "probability": 0.7249,
-        "edge_over_base": 0.2027,
+        "probability": 0.6907,
+        "edge_over_base": 0.1685,
         "annualised_vol": 0.205,
-        "paper_notional_inr": 80000
-      },
-      {
-        "company": "A07",
-        "sector": "Information Technology",
-        "weight": 0.08,
-        "probability": 0.5859,
-        "edge_over_base": 0.0637,
-        "annualised_vol": 0.1652,
         "paper_notional_inr": 80000
       },
       {
         "company": "A26",
         "sector": "Information Technology",
         "weight": 0.08,
-        "probability": 0.589,
-        "edge_over_base": 0.0668,
+        "probability": 0.5962,
+        "edge_over_base": 0.074,
         "annualised_vol": 0.1849,
+        "paper_notional_inr": 80000
+      },
+      {
+        "company": "A07",
+        "sector": "Information Technology",
+        "weight": 0.08,
+        "probability": 0.5852,
+        "edge_over_base": 0.063,
+        "annualised_vol": 0.1652,
+        "paper_notional_inr": 80000
+      },
+      {
+        "company": "A23",
+        "sector": "Consumer Discretionary",
+        "weight": 0.08,
+        "probability": 0.5956,
+        "edge_over_base": 0.0734,
+        "annualised_vol": 0.2416,
         "paper_notional_inr": 80000
       },
       {
         "company": "A11",
         "sector": "Energy",
         "weight": 0.08,
-        "probability": 0.5781,
-        "edge_over_base": 0.0559,
+        "probability": 0.5853,
+        "edge_over_base": 0.0631,
         "annualised_vol": 0.2446,
         "paper_notional_inr": 80000
-      },
-      {
-        "company": "A23",
-        "sector": "Consumer Discretionary",
-        "weight": 0.0636,
-        "probability": 0.5606,
-        "edge_over_base": 0.0384,
-        "annualised_vol": 0.2416,
-        "paper_notional_inr": 63632
       }
     ]
   }

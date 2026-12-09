@@ -41,8 +41,8 @@ what makes two runs comparable.
 
 ### Calibration numbers and the interpreter
 
-The Brier figures quoted in the README and stored in `outputs/forecast.json` (0.2545 calibrated,
-0.3347 uncalibrated, 180 resolved calls) were computed on Python 3.10.12. The same tree on Python
+The Brier figures quoted in the README and stored in `outputs/forecast.json` (0.2543 calibrated,
+0.3293 uncalibrated, 180 resolved calls) were computed on Python 3.10.12. The same tree on Python
 3.12.3 gives 0.2538 and 0.3298: a 0.0007 difference between interpreters, with the same conclusion,
 since neither beats a coin flip by more than one standard error on this history. The number is
 stated with the interpreter that produced it so it can be reproduced rather than argued about.
@@ -70,6 +70,24 @@ largest sector -15%, momentum reversal, liquidity gap (flat 5% exit cost on the 
 book), and a fraud headline on the largest holding (-25% there, -2% elsewhere). Each
 reports its impact as a fraction of the book. The point is a number the reader can argue
 with, not a reassurance.
+
+## How a claim's direction is decided (`conviction/manipulation.py`, `conviction/agents.py`)
+
+A claim is bullish or bearish because of a fixed word list, not because a model read it.
+`POSITIVE_WORDS` and `NEGATIVE_WORDS` are plain Python sets; `_polarity` counts the words
+from each that appear in the sentence and returns `(positive - negative) / (positive +
+negative)`. Three consequences worth knowing:
+
+- The lists hold words that carry a direction on their own (grew, expanded, improved;
+  contracted, pressured, fell, impairment). Topic nouns such as `margin`, `order`,
+  `demand` and `guidance` are deliberately absent: "margin contracted" and "margin
+  expanded" share every topic word and mean opposite things.
+- A negative percentage decides the direction by itself. "Revenue grew -0.8% year on
+  year" returns -1.0, because a falling number is the news and the verb around it is
+  grammar.
+- The rule is deterministic and auditable: the same sentence always scores the same, and
+  a reader can check a verdict against two lists of about twenty words. That is the whole
+  mechanism; there is no model in this step.
 
 ## Manipulation (`conviction/config.py`, `MANIPULATION`)
 
