@@ -28,6 +28,20 @@
   button { grid-column:1 / -1; justify-self:start; padding:10px 18px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
   pre { white-space:pre-wrap; font-size:13px; background:#fbfbfd; border:1px solid var(--line); border-radius:8px; padding:12px; }
   .note { color:var(--muted); font-size:13px; }
+  td, th { overflow-wrap:anywhere; }
+  @media (max-width: 700px) {
+    header { padding:18px 16px; }
+    main { padding:16px 12px 48px; }
+    section { padding:14px; }
+    table, thead, tbody, tr, td { display:block; width:100%; }
+    thead { display:none; }
+    tbody tr { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:10px; }
+    td { border:0; padding:5px 0; display:block; text-align:left; }
+    td::before { content:attr(data-label); display:block; color:var(--muted); font-size:12px;
+                 text-transform:uppercase; letter-spacing:.03em; margin-bottom:2px; }
+    td:not([data-label])::before { content:none; }
+    form { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -90,6 +104,18 @@
 <script>
 const pct = v => (v*100).toFixed(1) + "%";
 function row(cells) { return "<tr>" + cells.map(c => `<td>${c}</td>`).join("") + "</tr>"; }
+// Narrow screens turn every table row into a stacked card, so each cell needs the
+// header it belongs to printed next to it instead of relying on a column above.
+function labelCells() {
+  document.querySelectorAll("table").forEach(t => {
+    const heads = [...t.querySelectorAll("thead th")].map(h => h.textContent.trim());
+    t.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((td, i) => {
+      if (heads[i]) td.setAttribute("data-label", heads[i]);
+    }));
+  });
+}
+new MutationObserver(labelCells).observe(document.body, { childList: true, subtree: true });
+labelCells();
 
 async function load() {
   const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
