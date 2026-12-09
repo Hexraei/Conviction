@@ -175,6 +175,8 @@ def _committed() -> dict | None:
 def _state() -> dict:
     """The data the page shows. A cold start serves the committed run instead of computing one:
     a serverless request is killed long before a model-argued run could finish."""
+    if _STATE:  # the common path takes no lock, so reads never queue behind a long run
+        return dict(_STATE)
     with _LOCK:
         if not _STATE:
             _STATE.update(_committed() or _run())
@@ -227,6 +229,9 @@ def _shock(payload: object, start_response):
         return _json(
             start_response, "400 Bad Request", {"error": "company must be a short code such as A21"}
         )
+    known = {f["company"] for f in _state().get("forecasts", [])}
+    if company and known and company not in known:
+        return _json(start_response, "400 Bad Request", {"error": "unknown company"})
     key = (DATASET, preset, company)
     with _LOCK:  # shock runs clear model keys from os.environ for their duration
         if key not in _SHOCKS:
