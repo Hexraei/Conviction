@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import io
 import json
 import os
@@ -38,6 +39,25 @@ def call(method: str, path: str, body: str = ""):
 
     payload = b"".join(wsgi.app(env, start))
     return captured["status"], payload
+
+
+def request(method: str, path: str, headers: dict[str, str] | None = None):
+    """A GET with request headers set, returning the status, the headers as a dict, the body."""
+    env: dict = {}
+    setup_testing_defaults(env)
+    env["REQUEST_METHOD"] = method
+    env["PATH_INFO"] = path
+    env["wsgi.input"] = io.BytesIO(b"")
+    env["CONTENT_LENGTH"] = "0"
+    env.update(headers or {})
+    captured: dict = {}
+
+    def start(status, sent):
+        captured["status"] = status
+        captured["headers"] = dict(sent)
+
+    payload = b"".join(wsgi.app(env, start))
+    return captured["status"], captured["headers"], payload
 
 
 class WsgiApp(unittest.TestCase):
@@ -80,6 +100,42 @@ class WsgiApp(unittest.TestCase):
 
     def test_unknown_path_is_404(self):
         self.assertTrue(call("GET", "/nope")[0].startswith("404"))
+
+
+class Transfer(unittest.TestCase):
+    """The two large bodies are gzipped when the client allows it and revalidated by ETag."""
+
+    def test_outputs_are_gzipped_and_a_repeat_is_a_304(self):
+        _, plain_headers, plain = request("GET", "/api/outputs")
+        status, headers, body = request(
+            "GET", "/api/outputs", {"HTTP_ACCEPT_ENCODING": "gzip, deflate"}
+        )
+        self.assertTrue(status.startswith("200"))
+        self.assertEqual(headers["Content-Encoding"], "gzip")
+        self.assertEqual(headers["Vary"], "Accept-Encoding")
+        self.assertLess(len(body), len(plain) / 3, "gzip must actually shrink the payload")
+        self.assertEqual(gzip.decompress(body), plain)
+        self.assertEqual(headers["ETag"], plain_headers["ETag"], "one entity, two encodings")
+
+        status, echoed, body = request(
+            "GET", "/api/outputs", {"HTTP_IF_NONE_MATCH": plain_headers["ETag"]}
+        )
+        self.assertTrue(status.startswith("304"))
+        self.assertEqual(body, b"")
+        self.assertEqual(echoed["ETag"], plain_headers["ETag"])
+
+    def test_the_page_is_cached_and_compressed_the_same_way(self):
+        _, headers, plain = request("GET", "/")
+        self.assertIn("must-revalidate", headers["Cache-Control"])
+        self.assertIn("ETag", headers)
+        _, gzipped, body = request("GET", "/", {"HTTP_ACCEPT_ENCODING": "gzip"})
+        self.assertEqual(gzipped["Content-Encoding"], "gzip")
+        self.assertEqual(gzip.decompress(body), plain)
+
+    def test_a_client_that_refuses_gzip_gets_the_bytes_uncompressed(self):
+        _, headers, body = request("GET", "/api/outputs", {"HTTP_ACCEPT_ENCODING": "gzip;q=0"})
+        self.assertNotIn("Content-Encoding", headers)
+        self.assertEqual(len(json.loads(body)["forecasts"]), 12)
 
 
 if __name__ == "__main__":

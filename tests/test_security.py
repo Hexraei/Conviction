@@ -109,7 +109,7 @@ class SecurityHeaders(unittest.TestCase):
         )
         script = next(d for d in csp.split(";") if d.strip().startswith("script-src"))
         self.assertNotIn("unsafe-inline", script)
-        served = next(d for d in wsgi._csp().split(";") if d.strip().startswith("script-src"))
+        served = next(d for d in wsgi.CSP.split(";") if d.strip().startswith("script-src"))
         self.assertEqual(
             script.strip(), served.strip(), "re-hash vercel.json after editing the page script"
         )

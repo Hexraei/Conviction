@@ -12,6 +12,7 @@ answer without touching the network.
 from __future__ import annotations
 
 import base64
+import gzip
 import hashlib
 import json
 import os
@@ -36,6 +37,19 @@ REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
 MAX_BODY_BYTES = inputs.MAX_BODY_BYTES  # Vercel's request body cap, enforced in one place
 
+
+def _read_asset(path: str) -> bytes:
+    """Read a shipped file once, at import: it cannot change while the process runs."""
+    try:
+        with open(path, "rb") as fh:
+            return fh.read()
+    except OSError:
+        return b""
+
+
+PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
+EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
+
 _STATE: dict = {}
 _DIRS: dict[str, str] = {}
 _SHOCKS: dict = {}
@@ -59,33 +73,33 @@ SECURITY_HEADERS = [
 ]
 
 
-def _csp() -> str:
+def _page_csp(page: bytes) -> str:
     """A strict policy that names this page's own inline script by sha256.
 
     The page ships as one file with its script inline, so the policy allows exactly
     that script and nothing else: no remote script, no eval, no framing. Inline
     style attributes are allowed because the page sets bar widths through style,
-    which cannot execute code.
+    which cannot execute code. Built once from the bytes read at import.
     """
-    if "csp" not in _DIRS:
-        try:
-            with open(WEB, encoding="utf-8") as fh:
-                html = fh.read()
-        except OSError:
-            html = ""
-        hashes = [
-            "'sha256-"
-            + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode()
-            + "'"
-            for m in re.finditer(r"<script>(.*?)</script>", html, re.S)
-        ]
-        _DIRS["csp"] = (
-            "default-src 'none'; script-src "
-            + (" ".join(hashes) if hashes else "'none'")
-            + "; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
-            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-        )
-    return _DIRS["csp"]
+    hashes = [
+        "'sha256-"
+        + base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode()
+        + "'"
+        for m in re.finditer(rb"<script>(.*?)</script>", page, re.S)
+    ]
+    return (
+        "default-src 'none'; script-src "
+        + (" ".join(hashes) if hashes else "'none'")
+        + "; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
+        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    )
+
+
+CSP = _page_csp(PAGE_HTML)
+# Cached bodies are revalidated every time: a feed post re-runs the desk, so the data
+# behind these responses can change between two requests.
+CACHE_CONTROL = "public, max-age=0, must-revalidate"
+GZIP_MIN_BYTES = 1024  # below this, the gzip envelope costs more than it saves
 
 
 def _writable(preferred: str, prefix: str) -> str:
@@ -190,9 +204,53 @@ def _state() -> dict:
 
 def _respond(start_response, status: str, payload: bytes, ctype: str):
     headers = [("Content-Type", ctype), ("Content-Length", str(len(payload)))]
-    headers += SECURITY_HEADERS + [("Content-Security-Policy", _csp())]
+    headers += SECURITY_HEADERS + [("Content-Security-Policy", CSP)]
     start_response(status, headers)
     return [payload]
+
+
+def _etag(payload: bytes) -> str:
+    """A weak tag over the identity bytes: one entity, gzipped or not."""
+    return 'W/"' + hashlib.sha256(payload).hexdigest()[:32] + '"'
+
+
+def _gzip_ok(environ: dict) -> bool:
+    """True when the client asks for gzip and has not refused it with q=0."""
+    for part in (environ.get("HTTP_ACCEPT_ENCODING") or "").split(","):
+        name, _, params = part.strip().partition(";")
+        if name.strip().lower() not in ("gzip", "*"):
+            continue
+        q = re.search(r"q=([0-9.]+)", params)
+        return not q or float(q.group(1)) > 0
+    return False
+
+
+def _cached(start_response, environ: dict, payload: bytes, ctype: str):
+    """A body a client may hold: a 304 when it already has this one, gzip when it allows.
+
+    The tag is over the uncompressed bytes, so a repeat costs one hash and no transfer.
+    """
+    tag = _etag(payload)
+    headers = [
+        ("Content-Type", ctype),
+        ("ETag", tag),
+        ("Cache-Control", CACHE_CONTROL),
+        ("Vary", "Accept-Encoding"),
+    ]
+    seen = [
+        t.strip().removeprefix("W/")
+        for t in (environ.get("HTTP_IF_NONE_MATCH") or "").split(",")
+    ]
+    if tag.removeprefix("W/") in seen:
+        start_response("304 Not Modified", headers + SECURITY_HEADERS)
+        return [b""]
+    body = payload
+    if len(payload) >= GZIP_MIN_BYTES and _gzip_ok(environ):
+        body = gzip.compress(payload, 6, mtime=0)  # fixed mtime keeps the bytes stable
+        headers.append(("Content-Encoding", "gzip"))
+    headers.append(("Content-Length", str(len(body))))
+    start_response("200 OK", headers + SECURITY_HEADERS + [("Content-Security-Policy", CSP)])
+    return [body]
 
 
 def _json(start_response, status: str, payload: dict):
@@ -313,15 +371,20 @@ def _dispatch(environ: dict, start_response):
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path = environ.get("PATH_INFO", "/") or "/"
     if method == "GET" and path in ("/", "/index.html"):
-        with open(WEB, encoding="utf-8") as fh:
-            page = fh.read().replace("<!--NOSCRIPT-->", export.static_summary(_state()))
-        return _respond(start_response, "200 OK", page.encode(), "text/html; charset=utf-8")
+        if not PAGE_HTML:
+            return _respond(
+                start_response, "500 Internal Server Error", b"page missing", "text/plain"
+            )
+        summary = export.static_summary(_state()).encode()
+        page = PAGE_HTML.replace(b"<!--NOSCRIPT-->", summary)
+        return _cached(start_response, environ, page, "text/html; charset=utf-8")
     if method == "GET" and path == "/api/health":
         return _json(start_response, "200 OK", _health())
     if method == "GET" and path == "/api/outputs":
         # the committed certificate and the three precomputed shocks ride along, so the page
         # never needs a route that runs a shock just to be complete
-        return _json(start_response, "200 OK", dict(_state(), **export.hosted_extras(REPO_OUTPUTS)))
+        body = json.dumps(dict(_state(), **EXTRAS), ensure_ascii=False).encode()
+        return _cached(start_response, environ, body, JSON)
     if method == "POST" and path in ("/api/feed", "/api/shock"):
         if path == "/api/feed" and _over_limit(environ):
             return _json(start_response, "429 Too Many Requests", {"error": "slow down"})
