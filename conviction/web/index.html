@@ -79,6 +79,12 @@
   .skip { position:absolute; left:-9999px; top:0; padding:8px 14px; background:var(--accent); color:var(--bg); z-index:30; }
   .skip:focus { left:0; }
   details > summary { cursor:pointer; color:var(--muted); }
+  .disc-bar { position:sticky; bottom:0; background:var(--panel); border-top:1px solid var(--accent);
+              padding:8px 16px; font:11px var(--mono); color:var(--muted); z-index:4; }
+  .investor-box { border:1px solid var(--line); padding:10px 12px; margin:8px 0; max-width:78ch; }
+  .lang-btn { font:inherit; padding:4px 10px; margin-right:6px; border:1px solid var(--line);
+              background:var(--panel); color:var(--ink); cursor:pointer; font-size:11px; }
+  .lang-btn[aria-pressed="true"] { background:var(--accent); color:var(--bg); border-color:var(--accent); }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   @media (forced-colors: active) {
     header, section, td, th, .side, .debate, .honesty > div, nav a, #drawer { border-color:CanvasText; }
@@ -117,6 +123,8 @@
     <a href="#shock" data-view="shock">Shock</a>
     <a href="#certify" data-view="certify">Certify</a>
     <a href="#plain" data-view="plain">Plain English</a>
+    <a href="#risk" data-view="risk">Risk</a>
+    <a href="#investor" data-view="investor">For you</a>
     <a href="#evidence" data-view="evidence">Evidence</a>
   </nav>
 </header>
@@ -147,6 +155,7 @@
     <h2>The debate behind one probability</h2>
     <div class="ctl"><div><label for="pick-company">Company</label><select id="pick-company"></select></div></div>
     <div class="verdict" id="verdict"></div>
+    <div class="ctl" id="verdict-ctl" hidden><button type="button" class="act" id="verdict-listen">Listen to this verdict</button></div>
     <p id="judge-line"></p>
     <div class="debate">
       <div class="side"><h3>Bull</h3><div id="side-bull"></div></div>
@@ -164,6 +173,7 @@
         <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select></div>
       <div><label for="shock-company">Company code (blank for the default)</label><input id="shock-company" placeholder="A21" size="8"></div>
       <button class="act" type="button" id="shock-run">Run shock</button>
+      <button class="act" type="button" id="shock-demo">Run all three handbook shocks</button>
     </div>
     <p id="shock-summary" class="hot"></p>
     <p class="note" id="shock-tone"></p>
@@ -192,7 +202,39 @@
   <section id="sec-explain" data-tab="plain">
     <h2>For an investor, in plain words</h2>
     <div class="plain-box" id="plain-box"></div>
+    <div class="ctl" id="plain-ctl" hidden>
+      <button type="button" class="act" id="plain-listen" hidden>Listen</button>
+    </div>
     <div class="prose" id="explain"></div>
+  </section>
+
+  <section id="sec-risk" data-tab="risk">
+    <h2>Risk panel: limits, exposure, stress, sizing</h2>
+    <div class="scroll">
+    <table id="risk-cap" aria-label="Exposure versus caps"><thead><tr>
+      <th scope="col">Limit</th><th scope="col" class="n">Cap</th><th scope="col" class="n">Current</th><th scope="col" class="n">Headroom</th>
+    </tr></thead><tbody></tbody></table>
+    </div>
+    <p class="note" id="risknote"></p>
+    <div class="scroll">
+    <table id="risk-stress" aria-label="Stress tests"><thead><tr><th scope="col">Stress scenario</th><th scope="col" class="n">Impact on book</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="scroll">
+    <table id="risk-size" aria-label="Position sizing"><thead><tr>
+      <th scope="col">Name</th><th scope="col" class="n">Weight</th><th scope="col">Why this size</th>
+    </tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="sec-investor" data-tab="investor">
+    <h2>What this means for you, per stock</h2>
+    <div class="ctl" id="langbar">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">Hindi</button>
+      <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">Tamil</button>
+    </div>
+    <p class="note" id="inv-disc"></p>
+    <div id="investor"></div>
   </section>
 
   <section id="sec-manipulation" data-tab="evidence">
@@ -237,6 +279,7 @@
     <pre id="diff" aria-live="polite">No run yet.</pre>
   </section>
 </main>
+<footer class="disc-bar" id="disc-bar" role="note"></footer>
 
 <aside id="drawer" hidden tabindex="-1" aria-label="Where this number comes from">
   <h2>Source</h2>
@@ -260,8 +303,26 @@ function row(cells, cls) { return "<tr>" + cells.map((c, i) => `<td${cls && cls[
 const short = (t, n) => (String(t).length > n ? String(t).slice(0, n) + "…" : String(t));
 
 let DATA = null;
+let __LANG = "en";
 let PICK_COMPANY = () => {};
 let PICK_CERT = () => {};
+const SPEECH = typeof window !== "undefined" && "speechSynthesis" in window;
+const SPEECH_LANG = {en: "en-IN", hi: "hi-IN", ta: "ta-IN"};
+function speakText(text, lang) {
+  if (!SPEECH || !text) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = SPEECH_LANG[lang] || SPEECH_LANG.en;
+  window.speechSynthesis.speak(u);
+}
+function verdictSpeech(code, data) {
+  const f = (data.forecasts || []).find(x => x.company === code) || {};
+  const r = f.reasoning || {};
+  const note = data.investor_notes && data.investor_notes.find(n => n.company === code);
+  const loc = note ? (note[__LANG] || note.en || "") : "";
+  return [loc, r.judge_note || r.judge_reason || "", `Probability ${(f.probability * 100).toFixed(1)} percent.`]
+    .filter(Boolean).join(" ");
+}
 // Quotes shown anywhere on the page are registered here, so a click can open the exact
 // sentence without putting text in an attribute.
 const REG = [];
@@ -386,6 +447,7 @@ function renderReasoning(data) {
     const pc = f.price_context || {};
     $("side-risk").innerHTML += `<p class="kv"><span><b>20d</b>${pc.momentum_20 == null ? "" : pct(pc.momentum_20)}</span>` +
       `<span><b>vol</b>${pc.vol_60 == null ? "" : pct(pc.vol_60)}</span><span><b>off peak</b>${pc.drawdown_120 == null ? "" : pct(pc.drawdown_120)}</span></p>`;
+    if ($("verdict-ctl")) $("verdict-ctl").hidden = !SPEECH;
   };
   picker.onchange = () => show(picker.value);
   PICK_COMPANY = code => { picker.value = code; show(code); };
@@ -437,6 +499,28 @@ async function runShock() {
   } catch (e) { say(LOCAL); }
 }
 
+function runHandbookDemo() {
+  const shocks = (DATA && DATA.shocks) || {};
+  const order = ["macro", "fraud", "poison"];
+  const merged = {summary: "", documents: [], companies: [], market_tone: null, shock: []};
+  order.forEach(p => {
+    const s = shocks[p];
+    if (!s) return;
+    merged.summary += (merged.summary ? " " : "") + (s.summary || p);
+    (s.documents || []).forEach(doc => merged.documents.push(Object.assign({}, doc,
+      {title: `[${p}] ${doc.title || doc.doc_id || p}`}));
+    (s.shock || []).forEach(item => merged.shock.push(item));
+  });
+  const last = shocks.poison || shocks.fraud || shocks.macro;
+  if (last) merged.companies = last.companies || [];
+  if (last && last.market_tone) merged.market_tone = last.market_tone;
+  if (!merged.documents.length) {
+    $("shock-summary").textContent = shocks.unavailable || "No precomputed handbook shocks in this run.";
+    return;
+  }
+  renderShock(merged);
+}
+
 // ---- certification ---------------------------------------------------------------
 function renderCertify(d) {
   const c = d.certificate || {};
@@ -467,6 +551,63 @@ function renderCertify(d) {
   show(c.companies[0].company);
   $("cert-note").textContent = "The attacker is our own six templates, not a model, so fragility is a lower bound. " +
     "An attack counts only if it passes the manipulation screen and the citation gate. Certified numbers describe the rules-only desk.";
+}
+
+// ---- risk panel and investor copy (from risk_panel / investor_notes) ---------------
+function renderRisk(d) {
+  const rp = d.risk_panel || {};
+  const ex = rp.exposure_vs_caps || (d.portfolio || {}).exposure_vs_caps || {};
+  const rows = [];
+  if (ex.max_position) {
+    rows.push(["Max single name", pct(ex.max_position.cap), pct(ex.max_position.largest_holding),
+               pct(ex.max_position.headroom)]);
+  }
+  (ex.max_sector && ex.max_sector.sectors || []).forEach(s => {
+    rows.push([`Sector ${s.sector}`, pct(ex.max_sector.cap), pct(s.weight), pct(s.headroom)]);
+  });
+  if (ex.min_cash) {
+    rows.push(["Min cash", pct(ex.min_cash.cap), pct(ex.min_cash.actual), pct(ex.min_cash.surplus)]);
+  }
+  if (ex.max_drawdown) {
+    rows.push(["Est. drawdown", pct(ex.max_drawdown.cap), pct(ex.max_drawdown.estimated),
+               pct(ex.max_drawdown.headroom)]);
+  }
+  const capBody = $("risk-cap") && $("risk-cap").querySelector("tbody");
+  if (capBody) {
+    capBody.innerHTML = rows.map(r => row(r.map(c => esc(c)), ["", "n", "n", "n"])).join("")
+      || "<tr><td colspan=4>No holdings in this run.</td></tr>";
+  }
+  const checks = rp.limit_checks || (d.portfolio || {}).limit_checks || {};
+  if ($("risknote")) {
+    $("risknote").textContent = "Limit checks: " + Object.entries(checks)
+      .map(([k, v]) => `${k.replace(/^ok_/, "").replace(/_ok$/, "")}: ${v ? "met" : "BREACH"}`).join("; ");
+  }
+  const stresses = rp.stress_tests || (d.portfolio || {}).stress_tests || [];
+  const stBody = $("risk-stress") && $("risk-stress").querySelector("tbody");
+  if (stBody) {
+    stBody.innerHTML = stresses.map(s => row([esc(s.scenario), pct(s.portfolio_impact)], ["", "n"])).join("");
+  }
+  const holds = rp.holdings || (d.portfolio || {}).holdings || [];
+  const szBody = $("risk-size") && $("risk-size").querySelector("tbody");
+  if (szBody) {
+    szBody.innerHTML = holds.map(h => row([`<b>${esc(h.company)}</b>`, pct(h.weight), esc(h.size_reason || "")],
+      ["", "n", ""])).join("");
+  }
+}
+
+function renderInvestor(d) {
+  const notes = d.investor_notes || [];
+  const disc = (notes[0] && notes[0].disclaimer) || (d.risk_panel || {}).disclaimer || "";
+  if ($("inv-disc")) $("inv-disc").textContent = disc;
+  if ($("disc-bar")) $("disc-bar").textContent = disc;
+  const box = $("investor");
+  if (!box) return;
+  box.innerHTML = notes.map(n => {
+    const text = n[__LANG] || n.en || "";
+    const listen = SPEECH
+      ? ` <button type="button" class="lnk" data-inv-listen="${esc(n.company)}">Listen</button>` : "";
+    return `<article class="investor-box"><p><b>${esc(n.company)}</b>${listen}</p><p>${esc(text)}</p></article>`;
+  }).join("") || '<p class="note">No investor notes in this run.</p>';
 }
 
 // ---- plain-language view ---------------------------------------------------------
@@ -572,7 +713,7 @@ function openDrawer(q) {
 function closeDrawer() { $("drawer").hidden = true; }
 
 // ---- views ------------------------------------------------------------------------
-const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence"];
+const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "risk", "investor", "evidence"];
 function showView(view, only) {
   if (!VIEWS.includes(view)) view = "forecast";
   document.querySelectorAll("#tabs a").forEach(a => {
@@ -590,18 +731,42 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-q],[data-company],[data-cert]");
+  const t = e.target.closest("[data-q],[data-company],[data-cert],[data-inv-listen]");
   if (!t) return;
+  if (t.dataset.invListen) {
+    const n = (DATA.investor_notes || []).find(x => x.company === t.dataset.invListen);
+    if (n) speakText(n[__LANG] || n.en || "", __LANG);
+    return;
+  }
   if (t.dataset.q != null) openDrawer(REG[Number(t.dataset.q)]);
   else if (t.dataset.company) { PICK_COMPANY(t.dataset.company); location.hash = "#debate"; }
   else if (t.dataset.cert) PICK_CERT(t.dataset.cert);
 });
+$("langbar") && $("langbar").addEventListener("click", e => {
+  const btn = e.target.closest(".lang-btn");
+  if (!btn) return;
+  __LANG = btn.dataset.lang || "en";
+  document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  if (DATA) renderInvestor(DATA);
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 $("drawer-close").addEventListener("click", closeDrawer);
 $("shock-run").addEventListener("click", runShock);
+$("shock-demo") && $("shock-demo").addEventListener("click", runHandbookDemo);
+$("verdict-listen") && $("verdict-listen").addEventListener("click", () => {
+  if (!DATA) return;
+  const code = $("pick-company") && $("pick-company").value;
+  if (code) speakText(verdictSpeech(code, DATA), __LANG);
+});
+$("plain-listen") && $("plain-listen").addEventListener("click", () => {
+  if ($("plain-box")) speakText($("plain-box").innerText || "", "en");
+});
 
 async function load() {
-  const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
+  let d = window.__DATA__;
+  if (d == null && !window.__STATIC__) {
+    d = await (await fetch("/api/outputs")).json();
+  }
   if (!d || d.empty) return;
   DATA = d;
   if (window.__STATIC__) {
@@ -616,9 +781,13 @@ async function load() {
   renderReasoning(d);
   renderCertify(d);
   renderPlain(d);
+  renderRisk(d);
+  renderInvestor(d);
   renderEvidence(d);
+  if ($("plain-ctl")) $("plain-ctl").hidden = !SPEECH;
   if (d.shocks && d.shocks.poison) renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison);
-  else runShock();
+  else if (!window.__STATIC__) runShock();
+  else if ($("shock-summary")) $("shock-summary").textContent = (d.shocks || {}).unavailable || "Press Run shock.";
   route();
 }
 
