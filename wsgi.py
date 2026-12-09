@@ -19,6 +19,7 @@ import re
 import shutil
 import tempfile
 import threading
+import time
 from urllib.parse import urlsplit
 
 from conviction import export, inputs, pipeline, report
@@ -43,6 +44,9 @@ _LOCK = threading.Lock()  # one run at a time: runs share the feed file, _STATE 
 MAX_SHOCK_CACHE = 32
 COMPANY_CODE = re.compile(r"[A-Z0-9]{1,12}")
 JSON = "application/json"
+FEED_LIMIT = 10  # feed posts per client per window: each one re-runs the whole desk
+FEED_WINDOW_SECONDS = 60
+_HITS: dict[str, list[float]] = {}
 
 # Every response carries these. They are cheap, they close the obvious holes
 # (sniffing, framing, referrer leakage) and a reviewer can check them with curl.
@@ -245,6 +249,23 @@ def _shock(payload: object, start_response):
         return _json(start_response, "200 OK", _SHOCKS[key])
 
 
+def _over_limit(environ: dict) -> bool:
+    """True when this client has posted FEED_LIMIT feed items in the last window."""
+    client = (environ.get("HTTP_X_FORWARDED_FOR") or environ.get("REMOTE_ADDR") or "?").split(",")[
+        0
+    ]
+    now = time.monotonic()
+    with _LOCK:
+        recent = [t for t in _HITS.get(client, []) if now - t < FEED_WINDOW_SECONDS]
+        if len(recent) >= FEED_LIMIT:
+            _HITS[client] = recent
+            return True
+        _HITS[client] = recent + [now]
+        if len(_HITS) > 1000:  # a bounded table: drop the oldest clients
+            _HITS.pop(next(iter(_HITS)))
+    return False
+
+
 def _feed(payload: object, start_response):
     """POST /api/feed: validate, append, re-run the desk with the model on that company only."""
     item, problem = inputs.validate_item(payload)
@@ -297,6 +318,8 @@ def _dispatch(environ: dict, start_response):
         # never needs a route that runs a shock just to be complete
         return _json(start_response, "200 OK", dict(_state(), **export.hosted_extras(REPO_OUTPUTS)))
     if method == "POST" and path in ("/api/feed", "/api/shock"):
+        if path == "/api/feed" and _over_limit(environ):
+            return _json(start_response, "429 Too Many Requests", {"error": "slow down"})
         payload, error = _read_json(environ, start_response)
         if error is not None:
             return error

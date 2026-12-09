@@ -42,6 +42,7 @@ def wsgi_call(
     length: int | None = None,
     ctype: str = "application/json",
     origin: str | None = None,
+    keep_limit: bool = False,
 ):
     env = {
         "REQUEST_METHOD": method,
@@ -53,6 +54,8 @@ def wsgi_call(
     }
     if origin:
         env["HTTP_ORIGIN"] = origin
+    if not keep_limit:
+        wsgi._HITS.clear()  # the rate limit is tested on its own
     captured = {}
 
     def start_response(status, headers):
@@ -141,6 +144,15 @@ class RequestGate(unittest.TestCase):
     def test_the_same_origin_passes_the_gate(self):
         captured, _ = wsgi_call("POST", "/api/feed", b"{not json", origin="http://desk.example")
         self.assertIn("400", captured["status"])  # past the gate, refused as bad JSON
+
+    def test_the_eleventh_feed_post_in_a_window_is_429(self):
+        wsgi._HITS.clear()
+        for _ in range(wsgi.FEED_LIMIT):
+            captured, _ = wsgi_call("POST", "/api/feed", b"{not json", keep_limit=True)
+            self.assertIn("400", captured["status"])
+        captured, _ = wsgi_call("POST", "/api/feed", b"{not json", keep_limit=True)
+        self.assertIn("429", captured["status"])
+        wsgi._HITS.clear()
 
     def test_health_names_no_path(self):
         captured, body = wsgi_call("GET", "/api/health")
