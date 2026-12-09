@@ -50,6 +50,16 @@ def run_shock(dataset: str, preset: str, company: str = "") -> Dict:
     return shock.apply_shock(dataset, [shock.preset(preset, company or None)])
 
 
+def hosted_extras(out_dir: str) -> Dict:
+    """Committed certificate and precomputed shocks, for a host that cannot run either."""
+    shocks = {}
+    path = os.path.join(out_dir, "shocks.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            shocks = json.load(fh)
+    return {"certificate": read_certificate(out_dir), "shocks": shocks}
+
+
 def _shocks(outputs: Dict) -> Dict:
     """The three handbook shocks, precomputed, because a static page cannot run them."""
     from . import shock
@@ -89,6 +99,9 @@ def export(outputs: Dict, out_dir: str, site_dir: str) -> str:
     data = _collect(out_dir, outputs)
     data["certificate"] = read_certificate(out_dir)
     data["shocks"] = _shocks(outputs)
+    if "unavailable" not in data["shocks"]:      # the hosted app reads these instead of running them
+        with open(os.path.join(out_dir, "shocks.json"), "w", encoding="utf-8") as fh:
+            json.dump(data["shocks"], fh, ensure_ascii=False)
     with open(TEMPLATE, encoding="utf-8") as fh:
         html = fh.read()
     html = html.replace("<!--NOSCRIPT-->", static_summary(data))

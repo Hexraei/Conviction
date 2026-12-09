@@ -19,7 +19,7 @@ import shutil
 import tempfile
 from typing import Dict, List, Optional
 
-from conviction import inputs, pipeline, report
+from conviction import export, inputs, pipeline, report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Default to the committed stub, resolved from this file so the working directory
@@ -143,8 +143,9 @@ def application(environ: Dict, start_response):
     path = environ.get("PATH_INFO", "/") or "/"
 
     if method == "GET" and path in ("/", "/index.html"):
-        with open(WEB, "rb") as fh:
-            return _respond(start_response, "200 OK", fh.read(), "text/html; charset=utf-8")
+        with open(WEB, encoding="utf-8") as fh:
+            page = fh.read().replace("<!--NOSCRIPT-->", export.static_summary(_STATE) if _STATE else "")
+        return _respond(start_response, "200 OK", page.encode(), "text/html; charset=utf-8")
 
     if method == "GET" and path == "/api/health":
         return _respond(start_response, "200 OK",
@@ -154,8 +155,11 @@ def application(environ: Dict, start_response):
     if method == "GET" and path == "/api/outputs":
         if not _STATE:
             _run()
+        # the committed certificate and the three precomputed shocks ride along: this host
+        # has no route that runs a shock, so the page must never need one
+        payload = dict(_STATE, **export.hosted_extras(REPO_OUTPUTS))
         return _respond(start_response, "200 OK",
-                        json.dumps(_STATE, ensure_ascii=False).encode(), "application/json")
+                        json.dumps(payload, ensure_ascii=False).encode(), "application/json")
 
     if method == "POST" and path == "/api/feed":
         try:

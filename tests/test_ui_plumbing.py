@@ -73,3 +73,28 @@ class ShockEndpoint(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HostedApp(unittest.TestCase):
+    """The hosted app has one function and no shock route, so the data must already be in it."""
+
+    def get(self, path):
+        import io
+        import wsgi
+        seen = {}
+        body = wsgi.application({"REQUEST_METHOD": "GET", "PATH_INFO": path, "wsgi.input": io.BytesIO()},
+                                lambda status, headers: seen.update(status=status))
+        return seen["status"], b"".join(body)
+
+    def test_outputs_carry_the_three_shocks_and_the_certificate(self):
+        status, body = self.get("/api/outputs")
+        data = json.loads(body)
+        self.assertTrue(status.startswith("200"))
+        self.assertEqual(sorted(data["shocks"]), ["fraud", "macro", "poison"])
+        self.assertTrue(data["certificate"].get("companies"))
+
+    def test_there_is_no_shock_route_and_the_page_survives_that(self):
+        self.assertTrue(self.get("/api/shock")[0].startswith("404"))
+        page = open("conviction/web/index.html", encoding="utf-8").read()
+        self.assertIn("not available on the hosted demo", page)
+        self.assertIn("if (stored && !company)", page)

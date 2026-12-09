@@ -419,20 +419,22 @@ function renderShock(r) {
 }
 async function runShock() {
   const preset = $("shock-preset").value, company = $("shock-company").value.trim().toUpperCase();
-  $("shock-summary").textContent = "re-running the whole desk…";
+  const say = t => { $("shock-summary").textContent = t; };
+  const stored = (DATA.shocks || {})[preset];
+  // The three handbook shocks are precomputed, so the hosted page never needs a server route.
+  if (stored && !company) { renderShock(stored); return; }
+  const LOCAL = "Custom shocks run locally (python3 -m conviction serve) and are not available on the hosted demo, " +
+                "which shows the three handbook shocks only.";
+  if (window.__STATIC__) { say(stored ? LOCAL : ((DATA.shocks || {}).unavailable || LOCAL)); return; }
+  say("re-running the whole desk\u2026");
   try {
-    if (window.__STATIC__) {
-      const stored = (DATA.shocks || {})[preset];
-      if (!stored) { $("shock-summary").textContent = (DATA.shocks || {}).unavailable || "No stored shock for this preset."; return; }
-      renderShock(stored);
-      $("shock-note").innerHTML += '<p class="note">Static snapshot: the three handbook shocks were run when it was exported. Open the live desk to choose another company.</p>';
-      return;
-    }
     const resp = await fetch("/api/shock", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({preset, company}) });
+    const type = resp.headers.get("content-type") || "";
+    if (!resp.ok || !type.includes("json")) { say(resp.status === 404 || !type.includes("json") ? LOCAL : "shock failed"); return; }
     const out = await resp.json();
-    if (!resp.ok) { $("shock-summary").textContent = out.error || "shock failed"; return; }
+    if (out.error) { say(out.error); return; }
     renderShock(out);
-  } catch (e) { $("shock-summary").textContent = "could not run the shock: " + e.message; }
+  } catch (e) { say(LOCAL); }
 }
 
 // ---- certification ---------------------------------------------------------------
@@ -616,8 +618,7 @@ async function load() {
   renderPlain(d);
   renderEvidence(d);
   if (d.shocks && d.shocks.poison) renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison);
-  else if (!window.__STATIC__) runShock();          // the live desk shows its default shock straight away
-  else $("shock-summary").textContent = (d.shocks || {}).unavailable || "Press Run shock.";
+  else runShock();
   route();
 }
 
