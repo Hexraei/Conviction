@@ -8,13 +8,12 @@ claiming something the desk never verified.
 
 from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
-
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction import pipeline, report
 
@@ -45,8 +44,11 @@ class ReasoningContent(unittest.TestCase):
             reasoning = forecast["reasoning"]
             for side in ("bull", "bear"):
                 for claim in reasoning[side]["claims"]:
-                    self.assertIn(claim["quote"], self.verified_quotes,
-                                  f"{forecast['company']} {side} quotes a claim the verifier did not accept")
+                    self.assertIn(
+                        claim["quote"],
+                        self.verified_quotes,
+                        f"{forecast['company']} {side} quotes a claim the verifier did not accept",
+                    )
                     self.assertTrue(claim["passage_id"])
                     self.assertTrue(claim["doc_id"])
                     self.assertIsInstance(claim["reliability"], float)
@@ -63,6 +65,7 @@ class ReasoningContent(unittest.TestCase):
 
     def test_reasoning_survives_the_static_export(self):
         from conviction import export
+
         site = tempfile.mkdtemp(prefix="conviction-reasoning-site-")
         path = export.export(self.result, self.out, site)
         html = Path(path).read_text(encoding="utf-8")
@@ -80,7 +83,7 @@ class ReasoningPage(unittest.TestCase):
             self.assertIn(f'id="{side}"', PAGE)
 
     def test_claims_are_escaped_in_the_view(self):
-        block = PAGE[PAGE.index("function claimHtml"):PAGE.index("function renderReasoning")]
+        block = PAGE[PAGE.index("function claimHtml") : PAGE.index("function renderReasoning")]
         self.assertIn("esc(claim.quote)", block)
         self.assertIn("safeUrl(claim.source_url)", block)
 

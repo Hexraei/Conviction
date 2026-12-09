@@ -6,11 +6,12 @@ number to appear inside the quote. Everything else is dropped into
 `blocked_claims` with the reason, so a reviewer can see what was refused
 rather than trusting a clean-looking report.
 """
+
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
 
 from .corpus import Corpus
 
@@ -25,39 +26,79 @@ class Claim:
     doc_id: str
     passage_id: str
     quote: str
-    span: Tuple[int, int]
-    kind: str = "statement"     # statement | number | event
+    span: tuple[int, int]
+    kind: str = "statement"  # statement | number | event
     verified: bool = False
     check: str = ""
-    source_url: Optional[str] = None
-    fetched_at: Optional[str] = None
+    source_url: str | None = None
+    fetched_at: str | None = None
 
-    def to_dict(self) -> Dict:
-        return {"claim_id": self.claim_id, "text": self.text, "doc_id": self.doc_id,
-                "passage_id": self.passage_id, "quote": self.quote,
-                "span": list(self.span), "kind": self.kind,
-                "verified": self.verified, "check": self.check,
-                "source_url": self.source_url, "fetched_at": self.fetched_at}
+    def to_dict(self) -> dict:
+        return {
+            "claim_id": self.claim_id,
+            "text": self.text,
+            "doc_id": self.doc_id,
+            "passage_id": self.passage_id,
+            "quote": self.quote,
+            "span": list(self.span),
+            "kind": self.kind,
+            "verified": self.verified,
+            "check": self.check,
+            "source_url": self.source_url,
+            "fetched_at": self.fetched_at,
+        }
 
 
 @dataclass
 class VerificationResult:
-    verified: List[Claim] = field(default_factory=list)
-    blocked: List[Dict] = field(default_factory=list)
+    verified: list[Claim] = field(default_factory=list)
+    blocked: list[dict] = field(default_factory=list)
 
-    def to_dict(self) -> Dict:
-        return {"verified_claims": [c.to_dict() for c in self.verified],
-                "blocked_claims": self.blocked,
-                "counts": {"verified": len(self.verified), "blocked": len(self.blocked)}}
+    def to_dict(self) -> dict:
+        return {
+            "verified_claims": [c.to_dict() for c in self.verified],
+            "blocked_claims": self.blocked,
+            "counts": {"verified": len(self.verified), "blocked": len(self.blocked)},
+        }
 
 
-def _numbers(text: str) -> List[str]:
+def _numbers(text: str) -> list[str]:
     return NUMBER.findall(text)
 
 
-_STOP = {"the", "a", "an", "of", "in", "on", "for", "and", "or", "to", "was", "were", "is",
-         "are", "it", "its", "with", "at", "as", "by", "from", "that", "this", "had", "has",
-         "have", "be", "been", "said", "reported", "company"}
+_STOP = {
+    "the",
+    "a",
+    "an",
+    "of",
+    "in",
+    "on",
+    "for",
+    "and",
+    "or",
+    "to",
+    "was",
+    "were",
+    "is",
+    "are",
+    "it",
+    "its",
+    "with",
+    "at",
+    "as",
+    "by",
+    "from",
+    "that",
+    "this",
+    "had",
+    "has",
+    "have",
+    "be",
+    "been",
+    "said",
+    "reported",
+    "company",
+}
 
 
 def _words(text: str) -> set:
@@ -94,9 +135,11 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
         overlap = best_overlap(passage.text, claim.quote or "")
         if overlap >= 0.6:
             claim.verified = False
-            claim.check = (f"paraphrase: the closest sentence in the cited passage shares "
-                           f"{overlap:.0%} of its wording, but the quote is not verbatim, so it "
-                           f"cannot be checked")
+            claim.check = (
+                f"paraphrase: the closest sentence in the cited passage shares "
+                f"{overlap:.0%} of its wording, but the quote is not verbatim, so it "
+                f"cannot be checked"
+            )
         else:
             claim.verified, claim.check = False, "quote is not a verbatim substring of the passage"
         return claim
@@ -106,9 +149,11 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
         absent = [n for n in _numbers(claim.text) if n not in passage.text]
         if absent:
             claim.verified = False
-            claim.check = (f"numbers {absent} do not appear anywhere in the cited passage "
-                           f"{claim.passage_id}; a number that exists elsewhere in the dataset "
-                           f"cannot borrow this passage's authority")
+            claim.check = (
+                f"numbers {absent} do not appear anywhere in the cited passage "
+                f"{claim.passage_id}; a number that exists elsewhere in the dataset "
+                f"cannot borrow this passage's authority"
+            )
             return claim
         missing = [n for n in _numbers(claim.text) if n not in claim.quote]
         if missing:
@@ -130,12 +175,16 @@ def verify_all(claims: Sequence[Claim], corpus: Corpus) -> VerificationResult:
         if c.verified:
             result.verified.append(c)
         else:
-            result.blocked.append({"claim_id": c.claim_id, "text": c.text,
-                                   "doc_id": c.doc_id, "reason": c.check})
+            result.blocked.append(
+                {"claim_id": c.claim_id, "text": c.text, "doc_id": c.doc_id, "reason": c.check}
+            )
     return result
 
 
-def unsourced(claim_text: str, claim_id: str) -> Dict:
+def unsourced(claim_text: str, claim_id: str) -> dict:
     """Anything an agent asserts without a passage is refused, not softened."""
-    return {"claim_id": claim_id, "text": claim_text,
-            "reason": "no citation attached: unsourced claims are blocked by policy"}
+    return {
+        "claim_id": claim_id,
+        "text": claim_text,
+        "reason": "no citation attached: unsourced claims are blocked by policy",
+    }

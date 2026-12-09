@@ -1,0 +1,18 @@
+[project]
+name = "conviction"
+version = "0.1.0"
+description = "An autonomous, citation-gated equity research desk (stdlib only)"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["data", "site", "docs", "scripts", ".playwright-mcp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["conviction", "wsgi.py", "api"]
+ignore_missing_imports = true

@@ -8,11 +8,11 @@ cannot prove is the experience. Stated that way on purpose.
 
 from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
-
 import re
 import unittest
 from pathlib import Path
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
@@ -59,8 +59,9 @@ class Forms(unittest.TestCase):
             id_match = re.search(r'id="([\w-]+)"', control)
             self.assertIsNotNone(id_match, f"control without an id: {control[:60]}")
             control_id = id_match.group(1)
-            self.assertRegex(PAGE, rf'<label for="{re.escape(control_id)}"',
-                             f"no label points at {control_id}")
+            self.assertRegex(
+                PAGE, rf'<label for="{re.escape(control_id)}"', f"no label points at {control_id}"
+            )
 
     def test_no_placeholder_only_fields(self):
         for control in re.findall(r"<input\b[^>]*>", PAGE):

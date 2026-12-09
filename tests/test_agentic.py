@@ -7,13 +7,14 @@ without a key, a network call or a rupee of quota.
 
 from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
-
 import json
 import os
 import tempfile
 import unittest
+import urllib.request
 from unittest import mock
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction import llm, pipeline
 from conviction.adapter import load_dataset
@@ -36,7 +37,8 @@ def _pack(company: str):
         passages.extend(chunk_document(doc))
     corpus = Corpus(passages)
     return ResearchAgent(corpus, adapter, TokenLedger(BUDGET["max_llm_tokens"])).run(
-        company, adapter.as_of())
+        company, adapter.as_of()
+    )
 
 
 def _reply(claims, argument="a case", answers=None):
@@ -64,11 +66,23 @@ class ModelPath(unittest.TestCase):
         bear = bear_quote or self.negative.quote
         return [
             _reply([{"card_id": self.card.card_id, "quote": bull}], "The bull argues demand."),
-            _reply([{"card_id": self.negative.card_id, "quote": bear}], "The bear argues cost.",
-                   answers={"target": "demand", "text": "Demand is one quarter old.", "no_counter": False}),
+            _reply(
+                [{"card_id": self.negative.card_id, "quote": bear}],
+                "The bear argues cost.",
+                answers={
+                    "target": "demand",
+                    "text": "Demand is one quarter old.",
+                    "no_counter": False,
+                },
+            ),
             _reply([], "Realised volatility is the risk here."),
-            json.dumps({"moved_by_claim": bear, "reason": "The cost claim is newer.",
-                        "change_my_mind": "A filing showing margins recovering."}),
+            json.dumps(
+                {
+                    "moved_by_claim": bear,
+                    "reason": "The cost claim is newer.",
+                    "change_my_mind": "A filing showing margins recovering.",
+                }
+            ),
         ]
 
     def test_verified_claims_become_the_debate(self):
@@ -105,10 +119,15 @@ class ModelPath(unittest.TestCase):
 
     def test_rebuttal_is_kept_and_a_refusal_is_visible(self):
         replies = self._four()
-        replies[1] = _reply([{"card_id": self.negative.card_id, "quote": self.negative.quote}],
-                            "The bear argues cost.",
-                            answers={"target": "demand", "text": "Nothing in the evidence counters it.",
-                                     "no_counter": True})
+        replies[1] = _reply(
+            [{"card_id": self.negative.card_id, "quote": self.negative.quote}],
+            "The bear argues cost.",
+            answers={
+                "target": "demand",
+                "text": "Nothing in the evidence counters it.",
+                "no_counter": True,
+            },
+        )
         out, _ = self._run(replies)
         forecast = next(f for f in out["forecasts"] if f["company"] == "A03")
         answers = forecast["reasoning"]["bear"]["answers"]
@@ -123,11 +142,15 @@ class ModelPath(unittest.TestCase):
         def fake_urlopen(request, timeout=0):
             calls["n"] += 1
             if calls["n"] == 1:
-                raise llm.urllib.error.HTTPError("u", 429, "rate limited", {"retry-after": "1"}, None)
-            return _FakeResponse({"choices": [{"message": {"content": '{"ok": true}'}}],
-                                  "usage": {"prompt_tokens": 5, "completion_tokens": 2}})
+                raise urllib.error.HTTPError("u", 429, "rate limited", {"retry-after": "1"}, None)
+            return _FakeResponse(
+                {
+                    "choices": [{"message": {"content": '{"ok": true}'}}],
+                    "usage": {"prompt_tokens": 5, "completion_tokens": 2},
+                }
+            )
 
-        with mock.patch.object(llm.urllib.request, "urlopen", fake_urlopen):
+        with mock.patch.object(urllib.request, "urlopen", fake_urlopen):
             reply = provider.complete("s", "u")
         self.assertIsNotNone(reply)
         self.assertEqual(provider.key_index, 1)
@@ -137,9 +160,9 @@ class ModelPath(unittest.TestCase):
         provider = llm.ChatProvider(api_key="bad", max_retries=3, sleep=lambda s: None)
 
         def fake_urlopen(request, timeout=0):
-            raise llm.urllib.error.HTTPError("u", 403, "forbidden", {}, None)
+            raise urllib.error.HTTPError("u", 403, "forbidden", {}, None)
 
-        with mock.patch.object(llm.urllib.request, "urlopen", fake_urlopen):
+        with mock.patch.object(urllib.request, "urlopen", fake_urlopen):
             reply = provider.complete("s", "u")
         self.assertIsNone(reply)
         self.assertTrue(provider.key_rejected)
@@ -172,7 +195,9 @@ class CachedReplies(unittest.TestCase):
             os.environ["CONVICTION_CACHE_DIR"] = cache
             try:
                 writer = llm.ChatProvider(api_key="key")
-                writer._cache_write("s", "u", llm.ModelReply(text='{"ok": true}', tokens_in=3, tokens_out=4))
+                writer._cache_write(
+                    "s", "u", llm.ModelReply(text='{"ok": true}', tokens_in=3, tokens_out=4)
+                )
                 reader = llm.ChatProvider(api_key="")
                 self.assertFalse(reader.available())
                 reply = reader.complete("s", "u")

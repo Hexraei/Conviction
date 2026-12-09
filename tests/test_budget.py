@@ -6,11 +6,10 @@ the run stops cleanly and says so rather than quietly overspending or over-readi
 
 from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
-
-import os
 import tempfile
 import unittest
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction import pipeline
 from conviction.config import BUDGET
@@ -26,7 +25,7 @@ class BudgetEnforcement(unittest.TestCase):
         BUDGET.update(self._budget)
 
     def test_token_budget_stops_the_run_and_says_where(self):
-        BUDGET["max_llm_tokens"] = 100          # one company's phrasing spends more than this
+        BUDGET["max_llm_tokens"] = 100  # one company's phrasing spends more than this
         out = pipeline.run("data/stub", self.out)
         self.assertIsNotNone(out["budget"]["stopped_at"])
         self.assertLess(len(out["forecasts"]), out["dataset"]["companies"])

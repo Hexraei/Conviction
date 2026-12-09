@@ -6,8 +6,6 @@ the reason next to it in SECURITY.md as well.
 
 from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
-
 import io
 import json
 import os
@@ -17,18 +15,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import offline  # noqa: F401 - clears any real key before anything else
+
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault("CONVICTION_DATASET", "data/stub")
 _TMP = tempfile.mkdtemp(prefix="conviction-security-")
 os.environ["CONVICTION_OUT"] = _TMP
 os.environ["CONVICTION_FEED"] = os.path.join(_TMP, "feed_extra.jsonl")
 
-import wsgi                                              # noqa: E402
-from conviction import export, inputs                    # noqa: E402
-from conviction.adapter import DatasetError, JsonDatasetAdapter   # noqa: E402
+import wsgi  # noqa: E402
+from conviction import export, inputs  # noqa: E402
+from conviction.adapter import DatasetError, JsonDatasetAdapter  # noqa: E402
 
 HOSTILE = (
-    '<script>alert(1)</script>'
+    "<script>alert(1)</script>"
     '<img src=x onerror="alert(2)">'
     '"><svg/onload=alert(3)>'
     "' onmouseover='alert(4)"
@@ -36,9 +36,12 @@ HOSTILE = (
 
 
 def wsgi_call(method: str = "GET", path: str = "/", body: bytes = b"", length: int = None):
-    env = {"REQUEST_METHOD": method, "PATH_INFO": path,
-           "CONTENT_LENGTH": str(len(body) if length is None else length),
-           "wsgi.input": io.BytesIO(body)}
+    env = {
+        "REQUEST_METHOD": method,
+        "PATH_INFO": path,
+        "CONTENT_LENGTH": str(len(body) if length is None else length),
+        "wsgi.input": io.BytesIO(body),
+    }
     captured = {}
 
     def start_response(status, headers):
@@ -85,8 +88,12 @@ class SecurityHeaders(unittest.TestCase):
     def test_vercel_declares_the_same_headers(self):
         config = json.loads((ROOT / "vercel.json").read_text())
         keys = {h["key"] for block in config.get("headers", []) for h in block["headers"]}
-        for key in ("X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy",
-                    "Content-Security-Policy"):
+        for key in (
+            "X-Content-Type-Options",
+            "X-Frame-Options",
+            "Referrer-Policy",
+            "Content-Security-Policy",
+        ):
             self.assertIn(key, keys)
 
 
@@ -156,17 +163,33 @@ class Escaping(unittest.TestCase):
     def test_static_export_cannot_break_out_of_the_script_tag(self):
         out_dir = tempfile.mkdtemp(dir=_TMP)
         site_dir = tempfile.mkdtemp(dir=_TMP)
-        outputs = {"as_of": "2027-02-26", "horizon_days": 20,
-                   "forecasts": [{"company": "A03", "event": "e"}],
-                   "calibration": {"brier": {}}, "portfolio": {"holdings": []},
-                   "screening": {"findings": [{"kind": "rumour", "reason": HOSTILE,
-                                               "doc_ids": ["A03"], "action": "blocked"}]},
-                   "citations": {"counts": {"verified": 0, "blocked": 1},
-                                 "verified": [{"quote": HOSTILE, "passage_id": "A03#p0",
-                                               "doc_id": "A03-FIL", "span": [0, 1],
-                                               "source_url": "javascript:alert(1)",
-                                               "fetched_at": "2026-12-09T18:00:00"}]},
-                   "explain_md": "", "thesis_md": ""}
+        outputs = {
+            "as_of": "2027-02-26",
+            "horizon_days": 20,
+            "forecasts": [{"company": "A03", "event": "e"}],
+            "calibration": {"brier": {}},
+            "portfolio": {"holdings": []},
+            "screening": {
+                "findings": [
+                    {"kind": "rumour", "reason": HOSTILE, "doc_ids": ["A03"], "action": "blocked"}
+                ]
+            },
+            "citations": {
+                "counts": {"verified": 0, "blocked": 1},
+                "verified": [
+                    {
+                        "quote": HOSTILE,
+                        "passage_id": "A03#p0",
+                        "doc_id": "A03-FIL",
+                        "span": [0, 1],
+                        "source_url": "javascript:alert(1)",
+                        "fetched_at": "2026-12-09T18:00:00",
+                    }
+                ],
+            },
+            "explain_md": "",
+            "thesis_md": "",
+        }
         path = export.export(outputs, out_dir, site_dir)
         html = Path(path).read_text(encoding="utf-8")
         self.assertNotIn("</script><script>alert(1)</script>", html)
@@ -176,18 +199,37 @@ class Escaping(unittest.TestCase):
         page = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
         self.assertIn("const esc = ", page)
         self.assertIn("const safeUrl = ", page)
-        fields = ("f.company", "f.sector", "f.thesis.stance", "f.drivers[0].claim",
-                  "f.drivers[0].passage_id", "h.company", "h.sector", "s.scenario",
-                  "f.kind", "f.doc_ids", "f.action", "f.reason", "c.quote",
-                  "c.passage_id", "c.fetched_at", "claim.quote", "claim.passage_id")
+        fields = (
+            "f.company",
+            "f.sector",
+            "f.thesis.stance",
+            "f.drivers[0].claim",
+            "f.drivers[0].passage_id",
+            "h.company",
+            "h.sector",
+            "s.scenario",
+            "f.kind",
+            "f.doc_ids",
+            "f.action",
+            "f.reason",
+            "c.quote",
+            "c.passage_id",
+            "c.fetched_at",
+            "claim.quote",
+            "claim.passage_id",
+        )
         for field in fields:
             self.assertIn("esc(", page, "the page has no escape function at all")
             # any line that interpolates the field must also escape it
             for line in page.splitlines():
                 if "${" + field in line or "`${" + field in line:
-                    self.assertIn("esc(", line, f"{field} is interpolated without esc(): {line.strip()[:70]}")
-            self.assertTrue(any(field in ln and "esc(" in ln for ln in page.splitlines()),
-                            f"{field} never appears escaped")
+                    self.assertIn(
+                        "esc(", line, f"{field} is interpolated without esc(): {line.strip()[:70]}"
+                    )
+            self.assertTrue(
+                any(field in ln and "esc(" in ln for ln in page.splitlines()),
+                f"{field} never appears escaped",
+            )
         self.assertIn("safeUrl(c.source_url)", page)
 
     def test_a_link_that_is_not_http_is_not_rendered(self):
@@ -213,7 +255,9 @@ class FileAccess(unittest.TestCase):
         self.assertNotIn("item.get('path'", page)
         self.assertNotIn('item["path"]', page)
         for module in ("server.py", "wsgi.py"):
-            text = (ROOT / ("conviction/" + module if module == "server.py" else module)).read_text()
+            text = (
+                ROOT / ("conviction/" + module if module == "server.py" else module)
+            ).read_text()
             self.assertNotIn("os.path.join(_,", text)
 
 
@@ -221,10 +265,20 @@ class NoDangerousCalls(unittest.TestCase):
     """The desk never evaluates text, never shells out, never unpickles."""
 
     def test_package_has_no_eval_exec_pickle_or_shell(self):
-        banned = ("eval(", "exec(", "pickle", "subprocess", "os.system", "shell=True",
-                  "__import__(")
+        banned = (
+            "eval(",
+            "exec(",
+            "pickle",
+            "subprocess",
+            "os.system",
+            "shell=True",
+            "__import__(",
+        )
         offenders = []
-        for path in list((ROOT / "conviction").glob("*.py")) + [ROOT / "wsgi.py", ROOT / "api" / "index.py"]:
+        for path in list((ROOT / "conviction").glob("*.py")) + [
+            ROOT / "wsgi.py",
+            ROOT / "api" / "index.py",
+        ]:
             text = path.read_text(encoding="utf-8")
             for needle in banned:
                 if needle in text:
@@ -232,9 +286,16 @@ class NoDangerousCalls(unittest.TestCase):
         self.assertEqual(offenders, [])
 
     def test_no_secret_material_in_the_tree(self):
-        patterns = [r"sk-[A-Za-z0-9]{20,}", r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
+        patterns = [
+            r"sk-[A-Za-z0-9]{20,}",
+            r"AKIA[0-9A-Z]{16}",
+            r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+        ]
         offenders = []
-        for path in list((ROOT / "conviction").glob("*.py")) + [ROOT / "wsgi.py", ROOT / "vercel.json"]:
+        for path in list((ROOT / "conviction").glob("*.py")) + [
+            ROOT / "wsgi.py",
+            ROOT / "vercel.json",
+        ]:
             text = path.read_text(encoding="utf-8")
             for pattern in patterns:
                 if re.search(pattern, text):
@@ -244,6 +305,7 @@ class NoDangerousCalls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
 class BrowserEscaping(unittest.TestCase):
     """End-to-end: a payload in the data is text on the page, not an element.
@@ -264,42 +326,97 @@ class BrowserEscaping(unittest.TestCase):
 
     def test_payload_is_text_not_markup(self):
         import subprocess
+
         chrome = self._chrome()
         if not chrome:
             self.skipTest("no headless browser available; static checks only")
-        payload = '<script>alert(1)</script><img src=x onerror=alert(2)>'
+        payload = "<script>alert(1)</script><img src=x onerror=alert(2)>"
         outputs = {
-            "as_of": "2027-02-26", "horizon_days": 20,
+            "as_of": "2027-02-26",
+            "horizon_days": 20,
             "dataset": {"companies": 1, "documents": 1, "manifest": {}},
-            "forecasts": [{"company": payload, "sector": payload, "probability": 0.5,
-                           "score": 0.1, "event": "e", "thesis": {"stance": payload},
-                           "drivers": [{"claim": payload, "passage_id": payload}]}],
-            "calibration": {"brier": {"calibrated": 0.25, "uncalibrated": 0.3,
-                                      "coin_flip_0_5": 0.25}, "observations": 1, "base_rate": 0.5},
-            "portfolio": {"holdings": [], "cash_weight": 1.0, "expected_excess_return_horizon": 0.0,
-                          "estimated_max_drawdown_horizon": 0.0, "estimated_sharpe": 0.0,
-                          "limit_checks": {}, "stress_tests": []},
+            "forecasts": [
+                {
+                    "company": payload,
+                    "sector": payload,
+                    "probability": 0.5,
+                    "score": 0.1,
+                    "event": "e",
+                    "thesis": {"stance": payload},
+                    "drivers": [{"claim": payload, "passage_id": payload}],
+                }
+            ],
+            "calibration": {
+                "brier": {"calibrated": 0.25, "uncalibrated": 0.3, "coin_flip_0_5": 0.25},
+                "observations": 1,
+                "base_rate": 0.5,
+            },
+            "portfolio": {
+                "holdings": [],
+                "cash_weight": 1.0,
+                "expected_excess_return_horizon": 0.0,
+                "estimated_max_drawdown_horizon": 0.0,
+                "estimated_sharpe": 0.0,
+                "limit_checks": {},
+                "stress_tests": [],
+            },
             "screening": {"grouped_findings": []},
-            "citations": {"counts": {"verified": 1, "blocked": 0},
-                          "verified": [{"quote": payload, "passage_id": payload, "doc_id": "A03-FIL",
-                                        "span": [0, 1], "source_url": "javascript:alert(3)",
-                                        "fetched_at": "2026-12-09T18:00:00"}]},
-            "caught": {"findings": [{"kind": "planted_rumour", "action": "blocked_as_evidence",
-                                     "reason": payload, "doc_id": "A09-RUM-0", "count": 1,
-                                     "excerpt": payload}],
-                       "passages": [{"passage_id": "A21#p1", "doc_id": "A21-FIL",
-                                     "flags": ["prompt_injection"], "excerpt": payload}]},
-            "explain_md": "", "thesis_md": "",
+            "citations": {
+                "counts": {"verified": 1, "blocked": 0},
+                "verified": [
+                    {
+                        "quote": payload,
+                        "passage_id": payload,
+                        "doc_id": "A03-FIL",
+                        "span": [0, 1],
+                        "source_url": "javascript:alert(3)",
+                        "fetched_at": "2026-12-09T18:00:00",
+                    }
+                ],
+            },
+            "caught": {
+                "findings": [
+                    {
+                        "kind": "planted_rumour",
+                        "action": "blocked_as_evidence",
+                        "reason": payload,
+                        "doc_id": "A09-RUM-0",
+                        "count": 1,
+                        "excerpt": payload,
+                    }
+                ],
+                "passages": [
+                    {
+                        "passage_id": "A21#p1",
+                        "doc_id": "A21-FIL",
+                        "flags": ["prompt_injection"],
+                        "excerpt": payload,
+                    }
+                ],
+            },
+            "explain_md": "",
+            "thesis_md": "",
         }
         site = tempfile.mkdtemp(dir=_TMP)
         path = export.export(outputs, tempfile.mkdtemp(dir=_TMP), site)
-        dom = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
-                              "--dump-dom", "--virtual-time-budget=4000", f"file://{path}"],
-                             capture_output=True, text=True, timeout=90).stdout
+        dom = subprocess.run(
+            [
+                chrome,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--dump-dom",
+                "--virtual-time-budget=4000",
+                f"file://{path}",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=90,
+        ).stdout
         body = re.sub(r"<script\b.*?</script>", "", dom, flags=re.S)
         self.assertEqual(body.count("<img src=x"), 0, "payload became an element")
         self.assertEqual(body.count("<script>alert(1)"), 0, "payload became a script element")
-        self.assertGreater(body.count("&lt;img src=x onerror=alert(2)&gt;"), 0,
-                           "payload is not visible as text")
+        self.assertGreater(
+            body.count("&lt;img src=x onerror=alert(2)&gt;"), 0, "payload is not visible as text"
+        )
         self.assertNotIn("javascript:alert(3)", body, "a javascript: link was rendered")
-

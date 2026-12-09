@@ -4,12 +4,13 @@ Every passage keeps its character offsets inside its source document, so a
 citation can point at a document *and* a passage *and* a span, and the verifier
 can re-check the quote byte for byte.
 """
+
 from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .adapter import Doc
 
@@ -25,30 +26,30 @@ class Passage:
     kind: str
     source: str
     reliability: float
-    company: Optional[str]
+    company: str | None
     text: str
     start: int
     end: int
-    status: str = "usable"          # usable | quarantined | unverified
-    flags: Tuple[str, ...] = ()
-    source_url: Optional[str] = None
-    fetched_at: Optional[str] = None
+    status: str = "usable"  # usable | quarantined | unverified
+    flags: tuple[str, ...] = ()
+    source_url: str | None = None
+    fetched_at: str | None = None
 
 
 @dataclass
 class Sentence:
     text: str
-    start: int          # offset inside the passage text
+    start: int  # offset inside the passage text
     end: int
 
 
-def tokenize(text: str) -> List[str]:
+def tokenize(text: str) -> list[str]:
     return _TOKEN.findall(text.lower())
 
 
-def split_sentences(text: str) -> List[Sentence]:
+def split_sentences(text: str) -> list[Sentence]:
     """Sentence spans with offsets. A full stop between digits is a decimal, not a break."""
-    out: List[Sentence] = []
+    out: list[Sentence] = []
     start = 0
     n = len(text)
     for i, ch in enumerate(text):
@@ -59,7 +60,7 @@ def split_sentences(text: str) -> List[Sentence]:
         if ch == "." and prev.isdigit() and nxt.isdigit():
             continue
         if nxt in " \n\t" or i + 1 == n:
-            seg = text[start:i + 1]
+            seg = text[start : i + 1]
             stripped = seg.strip()
             if len(stripped) >= 12:
                 lead = len(seg) - len(seg.lstrip())
@@ -71,14 +72,14 @@ def split_sentences(text: str) -> List[Sentence]:
     return out
 
 
-def chunk_document(doc: Doc, max_chars: int = 1400) -> List[Passage]:
+def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
     """Split a document into paragraph-ish passages, keeping offsets."""
-    passages: List[Passage] = []
+    passages: list[Passage] = []
     if not doc.text.strip():
         return passages
     pos = 0
     text = doc.text
-    paras: List[Tuple[int, int]] = []
+    paras: list[tuple[int, int]] = []
     for m in re.finditer(r"\n\s*\n", text):
         paras.append((pos, m.start()))
         pos = m.end()
@@ -97,17 +98,41 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> List[Passage]:
                     cut = text.rfind(". ", cursor, window_end)
                     if cut > cursor + 200:
                         window_end = cut + 1
-                passages.append(Passage(doc.doc_id, f"{doc.doc_id}#p{idx}", doc.date, doc.kind,
-                                        doc.source, doc.reliability, doc.company,
-                                        text[cursor:window_end], cursor, window_end,
-                                        source_url=doc.url, fetched_at=doc.fetched_at))
+                passages.append(
+                    Passage(
+                        doc.doc_id,
+                        f"{doc.doc_id}#p{idx}",
+                        doc.date,
+                        doc.kind,
+                        doc.source,
+                        doc.reliability,
+                        doc.company,
+                        text[cursor:window_end],
+                        cursor,
+                        window_end,
+                        source_url=doc.url,
+                        fetched_at=doc.fetched_at,
+                    )
+                )
                 idx += 1
                 cursor = window_end
         else:
-            passages.append(Passage(doc.doc_id, f"{doc.doc_id}#p{idx}", doc.date, doc.kind,
-                                    doc.source, doc.reliability, doc.company,
-                                    block, start, end,
-                                    source_url=doc.url, fetched_at=doc.fetched_at))
+            passages.append(
+                Passage(
+                    doc.doc_id,
+                    f"{doc.doc_id}#p{idx}",
+                    doc.date,
+                    doc.kind,
+                    doc.source,
+                    doc.reliability,
+                    doc.company,
+                    block,
+                    start,
+                    end,
+                    source_url=doc.url,
+                    fetched_at=doc.fetched_at,
+                )
+            )
             idx += 1
     spans = doc.extra.get("injection_spans") or []
     if spans:
@@ -120,17 +145,17 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> List[Passage]:
 
 class Corpus:
     def __init__(self, passages: Sequence[Passage]):
-        self.passages: List[Passage] = list(passages)
-        self._tf: List[Dict[str, float]] = []
-        self._idf: Dict[str, float] = {}
-        self._norm: List[float] = []
+        self.passages: list[Passage] = list(passages)
+        self._tf: list[dict[str, float]] = []
+        self._idf: dict[str, float] = {}
+        self._norm: list[float] = []
         self._build()
 
     def _build(self) -> None:
-        df: Dict[str, int] = {}
+        df: dict[str, int] = {}
         for p in self.passages:
             toks = tokenize(p.text)
-            tf: Dict[str, float] = {}
+            tf: dict[str, float] = {}
             for t in toks:
                 tf[t] = tf.get(t, 0.0) + 1.0
             self._tf.append(tf)
@@ -143,26 +168,31 @@ class Corpus:
             norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
             self._norm.append(norm)
 
-    def usable(self) -> List[Passage]:
+    def usable(self) -> list[Passage]:
         return [p for p in self.passages if p.status == "usable"]
 
-    def by_id(self, passage_id: str) -> Optional[Passage]:
+    def by_id(self, passage_id: str) -> Passage | None:
         for p in self.passages:
             if p.passage_id == passage_id:
                 return p
         return None
 
-    def retrieve(self, query: str, k: int = 5, company: Optional[str] = None,
-                 kinds: Optional[Iterable[str]] = None,
-                 min_reliability: float = 0.0) -> List[Tuple[Passage, float]]:
+    def retrieve(
+        self,
+        query: str,
+        k: int = 5,
+        company: str | None = None,
+        kinds: Iterable[str] | None = None,
+        min_reliability: float = 0.0,
+    ) -> list[tuple[Passage, float]]:
         qtoks = tokenize(query)
-        qtf: Dict[str, float] = {}
+        qtf: dict[str, float] = {}
         for t in qtoks:
             qtf[t] = qtf.get(t, 0.0) + 1.0
         qvec = {t: (1 + math.log(c)) * self._idf.get(t, 0.0) for t, c in qtf.items()}
         qnorm = math.sqrt(sum(v * v for v in qvec.values())) or 1.0
         kind_set = set(kinds) if kinds else None
-        scored: List[Tuple[Passage, float]] = []
+        scored: list[tuple[Passage, float]] = []
         for i, p in enumerate(self.passages):
             if p.status != "usable":
                 continue

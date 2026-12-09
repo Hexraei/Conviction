@@ -8,6 +8,7 @@ writes redirected to a temp directory chosen at runtime. The committed outputs
 and the committed data cache stay the read-only baseline, so a cold start can
 answer without touching the network.
 """
+
 from __future__ import annotations
 
 import base64
@@ -17,7 +18,6 @@ import os
 import re
 import shutil
 import tempfile
-from typing import Dict, List, Optional
 
 from conviction import export, inputs, pipeline, report
 
@@ -30,10 +30,10 @@ DATASET = DATASET if DATASET in ("live", "live-nse") else os.path.abspath(DATASE
 WEB = os.path.join(HERE, "conviction", "web", "index.html")
 REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
-MAX_BODY_BYTES = inputs.MAX_BODY_BYTES     # Vercel's request body cap, enforced in one place
+MAX_BODY_BYTES = inputs.MAX_BODY_BYTES  # Vercel's request body cap, enforced in one place
 
-_STATE: Dict = {}
-_DIRS: Dict[str, str] = {}
+_STATE: dict = {}
+_DIRS: dict[str, str] = {}
 
 # Every response carries these. They are cheap, they close the obvious holes
 # (sniffing, framing, referrer leakage) and a reviewer can check them with curl.
@@ -59,11 +59,18 @@ def _csp() -> str:
                 html = fh.read()
         except OSError:
             html = ""
-        hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'"
-                  for m in re.finditer(r"<script>(.*?)</script>", html, re.S)]
-        _DIRS["csp"] = ("default-src 'none'; script-src " + (" ".join(hashes) if hashes else "'none'")
-                        + "; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
-                          "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+        hashes = [
+            "'sha256-"
+            + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode()
+            + "'"
+            for m in re.finditer(r"<script>(.*?)</script>", html, re.S)
+        ]
+        _DIRS["csp"] = (
+            "default-src 'none'; script-src "
+            + (" ".join(hashes) if hashes else "'none'")
+            + "; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
+            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        )
     return _DIRS["csp"]
 
 
@@ -82,18 +89,21 @@ def _writable(preferred: str, prefix: str) -> str:
 
 def _out_dir() -> str:
     if "out" not in _DIRS:
-        _DIRS["out"] = os.environ.get("CONVICTION_OUT") or _writable(REPO_OUTPUTS, "conviction-out-")
+        _DIRS["out"] = os.environ.get("CONVICTION_OUT") or _writable(
+            REPO_OUTPUTS, "conviction-out-"
+        )
     return _DIRS["out"]
 
 
 def _feed_path() -> str:
     if "feed" not in _DIRS:
         _DIRS["feed"] = os.environ.get("CONVICTION_FEED") or os.path.join(
-            _writable(os.path.join(HERE, "data"), "conviction-feed-"), "feed_extra.jsonl")
+            _writable(os.path.join(HERE, "data"), "conviction-feed-"), "feed_extra.jsonl"
+        )
     return _DIRS["feed"]
 
 
-def _cache_dir() -> Optional[str]:
+def _cache_dir() -> str | None:
     """On a read-only host, copy the committed cache to /tmp so live runs still work."""
     if "cache" not in _DIRS:
         if os.path.isdir(REPO_CACHE):
@@ -120,7 +130,7 @@ def _feed_count(path: str) -> int:
         return sum(1 for line in fh if line.strip())
 
 
-def _run() -> Dict:
+def _run() -> dict:
     out = pipeline.run(DATASET, _out_dir(), feed_path=_feed_path())
     try:
         report.write(out, _out_dir())
@@ -138,19 +148,26 @@ def _respond(start_response, status: str, payload: bytes, ctype: str):
     return [payload]
 
 
-def application(environ: Dict, start_response):
+def application(environ: dict, start_response):
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path = environ.get("PATH_INFO", "/") or "/"
 
     if method == "GET" and path in ("/", "/index.html"):
         with open(WEB, encoding="utf-8") as fh:
-            page = fh.read().replace("<!--NOSCRIPT-->", export.static_summary(_STATE) if _STATE else "")
+            page = fh.read().replace(
+                "<!--NOSCRIPT-->", export.static_summary(_STATE) if _STATE else ""
+            )
         return _respond(start_response, "200 OK", page.encode(), "text/html; charset=utf-8")
 
     if method == "GET" and path == "/api/health":
-        return _respond(start_response, "200 OK",
-                        json.dumps({"ok": True, "dataset": DATASET, "cache": _cache_dir(),
-                                    "out": _out_dir()}).encode(), "application/json")
+        return _respond(
+            start_response,
+            "200 OK",
+            json.dumps(
+                {"ok": True, "dataset": DATASET, "cache": _cache_dir(), "out": _out_dir()}
+            ).encode(),
+            "application/json",
+        )
 
     if method == "GET" and path == "/api/outputs":
         if not _STATE:
@@ -158,8 +175,12 @@ def application(environ: Dict, start_response):
         # the committed certificate and the three precomputed shocks ride along: this host
         # has no route that runs a shock, so the page must never need one
         payload = dict(_STATE, **export.hosted_extras(REPO_OUTPUTS))
-        return _respond(start_response, "200 OK",
-                        json.dumps(payload, ensure_ascii=False).encode(), "application/json")
+        return _respond(
+            start_response,
+            "200 OK",
+            json.dumps(payload, ensure_ascii=False).encode(),
+            "application/json",
+        )
 
     if method == "POST" and path == "/api/feed":
         try:
@@ -168,31 +189,55 @@ def application(environ: Dict, start_response):
             length = 0
         problem = inputs.check_body_size(length)
         if problem:
-            return _respond(start_response, "413 Payload Too Large",
-                            json.dumps({"error": problem}).encode(), "application/json")
+            return _respond(
+                start_response,
+                "413 Payload Too Large",
+                json.dumps({"error": problem}).encode(),
+                "application/json",
+            )
         raw = environ["wsgi.input"].read(length).decode("utf-8", "replace") if length else "{}"
         try:
             payload = json.loads(raw)
         except json.JSONDecodeError as exc:
-            return _respond(start_response, "400 Bad Request",
-                            json.dumps({"error": f"invalid JSON: {exc}"}).encode(), "application/json")
+            return _respond(
+                start_response,
+                "400 Bad Request",
+                json.dumps({"error": f"invalid JSON: {exc}"}).encode(),
+                "application/json",
+            )
         item, problem = inputs.validate_item(payload)
         if problem:
-            return _respond(start_response, "400 Bad Request",
-                            json.dumps({"error": problem}).encode(), "application/json")
+            return _respond(
+                start_response,
+                "400 Bad Request",
+                json.dumps({"error": problem}).encode(),
+                "application/json",
+            )
         room = inputs.check_feed_room(_feed_count(_feed_path()))
         if room:
-            return _respond(start_response, "400 Bad Request",
-                            json.dumps({"error": room}).encode(), "application/json")
+            return _respond(
+                start_response,
+                "400 Bad Request",
+                json.dumps({"error": room}).encode(),
+                "application/json",
+            )
         with open(_feed_path(), "a", encoding="utf-8") as fh:
             fh.write(json.dumps(item, ensure_ascii=False) + "\n")
         out = _run()
-        return _respond(start_response, "200 OK",
-                        json.dumps({"ok": True, "diff": out.get("diff_vs_previous", {}),
-                                    "feed_items_used": out.get("feed_items_used", [])}).encode(),
-                        "application/json")
+        return _respond(
+            start_response,
+            "200 OK",
+            json.dumps(
+                {
+                    "ok": True,
+                    "diff": out.get("diff_vs_previous", {}),
+                    "feed_items_used": out.get("feed_items_used", []),
+                }
+            ).encode(),
+            "application/json",
+        )
 
     return _respond(start_response, "404 Not Found", b"not found", "text/plain")
 
 
-app = application          # gunicorn wsgi:app and Vercel both look for this
+app = application  # gunicorn wsgi:app and Vercel both look for this

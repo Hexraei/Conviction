@@ -6,9 +6,9 @@ the numeric rule changes, one of them fails and the change has to be argued for.
 
 from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
-
 import unittest
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction.agents import _polarity
 from conviction.manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
@@ -34,8 +34,11 @@ class PolarityRule(unittest.TestCase):
 
     def test_topic_nouns_are_not_sentiment(self):
         for noun in ("margin", "order", "orders", "demand", "capacity", "guidance"):
-            self.assertNotIn(noun, POSITIVE_WORDS,
-                             f"{noun} is a topic, not a direction: 'margin contracted' would read as good news")
+            self.assertNotIn(
+                noun,
+                POSITIVE_WORDS,
+                f"{noun} is a topic, not a direction: 'margin contracted' would read as good news",
+            )
 
     def test_decline_vocabulary_is_present(self):
         for word in ("contracted", "pressured", "compressed", "slowed", "eroded", "headwind"):

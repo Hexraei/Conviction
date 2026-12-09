@@ -1,30 +1,49 @@
 """Writes the files the handbook asks for, plus the audit trail behind them."""
+
 from __future__ import annotations
 
 import json
 import os
-from typing import Dict
 
 FILES = {
-    "forecast.json": lambda o: {"as_of": o["as_of"], "horizon_days": o["horizon_days"],
-                                "event_template": o["forecasts"][0]["event"] if o["forecasts"] else "",
-                                "calibration": o["calibration"],
-                                "forecasts": o["forecasts"]},
+    "forecast.json": lambda o: {
+        "as_of": o["as_of"],
+        "horizon_days": o["horizon_days"],
+        "event_template": o["forecasts"][0]["event"] if o["forecasts"] else "",
+        "calibration": o["calibration"],
+        "forecasts": o["forecasts"],
+    },
     "portfolio.json": lambda o: o["portfolio"],
     "citations.json": lambda o: o["citations"],
     "manipulation_report.json": lambda o: o["screening"],
-    "run_meta.json": lambda o: {k: o[k] for k in ("generated_at", "as_of", "horizon_days",
-                                                  "dataset", "providers", "model", "calibration",
-                                                  "diff_vs_previous", "feed_items_used",
-                                                  "budget", "policy")}
-                                    | {"forecasts": [{"company": f["company"],
-                                                      "probability": f["probability"]}
-                                                     for f in o["forecasts"]],
-                                       "portfolio": {"holdings": o["portfolio"]["holdings"]}},
+    "run_meta.json": lambda o: (
+        {
+            k: o[k]
+            for k in (
+                "generated_at",
+                "as_of",
+                "horizon_days",
+                "dataset",
+                "providers",
+                "model",
+                "calibration",
+                "diff_vs_previous",
+                "feed_items_used",
+                "budget",
+                "policy",
+            )
+        }
+        | {
+            "forecasts": [
+                {"company": f["company"], "probability": f["probability"]} for f in o["forecasts"]
+            ],
+            "portfolio": {"holdings": o["portfolio"]["holdings"]},
+        }
+    ),
 }
 
 
-def write(outputs: Dict, out_dir: str) -> Dict[str, str]:
+def write(outputs: dict, out_dir: str) -> dict[str, str]:
     os.makedirs(out_dir, exist_ok=True)
     written = {}
     for name, fn in FILES.items():

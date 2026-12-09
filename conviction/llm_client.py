@@ -5,6 +5,7 @@ own. Two keys may be configured (CONVICTION_API_KEY, CONVICTION_API_KEY_2); they
 separate organisations, so they are separate daily budgets, and a 429 on one switches
 to the other mid-run. Only the count of calls each key served is recorded, never a key.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -14,11 +15,11 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Any
 
 DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
-DEFAULT_MAX_TOKENS = 900          # gpt-oss spends thinking inside this budget
+DEFAULT_MAX_TOKENS = 900  # gpt-oss spends thinking inside this budget
 MAX_TOKENS_CEILING = 1800
 DEFAULT_TEMPERATURE = 0.2
 
@@ -41,12 +42,19 @@ class CallRecord:
     tokens_out: int = 0
     retries: int = 0
 
-    def to_dict(self) -> Dict:
-        return {"role": self.role, "company": self.company, "ok": self.ok, "note": self.note,
-                "tokens_in": self.tokens_in, "tokens_out": self.tokens_out, "retries": self.retries}
+    def to_dict(self) -> dict:
+        return {
+            "role": self.role,
+            "company": self.company,
+            "ok": self.ok,
+            "note": self.note,
+            "tokens_in": self.tokens_in,
+            "tokens_out": self.tokens_out,
+            "retries": self.retries,
+        }
 
 
-def settings() -> Dict:
+def settings() -> dict:
     """Read the provider settings from the environment, with the Groq defaults."""
     return {
         "api_key": os.environ.get("CONVICTION_API_KEY", "").strip(),
@@ -58,7 +66,7 @@ def settings() -> Dict:
     }
 
 
-def retry_after_seconds(headers: Dict, default: float = 8.0) -> float:
+def retry_after_seconds(headers: Any, default: float = 8.0) -> float:
     """How long to wait after a 429: honour retry-after when the provider sends it."""
     for key in ("retry-after", "Retry-After", "x-ratelimit-reset-requests"):
         raw = headers.get(key) if hasattr(headers, "get") else None
@@ -92,8 +100,16 @@ def _looks_like_key_problem(code: int, detail: str) -> bool:
     if code in (401, 403):
         return True
     lowered = (detail or "").lower()
-    markers = ("api key", "api_key", "permission", "unauthenticated", "unauthorized",
-               "credential", "not valid", "invalid key")
+    markers = (
+        "api key",
+        "api_key",
+        "permission",
+        "unauthenticated",
+        "unauthorized",
+        "credential",
+        "not valid",
+        "invalid key",
+    )
     return code == 400 and any(m in lowered for m in markers)
 
 
@@ -108,9 +124,16 @@ class ChatProvider:
 
     name = "chat-completions"
 
-    def __init__(self, api_key: str = "", base_url: str = DEFAULT_BASE_URL,
-                 model: str = DEFAULT_MODEL, max_tokens: int = DEFAULT_MAX_TOKENS,
-                 timeout: int = 45, max_retries: int = 3, sleep=time.sleep):
+    def __init__(
+        self,
+        api_key: str = "",
+        base_url: str = DEFAULT_BASE_URL,
+        model: str = DEFAULT_MODEL,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+        timeout: int = 45,
+        max_retries: int = 3,
+        sleep=time.sleep,
+    ):
         self.keys = [api_key] if api_key else []
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -120,7 +143,7 @@ class ChatProvider:
         self.max_retries = max_retries
         self._sleep = sleep
         self.key_index = 0
-        self.served: Dict[int, int] = {}     # key slot -> calls it answered, never the key
+        self.served: dict[int, int] = {}  # key slot -> calls it answered, never the key
         self.last_error = ""
         self.last_empty = False
         self.retries = 0
@@ -133,10 +156,14 @@ class ChatProvider:
         self.cache_hits = 0
 
     @classmethod
-    def from_env(cls) -> "ChatProvider":
+    def from_env(cls) -> ChatProvider:
         s = settings()
-        provider = cls(api_key=s["api_key"], base_url=s["base_url"], model=s["model"],
-                       max_tokens=s["max_tokens"])
+        provider = cls(
+            api_key=s["api_key"],
+            base_url=s["base_url"],
+            model=s["model"],
+            max_tokens=s["max_tokens"],
+        )
         if s["api_key_2"]:
             provider.keys.append(s["api_key_2"])
         provider.temperature = s["temperature"]
@@ -151,7 +178,7 @@ class ChatProvider:
         self.key_index += 1
         return True
 
-    def complete(self, system: str, user: str) -> Optional[ModelReply]:
+    def complete(self, system: str, user: str) -> ModelReply | None:
         """One completion, or None with `last_error` set.
 
         Two attempts at most: the second exists only for a reply that spent the whole
@@ -182,50 +209,74 @@ class ChatProvider:
             return None
         return None
 
-    def _cache_path(self, system: str, user: str) -> Optional[str]:
+    def _cache_path(self, system: str, user: str) -> str | None:
         if not self.cache_dir:
             return None
         digest = hashlib.sha256(f"{self.model}\x00{system}\x00{user}".encode()).hexdigest()[:32]
         return os.path.join(self.cache_dir, digest + ".json")
 
-    def _cache_read(self, system: str, user: str) -> Optional[ModelReply]:
+    def _cache_read(self, system: str, user: str) -> ModelReply | None:
         path = self._cache_path(system, user)
         if not path or not os.path.exists(path):
             return None
         try:
             with open(path, encoding="utf-8") as fh:
                 payload = json.load(fh)
-            return ModelReply(text=payload["text"], tokens_in=payload.get("tokens_in", 0),
-                              tokens_out=payload.get("tokens_out", 0), provider="cache")
+            return ModelReply(
+                text=payload["text"],
+                tokens_in=payload.get("tokens_in", 0),
+                tokens_out=payload.get("tokens_out", 0),
+                provider="cache",
+            )
         except (OSError, KeyError, json.JSONDecodeError):
             return None
 
     def _cache_write(self, system: str, user: str, reply: ModelReply) -> None:
         path = self._cache_path(system, user)
-        if not path:
+        if not path or not self.cache_dir:
             return
         try:
             os.makedirs(self.cache_dir, exist_ok=True)
             with open(path, "w", encoding="utf-8") as fh:
-                json.dump({"text": reply.text, "tokens_in": reply.tokens_in,
-                           "tokens_out": reply.tokens_out, "model": self.model}, fh)
+                json.dump(
+                    {
+                        "text": reply.text,
+                        "tokens_in": reply.tokens_in,
+                        "tokens_out": reply.tokens_out,
+                        "model": self.model,
+                    },
+                    fh,
+                )
         except OSError:
             pass  # a cache we cannot write is a slow run, not a broken one
 
-    def _attempt(self, system: str, user: str, max_tokens: int) -> Optional[ModelReply]:
+    def _attempt(self, system: str, user: str, max_tokens: int) -> ModelReply | None:
         """The request itself: rotate on a rate limit, back off when there is no key left."""
-        body = json.dumps({"model": self.model, "temperature": self.temperature,
-                           "max_tokens": max_tokens,
-                           "messages": [{"role": "system", "content": system},
-                                        {"role": "user", "content": user}]}).encode()
+        body = json.dumps(
+            {
+                "model": self.model,
+                "temperature": self.temperature,
+                "max_tokens": max_tokens,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+            }
+        ).encode()
         url = f"{self.base_url}/chat/completions"
         attempts = 0
         while attempts <= self.max_retries:
             attempts += 1
-            request = urllib.request.Request(url, data=body, method="POST", headers={
-                "Authorization": f"Bearer {self.keys[self.key_index]}",
-                "Content-Type": "application/json",
-                "User-Agent": "conviction-desk/1.0"})
+            request = urllib.request.Request(
+                url,
+                data=body,
+                method="POST",
+                headers={
+                    "Authorization": f"Bearer {self.keys[self.key_index]}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "conviction-desk/1.0",
+                },
+            )
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     payload = json.loads(response.read().decode("utf-8"))
@@ -257,7 +308,7 @@ class ChatProvider:
                 return None
         return None
 
-    def _read_payload(self, payload: Dict) -> Optional[ModelReply]:
+    def _read_payload(self, payload: dict) -> ModelReply | None:
         """Take the answer out of a 200, and say so plainly when the budget ate it."""
         choice = (payload.get("choices") or [{}])[0]
         message = choice.get("message") or {}
@@ -266,11 +317,16 @@ class ChatProvider:
         if not text:
             thinking = usage.get("completion_tokens_details", {}).get("reasoning_tokens", 0)
             self.last_empty = True
-            self.last_error = (f"empty reply, finish_reason {choice.get('finish_reason')}, "
-                               f"{thinking} thinking tokens used the budget")
+            self.last_error = (
+                f"empty reply, finish_reason {choice.get('finish_reason')}, "
+                f"{thinking} thinking tokens used the budget"
+            )
             return None
-        return ModelReply(text=text, tokens_in=usage.get("prompt_tokens", 0),
-                          tokens_out=usage.get("completion_tokens", 0))
+        return ModelReply(
+            text=text,
+            tokens_in=usage.get("prompt_tokens", 0),
+            tokens_out=usage.get("completion_tokens", 0),
+        )
 
 
 class FakeProvider:
@@ -278,10 +334,10 @@ class FakeProvider:
 
     name = "fake"
 
-    def __init__(self, replies: List[str], tokens: Tuple[int, int] = (100, 50)):
+    def __init__(self, replies: list[str], tokens: tuple[int, int] = (100, 50)):
         self._replies = list(replies)
         self._tokens = tokens
-        self.calls: List[Dict] = []
+        self.calls: list[dict] = []
         self.last_error = ""
         self.retries = 0
         self.served = {0: 0}
@@ -295,12 +351,14 @@ class FakeProvider:
     def available(self) -> bool:
         return True
 
-    def complete(self, system: str, user: str) -> Optional[ModelReply]:
+    def complete(self, system: str, user: str) -> ModelReply | None:
         self.calls.append({"system": system, "user": user})
         if not self._replies:
             self.last_error = "fake provider ran out of replies"
             return None
-        return ModelReply(text=self._replies.pop(0), tokens_in=self._tokens[0],
-                          tokens_out=self._tokens[1], provider=self.name)
-
-
+        return ModelReply(
+            text=self._replies.pop(0),
+            tokens_in=self._tokens[0],
+            tokens_out=self._tokens[1],
+            provider=self.name,
+        )

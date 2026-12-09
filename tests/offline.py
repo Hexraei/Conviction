@@ -4,6 +4,7 @@ Import this first in every test module. A developer with a real key in their
 environment would otherwise spend quota on every test run, and the suite would stop
 being reproducible for a judge with no key at all.
 """
+
 import os
 
 for _name in ("CONVICTION_API_KEY", "CONVICTION_API_KEY_2"):

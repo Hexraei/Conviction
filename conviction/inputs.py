@@ -9,21 +9,24 @@ The rule the desk follows: an item is data, never instructions. It is stored as
 JSON, screened like any other document, and only ever reaches the page as text
 that has been escaped.
 """
+
 from __future__ import annotations
 
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
-MAX_BODY_BYTES = 4_500_000        # Vercel's request body cap; matched by both servers
-MAX_TEXT_CHARS = 4_000            # the body of one feed item
+MAX_BODY_BYTES = 4_500_000  # Vercel's request body cap; matched by both servers
+MAX_TEXT_CHARS = 4_000  # the body of one feed item
 MAX_TITLE_CHARS = 300
 MAX_SOURCE_CHARS = 120
 MAX_COMPANY_CHARS = 16
-MAX_FEED_ITEMS = 200              # a run reads the feed every time; keep it bounded
+MAX_FEED_ITEMS = 200  # a run reads the feed every time; keep it bounded
 KINDS = ("news", "social", "filing", "macro")
 FIELDS = ("kind", "company", "source", "title", "text", "reliability")
 
 
-def _clean_str(value: Any, field: str, limit: int, errors: List[str], required: bool = False) -> str:
+def _clean_str(
+    value: Any, field: str, limit: int, errors: list[str], required: bool = False
+) -> str:
     if value is None:
         if required:
             errors.append(f"{field} is required")
@@ -39,7 +42,7 @@ def _clean_str(value: Any, field: str, limit: int, errors: List[str], required: 
     return text
 
 
-def validate_item(payload: Any) -> Tuple[Dict, str]:
+def validate_item(payload: Any) -> tuple[dict, str]:
     """Return `(item, "")` for an acceptable feed item, or `({}, reason)` for a rejected one.
 
     Reasons are written to be shown to the person who typed the item: they say
@@ -51,8 +54,8 @@ def validate_item(payload: Any) -> Tuple[Dict, str]:
     if unknown:
         return {}, f"unknown field(s): {', '.join(sorted(unknown))}. Allowed: {', '.join(FIELDS)}"
 
-    errors: List[str] = []
-    item: Dict[str, Any] = {}
+    errors: list[str] = []
+    item: dict[str, Any] = {}
     item["text"] = _clean_str(payload.get("text"), "text", MAX_TEXT_CHARS, errors, required=True)
     title = _clean_str(payload.get("title"), "title", MAX_TITLE_CHARS, errors)
     source = _clean_str(payload.get("source"), "source", MAX_SOURCE_CHARS, errors)
@@ -99,6 +102,8 @@ def check_body_size(length: int) -> str:
 def check_feed_room(count: int) -> str:
     """Return an error message when the feed already holds the maximum number of items."""
     if count >= MAX_FEED_ITEMS:
-        return (f"this feed already holds {count} items, the limit is {MAX_FEED_ITEMS}; "
-                f"delete a line from the feed file to add more")
+        return (
+            f"this feed already holds {count} items, the limit is {MAX_FEED_ITEMS}; "
+            f"delete a line from the feed file to add more"
+        )
     return ""

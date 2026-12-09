@@ -3,6 +3,7 @@
 A value in docs/LIMITS.md or docs/parameters/*.md is checked against the constant
 it names, so a number cannot change in one place and not the other.
 """
+
 from __future__ import annotations
 
 import re
@@ -36,7 +37,9 @@ def _constant(ref: str):
         return getattr(inputs, m.group(1))
     m = re.fullmatch(r"(MAX_\w+)", ref)
     if m:
-        found = re.search(rf"^{m.group(1)}\s*=\s*(\d+)", TEST_LIMITS.read_text(encoding="utf-8"), re.M)
+        found = re.search(
+            rf"^{m.group(1)}\s*=\s*(\d+)", TEST_LIMITS.read_text(encoding="utf-8"), re.M
+        )
         return int(found.group(1)) if found else None
     return None
 
@@ -47,7 +50,9 @@ class ParameterFiles(unittest.TestCase):
         for block in CONFIG_BLOCKS:
             for key, value in getattr(config, block).items():
                 if isinstance(value, (int, float)):
-                    self.assertIn(key, have, f"config.{block}[{key!r}] has no file in docs/parameters/")
+                    self.assertIn(
+                        key, have, f"config.{block}[{key!r}] has no file in docs/parameters/"
+                    )
 
     def test_each_file_states_the_value_the_code_holds(self):
         checked = 0
@@ -60,9 +65,13 @@ class ParameterFiles(unittest.TestCase):
             self.assertTrue(setting and value, f"{path.name} is missing Setting or Value")
             held = _constant(setting.group(1))
             if held is None:
-                continue                      # a literal inside a function: stated, not importable
-            self.assertAlmostEqual(_number(value.group(1)), float(held), places=9,
-                                   msg=f"{path.name}: file says {value.group(1)}, code holds {held}")
+                continue  # a literal inside a function: stated, not importable
+            self.assertAlmostEqual(
+                _number(value.group(1)),
+                float(held),
+                places=9,
+                msg=f"{path.name}: file says {value.group(1)}, code holds {held}",
+            )
             checked += 1
         self.assertGreaterEqual(checked, 20)
 
@@ -85,11 +94,17 @@ class LimitsPage(unittest.TestCase):
                 if held is None or i == 0:
                     continue
                 shown = _number(cells[1])
-                self.assertAlmostEqual(shown, float(held), places=9,
-                                       msg=f"LIMITS.md says {cells[0]} = {cells[1]}, code holds {held}")
+                self.assertAlmostEqual(
+                    shown,
+                    float(held),
+                    places=9,
+                    msg=f"LIMITS.md says {cells[0]} = {cells[1]}, code holds {held}",
+                )
                 rows += 1
                 break
-        self.assertGreaterEqual(rows, 14, "LIMITS.md should list the portfolio, budget, input and code caps")
+        self.assertGreaterEqual(
+            rows, 14, "LIMITS.md should list the portfolio, budget, input and code caps"
+        )
 
 
 if __name__ == "__main__":

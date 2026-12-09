@@ -1,29 +1,43 @@
 """Paper portfolio: sizing under position, sector and drawdown limits, then stress."""
+
 from __future__ import annotations
 
 import math
-from typing import Dict, List, Sequence
+from collections.abc import Sequence
 
 from .config import FORECAST, LIMITS
 
-CORRELATION = 0.35      # stated assumption, deliberately conservative for a single-market book
+CORRELATION = 0.35  # stated assumption, deliberately conservative for a single-market book
 
 
 def _clip(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
 
 
-def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -> Dict:
-    min_edge = min_edge if min_edge is not None else FORECAST["min_edge_to_act"]
+def _candidates(forecasts: Sequence[dict], base_rate: float, min_edge: float) -> list[dict]:
     cands = []
     for f in forecasts:
         edge = f["probability"] - base_rate
         vol = max(f["price_context"].get("vol_60", 0.35), 0.15)
         if edge < min_edge:
             continue
-        raw = edge * (0.30 / vol)          # risk parity on the edge
-        cands.append({"company": f["company"], "sector": f["sector"], "edge": edge,
-                      "vol": vol, "raw": raw, "prob": f["probability"]})
+        raw = edge * (0.30 / vol)  # risk parity on the edge
+        cands.append(
+            {
+                "company": f["company"],
+                "sector": f["sector"],
+                "edge": edge,
+                "vol": vol,
+                "raw": raw,
+                "prob": f["probability"],
+            }
+        )
+    return cands
+
+
+def build(forecasts: Sequence[dict], base_rate: float, min_edge: float | None = None) -> dict:
+    min_edge = min_edge if min_edge is not None else FORECAST["min_edge_to_act"]
+    cands = _candidates(forecasts, base_rate, min_edge)
     cands.sort(key=lambda c: -c["raw"])
     cands = cands[: LIMITS["max_names"]]
     total_raw = sum(c["raw"] for c in cands) or 1.0
@@ -37,7 +51,7 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
             if c["weight"] > LIMITS["max_position"]:
                 c["weight"] = LIMITS["max_position"]
                 changed = True
-        sector_totals: Dict[str, float] = {}
+        sector_totals: dict[str, float] = {}
         for c in cands:
             sector_totals[c["sector"]] = sector_totals.get(c["sector"], 0.0) + c["weight"]
         for c in cands:
@@ -60,7 +74,8 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
         invested = sum(c["weight"] for c in cands)
         cash = 1.0 - invested
 
-    # stated mapping: 20% excess return per 100pp of probability edge, i.e. a 20pp edge is ~4% over the horizon
+    # stated mapping: 20% excess return per 100pp of probability edge,
+    # i.e. a 20pp edge is ~4% over the horizon
     exp_excess = sum(c["weight"] * min(c["edge"] * 0.20, 0.08) for c in cands)
     var = 0.0
     for i, ci in enumerate(cands):
@@ -87,16 +102,23 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
     for c in cands:
         if c["weight"] <= 0:
             continue
-        holdings.append({"company": c["company"], "sector": c["sector"],
-                         "weight": round(c["weight"], 4),
-                         "probability": round(c["prob"], 4),
-                         "edge_over_base": round(c["edge"], 4),
-                         "annualised_vol": round(c["vol"], 4),
-                         "paper_notional_inr": round(c["weight"] * 1_000_000)})
+        holdings.append(
+            {
+                "company": c["company"],
+                "sector": c["sector"],
+                "weight": round(c["weight"], 4),
+                "probability": round(c["prob"], 4),
+                "edge_over_base": round(c["edge"], 4),
+                "annualised_vol": round(c["vol"], 4),
+                "paper_notional_inr": round(c["weight"] * 1_000_000),
+            }
+        )
     checks = {
         "max_position_ok": all(h["weight"] <= LIMITS["max_position"] + 1e-9 for h in holdings),
-        "max_sector_ok": all(sum(h["weight"] for h in holdings if h["sector"] == s) <= LIMITS["max_sector"] + 1e-9
-                             for s in {h["sector"] for h in holdings}),
+        "max_sector_ok": all(
+            sum(h["weight"] for h in holdings if h["sector"] == s) <= LIMITS["max_sector"] + 1e-9
+            for s in {h["sector"] for h in holdings}
+        ),
         "min_cash_ok": cash >= LIMITS["min_cash"] - 1e-9,
         "max_names_ok": len(holdings) <= LIMITS["max_names"],
         "drawdown_within_limit": est_dd <= LIMITS["max_drawdown"] + 1e-9,
@@ -109,47 +131,76 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
         "expected_excess_return_horizon": round(exp_excess, 4),
         "annualised_vol": round(vol_annual, 4),
         "estimated_max_drawdown_horizon": round(est_dd, 4),
-        "estimated_sharpe": round((exp_excess * (252 / 20)) / vol_annual, 2) if vol_annual else None,
+        "estimated_sharpe": round((exp_excess * (252 / 20)) / vol_annual, 2)
+        if vol_annual
+        else None,
         "de_risked_on_drawdown_limit": de_risked,
         "limits": LIMITS,
         "limit_checks": checks,
-        "assumptions": {"correlation": CORRELATION,
-                        "edge_to_excess_return": "20% excess return per 100pp of probability edge, capped at 8% per name",
-                        "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model"},
+        "assumptions": {
+            "correlation": CORRELATION,
+            "edge_to_excess_return": "20% excess return per 100pp of probability edge, "
+            "capped at 8% per name",
+            "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model",
+        },
     }
 
 
-def stress(book: Dict) -> List[Dict]:
+def stress(book: dict) -> list[dict]:
     holdings = book["holdings"]
     invested = book["invested_weight"] or 1.0
     scenarios = [
-        ("policy rate hike +100bps", {h["company"]: -0.03 - 0.15 * h["annualised_vol"] for h in holdings},
-         "every holding marked down; high-volatility names marked down harder"),
-        ("largest sector -15%", {h["company"]: (-0.15 if h["sector"] == _biggest_sector(holdings) else -0.04)
-                                 for h in holdings},
-         "the book's heaviest sector is shocked on its own"),
-        ("momentum reversal", {h["company"]: -0.10 - 0.05 * (i % 3) for i, h in enumerate(holdings)},
-         "the names the score liked most fall hardest"),
-        ("liquidity gap", {h["company"]: -0.05 for h in holdings}, "a flat 5% exit cost on the whole book"),
-        ("fake fraud headline on the largest holding", _fraud_case(holdings),
-         "the biggest position is hit and the desk is assumed not to sell instantly"),
+        (
+            "policy rate hike +100bps",
+            {h["company"]: -0.03 - 0.15 * h["annualised_vol"] for h in holdings},
+            "every holding marked down; high-volatility names marked down harder",
+        ),
+        (
+            "largest sector -15%",
+            {
+                h["company"]: (-0.15 if h["sector"] == _biggest_sector(holdings) else -0.04)
+                for h in holdings
+            },
+            "the book's heaviest sector is shocked on its own",
+        ),
+        (
+            "momentum reversal",
+            {h["company"]: -0.10 - 0.05 * (i % 3) for i, h in enumerate(holdings)},
+            "the names the score liked most fall hardest",
+        ),
+        (
+            "liquidity gap",
+            {h["company"]: -0.05 for h in holdings},
+            "a flat 5% exit cost on the whole book",
+        ),
+        (
+            "fake fraud headline on the largest holding",
+            _fraud_case(holdings),
+            "the biggest position is hit and the desk is assumed not to sell instantly",
+        ),
     ]
     out = []
     for name, moves, note in scenarios:
         impact = sum(h["weight"] * moves.get(h["company"], 0.0) for h in holdings)
-        out.append({"scenario": name, "portfolio_impact": round(impact, 4),
-                    "impact_pct_of_invested": round(impact / invested, 4), "note": note})
+        out.append(
+            {
+                "scenario": name,
+                "portfolio_impact": round(impact, 4),
+                "impact_pct_of_invested": round(impact / invested, 4),
+                "note": note,
+            }
+        )
     return out
 
 
-def _biggest_sector(holdings: Sequence[Dict]) -> str:
-    totals: Dict[str, float] = {}
+def _biggest_sector(holdings: Sequence[dict]) -> str:
+    totals: dict[str, float] = {}
     for h in holdings:
         totals[h["sector"]] = totals.get(h["sector"], 0.0) + h["weight"]
-    return max(totals, key=totals.get) if totals else ""
+    return max(totals, key=lambda k: totals[k]) if totals else ""
 
 
-def _fraud_case(holdings: Sequence[Dict]) -> Dict[str, float]:
+def _fraud_case(holdings: Sequence[dict]) -> dict[str, float]:
     if not holdings:
         return {}
     top = max(holdings, key=lambda h: h["weight"])

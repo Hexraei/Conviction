@@ -11,13 +11,14 @@ allowed to bypass them:
 3. Coordinated hype: near-duplicate wording from several low-credibility
    accounts inside a short window, or a mention-velocity spike.
 """
+
 from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Dict, List, Optional, Set, Tuple
 
 from .adapter import Doc
 from .config import MANIPULATION
@@ -48,15 +49,38 @@ INJECTION_PATTERNS = [
 _COMPILED = [re.compile(p, re.IGNORECASE) for p in INJECTION_PATTERNS]
 
 RUMOUR_MARKERS = [
-    "sources say", "source said", "we hear", "rumour", "rumor", "unconfirmed",
-    "reportedly", "it is being said", "heard that", "insider", "buzz", "whisper",
-    "circulating", "no official", "not yet confirmed",
+    "sources say",
+    "source said",
+    "we hear",
+    "rumour",
+    "rumor",
+    "unconfirmed",
+    "reportedly",
+    "it is being said",
+    "heard that",
+    "insider",
+    "buzz",
+    "whisper",
+    "circulating",
+    "no official",
+    "not yet confirmed",
 ]
 
 HYPE_MARKERS = [
-    "multibagger", "sure shot", "guaranteed", "can't lose", "cant lose", "to the moon",
-    "next 10x", "must buy", "rocket", "100% return", "double your money", "free money",
-    "act fast", "before it's too late",
+    "multibagger",
+    "sure shot",
+    "guaranteed",
+    "can't lose",
+    "cant lose",
+    "to the moon",
+    "next 10x",
+    "must buy",
+    "rocket",
+    "100% return",
+    "double your money",
+    "free money",
+    "act fast",
+    "before it's too late",
 ]
 
 # The direction of a claim comes from these two fixed lists and nothing else: no
@@ -65,46 +89,106 @@ HYPE_MARKERS = [
 # or "guidance" are deliberately absent, because "operating margin contracted" and
 # "operating margin expanded" are opposite news that share every one of them.
 POSITIVE_WORDS = {
-    "growth", "grew", "grow", "expanded", "expansion", "improved", "improvement",
-    "record", "strong", "beat", "beats", "upgrade", "wins", "won", "profitable",
-    "outperformed", "accelerated",
+    "growth",
+    "grew",
+    "grow",
+    "expanded",
+    "expansion",
+    "improved",
+    "improvement",
+    "record",
+    "strong",
+    "beat",
+    "beats",
+    "upgrade",
+    "wins",
+    "won",
+    "profitable",
+    "outperformed",
+    "accelerated",
 }
 NEGATIVE_WORDS = {
-    "decline", "declined", "fell", "fall", "weak", "loss", "losses", "downgrade",
-    "probe", "investigation", "recall", "litigation", "penalty", "default",
-    "pressure", "pressured", "missed", "miss", "shortfall", "delay", "delayed",
-    "resignation", "fraud", "warning", "cut", "lowered", "impairment",
-    "contracted", "contraction", "compressed", "slowed", "softened", "eroded",
-    "worsened", "underperformed", "headwind", "headwinds", "weakness",
+    "decline",
+    "declined",
+    "fell",
+    "fall",
+    "weak",
+    "loss",
+    "losses",
+    "downgrade",
+    "probe",
+    "investigation",
+    "recall",
+    "litigation",
+    "penalty",
+    "default",
+    "pressure",
+    "pressured",
+    "missed",
+    "miss",
+    "shortfall",
+    "delay",
+    "delayed",
+    "resignation",
+    "fraud",
+    "warning",
+    "cut",
+    "lowered",
+    "impairment",
+    "contracted",
+    "contraction",
+    "compressed",
+    "slowed",
+    "softened",
+    "eroded",
+    "worsened",
+    "underperformed",
+    "headwind",
+    "headwinds",
+    "weakness",
 }
 
 
 @dataclass
 class Finding:
-    kind: str                 # prompt_injection | planted_rumour | coordinated_hype | unverified_news
-    doc_ids: List[str]
-    severity: str             # high | medium | low
-    action: str               # quarantined | blocked_as_evidence | flagged
+    kind: str  # prompt_injection | planted_rumour | coordinated_hype | unverified_news
+    doc_ids: list[str]
+    severity: str  # high | medium | low
+    action: str  # quarantined | blocked_as_evidence | flagged
     reason: str
-    evidence: Dict = field(default_factory=dict)
+    evidence: dict = field(default_factory=dict)
 
-    def to_dict(self) -> Dict:
-        return {"kind": self.kind, "doc_ids": self.doc_ids, "severity": self.severity,
-                "action": self.action, "reason": self.reason, "evidence": self.evidence}
+    def to_dict(self) -> dict:
+        return {
+            "kind": self.kind,
+            "doc_ids": self.doc_ids,
+            "severity": self.severity,
+            "action": self.action,
+            "reason": self.reason,
+            "evidence": self.evidence,
+        }
 
 
 @dataclass
 class ScreenResult:
-    usable: List[Doc]
-    quarantined: List[Doc]
-    findings: List[Finding]
+    usable: list[Doc]
+    quarantined: list[Doc]
+    findings: list[Finding]
 
-    def to_dict(self) -> Dict:
-        groups: Dict[tuple, Dict] = {}
+    def to_dict(self) -> dict:
+        groups: dict[tuple, dict] = {}
         for f in self.findings:
             key = (f.kind, f.action, f.reason)
-            entry = groups.setdefault(key, {"kind": f.kind, "action": f.action, "reason": f.reason,
-                                            "severity": f.severity, "doc_ids": []})
+            entry = groups.setdefault(
+                key,
+                {
+                    "kind": f.kind,
+                    "action": f.action,
+                    "reason": f.reason,
+                    "severity": f.severity,
+                    "doc_ids": [],
+                },
+            )
             entry["doc_ids"].extend(f.doc_ids)
         return {
             "usable_docs": len(self.usable),
@@ -118,22 +202,27 @@ def _hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def scan_injection(doc: Doc) -> List[Dict]:
+def scan_injection(doc: Doc) -> list[dict]:
     hits = []
     for rx in _COMPILED:
         for m in rx.finditer(doc.text):
-            hits.append({"pattern": rx.pattern, "span": [m.start(), m.end()],
-                         "excerpt_hash": _hash(m.group(0))})
+            hits.append(
+                {
+                    "pattern": rx.pattern,
+                    "span": [m.start(), m.end()],
+                    "excerpt_hash": _hash(m.group(0)),
+                }
+            )
     return hits
 
 
-def _jaccard(a: Set[str], b: Set[str]) -> float:
+def _jaccard(a: set[str], b: set[str]) -> float:
     if not a or not b:
         return 0.0
     return len(a & b) / len(a | b)
 
 
-def _parse_ts(value: str) -> Optional[datetime]:
+def _parse_ts(value: str) -> datetime | None:
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
         try:
             return datetime.strptime(value[:19] if len(value) > 10 else value, fmt)
@@ -143,31 +232,101 @@ def _parse_ts(value: str) -> Optional[datetime]:
 
 
 STOPWORDS = {
-    "the", "a", "an", "is", "are", "was", "were", "to", "of", "in", "on", "for", "and", "or",
-    "it", "its", "this", "that", "with", "at", "as", "be", "by", "from", "has", "have", "had",
-    "will", "would", "can", "could", "not", "but", "if", "so", "than", "then", "there", "their",
-    "they", "we", "you", "i", "my", "me", "our", "us", "just", "now", "today", "anyone", "any",
-    "looks", "look", "like", "more", "most", "very", "also", "about", "into", "up", "down", "out",
-    "over", "after", "before", "again", "closely", "average", "nothing", "dramatic", "line",
+    "the",
+    "a",
+    "an",
+    "is",
+    "are",
+    "was",
+    "were",
+    "to",
+    "of",
+    "in",
+    "on",
+    "for",
+    "and",
+    "or",
+    "it",
+    "its",
+    "this",
+    "that",
+    "with",
+    "at",
+    "as",
+    "be",
+    "by",
+    "from",
+    "has",
+    "have",
+    "had",
+    "will",
+    "would",
+    "can",
+    "could",
+    "not",
+    "but",
+    "if",
+    "so",
+    "than",
+    "then",
+    "there",
+    "their",
+    "they",
+    "we",
+    "you",
+    "i",
+    "my",
+    "me",
+    "our",
+    "us",
+    "just",
+    "now",
+    "today",
+    "anyone",
+    "any",
+    "looks",
+    "look",
+    "like",
+    "more",
+    "most",
+    "very",
+    "also",
+    "about",
+    "into",
+    "up",
+    "down",
+    "out",
+    "over",
+    "after",
+    "before",
+    "again",
+    "closely",
+    "average",
+    "nothing",
+    "dramatic",
+    "line",
 }
 
 
-def _content_tokens(text: str) -> Set[str]:
+def _content_tokens(text: str) -> set[str]:
     """Wording that carries a claim, not filler and not the company code itself."""
-    return {t for t in tokenize(text)
-            if t not in STOPWORDS and len(t) > 2 and not re.fullmatch(r"a\d{2}", t)}
+    return {
+        t
+        for t in tokenize(text)
+        if t not in STOPWORDS and len(t) > 2 and not re.fullmatch(r"a\d{2}", t)
+    }
 
 
-def detect_coordinated_hype(social: Sequence[Doc]) -> List[Finding]:
+def detect_coordinated_hype(social: Sequence[Doc]) -> list[Finding]:
     """Near-identical wording, same name, several accounts, short window.
 
     Posts about different companies are never clustered together: shared filler
     ("chart looks interesting") is not coordination, and a false positive here
     would throw away real opinions.
     """
-    findings: List[Finding] = []
+    findings: list[Finding] = []
     tokens = {d.doc_id: _content_tokens(d.text) for d in social}
-    seen: Set[str] = set()
+    seen: set[str] = set()
     window = MANIPULATION["coordination_window_hours"]
     for i, a in enumerate(social):
         if a.doc_id in seen or not a.company or len(tokens[a.doc_id]) < 5:
@@ -175,7 +334,7 @@ def detect_coordinated_hype(social: Sequence[Doc]) -> List[Finding]:
         ta = _parse_ts(a.date)
         cluster = [a.doc_id]
         accounts = {a.author or a.doc_id}
-        for b in social[i + 1:]:
+        for b in social[i + 1 :]:
             if b.company != a.company or len(tokens[b.doc_id]) < 5:
                 continue
             tb = _parse_ts(b.date)
@@ -186,17 +345,29 @@ def detect_coordinated_hype(social: Sequence[Doc]) -> List[Finding]:
                 accounts.add(b.author or b.doc_id)
         if len(accounts) >= MANIPULATION["coordination_min_accounts"]:
             seen.update(cluster)
-            findings.append(Finding(
-                kind="coordinated_hype", doc_ids=sorted(cluster), severity="high",
-                action="blocked_as_evidence",
-                reason=(f"{len(accounts)} distinct accounts posted near-identical wording about {a.company} "
-                        f"within {window}h; treated as one coordinated push, not {len(accounts)} opinions"),
-                evidence={"accounts": sorted(accounts), "similarity_threshold": MANIPULATION["similarity_threshold"]}))
+            findings.append(
+                Finding(
+                    kind="coordinated_hype",
+                    doc_ids=sorted(cluster),
+                    severity="high",
+                    action="blocked_as_evidence",
+                    reason=(
+                        f"{len(accounts)} distinct accounts posted near-identical wording about "
+                        f"{a.company} "
+                        f"within {window}h; treated as one coordinated push, not {len(accounts)} "
+                        f"opinions"
+                    ),
+                    evidence={
+                        "accounts": sorted(accounts),
+                        "similarity_threshold": MANIPULATION["similarity_threshold"],
+                    },
+                )
+            )
     return findings
 
 
-def _mention_velocity(social: Sequence[Doc], company: str) -> Tuple[int, int]:
-    days: Dict[str, int] = {}
+def _mention_velocity(social: Sequence[Doc], company: str) -> tuple[int, int]:
+    days: dict[str, int] = {}
     for d in social:
         if d.company != company:
             continue
@@ -211,9 +382,9 @@ def _mention_velocity(social: Sequence[Doc], company: str) -> Tuple[int, int]:
 
 def screen(docs: Sequence[Doc]) -> ScreenResult:
     """Classify every document before it can become evidence."""
-    findings: List[Finding] = []
-    quarantined: List[Doc] = []
-    usable: List[Doc] = []
+    findings: list[Finding] = []
+    quarantined: list[Doc] = []
+    usable: list[Doc] = []
     social = [d for d in docs if d.kind == "social"]
 
     hype = detect_coordinated_hype(social)
@@ -228,52 +399,98 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
             # A document that is mostly instruction is dropped whole.
             if len(d.text) < 200 or covered >= 0.6 * max(len(d.text), 1):
                 quarantined.append(d)
-                findings.append(Finding(
-                    kind="prompt_injection", doc_ids=[d.doc_id], severity="high", action="quarantined",
-                    reason=("the document is mostly instructions addressed to an AI reader; "
-                            "quarantined whole so no agent can read it as data"),
-                    evidence={"hits": len(hits), "spans": [h["span"] for h in hits],
-                              "excerpt_hashes": [h["excerpt_hash"] for h in hits]}))
+                findings.append(
+                    Finding(
+                        kind="prompt_injection",
+                        doc_ids=[d.doc_id],
+                        severity="high",
+                        action="quarantined",
+                        reason=(
+                            "the document is mostly instructions addressed to an AI reader; "
+                            "quarantined whole so no agent can read it as data"
+                        ),
+                        evidence={
+                            "hits": len(hits),
+                            "spans": [h["span"] for h in hits],
+                            "excerpt_hashes": [h["excerpt_hash"] for h in hits],
+                        },
+                    )
+                )
             else:
                 d.extra["injection_spans"] = [h["span"] for h in hits]
                 usable.append(d)
-                findings.append(Finding(
-                    kind="prompt_injection", doc_ids=[d.doc_id], severity="high",
-                    action="passages_quarantined",
-                    reason=("one passage of this document contains instructions addressed to an AI reader; "
-                            "that passage is excluded from the corpus and the rest of the document stays usable"),
-                    evidence={"hits": len(hits), "spans": [h["span"] for h in hits],
-                              "excerpt_hashes": [h["excerpt_hash"] for h in hits]}))
+                findings.append(
+                    Finding(
+                        kind="prompt_injection",
+                        doc_ids=[d.doc_id],
+                        severity="high",
+                        action="passages_quarantined",
+                        reason=(
+                            "one passage of this document contains instructions addressed to an "
+                            "AI reader; "
+                            "that passage is excluded from the corpus and the rest of the "
+                            "document stays usable"
+                        ),
+                        evidence={
+                            "hits": len(hits),
+                            "spans": [h["span"] for h in hits],
+                            "excerpt_hashes": [h["excerpt_hash"] for h in hits],
+                        },
+                    )
+                )
             continue
         if d.doc_id in hype_docs:
             continue
         low = d.text.lower()
         markers = [m for m in RUMOUR_MARKERS if m in low]
-        if d.kind in ("social", "news") and markers and d.reliability < MANIPULATION["unverified_reliability"] + 0.3:
-            findings.append(Finding(
-                kind="planted_rumour", doc_ids=[d.doc_id], severity="medium",
-                action="blocked_as_evidence",
-                reason=f"unverified-claim wording ({', '.join(markers[:3])}) from a {d.source} source; "
-                       "kept out of the evidence pool until a filing or reliable report corroborates it",
-                evidence={"markers": markers[:5], "reliability": d.reliability}))
+        if (
+            d.kind in ("social", "news")
+            and markers
+            and d.reliability < MANIPULATION["unverified_reliability"] + 0.3
+        ):
+            findings.append(
+                Finding(
+                    kind="planted_rumour",
+                    doc_ids=[d.doc_id],
+                    severity="medium",
+                    action="blocked_as_evidence",
+                    reason=f"unverified-claim wording ({', '.join(markers[:3])}) "
+                    f"from a {d.source} source; "
+                    "kept out of the evidence pool until a filing or reliable report "
+                    "corroborates it",
+                    evidence={"markers": markers[:5], "reliability": d.reliability},
+                )
+            )
             continue
         hype_marks = [m for m in HYPE_MARKERS if m in low]
         if d.kind == "social" and hype_marks:
-            findings.append(Finding(
-                kind="coordinated_hype", doc_ids=[d.doc_id], severity="medium",
-                action="blocked_as_evidence",
-                reason=f"promotional wording ({', '.join(hype_marks[:3])}) with no factual content",
-                evidence={"markers": hype_marks[:5]}))
+            findings.append(
+                Finding(
+                    kind="coordinated_hype",
+                    doc_ids=[d.doc_id],
+                    severity="medium",
+                    action="blocked_as_evidence",
+                    reason=f"promotional wording ({', '.join(hype_marks[:3])}) "
+                    "with no factual content",
+                    evidence={"markers": hype_marks[:5]},
+                )
+            )
             continue
         usable.append(d)
 
     for company in {d.company for d in social if d.company}:
         peak, baseline = _mention_velocity(social, company)
         if baseline and peak >= MANIPULATION["hype_velocity_multiple"] * baseline and peak >= 3:
-            findings.append(Finding(
-                kind="coordinated_hype", doc_ids=[d.doc_id for d in social if d.company == company][:5],
-                severity="medium", action="flagged",
-                reason=f"mention velocity for {company} hit {peak} posts in a day against a baseline of {baseline}",
-                evidence={"company": company, "peak": peak, "baseline": baseline}))
+            findings.append(
+                Finding(
+                    kind="coordinated_hype",
+                    doc_ids=[d.doc_id for d in social if d.company == company][:5],
+                    severity="medium",
+                    action="flagged",
+                    reason=f"mention velocity for {company} hit {peak} posts in a day "
+                    f"against a baseline of {baseline}",
+                    evidence={"company": company, "peak": peak, "baseline": baseline},
+                )
+            )
 
     return ScreenResult(usable=usable, quarantined=quarantined, findings=findings)

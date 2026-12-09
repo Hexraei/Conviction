@@ -6,16 +6,15 @@ score is a weighted blend of price behaviour and screened sentiment; the
 probability is that score pushed through a Platt scaling fitted walk-forward on
 the visible history only. The sealed window is never touched.
 """
+
 from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass
-from datetime import datetime
-from typing import Dict, List, Optional, Sequence, Tuple
+from collections.abc import Sequence
 
 from .adapter import DataAdapter
-from .agents import EvidencePack, price_stats, _polarity, _recency_weight
+from .agents import EvidencePack, _polarity, _recency_weight, price_stats
 from .config import FORECAST
 from .corpus import Corpus, split_sentences
 
@@ -34,10 +33,10 @@ def _sigmoid(x: float) -> float:
     return 1.0 / (1.0 + math.exp(-max(min(x, 30.0), -30.0)))
 
 
-def sentiment_by_company(corpus: Corpus, as_of: str) -> Dict[str, float]:
+def sentiment_by_company(corpus: Corpus, as_of: str) -> dict[str, float]:
     """Reliability- and recency-weighted polarity of screened text, per company."""
-    acc: Dict[str, float] = {}
-    wsum: Dict[str, float] = {}
+    acc: dict[str, float] = {}
+    wsum: dict[str, float] = {}
     for p in corpus.passages:
         if p.status != "usable" or not p.company or p.date > as_of:
             continue
@@ -53,13 +52,46 @@ def sentiment_by_company(corpus: Corpus, as_of: str) -> Dict[str, float]:
 
 
 MACRO_NEGATIVE = {
-    "hike", "hikes", "raised", "tightening", "tighten", "withdrawal", "inflation", "slowdown",
-    "slowed", "contraction", "weak", "decline", "declined", "pressure", "hawkish", "elevated",
-    "shortage", "shock", "risk", "risks", "headwind", "deficit", "sanction",
+    "hike",
+    "hikes",
+    "raised",
+    "tightening",
+    "tighten",
+    "withdrawal",
+    "inflation",
+    "slowdown",
+    "slowed",
+    "contraction",
+    "weak",
+    "decline",
+    "declined",
+    "pressure",
+    "hawkish",
+    "elevated",
+    "shortage",
+    "shock",
+    "risk",
+    "risks",
+    "headwind",
+    "deficit",
+    "sanction",
 }
 MACRO_POSITIVE = {
-    "cut", "cuts", "easing", "stimulus", "dovish", "recovery", "expansion", "accelerated",
-    "growth", "strong", "upgrade", "support", "boost", "rebound", "surplus",
+    "cut",
+    "cuts",
+    "easing",
+    "stimulus",
+    "dovish",
+    "recovery",
+    "expansion",
+    "accelerated",
+    "growth",
+    "strong",
+    "upgrade",
+    "support",
+    "boost",
+    "rebound",
+    "surplus",
 }
 
 
@@ -73,11 +105,11 @@ def _macro_polarity(sentence: str) -> float:
     return (pos - neg) / max(pos + neg, 1)
 
 
-def macro_tone(corpus: Corpus, as_of: str) -> Tuple[float, List[Dict]]:
+def macro_tone(corpus: Corpus, as_of: str) -> tuple[float, list[dict]]:
     """Market-wide tone from screened macro events, with the sentences that produced it."""
     acc = 0.0
     wsum = 0.0
-    used: List[Dict] = []
+    used: list[dict] = []
     for p in corpus.passages:
         if p.kind != "macro" or p.date > as_of:
             continue
@@ -87,8 +119,14 @@ def macro_tone(corpus: Corpus, as_of: str) -> Tuple[float, List[Dict]]:
                 continue
             acc += pol * p.reliability
             wsum += p.reliability
-            used.append({"doc_id": p.doc_id, "passage_id": p.passage_id,
-                         "quote": s.text, "signal": round(pol, 2)})
+            used.append(
+                {
+                    "doc_id": p.doc_id,
+                    "passage_id": p.passage_id,
+                    "quote": s.text,
+                    "signal": round(pol, 2),
+                }
+            )
     tone = acc / (wsum + 2.0) if wsum else 0.0
     return tone, used[:5]
 
@@ -103,22 +141,29 @@ def _price_at(rows, date: str):
     return best
 
 
-def features_at(adapter: DataAdapter, corpus: Corpus, company: str, as_of: str) -> Optional[Dict[str, float]]:
+def features_at(
+    adapter: DataAdapter, corpus: Corpus, company: str, as_of: str
+) -> dict[str, float] | None:
     rows = [r for r in adapter.prices(company) if r.date <= as_of]
     idx = [r for r in adapter.index() if r.date <= as_of]
     if len(rows) < 65:
         return None
     st = price_stats(rows, idx)
     sent = sentiment_by_company(corpus, as_of).get(company, 0.0)
-    return {"momentum_20": st.momentum_20, "momentum_60": st.momentum_60,
-            "rel_strength_20": st.rel_strength_20, "vol_60": st.vol_60,
-            "drawdown_120": st.drawdown_120, "volume_trend": st.volume_trend,
-            "sentiment": sent}
+    return {
+        "momentum_20": st.momentum_20,
+        "momentum_60": st.momentum_60,
+        "rel_strength_20": st.rel_strength_20,
+        "vol_60": st.vol_60,
+        "drawdown_120": st.drawdown_120,
+        "volume_trend": st.volume_trend,
+        "sentiment": sent,
+    }
 
 
-def scores(feats: Dict[str, Dict[str, float]]) -> Dict[str, float]:
+def scores(feats: dict[str, dict[str, float]]) -> dict[str, float]:
     """Cross-sectional z-scores, so a score means 'vs the rest of this market'."""
-    out: Dict[str, float] = {}
+    out: dict[str, float] = {}
     for name, w in FEATURE_WEIGHTS.items():
         vals = [f[name] for f in feats.values() if name in f]
         if len(vals) < 2:
@@ -133,7 +178,7 @@ def scores(feats: Dict[str, Dict[str, float]]) -> Dict[str, float]:
     return out
 
 
-def forward_outcome(adapter: DataAdapter, company: str, as_of: str, horizon: int) -> Optional[int]:
+def forward_outcome(adapter: DataAdapter, company: str, as_of: str, horizon: int) -> int | None:
     rows = adapter.prices(company)
     idx = adapter.index()
     start = next((i for i, r in enumerate(rows) if r.date > as_of), None)
@@ -147,12 +192,18 @@ def forward_outcome(adapter: DataAdapter, company: str, as_of: str, horizon: int
     return 1 if (c1 / c0) > (i1 / i0) else 0
 
 
-def walk_forward_blocks(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
-                        as_of: str, horizon: int, step: int = 10,
-                        lookback_days: int = 170) -> List[List[Tuple[float, int]]]:
+def walk_forward_blocks(
+    adapter: DataAdapter,
+    corpus: Corpus,
+    companies: Sequence[str],
+    as_of: str,
+    horizon: int,
+    step: int = 10,
+    lookback_days: int = 170,
+) -> list[list[tuple[float, int]]]:
     """Resolved (score, outcome) pairs grouped by the date they were scored, oldest first."""
     dates = sorted({r.date for c in companies for r in adapter.prices(c) if r.date <= as_of})
-    blocks: List[List[Tuple[float, int]]] = []
+    blocks: list[list[tuple[float, int]]] = []
     for date in dates[-lookback_days:][::step]:
         feats = {}
         for code in companies:
@@ -170,16 +221,18 @@ def walk_forward_blocks(adapter: DataAdapter, corpus: Corpus, companies: Sequenc
     return blocks
 
 
-def out_of_sample_errors(blocks: Sequence[List[Tuple[float, int]]], horizon: int, step: int) -> List[float]:
+def out_of_sample_errors(
+    blocks: Sequence[list[tuple[float, int]]], horizon: int, step: int
+) -> list[float]:
     """Squared errors of the shipped mapping on dates it was not fitted on.
 
     For each date block the Platt curve is refitted on earlier blocks only, skipping the
     blocks whose 20-session outcomes had not resolved yet at that date (the embargo).
     """
     lag = -(-horizon // step)
-    errors: List[float] = []
+    errors: list[float] = []
     for t, test in enumerate(blocks):
-        train = [pair for block in blocks[:max(t - lag + 1, 0)] for pair in block]
+        train = [pair for block in blocks[: max(t - lag + 1, 0)] for pair in block]
         if len(train) < 30:
             continue
         fit = fit_platt(train)
@@ -187,19 +240,26 @@ def out_of_sample_errors(blocks: Sequence[List[Tuple[float, int]]], horizon: int
     return errors
 
 
-def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
-                 as_of: str, horizon: int, step: int = 10, lookback_days: int = 170) -> List[Tuple[float, int]]:
+def walk_forward(
+    adapter: DataAdapter,
+    corpus: Corpus,
+    companies: Sequence[str],
+    as_of: str,
+    horizon: int,
+    step: int = 10,
+    lookback_days: int = 170,
+) -> list[tuple[float, int]]:
     blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step, lookback_days)
     return [pair for block in blocks for pair in block]
 
 
-def brier(pairs: Sequence[Tuple[float, int]], fn) -> float:
+def brier(pairs: Sequence[tuple[float, int]], fn) -> float:
     if not pairs:
         return float("nan")
     return sum((fn(s) - y) ** 2 for s, y in pairs) / len(pairs)
 
 
-def fit_platt(pairs: Sequence[Tuple[float, int]]) -> Dict:
+def fit_platt(pairs: Sequence[tuple[float, int]]) -> dict:
     """Grid-search the two Platt parameters that minimise Brier on history."""
     if len(pairs) < 30:
         a, b = 0.9, 0.0
@@ -214,15 +274,22 @@ def fit_platt(pairs: Sequence[Tuple[float, int]]) -> Dict:
                 best = (score, a, b)
             b += 0.25
         a += 0.1
-    return {"a": round(best[1], 2), "b": round(best[2], 2), "n": len(pairs), "fitted": True,
-            "brier": round(best[0], 4),
-            "slope_floor": 0.2,
-            "note": ("slope is floored at 0.2 so a score with no measurable skill still produces a "
-                     "differentiated call instead of collapsing every name to 50%; the Brier numbers "
-                     "above show what that floor costs on the visible history")}
+    return {
+        "a": round(best[1], 2),
+        "b": round(best[2], 2),
+        "n": len(pairs),
+        "fitted": True,
+        "brier": round(best[0], 4),
+        "slope_floor": 0.2,
+        "note": (
+            "slope is floored at 0.2 so a score with no measurable skill still produces a "
+            "differentiated call instead of collapsing every name to 50%; the Brier numbers "
+            "above show what that floor costs on the visible history"
+        ),
+    }
 
 
-def _mean_sd(values: Sequence[float]) -> Tuple[float, float]:
+def _mean_sd(values: Sequence[float]) -> tuple[float, float]:
     n = len(values)
     if n < 2:
         return (values[0] if values else 0.0), 0.0
@@ -231,8 +298,14 @@ def _mean_sd(values: Sequence[float]) -> Tuple[float, float]:
     return mean, math.sqrt(var)
 
 
-def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
-                       as_of: str, horizon: int, step: int = 10) -> Dict:
+def calibration_report(
+    adapter: DataAdapter,
+    corpus: Corpus,
+    companies: Sequence[str],
+    as_of: str,
+    horizon: int,
+    step: int = 10,
+) -> dict:
     blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step)
     pairs = [pair for block in blocks for pair in block]
     platt = fit_platt(pairs)
@@ -240,12 +313,12 @@ def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence
     a, b = platt["a"], platt["b"]
     errors_in = [(_sigmoid(a * s + b) - y) ** 2 for s, y in pairs]
     oos = out_of_sample_errors(blocks, horizon, step)
-    errors_cal = oos or errors_in                      # out of sample whenever there is enough history
+    errors_cal = oos or errors_in  # out of sample whenever there is enough history
     where = "out of sample" if oos else "in sample"
     errors_raw = [(_sigmoid(s) - y) ** 2 for s, y in pairs]
     errors_coin = [(0.5 - y) ** 2 for s, y in pairs]
-    if oos:    # the coin flip is scored on the same dates as the out-of-sample figure
-        errors_coin = errors_coin[len(errors_coin) - len(oos):]
+    if oos:  # the coin flip is scored on the same dates as the out-of-sample figure
+        errors_coin = errors_coin[len(errors_coin) - len(oos) :]
     cal_mean, cal_sd = _mean_sd(errors_cal)
     coin_mean, _ = _mean_sd(errors_coin)
     # Overlapping windows: 20-session outcomes sampled every `step` dates are not independent
@@ -257,38 +330,54 @@ def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence
     if not n:
         reading = "no resolved history: the score cannot be checked on this bundle"
     elif skill > se and skill > 0:
-        reading = (f"the score beat a coin flip {where} by {skill:.4f}, about "
-                   f"{skill / se:.1f} standard errors: weak but real evidence of skill")
+        reading = (
+            f"the score beat a coin flip {where} by {skill:.4f}, about "
+            f"{skill / se:.1f} standard errors: weak but real evidence of skill"
+        )
     else:
-        reading = (f"no measurable skill: the score did not beat a coin flip {where} by more than one "
-                   f"standard error ({skill:+.4f} +/- {se:.4f}), stated rather than hidden")
-    bins: Dict[str, Dict[str, int]] = {}
+        reading = (
+            f"no measurable skill: the score did not beat a coin flip {where} by more than one "
+            f"standard error ({skill:+.4f} +/- {se:.4f}), stated rather than hidden"
+        )
+    bins: dict[str, dict[str, int]] = {}
     for s, y in pairs:
         prob = _sigmoid(a * s + b)
         bucket = f"{min(int(prob * 5) * 20, 80)}-{min(int(prob * 5) * 20 + 20, 100)}%"
         entry = bins.setdefault(bucket, {"n": 0, "hits": 0})
         entry["n"] += 1
         entry["hits"] += y
-    reliability = [{"bucket": k, "n": v["n"], "observed_rate": round(v["hits"] / v["n"], 3)}
-                   for k, v in sorted(bins.items())]
-    return {"platt": platt, "base_rate": round(base_rate, 4),
-            "observations": n, "effective_sample": round(n_eff, 1),
-            "brier": {"coin_flip_0_5": round(coin_mean, 4) if n else None,
-                      "uncalibrated": round(sum(errors_raw) / n, 4) if n else None,
-                      "calibrated": round(cal_mean, 4) if n else None,
-                      "calibrated_in_sample": round(sum(errors_in) / n, 4) if n else None},
-            "brier_scored_on": f"{len(errors_cal)} calls {where}",
-            "brier_standard_error": round(se, 4) if n else None,
-            "skill_vs_coin_flip": round(skill, 4) if n else None,
-            "reading": reading,
-            "reliability_buckets": reliability,
-            "method": (f"walk-forward over history available at the run date only: score computed at each date "
-                       f"with data up to that date, outcome resolved {horizon} sessions later against the "
-                       f"NIFTY 50, dates sampled every {step} sessions")}
+    reliability = [
+        {"bucket": k, "n": v["n"], "observed_rate": round(v["hits"] / v["n"], 3)}
+        for k, v in sorted(bins.items())
+    ]
+    return {
+        "platt": platt,
+        "base_rate": round(base_rate, 4),
+        "observations": n,
+        "effective_sample": round(n_eff, 1),
+        "brier": {
+            "coin_flip_0_5": round(coin_mean, 4) if n else None,
+            "uncalibrated": round(sum(errors_raw) / n, 4) if n else None,
+            "calibrated": round(cal_mean, 4) if n else None,
+            "calibrated_in_sample": round(sum(errors_in) / n, 4) if n else None,
+        },
+        "brier_scored_on": f"{len(errors_cal)} calls {where}",
+        "brier_standard_error": round(se, 4) if n else None,
+        "skill_vs_coin_flip": round(skill, 4) if n else None,
+        "reading": reading,
+        "reliability_buckets": reliability,
+        "method": (
+            f"walk-forward over history available at the run date only: score computed at each "
+            f"date "
+            f"with data up to that date, outcome resolved {horizon} sessions later against the "
+            f"NIFTY 50, dates sampled every {step} sessions"
+        ),
+    }
 
 
-def build_forecast(adapter: DataAdapter, corpus: Corpus, packs: Dict[str, EvidencePack],
-                   as_of: str) -> Tuple[List[Dict], Dict]:
+def build_forecast(
+    adapter: DataAdapter, corpus: Corpus, packs: dict[str, EvidencePack], as_of: str
+) -> tuple[list[dict], dict]:
     horizon = FORECAST["horizon_days"]
     companies = list(packs.keys())
     feats = {}
@@ -301,24 +390,41 @@ def build_forecast(adapter: DataAdapter, corpus: Corpus, packs: Dict[str, Eviden
     a, b = cal["platt"]["a"], cal["platt"]["b"]
     tone, macro_sources = macro_tone(corpus, as_of)
     tilt = round(0.45 * tone, 4)
-    cal["macro_tone"] = {"tone": round(tone, 4), "tilt_applied_to_every_score": tilt,
-                         "sources": macro_sources,
-                         "note": ("a market-wide shock moves every name's probability in the same "
-                                  "direction; relative ranking is unchanged, the book de-risks")}
+    cal["macro_tone"] = {
+        "tone": round(tone, 4),
+        "tilt_applied_to_every_score": tilt,
+        "sources": macro_sources,
+        "note": (
+            "a market-wide shock moves every name's probability in the same "
+            "direction; relative ranking is unchanged, the book de-risks"
+        ),
+    }
     records = []
     for code, s in sc.items():
         p = min(max(_sigmoid(a * (s + tilt) + b), FORECAST["min_prob"]), FORECAST["max_prob"])
         pack = packs[code]
-        records.append({
-            "company": code, "sector": pack.sector, "score": round(s, 4),
-            "probability": round(p, 4),
-            "event": FORECAST["event"].format(h=horizon),
-            "resolution": (f"resolves at the close {horizon} trading days after the dataset cutoff: "
-                           f"{code} cumulative return versus the anonymised index over that window"),
-            "drivers": pack.cards and [{"claim": c.quote, "doc_id": c.doc_id,
-                                        "passage_id": c.passage_id, "signal": round(c.signal, 2)}
-                                       for c in pack.cards[:5]] or [],
-            "price_context": pack.stats.to_dict(),
-        })
+        records.append(
+            {
+                "company": code,
+                "sector": pack.sector,
+                "score": round(s, 4),
+                "probability": round(p, 4),
+                "event": FORECAST["event"].format(h=horizon),
+                "resolution": (
+                    f"resolves at the close {horizon} trading days after the dataset cutoff: "
+                    f"{code} cumulative return versus the anonymised index over that window"
+                ),
+                "drivers": [
+                    {
+                        "claim": c.quote,
+                        "doc_id": c.doc_id,
+                        "passage_id": c.passage_id,
+                        "signal": round(c.signal, 2),
+                    }
+                    for c in pack.cards[:5]
+                ],
+                "price_context": pack.stats.to_dict(),
+            }
+        )
     records.sort(key=lambda r: -r["probability"])
     return records, cal

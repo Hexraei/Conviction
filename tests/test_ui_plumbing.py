@@ -1,4 +1,5 @@
 """What the terminal page needs from the server and the static export."""
+
 import json
 import os
 import tempfile
@@ -24,10 +25,14 @@ class Plumbing(unittest.TestCase):
             json.dump({"companies": [], "fragility_range": [0, 0]}, fh)
         path = export.export(run, out, tempfile.mkdtemp())
         html = open(path, encoding="utf-8").read()
-        blob = json.loads(html.split("window.__DATA__=", 1)[1].split(";window.__STATIC__", 1)[0].replace("<\\/", "</"))
+        blob = json.loads(
+            html.split("window.__DATA__=", 1)[1]
+            .split(";window.__STATIC__", 1)[0]
+            .replace("<\\/", "</")
+        )
         self.assertEqual(sorted(blob["shocks"]), ["fraud", "macro", "poison"])
         self.assertIn("certificate", blob)
-        self.assertIn("<noscript>", html)             # the key numbers survive with scripts off
+        self.assertIn("<noscript>", html)  # the key numbers survive with scripts off
         self.assertIn("NO", html.upper())
 
 
@@ -37,7 +42,9 @@ class ShockEndpoint(unittest.TestCase):
     def start(self):
         import threading
         from http.server import ThreadingHTTPServer
+
         from conviction import server
+
         server.Handler.dataset, server.Handler.out = "data/stub", tempfile.mkdtemp()
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -47,9 +54,13 @@ class ShockEndpoint(unittest.TestCase):
     def call(self, port, method, body=None, ctype="application/json"):
         import urllib.error
         import urllib.request
-        req = urllib.request.Request(f"http://127.0.0.1:{port}/api/shock", method=method,
-                                     data=None if body is None else json.dumps(body).encode(),
-                                     headers={"Content-Type": ctype})
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/shock",
+            method=method,
+            data=None if body is None else json.dumps(body).encode(),
+            headers={"Content-Type": ctype},
+        )
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return resp.status, json.loads(resp.read())
@@ -68,7 +79,9 @@ class ShockEndpoint(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("summary", result)
         self.assertEqual(self.call(port, "POST", {"preset": "nonsense"})[0], 400)
-        self.assertEqual(self.call(port, "POST", {"preset": "fraud", "company": "A21; drop"})[0], 400)
+        self.assertEqual(
+            self.call(port, "POST", {"preset": "fraud", "company": "A21; drop"})[0], 400
+        )
 
 
 if __name__ == "__main__":
@@ -80,10 +93,14 @@ class HostedApp(unittest.TestCase):
 
     def get(self, path):
         import io
+
         import wsgi
+
         seen = {}
-        body = wsgi.application({"REQUEST_METHOD": "GET", "PATH_INFO": path, "wsgi.input": io.BytesIO()},
-                                lambda status, headers: seen.update(status=status))
+        body = wsgi.application(
+            {"REQUEST_METHOD": "GET", "PATH_INFO": path, "wsgi.input": io.BytesIO()},
+            lambda status, headers: seen.update(status=status),
+        )
         return seen["status"], b"".join(body)
 
     def test_outputs_carry_the_three_shocks_and_the_certificate(self):

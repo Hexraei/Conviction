@@ -1,4 +1,5 @@
 """A dependency-free UI so a judge can add a feed item and re-run live."""
+
 from __future__ import annotations
 
 import json
@@ -6,9 +7,6 @@ import os
 import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Dict, Optional
-
-from urllib.parse import parse_qs, urlparse
 
 from . import export, inputs, pipeline, report
 from .shock import ShockError
@@ -16,17 +14,17 @@ from .shock import ShockError
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 _LOCK = threading.Lock()
-_STATE: Dict = {}
-_SHOCKS: Dict = {}
+_STATE: dict = {}
+_SHOCKS: dict = {}
 
 
 class Handler(BaseHTTPRequestHandler):
     dataset = "data/stub"
     out = "outputs"
     feed = "data/feed_extra.jsonl"
-    as_of: Optional[str] = None
+    as_of: str | None = None
 
-    def log_message(self, fmt, *args):        # keep the console clean
+    def log_message(self, fmt, *args):  # keep the console clean
         return
 
     def _send(self, code: int, body: bytes, ctype: str) -> None:
@@ -36,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _json(self, code: int, payload: Dict) -> None:
+    def _json(self, code: int, payload: dict) -> None:
         self._send(code, json.dumps(payload, ensure_ascii=False).encode(), "application/json")
 
     def do_GET(self):
@@ -47,20 +45,27 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, page.encode(), "text/html; charset=utf-8")
             return
         if path == "/api/outputs":
-            self._json(200, dict(_STATE, certificate=export.read_certificate(self.out)) if _STATE
-                       else {"empty": True})
+            self._json(
+                200,
+                dict(_STATE, certificate=export.read_certificate(self.out))
+                if _STATE
+                else {"empty": True},
+            )
             return
         self._send(404, b"not found", "text/plain")
 
-    def _shock(self, payload: Dict) -> None:
+    def _shock(self, payload: dict) -> None:
         """POST /api/shock {preset, company}. JSON only (a cross-site form cannot send it), one
         run at a time, and each answer is kept: the desk is deterministic, so a repeat is free."""
-        preset, company = str(payload.get("preset") or ""), str(payload.get("company") or "").upper()
+        preset, company = (
+            str(payload.get("preset") or ""),
+            str(payload.get("company") or "").upper(),
+        )
         if company and not re.fullmatch(r"[A-Z0-9]{1,12}", company):
             self._json(400, {"error": "company must be a short code such as A21"})
             return
         key = (self.dataset, preset, company)
-        with _LOCK:           # shock runs clear model keys from os.environ for their duration
+        with _LOCK:  # shock runs clear model keys from os.environ for their duration
             if key not in _SHOCKS:
                 try:
                     result = export.run_shock(self.dataset, preset, company)
@@ -113,13 +118,20 @@ class Handler(BaseHTTPRequestHandler):
             # the live re-run argues the company whose feed item was added, and nothing
             # else: the rest of the page keeps the arguments it already had
             focus = [str(item["company"]).upper()] if item.get("company") else None
-            out = pipeline.run(self.dataset, self.out, feed_path=self.feed,
-                               as_of=self.as_of, model_focus=focus)
+            out = pipeline.run(
+                self.dataset, self.out, feed_path=self.feed, as_of=self.as_of, model_focus=focus
+            )
             report.write(out, self.out)
             _STATE.clear()
             _STATE.update(out)
-        self._json(200, {"ok": True, "diff": out.get("diff_vs_previous", {}),
-                         "feed_items_used": out.get("feed_items_used", [])})
+        self._json(
+            200,
+            {
+                "ok": True,
+                "diff": out.get("diff_vs_previous", {}),
+                "feed_items_used": out.get("feed_items_used", []),
+            },
+        )
 
 
 def _feed_count(path: str) -> int:
@@ -130,7 +142,9 @@ def _feed_count(path: str) -> int:
         return sum(1 for line in fh if line.strip())
 
 
-def serve(dataset: str, out: str, feed: str, host: str, port: int, as_of: Optional[str] = None) -> None:
+def serve(
+    dataset: str, out: str, feed: str, host: str, port: int, as_of: str | None = None
+) -> None:
     Handler.dataset, Handler.out, Handler.feed, Handler.as_of = dataset, out, feed, as_of
     out_run = pipeline.run(dataset, out, feed_path=feed, as_of=as_of)
     report.write(out_run, out)

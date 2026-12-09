@@ -1,7 +1,6 @@
 """The deployment entry point answers the same routes as the local server."""
-from __future__ import annotations
 
-import offline  # noqa: F401 - clears any real key before anything else
+from __future__ import annotations
 
 import io
 import json
@@ -11,10 +10,12 @@ import tempfile
 import unittest
 from wsgiref.util import setup_testing_defaults
 
+import offline  # noqa: F401 - clears any real key before anything else
+
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 os.environ.setdefault("CONVICTION_FEED", os.path.join(tempfile.mkdtemp(), "feed.jsonl"))
-os.environ.setdefault("CONVICTION_DATASET", "data/stub")   # never hit the network in tests
+os.environ.setdefault("CONVICTION_DATASET", "data/stub")  # never hit the network in tests
 os.environ.setdefault("CONVICTION_OUT", tempfile.mkdtemp())
 
 import wsgi  # noqa: E402
@@ -52,10 +53,21 @@ class WsgiApp(unittest.TestCase):
         self.assertIn("citations", data)
 
     def test_feed_post_reruns_and_returns_a_diff(self):
-        status, body = call("POST", "/api/feed", json.dumps({
-            "kind": "news", "company": "A07", "source": "wsgi-test", "reliability": 0.8,
-            "title": "order win",
-            "text": "A07 said it won an order worth 900 crore with execution starting next quarter."}))
+        status, body = call(
+            "POST",
+            "/api/feed",
+            json.dumps(
+                {
+                    "kind": "news",
+                    "company": "A07",
+                    "source": "wsgi-test",
+                    "reliability": 0.8,
+                    "title": "order win",
+                    "text": "A07 said it won an order worth 900 crore with execution starting "
+                    "next quarter.",
+                }
+            ),
+        )
         self.assertTrue(status.startswith("200"))
         payload = json.loads(body)
         self.assertTrue(payload["ok"])
@@ -71,4 +83,3 @@ class WsgiApp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
