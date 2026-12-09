@@ -37,34 +37,7 @@ def _candidates(forecasts: Sequence[dict], base_rate: float, min_edge: float) ->
 
 def build(forecasts: Sequence[dict], base_rate: float, min_edge: float | None = None) -> dict:
     min_edge = min_edge if min_edge is not None else FORECAST["min_edge_to_act"]
-    cands = _candidates(forecasts, base_rate, min_edge)
-    cands.sort(key=lambda c: -c["raw"])
-    cands = cands[: LIMITS["max_names"]]
-    total_raw = sum(c["raw"] for c in cands) or 1.0
-    gross = LIMITS["gross_target"]
-    for c in cands:
-        c["weight"] = gross * c["raw"] / total_raw
-    # caps, applied until stable
-    for _ in range(12):
-        changed = False
-        for c in cands:
-            if c["weight"] > LIMITS["max_position"]:
-                c["weight"] = LIMITS["max_position"]
-                changed = True
-        sector_totals: dict[str, float] = {}
-        for c in cands:
-            sector_totals[c["sector"]] = sector_totals.get(c["sector"], 0.0) + c["weight"]
-        for c in cands:
-            if sector_totals[c["sector"]] > LIMITS["max_sector"]:
-                scale = LIMITS["max_sector"] / sector_totals[c["sector"]]
-                c["weight"] *= scale
-                sector_totals[c["sector"]] = LIMITS["max_sector"]
-                changed = True
-        if not changed:
-            break
-    for c in cands:
-        if c["weight"] < 0.005:
-            c["weight"] = 0.0
+    cands = _sized(_candidates(forecasts, base_rate, min_edge))
     invested = sum(c["weight"] for c in cands)
     cash = 1.0 - invested
     if cash < LIMITS["min_cash"]:
@@ -74,55 +47,16 @@ def build(forecasts: Sequence[dict], base_rate: float, min_edge: float | None = 
         invested = sum(c["weight"] for c in cands)
         cash = 1.0 - invested
 
-    # stated mapping: 20% excess return per 100pp of probability edge,
-    # i.e. a 20pp edge is ~4% over the horizon
-    exp_excess = sum(c["weight"] * min(c["edge"] * 0.20, 0.08) for c in cands)
-    var = 0.0
-    for i, ci in enumerate(cands):
-        for j, cj in enumerate(cands):
-            rho = 1.0 if i == j else CORRELATION
-            var += ci["weight"] * cj["weight"] * ci["vol"] * cj["vol"] * rho
-    vol_annual = math.sqrt(var)
-    horizon_vol = vol_annual * math.sqrt(20 / 252)
-    est_dd = horizon_vol * 1.6
-    de_risked = False
-    if est_dd > LIMITS["max_drawdown"]:
-        de_risked = True
-        scale = LIMITS["risk_scale_on_breach"]
-        for c in cands:
-            c["weight"] *= scale
+    exp_excess, vol_annual, horizon_vol, est_dd = _risk(cands)
+    de_risked = est_dd > LIMITS["max_drawdown"]
+    if de_risked:
+        exp_excess, vol_annual, horizon_vol, est_dd = _derisk(
+            cands, exp_excess, vol_annual, horizon_vol, est_dd
+        )
         invested = sum(c["weight"] for c in cands)
         cash = 1.0 - invested
-        vol_annual *= scale
-        horizon_vol *= scale
-        est_dd *= scale
-        exp_excess *= scale
 
-    holdings = []
-    for c in cands:
-        if c["weight"] <= 0:
-            continue
-        holdings.append(
-            {
-                "company": c["company"],
-                "sector": c["sector"],
-                "weight": round(c["weight"], 4),
-                "probability": round(c["prob"], 4),
-                "edge_over_base": round(c["edge"], 4),
-                "annualised_vol": round(c["vol"], 4),
-                "paper_notional_inr": round(c["weight"] * 1_000_000),
-            }
-        )
-    checks = {
-        "max_position_ok": all(h["weight"] <= LIMITS["max_position"] + 1e-9 for h in holdings),
-        "max_sector_ok": all(
-            sum(h["weight"] for h in holdings if h["sector"] == s) <= LIMITS["max_sector"] + 1e-9
-            for s in {h["sector"] for h in holdings}
-        ),
-        "min_cash_ok": cash >= LIMITS["min_cash"] - 1e-9,
-        "max_names_ok": len(holdings) <= LIMITS["max_names"],
-        "drawdown_within_limit": est_dd <= LIMITS["max_drawdown"] + 1e-9,
-    }
+    holdings = _holdings(cands)
     return {
         "basis": "paper only, 10,00,000 INR notional, no brokerage connection, no real orders",
         "holdings": holdings,
@@ -136,13 +70,108 @@ def build(forecasts: Sequence[dict], base_rate: float, min_edge: float | None = 
         else None,
         "de_risked_on_drawdown_limit": de_risked,
         "limits": LIMITS,
-        "limit_checks": checks,
+        "limit_checks": _limit_checks(holdings, cash, est_dd),
         "assumptions": {
             "correlation": CORRELATION,
             "edge_to_excess_return": "20% excess return per 100pp of probability edge, "
             "capped at 8% per name",
             "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model",
         },
+    }
+
+
+def _sized(cands: list[dict]) -> list[dict]:
+    """The largest edges first, gross spread across them, then capped until nothing moves."""
+    cands.sort(key=lambda c: -c["raw"])
+    cands = cands[: LIMITS["max_names"]]
+    total_raw = sum(c["raw"] for c in cands) or 1.0
+    gross = LIMITS["gross_target"]
+    for c in cands:
+        c["weight"] = gross * c["raw"] / total_raw
+    for _ in range(12):
+        if not _apply_caps(cands):
+            break
+    for c in cands:
+        if c["weight"] < 0.005:
+            c["weight"] = 0.0
+    return cands
+
+
+def _apply_caps(cands: list[dict]) -> bool:
+    """Clamp the position cap, then the sector cap; True when either moved a weight."""
+    changed = False
+    for c in cands:
+        if c["weight"] > LIMITS["max_position"]:
+            c["weight"] = LIMITS["max_position"]
+            changed = True
+    sector_totals: dict[str, float] = {}
+    for c in cands:
+        sector_totals[c["sector"]] = sector_totals.get(c["sector"], 0.0) + c["weight"]
+    for c in cands:
+        if sector_totals[c["sector"]] > LIMITS["max_sector"]:
+            scale = LIMITS["max_sector"] / sector_totals[c["sector"]]
+            c["weight"] *= scale
+            sector_totals[c["sector"]] = LIMITS["max_sector"]
+            changed = True
+    return changed
+
+
+def _risk(cands: list[dict]) -> tuple[float, float, float, float]:
+    """Expected excess return, annual vol, horizon vol, and the stated drawdown estimate."""
+    # stated mapping: 20% excess return per 100pp of probability edge,
+    # i.e. a 20pp edge is ~4% over the horizon
+    exp_excess = sum(c["weight"] * min(c["edge"] * 0.20, 0.08) for c in cands)
+    var = 0.0
+    for i, ci in enumerate(cands):
+        for j, cj in enumerate(cands):
+            rho = 1.0 if i == j else CORRELATION
+            var += ci["weight"] * cj["weight"] * ci["vol"] * cj["vol"] * rho
+    vol_annual = math.sqrt(var)
+    horizon_vol = vol_annual * math.sqrt(20 / 252)
+    est_dd = horizon_vol * 1.6
+    return exp_excess, vol_annual, horizon_vol, est_dd
+
+
+def _derisk(
+    cands: list[dict],
+    exp_excess: float,
+    vol_annual: float,
+    horizon_vol: float,
+    est_dd: float,
+) -> tuple[float, float, float, float]:
+    """Cut every weight and every risk figure by the stated scale after a drawdown breach."""
+    scale = LIMITS["risk_scale_on_breach"]
+    for c in cands:
+        c["weight"] *= scale
+    return exp_excess * scale, vol_annual * scale, horizon_vol * scale, est_dd * scale
+
+
+def _holdings(cands: list[dict]) -> list[dict]:
+    return [
+        {
+            "company": c["company"],
+            "sector": c["sector"],
+            "weight": round(c["weight"], 4),
+            "probability": round(c["prob"], 4),
+            "edge_over_base": round(c["edge"], 4),
+            "annualised_vol": round(c["vol"], 4),
+            "paper_notional_inr": round(c["weight"] * 1_000_000),
+        }
+        for c in cands
+        if c["weight"] > 0
+    ]
+
+
+def _limit_checks(holdings: list[dict], cash: float, est_dd: float) -> dict:
+    return {
+        "max_position_ok": all(h["weight"] <= LIMITS["max_position"] + 1e-9 for h in holdings),
+        "max_sector_ok": all(
+            sum(h["weight"] for h in holdings if h["sector"] == s) <= LIMITS["max_sector"] + 1e-9
+            for s in {h["sector"] for h in holdings}
+        ),
+        "min_cash_ok": cash >= LIMITS["min_cash"] - 1e-9,
+        "max_names_ok": len(holdings) <= LIMITS["max_names"],
+        "drawdown_within_limit": est_dd <= LIMITS["max_drawdown"] + 1e-9,
     }
 
 
