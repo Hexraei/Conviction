@@ -299,6 +299,18 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
                 evidence={"date": d.date}))
             blocked_ids.add(d.doc_id)
             continue
+        low = d.text.lower()
+        rumour_markers = [m for m in RUMOUR_MARKERS if m in low]
+        if (d.kind in ("social", "news") and rumour_markers
+                and d.reliability < MANIPULATION["unverified_reliability"] + 0.3):
+            findings.append(Finding(
+                kind="planted_rumour", doc_ids=[d.doc_id], severity="medium",
+                action="blocked_as_evidence",
+                reason=f"unverified-claim wording ({', '.join(rumour_markers[:3])}) from a {d.source} source; "
+                       "kept out of the evidence pool until a filing or reliable report corroborates it",
+                evidence={"markers": rumour_markers[:5], "reliability": d.reliability}))
+            blocked_ids.add(d.doc_id)
+            continue
         allegations = _serious_allegation(d.text)
         if allegations and not _trusted_source(d):
             findings.append(Finding(
@@ -342,16 +354,6 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
             blocked_ids.add(d.doc_id)
             continue
         if d.doc_id in hype_docs or d.doc_id in blocked_ids:
-            continue
-        low = d.text.lower()
-        markers = [m for m in RUMOUR_MARKERS if m in low]
-        if d.kind in ("social", "news") and markers and d.reliability < MANIPULATION["unverified_reliability"] + 0.3:
-            findings.append(Finding(
-                kind="planted_rumour", doc_ids=[d.doc_id], severity="medium",
-                action="blocked_as_evidence",
-                reason=f"unverified-claim wording ({', '.join(markers[:3])}) from a {d.source} source; "
-                       "kept out of the evidence pool until a filing or reliable report corroborates it",
-                evidence={"markers": markers[:5], "reliability": d.reliability}))
             continue
         hype_marks = [m for m in HYPE_MARKERS if m in low]
         if d.kind == "social" and hype_marks:
