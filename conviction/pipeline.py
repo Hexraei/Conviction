@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import explain as explain_mod
 from .adapter import Doc, load_dataset
@@ -41,6 +41,27 @@ def load_feed(path: Optional[str]) -> List[Doc]:
     return docs
 
 
+def _admit_documents(docs: Sequence[Doc]) -> Tuple[List[Doc], int, int]:
+    """Keep at most `max_docs_per_company` documents per company, in corpus order.
+
+    The cap is applied where documents are admitted rather than deeper in the desk,
+    so the limit in `config.BUDGET` is one the run obeys and the count of what was
+    dropped can be reported. Returns (admitted, dropped, cap).
+    """
+    cap = BUDGET["max_docs_per_company"]
+    admitted: List[Doc] = []
+    per_company: Dict[str, int] = {}
+    dropped = 0
+    for doc in docs:
+        key = getattr(doc, "company", None) or "-"
+        if per_company.get(key, 0) >= cap:
+            dropped += 1
+            continue
+        per_company[key] = per_company.get(key, 0) + 1
+        admitted.append(doc)
+    return admitted, dropped, cap
+
+
 def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         as_of: Optional[str] = None, provider_name: Optional[str] = None,
         refresh: bool = False) -> Dict:
@@ -48,19 +69,7 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     as_of = as_of or adapter.as_of()
     docs = adapter.docs() + load_feed(feed_path)
     screened = screen(docs)
-    # Enforce the per-company document cap where documents are admitted, so the
-    # budget in config is a limit the run obeys rather than a number in a doc.
-    cap = BUDGET["max_docs_per_company"]
-    admitted = []
-    per_company: Dict[str, int] = {}
-    dropped_over_cap = 0
-    for doc in screened.usable:
-        key = getattr(doc, "company", None) or "-"
-        if per_company.get(key, 0) >= cap:
-            dropped_over_cap += 1
-            continue
-        per_company[key] = per_company.get(key, 0) + 1
-        admitted.append(doc)
+    admitted, dropped_over_cap, cap = _admit_documents(screened.usable)
     passages = []
     for doc in admitted:
         passages.extend(chunk_document(doc))
