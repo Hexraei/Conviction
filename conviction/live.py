@@ -13,9 +13,11 @@ The desk reads news items that report filing figures, and says so in
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error
@@ -23,7 +25,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from .adapter import DataAdapter, Doc, PriceRow
 
@@ -65,6 +67,13 @@ UNIVERSE: List[Tuple[str, str, str]] = [
     ("POWERGRID", "Power Grid Corporation", "Utilities"),
 ]
 
+# Five large caps from five sectors: the default `live5` bundle. Small on purpose: six price
+# requests and eight news requests, which a rate-limited endpoint can still serve.
+FIVE = ("RELIANCE", "TCS", "HDFCBANK", "ITC", "LT")
+MAX_TICKERS = 25            # cap per run: more than this is refused with a warning, never fetched
+MIN_USABLE = 4              # the forecast ranks names against each other and needs at least four
+MIN_ROWS = 65               # sessions needed for a 60-session volatility estimate
+
 MACRO_QUERIES = [
     "RBI repo rate decision",
     "India CPI inflation latest",
@@ -94,10 +103,17 @@ def _swap_host(url: str) -> str:
     return url
 
 
-def _get(url: str, timeout: int = 25, retries: int = 2) -> Tuple[int, bytes]:
-    """Fetch with backoff and host rotation. A 429 means slow down, not fail."""
+def _get(url: str, timeout: int = 25, retries: int = 2,
+         deadline: Optional[float] = None) -> Tuple[int, bytes]:
+    """Fetch with backoff and host rotation. A 429 means slow down, not fail.
+
+    `deadline` is a `time.time()` after which no backoff is slept: the request fails
+    instead, so a rate-limited endpoint cannot hold a run for minutes.
+    """
     last: Optional[Exception] = None
     for attempt in range(retries + 1):
+        if deadline is not None and time.time() >= deadline:
+            raise RuntimeError(f"could not fetch {url}: out of time ({last})")
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -107,7 +123,10 @@ def _get(url: str, timeout: int = 25, retries: int = 2) -> Tuple[int, bytes]:
             if attempt < retries:
                 if exc.code == 429:
                     url = _swap_host(url)
-                    time.sleep(20.0 * (attempt + 1))   # a 429 is a cooldown, not a blip
+                    wait = 20.0 * (attempt + 1)         # a 429 is a cooldown, not a blip
+                    if deadline is not None and time.time() + wait > deadline:
+                        raise RuntimeError(f"could not fetch {url}: rate limited (HTTP 429), out of time")
+                    time.sleep(wait)
                 else:
                     time.sleep(1.0 * (attempt + 1))
         except (urllib.error.URLError, TimeoutError) as exc:
@@ -199,7 +218,8 @@ class LiveAdapter(DataAdapter):
 
     def __init__(self, cache_root: str = "data/cache/live", refresh: bool = False,
                  offline: bool = False, max_age_hours: float = 6.0,
-                 news_per_company: int = 6):
+                 news_per_company: int = 6, symbols: Optional[Sequence[str]] = None,
+                 deadline_seconds: Optional[float] = None):
         self.cache_root = cache_root
         self.refresh = refresh
         self.offline = offline
@@ -207,14 +227,26 @@ class LiveAdapter(DataAdapter):
         self.news_per_company = news_per_company
         self.warnings: List[str] = []
         self.sources: List[Dict] = []
+        self.failed: Dict[str, str] = {}          # ticker -> why it was dropped
+        self._deadline = time.time() + deadline_seconds if deadline_seconds else None
+        chosen = [u for u in UNIVERSE if symbols is None or u[0] in set(symbols)]
+        if symbols is not None:
+            unknown = sorted(set(symbols) - {u[0] for u in UNIVERSE})
+            if unknown:
+                self.warnings.append(f"not in the live universe, skipped: {', '.join(unknown)}")
+        if len(chosen) > MAX_TICKERS:
+            self.warnings.append(f"capped at {MAX_TICKERS} tickers per run; dropped "
+                                 f"{', '.join(u[0] for u in chosen[MAX_TICKERS:])}")
+            chosen = chosen[:MAX_TICKERS]
+        self._universe = chosen
         self._dir = self._resolve_cache_dir()
         self._meta = self._load_meta()
         self._prices: Optional[Dict[str, List[PriceRow]]] = None
         self._index: Optional[List[PriceRow]] = None
         self._docs: Optional[List[Doc]] = None
-        self._companies = [s for s, _, _ in UNIVERSE]
-        self._sectors = {s: sector for s, _, sector in UNIVERSE}
-        self._names = {s: name for s, name, _ in UNIVERSE}
+        self._companies = [s for s, _, _ in self._universe]
+        self._sectors = {s: sector for s, _, sector in self._universe}
+        self._names = {s: name for s, name, _ in self._universe}
 
     # ---- cache ---------------------------------------------------------------
     def _resolve_cache_dir(self) -> str:
@@ -267,9 +299,10 @@ class LiveAdapter(DataAdapter):
             self.warnings.append(f"offline: {name} not in cache, skipped")
             return None
         try:
-            status, payload = _get(url)
+            status, payload = _get(url, deadline=self._deadline)
         except RuntimeError as exc:
             self.warnings.append(str(exc))
+            self.failed[name] = str(exc)
             return None
         parsed = parser(payload)
         parsed["fetched_at"] = _now()
@@ -280,9 +313,9 @@ class LiveAdapter(DataAdapter):
         return parsed
 
     def _expected_files(self) -> List[str]:
-        names = [f"prices_{symbol}.json" for symbol, _, _ in UNIVERSE]
+        names = [f"prices_{symbol}.json" for symbol, _, _ in self._universe]
         names.append("index.json")
-        names += [f"news_{symbol}.json" for symbol, _, _ in UNIVERSE]
+        names += [f"news_{symbol}.json" for symbol, _, _ in self._universe]
         names += [f"macro_{i}.json" for i in range(len(MACRO_QUERIES))]
         return names
 
@@ -293,13 +326,13 @@ class LiveAdapter(DataAdapter):
         if self._meta.get("fetched_at") and not self.refresh and self._cache_complete():
             return
         price_tasks = []
-        for symbol, name, _ in UNIVERSE:
+        for symbol, name, _ in self._universe:
             price_tasks.append((f"prices_{symbol}.json", "Yahoo Finance chart API",
                                 _chart_url(f"{symbol}.NS"), _prices_parser))
         price_tasks.append(("index.json", "Yahoo Finance chart API",
                             _chart_url(INDEX_SYMBOL), _prices_parser))
         news_tasks = []
-        for symbol, name, _ in UNIVERSE:
+        for symbol, name, _ in self._universe:
             query = urllib.parse.quote_plus(f"{name} NSE")
             news_tasks.append((f"news_{symbol}.json", "Google News RSS", RSS.format(query=query), _news_parser))
         for i, query in enumerate(MACRO_QUERIES):
@@ -379,7 +412,7 @@ class LiveAdapter(DataAdapter):
             return self._docs
         self._fetch_all()
         docs: List[Doc] = []
-        for symbol, name, _ in UNIVERSE:
+        for symbol, name, _ in self._universe:
             payload = self._read(f"news_{symbol}.json") or {}
             for i, item in enumerate(payload.get("items", [])):
                 source = item.get("source") or "news"
@@ -435,12 +468,18 @@ class LiveAdapter(DataAdapter):
     def validate(self) -> None:
         self._load_prices()
         if not self.index():
-            raise RuntimeError("live index series is empty: no benchmark, cannot forecast relative returns")
-        missing = [c for c in self._companies if len(self.prices(c)) < 65]
-        if len(missing) == len(self._companies):
-            raise RuntimeError("no company has enough price history (need 65+ sessions)")
+            raise RuntimeError("live index series is empty: no benchmark, cannot forecast relative returns"
+                               + (f" ({'; '.join(self.warnings[:2])})" if self.warnings else ""))
+        usable = [c for c in self._companies if len(self.prices(c)) >= MIN_ROWS]
+        for c in set(self._companies) - set(usable):
+            self.failed[c] = "fewer than %d price rows" % MIN_ROWS
+        if len(usable) < MIN_USABLE:
+            raise RuntimeError(f"only {len(usable)} tickers have {MIN_ROWS}+ sessions, need {MIN_USABLE}")
+        self._companies = usable            # drop the ones that failed rather than forecast on nothing
 
 
 def load_live(cache_root: str = "data/cache/live", refresh: bool = False,
-              offline: bool = False) -> LiveAdapter:
-    return LiveAdapter(cache_root=cache_root, refresh=refresh, offline=offline)
+              offline: bool = False, symbols: Optional[Sequence[str]] = None,
+              deadline_seconds: Optional[float] = None) -> LiveAdapter:
+    return LiveAdapter(cache_root=cache_root, refresh=refresh, offline=offline, symbols=symbols,
+                       deadline_seconds=deadline_seconds)

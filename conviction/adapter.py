@@ -26,6 +26,7 @@ from __future__ import annotations
 import csv
 import glob
 import json
+import sys
 import os
 import pathlib
 from dataclasses import dataclass, field
@@ -387,13 +388,26 @@ class JsonDatasetAdapter(DataAdapter):
 
 
 def load_dataset(root: str, validate: bool = True, refresh: bool = False) -> DataAdapter:
-    """`--dataset live` uses the live NSE adapter; anything else is a bundle directory."""
-    if root in ("live", "live-nse"):
-        from .live import load_live
-        adapter = load_live(refresh=refresh)
-        if validate:
-            adapter.validate()
-        return adapter
+    """`live` is the 25-name NSE adapter, `live5` five large caps; anything else is a bundle directory.
+
+    A live fetch that fails (rate limit, network) falls back to the stub bundle, loudly: the
+    reason goes to stderr and into the adapter's warnings, so no run passes stub data off as live.
+    """
+    if root in ("live", "live-nse", "live5"):
+        from .live import FIVE, load_live
+        try:
+            adapter = load_live(refresh=refresh, symbols=FIVE if root == "live5" else None,
+                                deadline_seconds=90 if root == "live5" else None)
+            if validate:
+                adapter.validate()
+            return adapter
+        except RuntimeError as exc:
+            if root != "live5":
+                raise
+            print(f"live fetch failed, using the stub bundle instead: {exc}", file=sys.stderr)
+            fallback = JsonDatasetAdapter("data/stub")
+            fallback.warnings.append(f"LIVE FETCH FAILED, this is the STUB bundle, not live data: {exc}")
+            return fallback
     adapter = JsonDatasetAdapter(root)
     if validate:
         adapter.validate()
