@@ -42,3 +42,27 @@ MANIPULATION = {
 }
 
 SECTORS_FALLBACK = "Unclassified"
+
+EDGE_TO_EXCESS = 0.20          # horizon excess return per 1.0 probability edge (unitless)
+EDGE_TO_EXCESS_CAP = 0.08      # per-name cap on mapped excess return
+
+FORECAST_CALIBRATION = {
+    "walk_forward_lookback_days": 250,
+    "walk_forward_step": 5,
+    "holdout_fraction": 0.30,   # trailing share of walk-forward pairs for Brier reporting
+}
+
+SECTOR_RATE_SENSITIVITY = {
+    "Financials": 1.45,
+    "Real Estate": 1.35,
+    "Materials": 1.15,
+    "Industrials": 1.10,
+    "Energy": 1.05,
+    "Utilities": 0.95,
+    "Consumer Discretionary": 1.00,
+    "Consumer Staples": 0.85,
+    "Health Care": 0.90,
+    "Information Technology": 0.80,
+    "Telecom": 1.00,
+    "Unclassified": 1.00,
+}

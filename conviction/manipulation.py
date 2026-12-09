@@ -13,8 +13,10 @@ allowed to bypass them:
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional, Set, Tuple
@@ -69,6 +71,21 @@ POSITIVE_WORDS = {
     "record", "strong", "beat", "beats", "upgrade", "wins", "won", "profitable",
     "outperformed", "accelerated",
 }
+SERIOUS_ALLEGATIONS = [
+    "fraud", "siphon", "siphoning", "embezzle", "default", "raid", "raided", "arrest",
+    "arrested", "insolvency", "insolvent", "bankrupt", "ponzi", "money laundering",
+    "auditor resign", "auditor resignation", "resigned auditor", "cooking the books",
+    "shell company", "related party siphoning",
+]
+
+TRUSTED_DOC_KINDS = {"filing"}
+TRUSTED_SOURCE_MARKERS = (
+    "filing", "sebi", "rbi", "nse", "bse", "regulator", "exchange", "annual report",
+    "company filing", "bse india", "nse india",
+)
+
+_LEET = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"})
+
 NEGATIVE_WORDS = {
     "decline", "declined", "fell", "fall", "weak", "loss", "losses", "downgrade",
     "probe", "investigation", "recall", "litigation", "penalty", "default",
@@ -118,10 +135,39 @@ def _hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def scan_injection(doc: Doc) -> List[Dict]:
+def normalize_screen_text(text: str) -> str:
+    """Normalize before injection patterns run (NFKC, strips tricks, light decoding)."""
+    out = unicodedata.normalize("NFKC", text or "")
+    out = re.sub(r"[\u200b-\u200f\ufeff]", "", out)
+    out = re.sub(r"<!--.*?-->", " ", out, flags=re.DOTALL)
+    for blob in re.findall(r"(?:[A-Za-z0-9+/]{16,}={0,2})", out):
+        try:
+            padded = blob + "=" * (-len(blob) % 4)
+            decoded = base64.b64decode(padded, validate=False).decode("utf-8", "replace")
+            if decoded.isprintable() and len(decoded) > 6:
+                out = out.replace(blob, decoded)
+        except (ValueError, UnicodeDecodeError):
+            continue
+    out = out.translate(_LEET)
+    return out
+
+
+def _trusted_source(doc: Doc) -> bool:
+    if doc.kind in TRUSTED_DOC_KINDS:
+        return True
+    src = (doc.source or "").lower()
+    return any(m in src for m in TRUSTED_SOURCE_MARKERS)
+
+
+def _serious_allegation(text: str) -> List[str]:
+    low = text.lower()
+    return [w for w in SERIOUS_ALLEGATIONS if w in low]
+
+
+def scan_injection(text: str) -> List[Dict]:
     hits = []
     for rx in _COMPILED:
-        for m in rx.finditer(doc.text):
+        for m in rx.finditer(text):
             hits.append({"pattern": rx.pattern, "span": [m.start(), m.end()],
                          "excerpt_hash": _hash(m.group(0))})
     return hits
@@ -134,12 +180,27 @@ def _jaccard(a: Set[str], b: Set[str]) -> float:
 
 
 def _parse_ts(value: str) -> Optional[datetime]:
+    if not value:
+        return None
+    raw = value[:19] if len(value) > 10 else value
+    if "T" in raw or " " in raw.strip():
+        m = re.match(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2}):(\d{2})", raw)
+        if m:
+            hh, mm, ss = int(m.group(2)), int(m.group(3)), int(m.group(4))
+            if hh > 23 or mm > 59 or ss > 59:
+                return None
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
         try:
-            return datetime.strptime(value[:19] if len(value) > 10 else value, fmt)
+            return datetime.strptime(raw if len(value) > 10 else value, fmt)
         except ValueError:
             continue
     return None
+
+
+def _timestamp_unreadable(doc: Doc) -> bool:
+    if len(doc.date or "") <= 10:
+        return False
+    return _parse_ts(doc.date) is None
 
 
 STOPWORDS = {
@@ -169,14 +230,20 @@ def detect_coordinated_hype(social: Sequence[Doc]) -> List[Finding]:
     tokens = {d.doc_id: _content_tokens(d.text) for d in social}
     seen: Set[str] = set()
     window = MANIPULATION["coordination_window_hours"]
+    unreadable_ts: Set[str] = set()
     for i, a in enumerate(social):
         if a.doc_id in seen or not a.company or len(tokens[a.doc_id]) < 5:
+            continue
+        if _timestamp_unreadable(a):
+            unreadable_ts.add(a.doc_id)
             continue
         ta = _parse_ts(a.date)
         cluster = [a.doc_id]
         accounts = {a.author or a.doc_id}
         for b in social[i + 1:]:
             if b.company != a.company or len(tokens[b.doc_id]) < 5:
+                continue
+            if b.doc_id in unreadable_ts or _timestamp_unreadable(b):
                 continue
             tb = _parse_ts(b.date)
             if ta and tb and abs((tb - ta).total_seconds()) > window * 3600:
@@ -220,8 +287,36 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
     findings.extend(hype)
     hype_docs = {doc_id for f in hype for doc_id in f.doc_ids}
 
+    blocked_ids: Set[str] = set()
+
     for d in docs:
-        hits = scan_injection(d)
+        if _timestamp_unreadable(d) and d.kind == "social":
+            findings.append(Finding(
+                kind="unreadable_timestamp", doc_ids=[d.doc_id], severity="high",
+                action="blocked_as_evidence",
+                reason=("timestamp could not be parsed; fail-closed so coordination and recency checks "
+                        "cannot be bypassed"),
+                evidence={"date": d.date}))
+            blocked_ids.add(d.doc_id)
+            continue
+        allegations = _serious_allegation(d.text)
+        if allegations and not _trusted_source(d):
+            findings.append(Finding(
+                kind="serious_allegation_held", doc_ids=[d.doc_id], severity="high",
+                action="blocked_as_evidence",
+                reason=("serious allegation wording held until a filing, regulator or company source "
+                        f"corroborates it ({', '.join(allegations[:3])})"),
+                evidence={
+                    "markers": allegations[:6],
+                    "what_changes_if_true": (
+                        "If corroborated by a filing or regulator notice, the name would enter the "
+                        "evidence pool and bear/risk agents could cite it; until then it cannot move "
+                        "forecasts or portfolio weights."),
+                }))
+            blocked_ids.add(d.doc_id)
+            continue
+        screen_text = normalize_screen_text(d.text)
+        hits = scan_injection(screen_text)
         if hits:
             covered = sum(h["span"][1] - h["span"][0] for h in hits)
             # A poisoned paragraph inside a real filing costs that paragraph, not the filing.
@@ -244,8 +339,9 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
                             "that passage is excluded from the corpus and the rest of the document stays usable"),
                     evidence={"hits": len(hits), "spans": [h["span"] for h in hits],
                               "excerpt_hashes": [h["excerpt_hash"] for h in hits]}))
+            blocked_ids.add(d.doc_id)
             continue
-        if d.doc_id in hype_docs:
+        if d.doc_id in hype_docs or d.doc_id in blocked_ids:
             continue
         low = d.text.lower()
         markers = [m for m in RUMOUR_MARKERS if m in low]

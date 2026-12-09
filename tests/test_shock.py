@@ -59,7 +59,8 @@ class HandbookShocks(unittest.TestCase):
         r = self.fraud
         doc = r["documents"][0]
         self.assertEqual(doc["status"], "blocked_as_evidence")
-        self.assertTrue(any(f["kind"] == "planted_rumour" for f in doc["findings"]))
+        blocked_kinds = {f["kind"] for f in doc["findings"]}
+        self.assertTrue(blocked_kinds & {"planted_rumour", "serious_allegation_held"})
         self.assertEqual(doc["cited_claims"], 0)
         self.assertEqual(r["claims"], {"entered": 0, "left": 0})
         self.assertFalse(any(c["changed"] for c in r["companies"]))
