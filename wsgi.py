@@ -11,7 +11,6 @@ answer without touching the network.
 
 from __future__ import annotations
 
-import base64
 import gzip
 import hashlib
 import json
@@ -33,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATASET = os.environ.get("CONVICTION_DATASET") or os.path.join(HERE, "data", "stub")
 DATASET = DATASET if DATASET in ("live", "live-nse") else os.path.abspath(DATASET)
 WEB = os.path.join(HERE, "conviction", "web", "index.html")
+APP_JS = os.path.join(HERE, "conviction", "web", "app.js")
 REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
 MAX_BODY_BYTES = inputs.MAX_BODY_BYTES  # Vercel's request body cap, enforced in one place
@@ -48,6 +48,7 @@ def _read_asset(path: str) -> bytes:
 
 
 PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
+APP_JS_BYTES = _read_asset(APP_JS)
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
 
 _STATE: dict = {}
@@ -73,29 +74,14 @@ SECURITY_HEADERS = [
 ]
 
 
-def _page_csp(page: bytes) -> str:
-    """A strict policy that names this page's own inline script by sha256.
-
-    The page ships as one file with its script inline, so the policy allows exactly
-    that script and nothing else: no remote script, no eval, no framing. Inline
-    style attributes are allowed because the page sets bar widths through style,
-    which cannot execute code. Built once from the bytes read at import.
-    """
-    hashes = [
-        "'sha256-"
-        + base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode()
-        + "'"
-        for m in re.finditer(rb"<script>(.*?)</script>", page, re.S)
-    ]
-    return (
-        "default-src 'none'; script-src "
-        + (" ".join(hashes) if hashes else "'none'")
-        + "; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
-        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-    )
-
-
-CSP = _page_csp(PAGE_HTML)
+# The page carries no inline script: its one script is app.js, served from this origin,
+# so the policy names this origin and nothing else. Inline style attributes are allowed
+# because the page sets bar widths through style, which cannot execute code.
+CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; "
+    "img-src 'self' data:; connect-src 'self'; base-uri 'none'; "
+    "form-action 'none'; frame-ancestors 'none'"
+)
 # Cached bodies are revalidated every time: a feed post re-runs the desk, so the data
 # behind these responses can change between two requests.
 CACHE_CONTROL = "public, max-age=0, must-revalidate"
@@ -378,6 +364,10 @@ def _dispatch(environ: dict, start_response):
         summary = export.static_summary(_state()).encode()
         page = PAGE_HTML.replace(b"<!--NOSCRIPT-->", summary)
         return _cached(start_response, environ, page, "text/html; charset=utf-8")
+    if method == "GET" and path == "/app.js":
+        if not APP_JS_BYTES:
+            return _respond(start_response, "404 Not Found", b"not found", "text/plain")
+        return _cached(start_response, environ, APP_JS_BYTES, "text/javascript; charset=utf-8")
     if method == "GET" and path == "/api/health":
         return _json(start_response, "200 OK", _health())
     if method == "GET" and path == "/api/outputs":

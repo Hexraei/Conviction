@@ -12,6 +12,8 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "web", "index.html")
+SCRIPT = os.path.join(HERE, "web", "app.js")
+MODULE_TAG = '<script type="module" src="app.js"></script>'
 
 
 def collect(out_dir: str, outputs: dict) -> dict:
@@ -113,6 +115,18 @@ def static_summary(data: dict) -> str:
     )
 
 
+def _inline_script(html: str, data: dict) -> str:
+    """Put the run and the page's own script inside the file: a snapshot has no server."""
+    with open(SCRIPT, encoding="utf-8") as fh:
+        script = fh.read()
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    inline = (
+        f"<script>window.__DATA__={blob};window.__STATIC__=true;</script>\n"
+        f'<script type="module">\n{script}\n</script>'
+    )
+    return html.replace(MODULE_TAG, inline, 1)
+
+
 def export(outputs: dict, out_dir: str, site_dir: str) -> str:
     os.makedirs(site_dir, exist_ok=True)
     data = collect(out_dir, outputs)
@@ -124,9 +138,7 @@ def export(outputs: dict, out_dir: str, site_dir: str) -> str:
     with open(TEMPLATE, encoding="utf-8") as fh:
         html = fh.read()
     html = html.replace("<!--NOSCRIPT-->", static_summary(data))
-    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    inject = f"<script>window.__DATA__={blob};window.__STATIC__=true;</script>\n<script>\n"
-    html = html.replace("<script>\n", inject, 1)
+    html = _inline_script(html, data)
     path = os.path.join(site_dir, "index.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)

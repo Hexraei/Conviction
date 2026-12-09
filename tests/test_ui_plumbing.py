@@ -42,6 +42,10 @@ class Plumbing(unittest.TestCase):
         self.assertIn("certificate", blob)
         self.assertIn("<noscript>", html)  # the key numbers survive with scripts off
         self.assertIn("NO", html.upper())
+        # a snapshot has no server, so the module has to be in the file, not linked
+        self.assertNotIn('src="app.js"', html)
+        self.assertIn('<script type="module">', html)
+        self.assertIn("function renderForecast", html)
 
 
 class ShockEndpoint(unittest.TestCase):
@@ -151,11 +155,11 @@ class HostedApp(unittest.TestCase):
         out = pipeline.run(os.path.abspath("data/stub"), tempfile.mkdtemp())
         self.assertEqual(out["dataset"]["root"], "data/stub")
 
-    def test_the_shock_route_takes_post_only_and_the_page_has_a_fallback(self):
+    def test_the_shock_route_takes_post_only_and_the_script_has_a_fallback(self):
         self.assertTrue(self.get("/api/shock")[0].startswith("404"))
-        page = open("conviction/web/index.html", encoding="utf-8").read()
-        self.assertIn("not available on the hosted demo", page)
-        self.assertIn("if (stored && !company)", page)
+        script = open("conviction/web/app.js", encoding="utf-8").read()
+        self.assertIn("not available on the hosted demo", script)
+        self.assertIn("if (stored && !company)", script)
 
 
 if __name__ == "__main__":

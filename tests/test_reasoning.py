@@ -19,6 +19,7 @@ from conviction import pipeline, report
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "conviction" / "web" / "app.js").read_text(encoding="utf-8")
 
 
 class ReasoningContent(unittest.TestCase):
@@ -83,7 +84,9 @@ class ReasoningPage(unittest.TestCase):
             self.assertIn(f'id="{side}"', PAGE)
 
     def test_claims_are_escaped_in_the_view(self):
-        block = PAGE[PAGE.index("function claimHtml") : PAGE.index("function renderReasoning")]
+        start = SCRIPT.index("function claimHtml")
+        end = SCRIPT.index("function renderReasoning")
+        block = SCRIPT[start:end]
         self.assertIn("esc(claim.quote)", block)
         self.assertIn("safeUrl(claim.source_url)", block)
 

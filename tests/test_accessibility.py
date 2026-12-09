@@ -16,6 +16,7 @@ import offline  # noqa: F401 - clears any real key before anything else
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "conviction" / "web" / "app.js").read_text(encoding="utf-8")
 
 
 class Structure(unittest.TestCase):
@@ -97,7 +98,8 @@ class Css(unittest.TestCase):
 class NoInlineBehaviour(unittest.TestCase):
     def test_no_inline_event_handlers(self):
         for handler in ("onclick=", "onerror=", "onload=", "onsubmit="):
-            self.assertNotIn(handler, PAGE, f"{handler} would need unsafe-inline in the CSP")
+            for name, text in (("index.html", PAGE), ("app.js", SCRIPT)):
+                self.assertNotIn(handler, text, f"{handler} in {name} would need unsafe-inline")
 
 
 if __name__ == "__main__":

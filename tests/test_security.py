@@ -71,6 +71,10 @@ def post_item(payload, length=None):
     return wsgi_call("POST", "/api/feed", body, length)
 
 
+PAGE = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "conviction" / "web" / "app.js").read_text(encoding="utf-8")
+
+
 class SecurityHeaders(unittest.TestCase):
     """Every response carries the four headers and a policy that names the page script."""
 
@@ -80,7 +84,7 @@ class SecurityHeaders(unittest.TestCase):
         self.assertEqual(headers.get("Referrer-Policy"), "strict-origin-when-cross-origin")
         csp = headers.get("Content-Security-Policy", "")
         self.assertIn("default-src 'none'", csp)
-        self.assertIn("script-src 'sha256-", csp)
+        self.assertIn("script-src 'self'", csp)
         self.assertIn("frame-ancestors 'none'", csp)
         self.assertNotIn("unsafe-eval", csp)
 
@@ -99,7 +103,7 @@ class SecurityHeaders(unittest.TestCase):
         self.assertIn("404", captured["status"])
         self.assert_headers(captured["headers"])
 
-    def test_vercel_csp_pins_the_page_script_and_has_no_script_unsafe_inline(self):
+    def test_vercel_and_the_app_serve_one_policy_with_no_script_unsafe_inline(self):
         config = json.loads((ROOT / "vercel.json").read_text())
         csp = next(
             h["value"]
@@ -111,8 +115,12 @@ class SecurityHeaders(unittest.TestCase):
         self.assertNotIn("unsafe-inline", script)
         served = next(d for d in wsgi.CSP.split(";") if d.strip().startswith("script-src"))
         self.assertEqual(
-            script.strip(), served.strip(), "re-hash vercel.json after editing the page script"
+            script.strip(), served.strip(), "keep vercel.json and wsgi.py in step"
         )
+
+    def test_the_page_carries_no_inline_script_for_the_policy_to_pin(self):
+        self.assertNotRegex(PAGE, r"<script(?![^>]*\bsrc=)[^>]*>")
+        self.assertIn('<script type="module" src="app.js"></script>', PAGE)
 
     def test_vercel_declares_the_same_headers(self):
         config = json.loads((ROOT / "vercel.json").read_text())
@@ -277,8 +285,8 @@ class Escaping(unittest.TestCase):
         self.assertNotIn("</script><script>alert(1)</script>", html)
         self.assertIn("<\\/script>", html)
 
-    def test_every_dynamic_field_on_the_page_is_escaped(self):
-        page = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
+    def test_every_dynamic_field_in_the_script_is_escaped(self):
+        page = SCRIPT
         self.assertIn("const esc = ", page)
         self.assertIn("const safeUrl = ", page)
         fields = (
@@ -315,8 +323,7 @@ class Escaping(unittest.TestCase):
         self.assertIn("safeUrl(c.source_url)", page)
 
     def test_a_link_that_is_not_http_is_not_rendered(self):
-        page = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/^https?:", page)
+        self.assertIn("/^https?:", SCRIPT)
 
 
 class FileAccess(unittest.TestCase):

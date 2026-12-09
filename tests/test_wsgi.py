@@ -132,6 +132,15 @@ class Transfer(unittest.TestCase):
         self.assertEqual(gzipped["Content-Encoding"], "gzip")
         self.assertEqual(gzip.decompress(body), plain)
 
+    def test_the_script_is_served_as_javascript_and_cached_like_the_page(self):
+        status, headers, body = request("GET", "/app.js")
+        self.assertTrue(status.startswith("200"))
+        self.assertIn("javascript", headers["Content-Type"])
+        self.assertIn("ETag", headers)
+        self.assertIn(b"function renderForecast", body)
+        again = request("GET", "/app.js", {"HTTP_IF_NONE_MATCH": headers["ETag"]})
+        self.assertTrue(again[0].startswith("304"))
+
     def test_a_client_that_refuses_gzip_gets_the_bytes_uncompressed(self):
         _, headers, body = request("GET", "/api/outputs", {"HTTP_ACCEPT_ENCODING": "gzip;q=0"})
         self.assertNotIn("Content-Encoding", headers)
