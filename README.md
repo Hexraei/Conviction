@@ -67,16 +67,19 @@ replace `data/stub` with `live`. To test the desk yourself, add a news item on t
 
 ## Requirements and where they live in the code
 
-| # | Requirement | Code | Where to check it |
+| # | Requirement (handbook wording) | Code | Where to check it |
 |---|---|---|---|
-| 1 | A research agent, three debating agents, and a judge | `conviction/agents.py` | `outputs/thesis.md` |
-| 2 | Every claim cited, unsourced claims blocked | `conviction/citations.py` | `outputs/citations.json` (verified and blocked counts) |
-| 3 | A committed forecast with a calibrated probability | `conviction/forecast.py` | `outputs/forecast.json` |
-| 4 | Resistance to manipulation | `conviction/manipulation.py` | `outputs/manipulation_report.json` |
-| 5 | A paper portfolio inside limits, stress-tested | `conviction/portfolio.py`, limits in `conviction/config.py` | `outputs/portfolio.json` (`limit_checks`, `stress_tests`) |
-| 6 | Plain language and risk disclosures | `conviction/explain.py` | `outputs/explain.md` |
-| 7 | Sensible engineering and cost | whole package, token budget in `conviction/config.py` | `outputs/run_meta.json` (`token_ledger`) |
-| 8 | Judges add a feed item and re-run live | `conviction/server.py`, `conviction/cli.py` | the web page form, or `python3 -m conviction add-feed-item` |
+| 1 | Researches: reads filings, prices, news and sentiment | `conviction/adapter.py`, `conviction/agents.py` | `outputs/citations.json` (every card it kept, with its source) |
+| 2 | Debates: 3+ agents with different views, a judge agent forms the thesis | `conviction/agents.py` | `outputs/thesis.md` (bull, bear, risk, judge per company) |
+| 3 | Commits to a forecast: a direction with a probability | `conviction/forecast.py` | `outputs/forecast.json` (probability, resolution rule, horizon per company) |
+| 4 | Cites everything: each claim links to a document and passage | `conviction/citations.py` | `outputs/citations.json` (verified and blocked counts, spans and quotes) |
+| 5 | Rejects manipulation: rumours, coordinated hype, hidden instructions | `conviction/manipulation.py` | `outputs/manipulation_report.json` |
+| 6 | Manages risk: paper portfolio inside position, sector and drawdown limits, stress-tested | `conviction/portfolio.py`, limits in `conviction/config.py` | `outputs/portfolio.json` (`limit_checks`, `stress_tests`) |
+| 7 | Explains simply: plain language for a first-time investor | `conviction/explain.py` | `outputs/explain.md` (plain summary, what could make this wrong, disclosures, Hindi summary) |
+| 8 | Stays within guardrails: education not advice, risk disclosures, paper trades only | `conviction/explain.py`, `conviction/config.py` | `outputs/explain.md` disclosures; no broker, order or live-trade code anywhere in the package |
+
+One rule sits outside those eight: judges add an item to the feed and the desk re-runs live. That is
+`conviction/server.py` and `conviction/cli.py` (`add-feed-item`), and the web page form exercises it.
 
 ## AI assistants and models
 
