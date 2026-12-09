@@ -22,7 +22,8 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from conviction import export, inputs, pipeline, report
+from conviction import export, inputs, pipeline, report, serving
+from conviction.live import DIR_ENV
 from conviction.shock import ShockError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +36,11 @@ WEB = os.path.join(HERE, "conviction", "web", "index.html")
 APP_JS = os.path.join(HERE, "conviction", "web", "app.js")
 REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
+# A committed live pull, when the repository carries one: the bundle the desk read, and the
+# outputs of that run. Dropping both into the repo is what switches the page over; with
+# either missing the page serves the stub, so a half-copied bundle cannot break it.
+LIVE_BUNDLE = os.path.join(HERE, "data", "live")
+LIVE_OUTPUTS = os.path.join(HERE, "outputs", "live")
 MAX_BODY_BYTES = inputs.MAX_BODY_BYTES  # Vercel's request body cap, enforced in one place
 
 
@@ -47,6 +53,15 @@ def _read_asset(path: str) -> bytes:
         return b""
 
 
+def _committed_live() -> str:
+    """The committed live bundle the repository carries, or "" when it carries none."""
+    return serving.committed_live(LIVE_BUNDLE, LIVE_OUTPUTS)
+
+
+_LIVE = "" if os.environ.get("CONVICTION_DATASET") else _committed_live()
+if _LIVE:  # a committed live pull wins over the stub, and says so on the page
+    DATASET = _LIVE
+    REPO_OUTPUTS = LIVE_OUTPUTS
 PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
 APP_JS_BYTES = _read_asset(APP_JS)
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
@@ -163,6 +178,8 @@ def _feed_count(path: str) -> int:
 
 def _run(model_focus: list[str] | None = None) -> dict:
     """One full pass of the desk. The caller holds _LOCK."""
+    if DATASET in ("live", "live-nse"):
+        _pin_live_cache()
     out = pipeline.run(
         DATASET, _out_dir(), feed_path=_feed_path(), as_of=_CFG["as_of"], model_focus=model_focus
     )
@@ -175,13 +192,37 @@ def _run(model_focus: list[str] | None = None) -> dict:
     return out
 
 
+def _pin_live_cache() -> None:
+    """Point a live run at the newest recorded bundle, so a request never pulls.
+
+    A bundle is named for the day it was pulled, so after midnight IST the adapter would
+    look in a new, empty directory and start a full pull inside the request that asked
+    for a re-run. Pinning the newest bundle with a meta.json keeps the desk answering
+    from the data it was pulled with; the run says which fetch time it read.
+    """
+    if os.environ.get(DIR_ENV):
+        return
+    root = _cache_dir()
+    if not root or not os.path.isdir(root):
+        return
+    bundles = sorted(
+        d for d in os.listdir(root) if os.path.exists(os.path.join(root, d, "meta.json"))
+    )
+    if bundles:
+        os.environ[DIR_ENV] = os.path.join(root, bundles[-1])
+
+
+def _run_meta() -> dict:
+    """outputs/run_meta.json as written by the last run, or {} when there is none."""
+    return serving.run_meta(REPO_OUTPUTS)
+
+
 def _committed() -> dict | None:
     """The committed run, rebuilt from outputs/. None when it does not describe this dataset."""
-    meta = os.path.join(REPO_OUTPUTS, "run_meta.json")
-    if not _committed_dataset() or not os.path.exists(meta):
+    meta = _run_meta()
+    if not meta or not _committed_dataset(meta):
         return None
-    with open(meta, encoding="utf-8") as fh:
-        summary = json.load(fh)
+    summary = meta
     # The plain-English copy is committed as Markdown alongside the JSON outputs.
     # Keep it byte-for-text intact; it includes per-name explanations and disclosures.
     explain_path = os.path.join(REPO_OUTPUTS, "explain.md")
@@ -358,17 +399,26 @@ def _feed(payload: object, start_response):
     )
 
 
-def _committed_dataset() -> bool:
-    return os.path.realpath(DATASET) == os.path.join(os.path.realpath(HERE), "data", "stub")
+def _served_name() -> str:
+    """The manifest name of the bundle this app serves, or "" when it cannot be read."""
+    return serving.served_name(DATASET)
+
+
+def _committed_dataset(meta: dict | None = None) -> bool:
+    """True when the committed outputs describe the bundle this app serves."""
+    return serving.committed_dataset(DATASET, REPO_OUTPUTS, meta)
 
 
 def _health() -> dict:
     """Labels and booleans only: no server path leaves this process."""
-    live = DATASET in ("live", "live-nse")
+    live = _served_name() == "live-nse"
+    committed = _committed_dataset()
     return {
         "ok": True,
-        "dataset": "live" if live else "committed stub" if _committed_dataset() else "custom",
-        "committed_run_available": os.path.exists(os.path.join(REPO_OUTPUTS, "run_meta.json")),
+        "dataset": "live" if live else "committed stub" if committed else "custom",
+        "committed_run_available": committed,
+        # what the repo carries, which is what decided the label above
+        "committed_live_bundle": bool(_committed_live()),
     }
 
 
