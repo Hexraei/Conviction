@@ -29,7 +29,7 @@ Passages are derived from `text` at load time; `doc_id` plus a passage index is 
 
 ## Swapping in the real bundle
 
-`python3 -m research_desk run --dataset /path/to/bundle --out outputs`
+`python3 -m conviction run --dataset /path/to/bundle --out outputs`
 
 Missing files degrade to empty rather than crashing, and `prices.csv` may be long format as above. If the organisers'
-bundle uses different names, only `research_desk/adapter.py` changes: everything downstream talks to `DataAdapter`.
+bundle uses different names, only `conviction/adapter.py` changes: everything downstream talks to `DataAdapter`.

@@ -35,17 +35,18 @@ class Handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(payload, ensure_ascii=False).encode(), "application/json")
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?", 1)[0]
+        if path in ("/", "/index.html"):
             with open(os.path.join(WEB, "index.html"), "rb") as fh:
                 self._send(200, fh.read(), "text/html; charset=utf-8")
             return
-        if self.path == "/api/outputs":
+        if path == "/api/outputs":
             self._json(200, _STATE or {"empty": True})
             return
         self._send(404, b"not found", "text/plain")
 
     def do_POST(self):
-        if self.path != "/api/feed":
+        if self.path.split("?", 1)[0] != "/api/feed":
             self._send(404, b"not found", "text/plain")
             return
         length = int(self.headers.get("Content-Length", "0"))
@@ -76,7 +77,7 @@ def serve(dataset: str, out: str, feed: str, host: str, port: int, as_of: Option
     report.write(out_run, out)
     _STATE.update(out_run)
     httpd = ThreadingHTTPServer((host, port), Handler)
-    print(f"Signal Desk on http://{host}:{port}  (dataset {dataset}, cutoff {out_run['as_of']})")
+    print(f"Conviction on http://{host}:{port}  (dataset {dataset}, cutoff {out_run['as_of']})")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

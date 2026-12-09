@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: signal-desk
+    name: conviction
     runtime: docker
     plan: free
     healthCheckPath: /api/outputs
     envVars:
-      - key: SIGNAL_DESK_DATASET
+      - key: CONVICTION_DATASET
         value: data/stub

@@ -200,31 +200,61 @@ def fit_platt(pairs: Sequence[Tuple[float, int]]) -> Dict:
                      "above show what that floor costs on the visible history")}
 
 
+def _mean_sd(values: Sequence[float]) -> Tuple[float, float]:
+    n = len(values)
+    if n < 2:
+        return (values[0] if values else 0.0), 0.0
+    mean = sum(values) / n
+    var = sum((v - mean) ** 2 for v in values) / (n - 1)
+    return mean, math.sqrt(var)
+
+
 def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
-                       as_of: str, horizon: int) -> Dict:
-    pairs = walk_forward(adapter, corpus, companies, as_of, horizon)
+                       as_of: str, horizon: int, step: int = 10) -> Dict:
+    pairs = walk_forward(adapter, corpus, companies, as_of, horizon, step=step)
     platt = fit_platt(pairs)
     base_rate = (sum(y for _, y in pairs) / len(pairs)) if pairs else 0.5
-    raw = brier(pairs, _sigmoid)
-    cal = brier(pairs, lambda s: _sigmoid(platt["a"] * s + platt["b"]))
-    coin = brier(pairs, lambda s: 0.5)
+    a, b = platt["a"], platt["b"]
+    errors_cal = [(_sigmoid(a * s + b) - y) ** 2 for s, y in pairs]
+    errors_raw = [(_sigmoid(s) - y) ** 2 for s, y in pairs]
+    errors_coin = [(0.5 - y) ** 2 for s, y in pairs]
+    cal_mean, cal_sd = _mean_sd(errors_cal)
+    coin_mean, _ = _mean_sd(errors_coin)
+    # Overlapping windows: 20-session outcomes sampled every `step` dates are not independent
+    # bets, so the effective sample is scaled down by the overlap factor.
+    n = len(pairs)
+    n_eff = max(n * step / horizon, 1.0) if n else 0.0
+    se = (cal_sd / math.sqrt(n_eff)) if n_eff else float("nan")
+    skill = coin_mean - cal_mean
+    if not n:
+        reading = "no resolved history: the score cannot be checked on this bundle"
+    elif skill > se and skill > 0:
+        reading = (f"the score beat a coin flip by {skill:.4f} on this history, about "
+                   f"{skill / se:.1f} standard errors: weak but real evidence of skill")
+    else:
+        reading = (f"the score did not beat a coin flip by more than one standard error on this "
+                   f"history ({skill:+.4f} +/- {se:.4f}): no measurable skill, stated rather than hidden")
     bins: Dict[str, Dict[str, int]] = {}
     for s, y in pairs:
-        p = _sigmoid(platt["a"] * s + platt["b"])
-        bucket = f"{min(int(p * 5) * 20, 80)}-{min(int(p * 5) * 20 + 20, 100)}%"
+        prob = _sigmoid(a * s + b)
+        bucket = f"{min(int(prob * 5) * 20, 80)}-{min(int(prob * 5) * 20 + 20, 100)}%"
         entry = bins.setdefault(bucket, {"n": 0, "hits": 0})
         entry["n"] += 1
         entry["hits"] += y
     reliability = [{"bucket": k, "n": v["n"], "observed_rate": round(v["hits"] / v["n"], 3)}
                    for k, v in sorted(bins.items())]
-    return {"platt": platt, "base_rate": round(base_rate, 4), "observations": len(pairs),
-            "brier": {"coin_flip_0_5": round(coin, 4) if pairs else None,
-                      "uncalibrated": round(raw, 4) if pairs else None,
-                      "calibrated": round(cal, 4) if pairs else None},
+    return {"platt": platt, "base_rate": round(base_rate, 4),
+            "observations": n, "effective_sample": round(n_eff, 1),
+            "brier": {"coin_flip_0_5": round(coin_mean, 4) if n else None,
+                      "uncalibrated": round(sum(errors_raw) / n, 4) if n else None,
+                      "calibrated": round(cal_mean, 4) if n else None},
+            "brier_standard_error": round(se, 4) if n else None,
+            "skill_vs_coin_flip": round(skill, 4) if n else None,
+            "reading": reading,
             "reliability_buckets": reliability,
-            "method": ("walk-forward over the visible history only: score computed at each date "
-                       "with data up to that date, outcome resolved 20 trading days later against "
-                       "the anonymised index")}
+            "method": (f"walk-forward over history available at the run date only: score computed at each date "
+                       f"with data up to that date, outcome resolved {horizon} sessions later against the "
+                       f"NIFTY 50, dates sampled every {step} sessions")}
 
 
 def build_forecast(adapter: DataAdapter, corpus: Corpus, packs: Dict[str, EvidencePack],

@@ -4,7 +4,7 @@ Default is `DeterministicEngine`: no network, no API key, identical output on
 every run. That is what the shipped pipeline uses, so judges can re-run it
 offline. The model adapters exist because the rules allow any provider and
 because a desk that cannot name its model is not auditable; when one is enabled
-(`SIGNAL_DESK_PROVIDER=openai|anthropic|ollama`) it is used only to *phrase*
+(`CONVICTION_PROVIDER=openai|anthropic|ollama`) it is used only to *phrase*
 arguments from evidence cards it is given, and every sentence it returns still
 has to pass the citation verifier or it is dropped.
 """
@@ -131,7 +131,7 @@ class OllamaProvider(Provider):
 
 
 def get_provider() -> Provider:
-    choice = os.environ.get("SIGNAL_DESK_PROVIDER", "").strip().lower()
+    choice = os.environ.get("CONVICTION_PROVIDER", "").strip().lower()
     if choice == "openai":
         return OpenAIProvider()
     if choice == "anthropic":

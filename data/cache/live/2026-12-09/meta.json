@@ -1,0 +1,37 @@
+{
+ "fetched_at": "2026-12-09T18:22:11+05:30",
+ "cache_dir": "data/cache/live/2026-12-09",
+ "sources": [],
+ "universe": [
+  "RELIANCE",
+  "ONGC",
+  "COALINDIA",
+  "TCS",
+  "INFY",
+  "HCLTECH",
+  "WIPRO",
+  "HDFCBANK",
+  "ICICIBANK",
+  "SBIN",
+  "AXISBANK",
+  "BAJFINANCE",
+  "ITC",
+  "HINDUNILVR",
+  "LT",
+  "BHARTIARTL",
+  "MARUTI",
+  "TATAMOTORS",
+  "SUNPHARMA",
+  "DRREDDY",
+  "TATASTEEL",
+  "JSWSTEEL",
+  "ULTRACEMCO",
+  "NTPC",
+  "POWERGRID"
+ ],
+ "index": "^NSEI",
+ "terms": {
+  "prices": "Yahoo Finance public chart endpoint, the same upstream data the yfinance library uses; free, no key, personal/research use. Pulled and cached by this repository, not redistributed.",
+  "news": "Google News RSS: headlines, publisher and links are kept per item; the article itself is never copied, only the headline and snippet the feed returns, with the publisher named."
+ }
+}

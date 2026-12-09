@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signal Desk</title>
+<title>Conviction</title>
 <style>
   :root { --ink:#12161c; --muted:#5b6675; --line:#e2e6ec; --accent:#0b5fff; --warn:#b3261e; --ok:#1b6b3a; }
   * { box-sizing: border-box; }
@@ -32,30 +32,37 @@
 </head>
 <body>
 <header>
-  <h1>Signal Desk</h1>
+  <h1>Conviction</h1>
   <div class="sub" id="sub">loading…</div>
 </header>
 <main>
-  <section>
+  <section id="sec-forecasts">
     <h2>Forecasts (probability of beating the index over the horizon)</h2>
     <table id="fc"><thead><tr><th>Company</th><th>Sector</th><th>Probability</th><th>Score</th><th>Stance</th><th>Top cited driver</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cal"></p>
   </section>
 
-  <section>
+  <section id="sec-portfolio">
     <h2>Paper portfolio</h2>
     <table id="pf"><thead><tr><th>Company</th><th>Sector</th><th>Weight</th><th>Paper notional (INR)</th></tr></thead><tbody></tbody></table>
     <p class="note" id="pfnote"></p>
     <table id="st"><thead><tr><th>Stress scenario</th><th>Impact on book</th></tr></thead><tbody></tbody></table>
   </section>
 
-  <section>
+  <section id="sec-manipulation">
     <h2>Manipulation screen</h2>
     <table id="man"><thead><tr><th>Finding</th><th>Documents</th><th>Action</th><th>Why</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cit"></p>
   </section>
 
-  <section>
+  <section id="sec-citations">
+    <h2>Citations: what the desk is allowed to say, and where it came from</h2>
+    <p class="note" id="cit-pick"></p>
+    <table id="ct"><thead><tr><th>Claim, quoted from the source</th><th>Passage</th><th>Source</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="cit-summary"></p>
+  </section>
+
+  <section id="sec-feed">
     <h2>Add a feed item and re-run (judges' live round)</h2>
     <form id="feed">
       <div><label>Type</label>
@@ -75,7 +82,7 @@
     <pre id="diff">No run yet.</pre>
   </section>
 
-  <section>
+  <section id="sec-explain">
     <h2>Plain language for a first-time investor</h2>
     <pre id="explain"></pre>
   </section>
@@ -89,7 +96,7 @@ async function load() {
   if (!d || d.empty) return;
   if (window.__STATIC__) {
     const form = document.getElementById("feed");
-    if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m research_desk add-feed-item ...</code>.</p>"; }
+    if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
   }
   document.getElementById("sub").textContent =
     `cutoff ${d.as_of} · horizon ${d.horizon_days} trading days · ${d.dataset.companies} companies · ` +
@@ -121,6 +128,36 @@ async function load() {
   document.getElementById("cit").textContent =
     `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
   document.getElementById("explain").textContent = d.explain_md;
+
+  // citations, grouped by company, one company at a time
+  const verified = (d.citations && d.citations.verified) || [];
+  const byCompany = {};
+  verified.forEach(c => {
+    const code = (c.doc_id || "").split("-")[0];
+    (byCompany[code] = byCompany[code] || []).push(c);
+  });
+  const wanted = new URLSearchParams(location.search).get("company");
+  const codes = Object.keys(byCompany).sort((a,b) => byCompany[b].length - byCompany[a].length);
+  const pick = (wanted && byCompany[wanted]) ? wanted : codes[0];
+  const rows = (byCompany[pick] || []).slice(0, 7);
+  document.getElementById("cit-pick").textContent =
+    `Showing ${rows.length} of ${(byCompany[pick]||[]).length} verified claims for ${pick || "-"}. ` +
+    `Every claim is a verbatim substring of its passage; the span and source link are in citations.json.`;
+  document.querySelector("#ct tbody").innerHTML = rows.map(c => row([
+    `\u201c${c.quote.length > 150 ? c.quote.slice(0,150) + "\u2026" : c.quote}\u201d`,
+    `<span class="pill">${c.passage_id}</span><br><span class="note">chars ${c.span[0]}-${c.span[1]}</span>`,
+    `${c.source_url ? `<a href="${c.source_url}" target="_blank" rel="noopener">source</a>` : "dataset"}<br>` +
+    `<span class="note">${(c.fetched_at || "").slice(0,16).replace("T"," ")}</span>`])).join("");
+  document.getElementById("cit-summary").textContent =
+    `${d.citations.counts.verified} claims verified, ${d.citations.counts.blocked} blocked for want of a verifiable source.`;
+
+  // ?view=<section> renders one panel, for screenshots and deep links
+  const view = new URLSearchParams(location.search).get("view");
+  if (view) {
+    document.querySelectorAll("main > section").forEach(el => {
+      if (el.id !== "sec-" + view) el.style.display = "none";
+    });
+  }
 }
 
 document.getElementById("feed").addEventListener("submit", async e => {

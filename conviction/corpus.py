@@ -31,6 +31,8 @@ class Passage:
     end: int
     status: str = "usable"          # usable | quarantined | unverified
     flags: Tuple[str, ...] = ()
+    source_url: Optional[str] = None
+    fetched_at: Optional[str] = None
 
 
 @dataclass
@@ -97,13 +99,15 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> List[Passage]:
                         window_end = cut + 1
                 passages.append(Passage(doc.doc_id, f"{doc.doc_id}#p{idx}", doc.date, doc.kind,
                                         doc.source, doc.reliability, doc.company,
-                                        text[cursor:window_end], cursor, window_end))
+                                        text[cursor:window_end], cursor, window_end,
+                                        source_url=doc.url, fetched_at=doc.fetched_at))
                 idx += 1
                 cursor = window_end
         else:
             passages.append(Passage(doc.doc_id, f"{doc.doc_id}#p{idx}", doc.date, doc.kind,
                                     doc.source, doc.reliability, doc.company,
-                                    block, start, end))
+                                    block, start, end,
+                                    source_url=doc.url, fetched_at=doc.fetched_at))
             idx += 1
     spans = doc.extra.get("injection_spans") or []
     if spans:

@@ -29,12 +29,15 @@ class Claim:
     kind: str = "statement"     # statement | number | event
     verified: bool = False
     check: str = ""
+    source_url: Optional[str] = None
+    fetched_at: Optional[str] = None
 
     def to_dict(self) -> Dict:
         return {"claim_id": self.claim_id, "text": self.text, "doc_id": self.doc_id,
                 "passage_id": self.passage_id, "quote": self.quote,
                 "span": list(self.span), "kind": self.kind,
-                "verified": self.verified, "check": self.check}
+                "verified": self.verified, "check": self.check,
+                "source_url": self.source_url, "fetched_at": self.fetched_at}
 
 
 @dataclass
@@ -112,6 +115,10 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
             claim.verified = False
             claim.check = f"numbers {missing} are not in the cited quote"
             return claim
+    if not claim.source_url:
+        claim.source_url = passage.source_url
+    if not claim.fetched_at:
+        claim.fetched_at = passage.fetched_at
     claim.verified, claim.check = True, "verbatim span + numbers grounded"
     return claim
 

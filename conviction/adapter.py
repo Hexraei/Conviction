@@ -56,6 +56,8 @@ class Doc:
     reliability: float = 0.6
     company: Optional[str] = None
     author: Optional[str] = None
+    url: Optional[str] = None            # where the text came from, per item
+    fetched_at: Optional[str] = None     # when we pulled it
     extra: Dict = field(default_factory=dict)
 
 
@@ -364,10 +366,17 @@ class JsonDatasetAdapter(DataAdapter):
             raise DatasetError(
                 "this dataset bundle cannot be read:\n  - " + "\n  - ".join(problems) +
                 f"\nlooked in {self.base}\nExpected files and their columns are documented in "
-                "data/stub/README.md; if the organisers use different names, only research_desk/adapter.py changes.")
+                "data/stub/README.md; if the organisers use different names, only conviction/adapter.py changes.")
 
 
-def load_dataset(root: str, validate: bool = True) -> DataAdapter:
+def load_dataset(root: str, validate: bool = True, refresh: bool = False) -> DataAdapter:
+    """`--dataset live` uses the live NSE adapter; anything else is a bundle directory."""
+    if root in ("live", "live-nse"):
+        from .live import load_live
+        adapter = load_live(refresh=refresh)
+        if validate:
+            adapter.validate()
+        return adapter
     adapter = JsonDatasetAdapter(root)
     if validate:
         adapter.validate()

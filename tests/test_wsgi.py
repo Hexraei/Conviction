@@ -11,7 +11,9 @@ from wsgiref.util import setup_testing_defaults
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-os.environ.setdefault("SIGNAL_DESK_FEED", os.path.join(tempfile.mkdtemp(), "feed.jsonl"))
+os.environ.setdefault("CONVICTION_FEED", os.path.join(tempfile.mkdtemp(), "feed.jsonl"))
+os.environ.setdefault("CONVICTION_DATASET", "data/stub")   # never hit the network in tests
+os.environ.setdefault("CONVICTION_OUT", tempfile.mkdtemp())
 
 import wsgi  # noqa: E402
 
@@ -38,7 +40,7 @@ class WsgiApp(unittest.TestCase):
     def test_index_is_served(self):
         status, page = call("GET", "/")
         self.assertTrue(status.startswith("200"))
-        self.assertIn(b"Signal Desk", page)
+        self.assertIn(b"Conviction", page)
 
     def test_outputs_are_json(self):
         status, body = call("GET", "/api/outputs")

@@ -1,4 +1,4 @@
-"""Signal Desk: an auditable multi-agent equity research desk.
+"""Conviction: an auditable multi-agent equity research desk.
 
 Deterministic retrieval, debate and verification; an optional LLM only phrases
 arguments from evidence cards it is handed. Nothing is published unless the

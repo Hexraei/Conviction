@@ -1,9 +1,9 @@
 """Command line entry point.
 
-    python -m research_desk run --dataset data/stub --out outputs
-    python -m research_desk add-feed-item --dataset data/stub --out outputs \
+    python -m conviction run --dataset data/stub --out outputs
+    python -m conviction add-feed-item --dataset data/stub --out outputs \
         --item '{"kind":"news","title":"...","text":"...","company":"A17"}'
-    python -m research_desk serve --dataset data/stub --out outputs --port 8000
+    python -m conviction serve --dataset data/stub --out outputs --port 8000
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def _print_summary(out: Dict) -> None:
 
 
 def main(argv: Optional[list] = None) -> int:
-    parser = argparse.ArgumentParser(prog="research_desk", description="Signal Desk research pipeline")
+    parser = argparse.ArgumentParser(prog="conviction", description="Conviction research pipeline")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     def common(p):
@@ -48,6 +48,7 @@ def main(argv: Optional[list] = None) -> int:
         p.add_argument("--out", default="outputs")
         p.add_argument("--feed", default="data/feed_extra.jsonl")
         p.add_argument("--as-of", default=None)
+        p.add_argument("--refresh", action="store_true", help="re-pull live data instead of using the cache")
 
     p_run = sub.add_parser("run", help="run the whole desk once")
     common(p_run)
@@ -59,6 +60,7 @@ def main(argv: Optional[list] = None) -> int:
     p_inspect = sub.add_parser("inspect", help="dry-run: report what a dataset bundle contains")
     p_inspect.add_argument("--dataset", default="data/stub")
     p_inspect.add_argument("--feed", default="data/feed_extra.jsonl")
+    p_inspect.add_argument("--refresh", action="store_true")
 
     p_export = sub.add_parser("export", help="write a self-contained static HTML snapshot")
     common(p_export)
@@ -77,7 +79,8 @@ def main(argv: Optional[list] = None) -> int:
             os.makedirs(os.path.dirname(args.feed) or ".", exist_ok=True)
             with open(args.feed, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-        out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of)
+        out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of,
+                           refresh=getattr(args, "refresh", False))
         written = report.write(out, args.out)
         _print_summary(out)
         print("wrote: " + ", ".join(sorted(written)))
@@ -86,7 +89,11 @@ def main(argv: Optional[list] = None) -> int:
     if args.cmd == "inspect":
         from .adapter import DatasetError, JsonDatasetAdapter
         try:
-            adapter = JsonDatasetAdapter(args.dataset)
+            if args.dataset in ("live", "live-nse"):
+                from .live import LiveAdapter
+                adapter = LiveAdapter(refresh=getattr(args, "refresh", False))
+            else:
+                adapter = JsonDatasetAdapter(args.dataset)
             adapter.validate()
             rep = adapter.report()
         except DatasetError as exc:

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:17:17",
+  "generated_at": "2026-12-09T18:30:42",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -25,7 +25,8 @@
         "A31"
       ],
       "note": "stub bundle in the shape of the organisers' dataset; swap with --dataset"
-    }
+    },
+    "warnings": []
   },
   "providers": {
     "declaration": {
@@ -59,11 +60,15 @@
     },
     "base_rate": 0.5222,
     "observations": 180,
+    "effective_sample": 90.0,
     "brier": {
       "coin_flip_0_5": 0.25,
       "uncalibrated": 0.3347,
       "calibrated": 0.2545
     },
+    "brier_standard_error": 0.0134,
+    "skill_vs_coin_flip": -0.0045,
+    "reading": "the score did not beat a coin flip by more than one standard error on this history (-0.0045 +/- 0.0134): no measurable skill, stated rather than hidden",
     "reliability_buckets": [
       {
         "bucket": "0-20%",
@@ -86,7 +91,7 @@
         "observed_rate": 0.643
       }
     ],
-    "method": "walk-forward over the visible history only: score computed at each date with data up to that date, outcome resolved 20 trading days later against the anonymised index",
+    "method": "walk-forward over history available at the run date only: score computed at each date with data up to that date, outcome resolved 20 sessions later against the NIFTY 50, dates sampled every 10 sessions",
     "macro_tone": {
       "tone": -0.5745,
       "tilt_applied_to_every_score": -0.2585,
@@ -114,15 +119,8 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T18:17:17",
-    "probability_changes": [
-      {
-        "company": "A07",
-        "before": 0.5933,
-        "after": 0.5859,
-        "change": -0.0074
-      }
-    ],
+    "previous_run": "2026-12-09T18:30:23",
+    "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],
     "new_feed_items": [],

@@ -42,8 +42,9 @@ def load_feed(path: Optional[str]) -> List[Doc]:
 
 
 def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
-        as_of: Optional[str] = None, provider_name: Optional[str] = None) -> Dict:
-    adapter = load_dataset(dataset_dir)
+        as_of: Optional[str] = None, provider_name: Optional[str] = None,
+        refresh: bool = False) -> Dict:
+    adapter = load_dataset(dataset_dir, refresh=refresh)
     as_of = as_of or adapter.as_of()
     docs = adapter.docs() + load_feed(feed_path)
     screened = screen(docs)
@@ -75,7 +76,8 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
             kind = "number" if any(ch.isdigit() for ch in card.quote) else "statement"
             claims.append(Claim(claim_id=cid, text=card.quote, doc_id=card.doc_id,
                                 passage_id=card.passage_id, quote=card.quote,
-                                span=card.span, kind=kind))
+                                span=card.span, kind=kind,
+                                source_url=card.source_url, fetched_at=card.fetched_at))
     verification = verify_all(claims, corpus)
     verified_ids = {c.claim_id for c in verification.verified}
     for pack in packs.values():
@@ -107,8 +109,10 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "as_of": as_of,
         "horizon_days": FORECAST["horizon_days"],
-        "dataset": {"root": os.path.abspath(dataset_dir), "companies": len(adapter.companies()),
-                    "documents": len(docs), "manifest": adapter.manifest()},
+        "dataset": {"root": dataset_dir if dataset_dir in ("live", "live-nse") else os.path.abspath(dataset_dir),
+                    "companies": len(adapter.companies()), "documents": len(docs),
+                    "manifest": adapter.manifest(),
+                    "warnings": list(getattr(adapter, "warnings", []))},
         "providers": {"declaration": DECLARATION, "active": provider.name,
                       "token_ledger": ledger.to_dict()},
         "screening": screened_dict,

@@ -43,9 +43,12 @@ class EvidenceCard:
     span: Tuple[int, int]
     signal: float
     topic: str
+    source_url: Optional[str] = None
+    fetched_at: Optional[str] = None
 
     def to_dict(self) -> Dict:
         return {"card_id": self.card_id, "company": self.company, "doc_id": self.doc_id,
+                "source_url": self.source_url, "fetched_at": self.fetched_at,
                 "passage_id": self.passage_id, "date": self.date, "source": self.source,
                 "kind": self.kind, "reliability": round(self.reliability, 2),
                 "quote": self.quote, "span": list(self.span),
@@ -167,7 +170,8 @@ class ResearchAgent:
                         doc_id=passage.doc_id, passage_id=passage.passage_id, date=passage.date,
                         source=passage.source, kind=passage.kind, reliability=passage.reliability,
                         quote=sent.text, span=(sent.start, sent.end), signal=sig,
-                        topic=topic))
+                        topic=topic, source_url=passage.source_url,
+                        fetched_at=passage.fetched_at))
                     if len(cards) >= EVIDENCE["top_k"] * len(TOPIC_QUERIES):
                         break
         cards.sort(key=lambda c: -abs(c.signal) * c.reliability)
@@ -286,7 +290,8 @@ class JudgeAgent:
             drivers.append({"claim": card.quote, "doc_id": card.doc_id,
                             "passage_id": card.passage_id, "topic": card.topic,
                             "signal": round(card.signal, 2),
-                            "source_reliability": round(card.reliability, 2)})
+                            "source_reliability": round(card.reliability, 2),
+                            "source_url": card.source_url, "fetched_at": card.fetched_at})
         dissent = []
         if bear and bear.card_ids:
             dissent.append({"view": "bear case", "text": bear.text, "card_ids": bear.card_ids})
