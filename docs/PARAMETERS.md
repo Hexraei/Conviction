@@ -19,8 +19,8 @@ what makes two runs comparable.
 | Value | Setting | Why |
 | --- | --- | --- |
 | 24 | `max_evidence_cards` | Ceiling on cards per company, enforced so a verbose document set cannot crowd out the rest of the book. |
-| 12 | `max_docs_per_company` | Document cap per company, same reason. |
-| 60,000 | `max_llm_tokens` | Token ceiling for a run when an optional provider is enabled. The ledger stops the run rather than quietly overspending. |
+| 12 | `max_docs_per_company` | Document cap per company, enforced where documents are admitted in `pipeline.run`: the first 12 in corpus order are kept and the rest are counted in `run_meta.json → budget.documents_dropped_over_cap`. |
+| 60,000 | `max_llm_tokens` | Token ceiling for a run. The ledger is charged for the phrasing work the desk does and checked before each company in `pipeline.run`, so the run stops cleanly and says where it stopped. The demo run spends about 5,900 of it. |
 
 ## Forecast (`conviction/config.py`, `FORECAST`; `conviction/forecast.py`)
 

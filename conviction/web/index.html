@@ -108,6 +108,12 @@
 </main>
 <script>
 const pct = v => (v*100).toFixed(1) + "%";
+// Every value rendered below comes from a document or a feed item, which means a
+// stranger may have written it. Nothing reaches the DOM as markup except through
+// esc(); links only survive if they are http(s).
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? esc(u) : "";
 function row(cells) { return "<tr>" + cells.map(c => `<td>${c}</td>`).join("") + "</tr>"; }
 // Narrow screens turn every table row into a stacked card, so each cell needs the
 // header it belongs to printed next to it instead of relying on a column above.
@@ -134,27 +140,28 @@ async function load() {
     `${d.citations.counts.verified} verified claims · ${d.citations.counts.blocked} blocked`;
   const fcb = document.querySelector("#fc tbody");
   fcb.innerHTML = d.forecasts.map(f => row([
-    `<b>${f.company}</b>`, f.sector,
-    `<div class="bar"><i style="width:${f.probability*100}%"></i></div>${pct(f.probability)}`,
-    f.score.toFixed(2), (f.thesis && f.thesis.stance) || "-",
+    `<b>${esc(f.company)}</b>`, esc(f.sector),
+    `<div class="bar"><i style="width:${Math.max(0, Math.min(100, f.probability*100))}%"></i></div>${pct(f.probability)}`,
+    esc(f.score.toFixed(2)), esc((f.thesis && f.thesis.stance) || "-"),
     f.drivers && f.drivers[0]
-      ? `${f.drivers[0].claim.slice(0,95)}${f.drivers[0].claim.length>95?"…":""} <span class="pill">${f.drivers[0].passage_id}</span>`
+      ? `${esc(f.drivers[0].claim.slice(0,95))}${f.drivers[0].claim.length>95?"…":""} <span class="pill">${esc(f.drivers[0].passage_id)}</span>`
       : '<span class="flag">no verified driver</span>'])).join("");
   const b = d.calibration.brier;
   document.getElementById("cal").textContent =
     `Calibration on visible history (${d.calibration.observations} resolved calls): Brier ${b.calibrated} calibrated, ` +
     `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip. Base rate ${pct(d.calibration.base_rate)}.`;
   const pb = document.querySelector("#pf tbody");
-  pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${h.company}</b>`, h.sector, pct(h.weight),
-    h.paper_notional_inr.toLocaleString("en-IN")])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";
+  pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${esc(h.company)}</b>`, esc(h.sector), pct(h.weight),
+    esc(h.paper_notional_inr.toLocaleString("en-IN"))])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";
   document.getElementById("pfnote").textContent =
     `Cash ${pct(d.portfolio.cash_weight)} · expected excess return ${pct(d.portfolio.expected_excess_return_horizon)} · ` +
     `estimated worst dip ${pct(d.portfolio.estimated_max_drawdown_horizon)} · estimated Sharpe ${d.portfolio.estimated_sharpe} · ` +
     `limits ${Object.entries(d.portfolio.limit_checks).map(([k,v])=>`${k}:${v?"ok":"BREACH"}`).join(" ")}`;
   document.querySelector("#st tbody").innerHTML = d.portfolio.stress_tests.map(s =>
-    row([s.scenario, pct(s.portfolio_impact)])).join("");
+    row([esc(s.scenario), pct(s.portfolio_impact)])).join("");
   document.querySelector("#man tbody").innerHTML = (d.screening.grouped_findings || d.screening.findings).map(f =>
-    row([`<span class="flag">${f.kind.replace(/_/g," ")}</span>`, f.doc_ids.join(", "), f.action, f.reason])).join("")
+    row([`<span class="flag">${esc(f.kind.replace(/_/g," "))}</span>`, esc(f.doc_ids.join(", ")),
+         esc(f.action), esc(f.reason)])).join("")
     || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
   document.getElementById("cit").textContent =
     `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
@@ -175,10 +182,10 @@ async function load() {
     `Showing ${rows.length} of ${(byCompany[pick]||[]).length} verified claims for ${pick || "-"}. ` +
     `Every claim is a verbatim substring of its passage; the span and source link are in citations.json.`;
   document.querySelector("#ct tbody").innerHTML = rows.map(c => row([
-    `\u201c${c.quote.length > 150 ? c.quote.slice(0,150) + "\u2026" : c.quote}\u201d`,
-    `<span class="pill">${c.passage_id}</span><br><span class="note">chars ${c.span[0]}-${c.span[1]}</span>`,
-    `${c.source_url ? `<a href="${c.source_url}" target="_blank" rel="noopener">source</a>` : "dataset"}<br>` +
-    `<span class="note">${(c.fetched_at || "").slice(0,16).replace("T"," ")}</span>`])).join("");
+    `\u201c${esc(c.quote.length > 150 ? c.quote.slice(0,150) + "\u2026" : c.quote)}\u201d`,
+    `<span class="pill">${esc(c.passage_id)}</span><br><span class="note">chars ${esc(c.span[0])}-${esc(c.span[1])}</span>`,
+    `${safeUrl(c.source_url) ? `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener">source</a>` : "dataset"}<br>` +
+    `<span class="note">${esc((c.fetched_at || "").slice(0,16).replace("T"," "))}</span>`])).join("");
   document.getElementById("cit-summary").textContent =
     `${d.citations.counts.verified} claims verified, ${d.citations.counts.blocked} blocked for want of a verifiable source.`;
 

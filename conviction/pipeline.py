@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import explain as explain_mod
 from .adapter import Doc, load_dataset
@@ -41,6 +41,27 @@ def load_feed(path: Optional[str]) -> List[Doc]:
     return docs
 
 
+def _admit_documents(docs: Sequence[Doc]) -> Tuple[List[Doc], int, int]:
+    """Keep at most `max_docs_per_company` documents per company, in corpus order.
+
+    The cap is applied where documents are admitted rather than deeper in the desk,
+    so the limit in `config.BUDGET` is one the run obeys and the count of what was
+    dropped can be reported. Returns (admitted, dropped, cap).
+    """
+    cap = BUDGET["max_docs_per_company"]
+    admitted: List[Doc] = []
+    per_company: Dict[str, int] = {}
+    dropped = 0
+    for doc in docs:
+        key = getattr(doc, "company", None) or "-"
+        if per_company.get(key, 0) >= cap:
+            dropped += 1
+            continue
+        per_company[key] = per_company.get(key, 0) + 1
+        admitted.append(doc)
+    return admitted, dropped, cap
+
+
 def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         as_of: Optional[str] = None, provider_name: Optional[str] = None,
         refresh: bool = False) -> Dict:
@@ -48,8 +69,9 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     as_of = as_of or adapter.as_of()
     docs = adapter.docs() + load_feed(feed_path)
     screened = screen(docs)
+    admitted, dropped_over_cap, cap = _admit_documents(screened.usable)
     passages = []
-    for doc in screened.usable:
+    for doc in admitted:
         passages.extend(chunk_document(doc))
     corpus = Corpus(passages)
     screened_dict = screened.to_dict()
@@ -63,8 +85,17 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     bull, bear, risk, judge = BullAgent(), BearAgent(), RiskAgent(), JudgeAgent()
 
     packs: Dict[str, EvidencePack] = {}
+    budget_stop = None
     for company in adapter.companies():
-        packs[company] = research.run(company, as_of)
+        # The ledger is charged for the phrasing work the desk does, so the declared
+        # token budget bounds a run even with the deterministic engine: when it is
+        # gone the run stops cleanly and says where, instead of quietly overspending.
+        if not ledger.can_spend(1):
+            budget_stop = company
+            break
+        pack = research.run(company, as_of)
+        packs[company] = pack
+        ledger.spend(sum(provider.estimate_tokens(c.quote) for c in pack.cards))
 
     # every card becomes a claim, and every claim is re-checked against the corpus
     claims: List[Claim] = []
@@ -115,6 +146,17 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
                     "warnings": list(getattr(adapter, "warnings", []))},
         "providers": {"declaration": DECLARATION, "active": provider.name,
                       "token_ledger": ledger.to_dict()},
+        "budget": {
+            "stopped_at": budget_stop,
+            "message": (f"token budget of {ledger.budget} spent before {budget_stop}; "
+                        f"the run covers {len(packs)} of {len(adapter.companies())} companies"
+                        if budget_stop else
+                        f"token budget of {ledger.budget} not exhausted; all "
+                        f"{len(adapter.companies())} companies covered"),
+            "documents_admitted": len(admitted),
+            "documents_dropped_over_cap": dropped_over_cap,
+            "max_docs_per_company": cap,
+        },
         "screening": screened_dict,
         "forecasts": forecasts,
         "calibration": calibration,

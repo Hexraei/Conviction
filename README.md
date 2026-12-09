@@ -35,7 +35,7 @@ market. [`docs/PROOF.md`](docs/PROOF.md) gives the command that produces each on
 | Python | 3.10 or newer, standard library only. The Brier numbers were computed on 3.10.12. |
 
 How to read Brier: lower is better, and 0.25 is what you get by always guessing 50%. Our calibrated score is a little
-worse than a coin flip on the past data (0.2545 against 0.25). On Python 3.12.3 the same code gives 0.2538 and 0.3298; see PROOF. The program reports this openly instead of hiding it.
+worse than a coin flip on the past data (0.2545 against 0.25). The committed numbers were computed on Python 3.10.12; the deployed demo runs 3.12.3, where the same tree gives 0.2538 and 0.3298, a 0.0007 difference between interpreters with the same conclusion (see PROOF). The program reports this openly instead of hiding it.
 Calibration still helps a lot over the raw score, which is 0.3347.
 
 ## Data sources

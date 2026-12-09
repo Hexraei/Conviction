@@ -15,7 +15,8 @@ FILES = {
     "manipulation_report.json": lambda o: o["screening"],
     "run_meta.json": lambda o: {k: o[k] for k in ("generated_at", "as_of", "horizon_days",
                                                   "dataset", "providers", "calibration",
-                                                  "diff_vs_previous", "feed_items_used")}
+                                                  "diff_vs_previous", "feed_items_used",
+                                                  "budget")}
                                     | {"forecasts": [{"company": f["company"],
                                                       "probability": f["probability"]}
                                                      for f in o["forecasts"]],

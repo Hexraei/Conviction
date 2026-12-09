@@ -7,7 +7,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Dict, Optional
 
-from . import pipeline, report
+from . import inputs, pipeline, report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
@@ -49,17 +49,30 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?", 1)[0] != "/api/feed":
             self._send(404, b"not found", "text/plain")
             return
-        length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(length).decode("utf-8") if length else "{}"
         try:
-            item = json.loads(raw)
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            self._json(400, {"error": "Content-Length must be a number"})
+            return
+        problem = inputs.check_body_size(length)
+        if problem:
+            self._json(413, {"error": problem})
+            return
+        raw = self.rfile.read(length).decode("utf-8", "replace") if length else "{}"
+        try:
+            payload = json.loads(raw)
         except json.JSONDecodeError as exc:
             self._json(400, {"error": f"invalid JSON: {exc}"})
             return
-        if not item.get("text"):
-            self._json(400, {"error": "an item needs text"})
+        item, problem = inputs.validate_item(payload)
+        if problem:
+            self._json(400, {"error": problem})
             return
         with _LOCK:
+            problem = inputs.check_feed_room(_feed_count(self.feed))
+            if problem:
+                self._json(400, {"error": problem})
+                return
             os.makedirs(os.path.dirname(self.feed) or ".", exist_ok=True)
             with open(self.feed, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")
@@ -69,6 +82,14 @@ class Handler(BaseHTTPRequestHandler):
             _STATE.update(out)
         self._json(200, {"ok": True, "diff": out.get("diff_vs_previous", {}),
                          "feed_items_used": out.get("feed_items_used", [])})
+
+
+def _feed_count(path: str) -> int:
+    """How many items the feed already holds, so a run cannot grow without bound."""
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as fh:
+        return sum(1 for line in fh if line.strip())
 
 
 def serve(dataset: str, out: str, feed: str, host: str, port: int, as_of: Optional[str] = None) -> None:

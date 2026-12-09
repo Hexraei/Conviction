@@ -14,6 +14,7 @@ import sys
 from typing import Dict, Optional
 
 from . import pipeline, report
+from .inputs import check_feed_room, validate_item
 
 
 def _print_summary(out: Dict) -> None:
@@ -75,7 +76,21 @@ def main(argv: Optional[list] = None) -> int:
 
     if args.cmd in ("run", "add-feed-item"):
         if args.cmd == "add-feed-item":
-            item = json.loads(args.item)
+            try:
+                payload = json.loads(args.item)
+            except json.JSONDecodeError as exc:
+                print(f"feed item rejected: invalid JSON: {exc}", file=sys.stderr)
+                return 2
+            item, problem = validate_item(payload)
+            if problem:
+                print(f"feed item rejected: {problem}", file=sys.stderr)
+                return 2
+            if os.path.exists(args.feed):
+                with open(args.feed, encoding="utf-8") as fh:
+                    room = check_feed_room(sum(1 for line in fh if line.strip()))
+                if room:
+                    print(f"feed item rejected: {room}", file=sys.stderr)
+                    return 2
             os.makedirs(os.path.dirname(args.feed) or ".", exist_ok=True)
             with open(args.feed, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")

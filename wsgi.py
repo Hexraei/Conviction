@@ -10,23 +10,61 @@ answer without touching the network.
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
 from typing import Dict, List, Optional
 
-from conviction import pipeline, report
+from conviction import inputs, pipeline, report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATASET = os.environ.get("CONVICTION_DATASET", "live")
+# Default to the committed stub, resolved from this file so the working directory
+# cannot change which dataset the app serves. A cold Vercel start must not try a
+# live pull: there is no cache there and the first request would hang.
+DATASET = os.environ.get("CONVICTION_DATASET") or os.path.join(HERE, "data", "stub")
+DATASET = DATASET if DATASET in ("live", "live-nse") else os.path.abspath(DATASET)
 WEB = os.path.join(HERE, "conviction", "web", "index.html")
 REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
-MAX_BODY_BYTES = 4_500_000          # Vercel's request body cap
+MAX_BODY_BYTES = inputs.MAX_BODY_BYTES     # Vercel's request body cap, enforced in one place
 
 _STATE: Dict = {}
 _DIRS: Dict[str, str] = {}
+
+# Every response carries these. They are cheap, they close the obvious holes
+# (sniffing, framing, referrer leakage) and a reviewer can check them with curl.
+SECURITY_HEADERS = [
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    ("Referrer-Policy", "strict-origin-when-cross-origin"),
+    ("Permissions-Policy", "geolocation=(), microphone=(), camera=()"),
+]
+
+
+def _csp() -> str:
+    """A strict policy that names this page's own inline script by sha256.
+
+    The page ships as one file with its script inline, so the policy allows exactly
+    that script and nothing else: no remote script, no eval, no framing. Inline
+    style attributes are allowed because the page sets bar widths through style,
+    which cannot execute code.
+    """
+    if "csp" not in _DIRS:
+        try:
+            with open(WEB, encoding="utf-8") as fh:
+                html = fh.read()
+        except OSError:
+            html = ""
+        hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'"
+                  for m in re.finditer(r"<script>(.*?)</script>", html, re.S)]
+        _DIRS["csp"] = ("default-src 'none'; script-src " + (" ".join(hashes) if hashes else "'none'")
+                        + "; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
+                          "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+    return _DIRS["csp"]
 
 
 def _writable(preferred: str, prefix: str) -> str:
@@ -74,6 +112,14 @@ def _cache_dir() -> Optional[str]:
     return _DIRS["cache"]
 
 
+def _feed_count(path: str) -> int:
+    """How many items the feed already holds, so a run cannot grow without bound."""
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as fh:
+        return sum(1 for line in fh if line.strip())
+
+
 def _run() -> Dict:
     out = pipeline.run(DATASET, _out_dir(), feed_path=_feed_path())
     try:
@@ -86,7 +132,9 @@ def _run() -> Dict:
 
 
 def _respond(start_response, status: str, payload: bytes, ctype: str):
-    start_response(status, [("Content-Type", ctype), ("Content-Length", str(len(payload)))])
+    headers = [("Content-Type", ctype), ("Content-Length", str(len(payload)))]
+    headers += SECURITY_HEADERS + [("Content-Security-Policy", _csp())]
+    start_response(status, headers)
     return [payload]
 
 
@@ -114,19 +162,24 @@ def application(environ: Dict, start_response):
             length = int(environ.get("CONTENT_LENGTH") or 0)
         except ValueError:
             length = 0
-        if length > MAX_BODY_BYTES:
+        problem = inputs.check_body_size(length)
+        if problem:
             return _respond(start_response, "413 Payload Too Large",
-                            json.dumps({"error": f"feed items are capped at {MAX_BODY_BYTES} bytes"}).encode(),
-                            "application/json")
-        raw = environ["wsgi.input"].read(length).decode("utf-8") if length else "{}"
+                            json.dumps({"error": problem}).encode(), "application/json")
+        raw = environ["wsgi.input"].read(length).decode("utf-8", "replace") if length else "{}"
         try:
-            item = json.loads(raw)
+            payload = json.loads(raw)
         except json.JSONDecodeError as exc:
             return _respond(start_response, "400 Bad Request",
                             json.dumps({"error": f"invalid JSON: {exc}"}).encode(), "application/json")
-        if not item.get("text"):
+        item, problem = inputs.validate_item(payload)
+        if problem:
             return _respond(start_response, "400 Bad Request",
-                            json.dumps({"error": "an item needs text"}).encode(), "application/json")
+                            json.dumps({"error": problem}).encode(), "application/json")
+        room = inputs.check_feed_room(_feed_count(_feed_path()))
+        if room:
+            return _respond(start_response, "400 Bad Request",
+                            json.dumps({"error": room}).encode(), "application/json")
         with open(_feed_path(), "a", encoding="utf-8") as fh:
             fh.write(json.dumps(item, ensure_ascii=False) + "\n")
         out = _run()
