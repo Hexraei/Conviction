@@ -4,7 +4,10 @@ Every test here runs offline. The provider is a fixture that returns canned repl
 so the agent loop, the verifier gate and the rules-only fallback are all exercised
 without a key, a network call or a rupee of quota.
 """
+
 from __future__ import annotations
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 import json
 import os
