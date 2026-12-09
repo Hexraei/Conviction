@@ -227,13 +227,53 @@ def apply_shock(
     """
     if not items:
         raise ShockError("a shock needs at least one feed item")
+    clean = _accepted(items)
+    before, after, all_feed_docs, feed_docs = _run_shocked(
+        dataset, base_feed, clean, as_of, refresh, baseline_run
+    )
+
+    owners = _company_of_docs(load_dataset(dataset, refresh=refresh), all_feed_docs)
+    pool_before, pool_after = _pool(before, owners), _pool(after, owners)
+    entered_keys = [k for k in pool_after if k not in pool_before]
+    left_keys = [k for k in pool_before if k not in pool_after]
+
+    signals = _signals(feed_docs, after["screening"])
+    context = _company_context(
+        before, after, (pool_before, pool_after), (entered_keys, left_keys), signals
+    )
+    companies = _company_rows(context)
+    documents = _documents(feed_docs, pool_after, after["screening"])
+    shock = [
+        dict(item, doc_id=doc_id)
+        for item, doc_id in zip(clean, [d.doc_id for d in feed_docs], strict=True)
+    ]
+    result = _result_block(
+        dataset,
+        before,
+        after,
+        shock,
+        documents,
+        companies,
+        (entered_keys, left_keys),
+    )
+    moved = [c for c in companies if c["changed"]]
+    result["summary"] = _summary(result, moved)
+    return result
+
+
+def _accepted(items: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every shock item through the same validation a judge's typed item gets."""
     clean: list[dict[str, Any]] = []
     for n, raw in enumerate(items):
         item, problem = validate_item(raw)
         if problem:
             raise ShockError(f"shock item {n} rejected: {problem}")
         clean.append(item)
+    return clean
 
+
+def _run_shocked(dataset, base_feed, clean, as_of, refresh, baseline_run):
+    """The clean run, the shocked run, and the feed documents each saw."""
     base = list(base_feed)
     with tempfile.TemporaryDirectory(prefix="conviction-shock-") as tmp:
         feed = os.path.join(tmp, "shock.jsonl")
@@ -245,52 +285,75 @@ def apply_shock(
                 dataset, os.path.join(tmp, "after"), feed_path=feed, as_of=as_of, refresh=refresh
             )
         all_feed_docs = pipeline.load_feed(feed)
-    feed_docs = all_feed_docs[len(base) :]
+    return before, after, all_feed_docs, all_feed_docs[len(base) :]
 
-    owners = _company_of_docs(load_dataset(dataset, refresh=refresh), all_feed_docs)
-    shock_ids = [d.doc_id for d in feed_docs]
-    pool_before, pool_after = _pool(before, owners), _pool(after, owners)
-    entered_keys = [k for k in pool_after if k not in pool_before]
-    left_keys = [k for k in pool_before if k not in pool_after]
 
-    p_before = {f["company"]: f["probability"] for f in before["forecasts"]}
-    p_after = {f["company"]: f["probability"] for f in after["forecasts"]}
-    stance_b = {f["company"]: (f.get("thesis") or {}).get("stance") for f in before["forecasts"]}
-    stance_a = {f["company"]: (f.get("thesis") or {}).get("stance") for f in after["forecasts"]}
-    signals = _signals(feed_docs, after["screening"])
-    companies = []
-    for code in sorted(p_after):
-        entered = [pool_after[k] for k in entered_keys if pool_after[k]["company"] == code]
-        left = [pool_before[k] for k in left_keys if pool_before[k]["company"] == code]
-        b, a = p_before.get(code), p_after[code]
+def _company_context(before, after, pools, keys, signals) -> dict[str, Any]:
+    """The per-company figures the shock table is built from."""
+    pool_before, pool_after = pools
+    entered_keys, left_keys = keys
+    return {
+        "p_before": {f["company"]: f["probability"] for f in before["forecasts"]},
+        "p_after": {f["company"]: f["probability"] for f in after["forecasts"]},
+        "stance_before": {
+            f["company"]: (f.get("thesis") or {}).get("stance") for f in before["forecasts"]
+        },
+        "stance_after": {
+            f["company"]: (f.get("thesis") or {}).get("stance") for f in after["forecasts"]
+        },
+        "pool_before": pool_before,
+        "pool_after": pool_after,
+        "entered_keys": entered_keys,
+        "left_keys": left_keys,
+        "signals": signals,
+    }
+
+
+def _company_rows(ctx: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per company, largest move first."""
+    rows = []
+    for code in sorted(ctx["p_after"]):
+        entered = [
+            ctx["pool_after"][k]
+            for k in ctx["entered_keys"]
+            if ctx["pool_after"][k]["company"] == code
+        ]
+        left = [
+            ctx["pool_before"][k]
+            for k in ctx["left_keys"]
+            if ctx["pool_before"][k]["company"] == code
+        ]
+        b, a = ctx["p_before"].get(code), ctx["p_after"][code]
         delta = round(a - b, 6) if b is not None else None
-        companies.append(
+        rows.append(
             {
                 "company": code,
                 "before": b,
                 "after": a,
                 "delta": delta,
-                "stance_before": stance_b.get(code),
-                "stance_after": stance_a.get(code),
+                "stance_before": ctx["stance_before"].get(code),
+                "stance_after": ctx["stance_after"].get(code),
                 "changed": bool(entered or left or (delta and abs(delta) >= 1e-6)),
                 "entered": entered,
                 "left": left,
-                "signals": signals.get(code, []),
+                "signals": ctx["signals"].get(code, []),
             }
         )
-    companies.sort(key=lambda c: (-abs(c["delta"] or 0.0), c["company"]))
+    rows.sort(key=lambda c: (-abs(c["delta"] or 0.0), c["company"]))
+    return rows
 
-    documents = _documents(feed_docs, pool_after, after["screening"])
 
+def _result_block(dataset, before, after, shock, documents, companies, keys) -> dict[str, Any]:
+    """The shock report, less its summary sentence."""
+    entered_keys, left_keys = keys
     tone_b, tone_a = before["calibration"]["macro_tone"], after["calibration"]["macro_tone"]
     seen = {(s["doc_id"], s["quote"]) for s in tone_b["sources"]}
     held_b = {h["company"] for h in before["portfolio"]["holdings"]}
     held_a = {h["company"] for h in after["portfolio"]["holdings"]}
-    moved = [c for c in companies if c["changed"]]
-    result = {
+    return {
         "dataset": dataset,
         "as_of": after["as_of"],
-        "shock": [dict(item, doc_id=doc_id) for item, doc_id in zip(clean, shock_ids, strict=True)],
+        "shock": shock,
         "documents": documents,
         "companies": companies,
         "market_tone": {
@@ -305,8 +368,6 @@ def apply_shock(
             - before["budget"]["documents_dropped_over_cap"]
         ),
     }
-    result["summary"] = _summary(result, moved)
-    return result
 
 
 def _documents(feed_docs, pool_after, screening: dict) -> list[dict[str, Any]]:
