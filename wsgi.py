@@ -22,7 +22,11 @@ from typing import Dict, List, Optional
 from conviction import inputs, pipeline, report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATASET = os.environ.get("CONVICTION_DATASET", "live")
+# Default to the committed stub, resolved from this file so the working directory
+# cannot change which dataset the app serves. A cold Vercel start must not try a
+# live pull: there is no cache there and the first request would hang.
+DATASET = os.environ.get("CONVICTION_DATASET") or os.path.join(HERE, "data", "stub")
+DATASET = DATASET if DATASET in ("live", "live-nse") else os.path.abspath(DATASET)
 WEB = os.path.join(HERE, "conviction", "web", "index.html")
 REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
