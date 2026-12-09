@@ -147,14 +147,13 @@ def forward_outcome(adapter: DataAdapter, company: str, as_of: str, horizon: int
     return 1 if (c1 / c0) > (i1 / i0) else 0
 
 
-def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
-                 as_of: str, horizon: int, step: int = 10, lookback_days: int = 170) -> List[Tuple[float, int]]:
+def walk_forward_blocks(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
+                        as_of: str, horizon: int, step: int = 10,
+                        lookback_days: int = 170) -> List[List[Tuple[float, int]]]:
+    """Resolved (score, outcome) pairs grouped by the date they were scored, oldest first."""
     dates = sorted({r.date for c in companies for r in adapter.prices(c) if r.date <= as_of})
-    if not dates:
-        return []
-    window = dates[-lookback_days:]
-    pairs: List[Tuple[float, int]] = []
-    for date in window[::step]:
+    blocks: List[List[Tuple[float, int]]] = []
+    for date in dates[-lookback_days:][::step]:
         feats = {}
         for code in companies:
             f = features_at(adapter, corpus, code, date)
@@ -162,12 +161,36 @@ def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
                 feats[code] = f
         if len(feats) < 4:
             continue
-        sc = scores(feats)
-        for code, s in sc.items():
+        pairs = []
+        for code, s in scores(feats).items():
             y = forward_outcome(adapter, code, date, horizon)
             if y is not None:
                 pairs.append((s, y))
-    return pairs
+        blocks.append(pairs)
+    return blocks
+
+
+def out_of_sample_errors(blocks: Sequence[List[Tuple[float, int]]], horizon: int, step: int) -> List[float]:
+    """Squared errors of the shipped mapping on dates it was not fitted on.
+
+    For each date block the Platt curve is refitted on earlier blocks only, skipping the
+    blocks whose 20-session outcomes had not resolved yet at that date (the embargo).
+    """
+    lag = -(-horizon // step)
+    errors: List[float] = []
+    for t, test in enumerate(blocks):
+        train = [pair for block in blocks[:max(t - lag + 1, 0)] for pair in block]
+        if len(train) < 30:
+            continue
+        fit = fit_platt(train)
+        errors += [(_sigmoid(fit["a"] * sc + fit["b"]) - y) ** 2 for sc, y in test]
+    return errors
+
+
+def walk_forward(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
+                 as_of: str, horizon: int, step: int = 10, lookback_days: int = 170) -> List[Tuple[float, int]]:
+    blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step, lookback_days)
+    return [pair for block in blocks for pair in block]
 
 
 def brier(pairs: Sequence[Tuple[float, int]], fn) -> float:
@@ -210,29 +233,35 @@ def _mean_sd(values: Sequence[float]) -> Tuple[float, float]:
 
 def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence[str],
                        as_of: str, horizon: int, step: int = 10) -> Dict:
-    pairs = walk_forward(adapter, corpus, companies, as_of, horizon, step=step)
+    blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step)
+    pairs = [pair for block in blocks for pair in block]
     platt = fit_platt(pairs)
     base_rate = (sum(y for _, y in pairs) / len(pairs)) if pairs else 0.5
     a, b = platt["a"], platt["b"]
-    errors_cal = [(_sigmoid(a * s + b) - y) ** 2 for s, y in pairs]
+    errors_in = [(_sigmoid(a * s + b) - y) ** 2 for s, y in pairs]
+    oos = out_of_sample_errors(blocks, horizon, step)
+    errors_cal = oos or errors_in                      # out of sample whenever there is enough history
+    where = "out of sample" if oos else "in sample"
     errors_raw = [(_sigmoid(s) - y) ** 2 for s, y in pairs]
     errors_coin = [(0.5 - y) ** 2 for s, y in pairs]
+    if oos:    # the coin flip is scored on the same dates as the out-of-sample figure
+        errors_coin = errors_coin[len(errors_coin) - len(oos):]
     cal_mean, cal_sd = _mean_sd(errors_cal)
     coin_mean, _ = _mean_sd(errors_coin)
     # Overlapping windows: 20-session outcomes sampled every `step` dates are not independent
     # bets, so the effective sample is scaled down by the overlap factor.
     n = len(pairs)
-    n_eff = max(n * step / horizon, 1.0) if n else 0.0
+    n_eff = max(len(errors_cal) * step / horizon, 1.0) if n else 0.0
     se = (cal_sd / math.sqrt(n_eff)) if n_eff else float("nan")
     skill = coin_mean - cal_mean
     if not n:
         reading = "no resolved history: the score cannot be checked on this bundle"
     elif skill > se and skill > 0:
-        reading = (f"the score beat a coin flip by {skill:.4f} on this history, about "
+        reading = (f"the score beat a coin flip {where} by {skill:.4f}, about "
                    f"{skill / se:.1f} standard errors: weak but real evidence of skill")
     else:
-        reading = (f"the score did not beat a coin flip by more than one standard error on this "
-                   f"history ({skill:+.4f} +/- {se:.4f}): no measurable skill, stated rather than hidden")
+        reading = (f"no measurable skill: the score did not beat a coin flip {where} by more than one "
+                   f"standard error ({skill:+.4f} +/- {se:.4f}), stated rather than hidden")
     bins: Dict[str, Dict[str, int]] = {}
     for s, y in pairs:
         prob = _sigmoid(a * s + b)
@@ -246,7 +275,9 @@ def calibration_report(adapter: DataAdapter, corpus: Corpus, companies: Sequence
             "observations": n, "effective_sample": round(n_eff, 1),
             "brier": {"coin_flip_0_5": round(coin_mean, 4) if n else None,
                       "uncalibrated": round(sum(errors_raw) / n, 4) if n else None,
-                      "calibrated": round(cal_mean, 4) if n else None},
+                      "calibrated": round(cal_mean, 4) if n else None,
+                      "calibrated_in_sample": round(sum(errors_in) / n, 4) if n else None},
+            "brier_scored_on": f"{len(errors_cal)} calls {where}",
             "brier_standard_error": round(se, 4) if n else None,
             "skill_vs_coin_flip": round(skill, 4) if n else None,
             "reading": reading,

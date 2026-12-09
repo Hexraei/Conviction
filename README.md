@@ -170,7 +170,7 @@ for a coin flip, for the uncalibrated score and for the calibrated one. If the c
 coin flip by more than the standard error, the output says the score showed no measurable skill on this history —
 that is the honest reading, and it is stated rather than dressed up. The slope is floored at 0.2 so a no-skill score
 still produces a differentiated call instead of collapsing every name to 50%; the cost of that floor is visible in the
-same block. The committed numbers, 0.2543 calibrated and 0.3293 uncalibrated over 180 resolved calls, were computed on Python 3.10.12, and the conclusion they support is that the score shows no measurable skill beyond a coin flip on this history. On Python 3.12.3 the same tree reads about 0.0007 lower in each figure, so treat the fourth decimal as interpreter-dependent rather than meaningful.
+same block. The headline is the out-of-sample figure: 0.2582 calibrated against 0.25 for a coin flip, scored on 132 calls the curve was not fitted on (skill -0.0082 +/- 0.0186), so there is no measurable skill beyond a coin flip. 0.2543 is the same curve scored in sample on all 180 calls and is not a skill claim; the uncalibrated score reads 0.3293. Measured on Python 3.12.3; treat the fourth decimal as interpreter-dependent.
 
 **Macro.** Screened macro items produce a market-wide tone; a hawkish shock lowers every probability by the same shift
 and shrinks the book, and the sentences that produced the tone are cited.

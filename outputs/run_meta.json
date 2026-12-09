@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T19:30:17",
+  "generated_at": "2026-12-09T19:54:06",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
-    "root": "/home/sandbox/work/pw/data/stub",
+    "root": "/home/hexraei/Projects/conviction/data/stub",
     "companies": 12,
     "documents": 99,
     "manifest": {
@@ -49,19 +49,27 @@
     }
   },
   "model": {
-    "mode": "model",
-    "note": "48 cached replies replayed: no CONVICTION_API_KEY in the environment, so the committed run was replayed rather than argued live",
+    "mode": "partial",
+    "note": "24 cached replies replayed: no CONVICTION_API_KEY in the environment, so the committed run was replayed rather than argued live. Sides the model actually wrote, of 12 companies: bull 6, bear 3, risk 6, judge 6; a company counts as model-argued only when it made both bull and bear",
     "provider": "none",
     "base_url": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
     "key_status": "missing",
     "focused_on": [],
+    "sides_by_model": {
+      "bull": 6,
+      "bear": 3,
+      "risk": 6,
+      "judge": 6
+    },
     "companies_argued_by_model": [
       "A03",
-      "A04",
       "A07",
+      "A11"
+    ],
+    "companies_rules_only": [
+      "A04",
       "A09",
-      "A11",
       "A14",
       "A17",
       "A21",
@@ -70,7 +78,6 @@
       "A28",
       "A31"
     ],
-    "companies_rules_only": [],
     "calls": [
       {
         "role": "bull",
@@ -255,37 +262,37 @@
       {
         "role": "bull",
         "company": "A14",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1050,
-        "tokens_out": 524,
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
         "retries": 0
       },
       {
         "role": "bear",
         "company": "A14",
-        "ok": true,
-        "note": "3 verified claim(s)",
-        "tokens_in": 1171,
-        "tokens_out": 1007,
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
         "retries": 0
       },
       {
         "role": "risk",
         "company": "A14",
-        "ok": true,
-        "note": "phrasing only; strength from the price series",
-        "tokens_in": 1213,
-        "tokens_out": 474,
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
         "retries": 0
       },
       {
         "role": "judge",
         "company": "A14",
-        "ok": true,
-        "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1197,
-        "tokens_out": 466,
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
         "retries": 0
       },
       {
@@ -323,197 +330,17 @@
         "tokens_in": 1162,
         "tokens_out": 483,
         "retries": 0
-      },
-      {
-        "role": "bull",
-        "company": "A21",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1044,
-        "tokens_out": 841,
-        "retries": 0
-      },
-      {
-        "role": "bear",
-        "company": "A21",
-        "ok": false,
-        "note": "reply JSON did not parse: Expecting ',' delimiter: line 10 column 6 (char 309)",
-        "tokens_in": 1182,
-        "tokens_out": 900,
-        "retries": 0
-      },
-      {
-        "role": "risk",
-        "company": "A21",
-        "ok": true,
-        "note": "phrasing only; strength from the price series",
-        "tokens_in": 1225,
-        "tokens_out": 234,
-        "retries": 0
-      },
-      {
-        "role": "judge",
-        "company": "A21",
-        "ok": true,
-        "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1190,
-        "tokens_out": 505,
-        "retries": 0
-      },
-      {
-        "role": "bull",
-        "company": "A23",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1053,
-        "tokens_out": 708,
-        "retries": 0
-      },
-      {
-        "role": "bear",
-        "company": "A23",
-        "ok": false,
-        "note": "reply JSON did not parse: Expecting ',' delimiter: line 10 column 6 (char 396)",
-        "tokens_in": 1205,
-        "tokens_out": 900,
-        "retries": 0
-      },
-      {
-        "role": "risk",
-        "company": "A23",
-        "ok": true,
-        "note": "phrasing only; strength from the price series",
-        "tokens_in": 1197,
-        "tokens_out": 381,
-        "retries": 0
-      },
-      {
-        "role": "judge",
-        "company": "A23",
-        "ok": true,
-        "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1156,
-        "tokens_out": 499,
-        "retries": 0
-      },
-      {
-        "role": "bull",
-        "company": "A26",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1052,
-        "tokens_out": 847,
-        "retries": 0
-      },
-      {
-        "role": "bear",
-        "company": "A26",
-        "ok": false,
-        "note": "reply contained no JSON object",
-        "tokens_in": 1177,
-        "tokens_out": 900,
-        "retries": 0
-      },
-      {
-        "role": "risk",
-        "company": "A26",
-        "ok": true,
-        "note": "phrasing only; strength from the price series",
-        "tokens_in": 1169,
-        "tokens_out": 341,
-        "retries": 0
-      },
-      {
-        "role": "judge",
-        "company": "A26",
-        "ok": true,
-        "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1130,
-        "tokens_out": 516,
-        "retries": 0
-      },
-      {
-        "role": "bull",
-        "company": "A28",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1047,
-        "tokens_out": 682,
-        "retries": 0
-      },
-      {
-        "role": "bear",
-        "company": "A28",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1172,
-        "tokens_out": 1365,
-        "retries": 0
-      },
-      {
-        "role": "risk",
-        "company": "A28",
-        "ok": true,
-        "note": "phrasing only; strength from the price series",
-        "tokens_in": 1203,
-        "tokens_out": 222,
-        "retries": 0
-      },
-      {
-        "role": "judge",
-        "company": "A28",
-        "ok": true,
-        "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1149,
-        "tokens_out": 655,
-        "retries": 0
-      },
-      {
-        "role": "bull",
-        "company": "A31",
-        "ok": true,
-        "note": "2 verified claim(s)",
-        "tokens_in": 1044,
-        "tokens_out": 738,
-        "retries": 0
-      },
-      {
-        "role": "bear",
-        "company": "A31",
-        "ok": false,
-        "note": "reply contained no JSON object",
-        "tokens_in": 1181,
-        "tokens_out": 900,
-        "retries": 0
-      },
-      {
-        "role": "risk",
-        "company": "A31",
-        "ok": true,
-        "note": "phrasing only; strength from the price series",
-        "tokens_in": 1265,
-        "tokens_out": 418,
-        "retries": 0
-      },
-      {
-        "role": "judge",
-        "company": "A31",
-        "ok": true,
-        "note": "commentary; the probability and the band are the desk's",
-        "tokens_in": 1226,
-        "tokens_out": 738,
-        "retries": 0
       }
     ],
     "keys_configured": 0,
     "keys_served": {},
-    "cache_hits": 48,
-    "calls_ok": 41,
+    "cache_hits": 24,
+    "calls_ok": 21,
     "calls_failed": 7,
-    "tokens_in": 55219,
-    "tokens_out": 32365,
+    "tokens_in": 27521,
+    "tokens_out": 16604,
     "blocked_model_claims": [],
-    "stopped": ""
+    "stopped": "provider failing (no CONVICTION_API_KEY set); remaining companies argued by rules"
   },
   "calibration": {
     "platt": {
@@ -527,15 +354,17 @@
     },
     "base_rate": 0.5222,
     "observations": 180,
-    "effective_sample": 90.0,
+    "effective_sample": 66.0,
     "brier": {
       "coin_flip_0_5": 0.25,
       "uncalibrated": 0.3293,
-      "calibrated": 0.2543
+      "calibrated": 0.2582,
+      "calibrated_in_sample": 0.2543
     },
-    "brier_standard_error": 0.0139,
-    "skill_vs_coin_flip": -0.0043,
-    "reading": "the score did not beat a coin flip by more than one standard error on this history (-0.0043 +/- 0.0139): no measurable skill, stated rather than hidden",
+    "brier_scored_on": "132 calls out of sample",
+    "brier_standard_error": 0.0186,
+    "skill_vs_coin_flip": -0.0082,
+    "reading": "no measurable skill: the score did not beat a coin flip out of sample by more than one standard error (-0.0082 +/- 0.0186), stated rather than hidden",
     "reliability_buckets": [
       {
         "bucket": "0-20%",
@@ -586,7 +415,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T19:30:01",
+    "previous_run": "2026-12-09T19:30:17",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],

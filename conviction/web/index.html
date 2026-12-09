@@ -356,8 +356,10 @@ async function load() {
       : '<span class="flag">no verified driver</span>'])).join("");
   const b = d.calibration.brier;
   document.getElementById("cal").textContent =
-    `Calibration on visible history (${d.calibration.observations} resolved calls): Brier ${b.calibrated} calibrated, ` +
-    `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip. Base rate ${pct(d.calibration.base_rate)}.`;
+    `Brier ${b.calibrated} calibrated (${d.calibration.brier_scored_on || "visible history"}), ` +
+    `${b.calibrated_in_sample == null ? "" : b.calibrated_in_sample + " in sample, "}` +
+    `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip, over ${d.calibration.observations} resolved calls. ` +
+    `${d.calibration.reading || ""} Base rate ${pct(d.calibration.base_rate)}.`;
   const pb = document.querySelector("#pf tbody");
   pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${esc(h.company)}</b>`, esc(h.sector), pct(h.weight),
     esc(h.paper_notional_inr.toLocaleString("en-IN"))])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";

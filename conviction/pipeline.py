@@ -336,8 +336,9 @@ def _debate(packs: Dict[str, EvidencePack], agents: Dict, provider,
         out["blocked"].extend(result["blocked"])
         if result["verdict"]:
             out["verdicts"][company] = result["verdict"]
-        out["argued_by"][company] = ("model" if any(r.ok and r.role != "judge"
-                                                   for r in result["records"]) else "rules")
+        # a company counts as model-argued only when the model made BOTH the bull and the bear case
+        made = {r.role for r in result["records"] if r.ok}
+        out["argued_by"][company] = "model" if {"bull", "bear"} <= made else "rules"
         if getattr(model, "key_rejected", False):
             out["stop"] = f"key refused by the provider: {model.last_error}"
         elif out["argued_by"][company] == "rules":
@@ -363,6 +364,13 @@ def _model_block(model, debate: Dict, use_model: bool,
     by_rules = sorted(c for c, how in argued_by.items() if how != "model")
     mode = "model" if by_model and not by_rules else ("partial" if by_model else "rules-only")
     note = _model_note(model, mode, len(by_model), len(by_rules), use_model, debate["stop"])
+    total = len(argued_by)
+    sides = {role: sum(1 for r in records if r.ok and r.role == role)
+             for role in ("bull", "bear", "risk", "judge")}
+    if records:
+        note += (f". Sides the model actually wrote, of {total} companies: " +
+                 ", ".join(f"{role} {n}" for role, n in sides.items()) +
+                 "; a company counts as model-argued only when it made both bull and bear")
     ok = sum(1 for r in records if r.ok)
     return {
         "mode": mode,
@@ -374,6 +382,7 @@ def _model_block(model, debate: Dict, use_model: bool,
                        else ("refused: " + model.last_error
                              if getattr(model, "key_rejected", False) else "accepted")),
         "focused_on": sorted(c.upper() for c in model_focus) if model_focus else [],
+        "sides_by_model": sides,
         "companies_argued_by_model": by_model,
         "companies_rules_only": by_rules,
         "calls": [r.to_dict() for r in records],

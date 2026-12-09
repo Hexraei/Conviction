@@ -15,7 +15,7 @@ python3 -m conviction run --dataset data/stub --out outputs
 | 127 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 127 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |
-| Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3293`, `0.2543` (the same on 3.10.12 and on 3.12.3; see the note below) |
+| Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3293`, `0.2582` calibrated out of sample on 132 calls (`calibrated_in_sample` is 0.2543 on all 180; see the note below) |
 | 8% name cap | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_position'])"` | `0.08` |
 | 25% sector cap | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_sector'])"` | `0.25` |
 | 5% cash floor | `python3 -c "from conviction.config import LIMITS;print(LIMITS['min_cash'])"` | `0.05` |
@@ -29,7 +29,7 @@ from there, so the README and the code cannot drift apart.
 
 ## Note on the Brier score
 
-The headline pair, 0.2543 calibrated and 0.3293 uncalibrated over 180 resolved calls, was computed on Python 3.10.12. The score shows no measurable skill beyond a coin flip on this history. A fresh run of this tree on Python 3.12.3 (checked 2026-12-09) printed the same pair, 0.2543 and 0.3293, so no interpreter gap shows on the current code. An earlier tree did show a 0.0007 gap between 3.10.12 and 3.12.3, and we never found its cause. The coin-flip Brier remains 0.25.
+The headline is the out-of-sample Brier: 0.2582 calibrated against 0.25 for a coin flip, on the 132 calls whose curve was fitted only on earlier dates whose outcomes had resolved (an embargo of two date blocks). Skill is -0.0082 with a standard error of 0.0186: no measurable skill. The in-sample 0.2543 over all 180 calls is printed beside it as `calibrated_in_sample` and is not a skill claim. Uncalibrated is 0.3293. Measured on Python 3.12.3 on 2026-12-09; the earlier 3.10.12 comparison belonged to the in-sample figure and has not been repeated. A harsher fit (free slope, shrinkage toward the base rate) scores 0.2548 out of sample but leaves every probability near 52% and the book empty; it is not shipped.
 Check yours with `python3 --version`. Note that `run` overwrites `outputs/`; read the committed pair first with
 `git show HEAD:outputs/run_meta.json`.
 
