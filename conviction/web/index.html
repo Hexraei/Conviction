@@ -205,7 +205,8 @@ function renderMode(data) {
   box.hidden = false;
   const label = m.mode === "model" ? "Model-argued" :
                 (m.mode === "partial" ? "Partly model-argued" : "Rules only");
-  document.getElementById("mode-line").textContent = `${label}: ${m.note || ""}`;
+  const failed = ((data.dataset && data.dataset.warnings) || []).find(w => w.startsWith("LIVE FETCH FAILED"));
+  document.getElementById("mode-line").textContent = (failed ? failed + " " : "") + `${label}: ${m.note || ""}`;
   const calls = `${m.calls_ok + m.calls_failed || 0} model calls: ${m.calls_ok || 0} produced a usable ` +
     `case, ${m.calls_failed || 0} fell back to rules` +
     (m.cache_hits ? `; ${m.cache_hits} replies replayed from the run cache, and with a key set ` +
