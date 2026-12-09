@@ -104,6 +104,16 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _inspect_line(rep: dict) -> str:
+    """The one-line summary `inspect` ends with, for whatever dataset was read."""
+    coverage = rep.get("filing_coverage") or "none (no filings source on this dataset)"
+    return (
+        f"\nOK: {rep['companies']} companies, "
+        f"{rep['sessions']['min']}-{rep['sessions']['max']} sessions, "
+        f"{sum(rep['documents'].values())} documents, filings cover {coverage} companies."
+    )
+
+
 def main(argv: list | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -166,12 +176,7 @@ def main(argv: list | None = None) -> int:
         feed = pipeline.load_feed(args.feed)
         rep["feed_extras"] = len(feed)
         print(json.dumps(rep, indent=2))
-        print(
-            f"\nOK: {rep['companies']} companies, "
-            f"{rep['sessions']['min']}-{rep['sessions']['max']} sessions, "
-            f"{sum(rep['documents'].values())} documents, filings cover {rep['filing_coverage']} "
-            f"companies."
-        )
+        print(_inspect_line(rep))
         for w in rep["warnings"]:
             print(f"warning: {w}")
         return 0

@@ -43,13 +43,54 @@ from .live_fetch import (
     _reliability,
 )
 
+# Where a pulled bundle lives. Three overrides, because the directory a run writes is
+# also the directory a server has to find again, possibly after midnight IST:
+#   CONVICTION_LIVE_CACHE      the root the dated bundles sit under (default below)
+#   CONVICTION_LIVE_DATE       the dated bundle to use, instead of today in IST
+#   CONVICTION_LIVE_CACHE_DIR  one exact directory, no date segment at all
+# The bundle is named for the day it was pulled, so a run started at 23:50 IST and a
+# request served at 00:10 IST otherwise disagree about where the data is.
+CACHE_ENV = "CONVICTION_LIVE_CACHE"
+DATE_ENV = "CONVICTION_LIVE_DATE"
+DIR_ENV = "CONVICTION_LIVE_CACHE_DIR"
+DEFAULT_CACHE_ROOT = "data/cache/live"
+
+# The terms each source is used on, written into the bundle's meta.json and read back by
+# `manifest()`. Module level so a recorded bundle can be written by the same definition
+# instead of a copy that drifts (scripts/seed_live_cache.py).
+TERMS = {
+    "prices": (
+        "Yahoo Finance public chart endpoint, the same upstream data the "
+        "yfinance library uses; free, no key, personal/research use. Pulled "
+        "and cached by this repository, not redistributed."
+    ),
+    "news": (
+        "Google News RSS: headlines, publisher and links are kept per item; the "
+        "article itself is never copied, only the headline and snippet the feed "
+        "returns, with the publisher named."
+    ),
+}
+
+
+def _env(name: str) -> str:
+    return (os.environ.get(name) or "").strip()
+
+
+def _today_ist() -> str:
+    return datetime.now(IST).date().isoformat()
+
+
+def cache_root_default() -> str:
+    """The cache root, honouring CONVICTION_LIVE_CACHE."""
+    return _env(CACHE_ENV) or DEFAULT_CACHE_ROOT
+
 
 class LiveAdapter(DataAdapter):
     """Live NSE bundle with a disk cache that doubles as the audit trail."""
 
     def __init__(
         self,
-        cache_root: str = "data/cache/live",
+        cache_root: str | None = None,
         refresh: bool = False,
         offline: bool = False,
         max_age_hours: float = 6.0,
@@ -57,7 +98,7 @@ class LiveAdapter(DataAdapter):
         symbols: Sequence[str] | None = None,
         deadline_seconds: float | None = None,
     ):
-        self.cache_root = cache_root
+        self.cache_root = cache_root or cache_root_default()
         self.refresh = refresh
         self.offline = offline
         self.max_age_hours = max_age_hours
@@ -89,10 +130,17 @@ class LiveAdapter(DataAdapter):
 
     # ---- cache ---------------------------------------------------------------
     def _resolve_cache_dir(self) -> str:
+        pinned = _env(DIR_ENV)
+        if pinned:
+            # an exact directory: the bundle keeps being used whatever the date is
+            os.makedirs(pinned, exist_ok=True)
+            return pinned
         os.makedirs(self.cache_root, exist_ok=True)
-        today = datetime.now(IST).date().isoformat()
+        today = _env(DATE_ENV) or _today_ist()
         preferred = os.path.join(self.cache_root, today)
         if self.offline:
+            if os.path.exists(os.path.join(preferred, "meta.json")):
+                return preferred
             dirs = sorted(
                 d
                 for d in os.listdir(self.cache_root)
@@ -225,18 +273,10 @@ class LiveAdapter(DataAdapter):
             "sources": self.sources,
             "universe": self._companies,
             "index": INDEX_SYMBOL,
-            "terms": {
-                "prices": (
-                    "Yahoo Finance public chart endpoint, the same upstream data the "
-                    "yfinance library uses; free, no key, personal/research use. Pulled "
-                    "and cached by this repository, not redistributed."
-                ),
-                "news": (
-                    "Google News RSS: headlines, publisher and links are kept per item; the "
-                    "article itself is never copied, only the headline and snippet the feed "
-                    "returns, with the publisher named."
-                ),
-            },
+            "terms": dict(TERMS),
+            # kept from an earlier write: a bundle recorded out of process says so, and a
+            # later run that refetches the news must not quietly drop that provenance
+            "recording": self._meta.get("recording"),
         }
         self._write("meta.json", self._meta)
 
@@ -249,6 +289,8 @@ class LiveAdapter(DataAdapter):
             "companies": self._companies,
             "cache_dir": self._dir,
             "fetched_at": self._meta.get("fetched_at"),
+            # how this bundle was recorded, when it was not pulled in-process
+            "recording": self._meta.get("recording"),
             "sources": self._meta.get("sources", []),
             "terms": self._meta.get("terms", {}),
         }
@@ -383,6 +425,9 @@ class LiveAdapter(DataAdapter):
             },
             "index_rows": len(dates),
             "documents": kinds,
+            # the live bundle has no filings source, and `inspect` prints this line for
+            # every dataset; a missing key used to raise a KeyError there
+            "filing_coverage": f"0/{len(self._companies)}",
             "requests": len(self.sources),
             "warnings": self.warnings,
             "terms": self._meta.get("terms", {}),
@@ -406,7 +451,7 @@ class LiveAdapter(DataAdapter):
 
 
 def load_live(
-    cache_root: str = "data/cache/live",
+    cache_root: str | None = None,
     refresh: bool = False,
     offline: bool = False,
     symbols: Sequence[str] | None = None,

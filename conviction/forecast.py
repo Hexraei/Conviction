@@ -1,7 +1,7 @@
 """Probabilities, and the evidence that they are calibrated.
 
 The forecast is a cross-sectional one: for each company, the probability that
-its total return beats the anonymised index over the next H trading days. The
+its total return beats the benchmark over the next H trading days. The
 score is a weighted blend of price behaviour and screened sentiment; the
 probability is that score pushed through a Platt scaling fitted walk-forward on
 the visible history only. The sealed window is never touched.
@@ -27,6 +27,19 @@ FEATURE_WEIGHTS = {
     "volume_trend": 0.2,
     "sentiment": 0.6,
 }
+
+
+def index_label(manifest: dict | None) -> str:
+    """What this run's benchmark is called, in words that are true for its data.
+
+    The stub bundle ships an anonymised index called IDX; a live pull ranks against the
+    NIFTY 50, which is the benchmark the prices came with. A reader should never be told
+    the index is anonymised when it is a real one, or the reverse.
+    """
+    code = str((manifest or {}).get("index_code") or "").upper()
+    if "NIFTY" in code:
+        return "the NIFTY 50"
+    return "the anonymised index"
 
 
 def _sigmoid(x: float) -> float:
@@ -403,6 +416,7 @@ def build_forecast(
             "direction; relative ranking is unchanged, the book de-risks"
         ),
     }
+    label = index_label(adapter.manifest())
     records = []
     for code, s in sc.items():
         p = min(max(_sigmoid(a * (s + tilt) + b), FORECAST["min_prob"]), FORECAST["max_prob"])
@@ -413,10 +427,10 @@ def build_forecast(
                 "sector": pack.sector,
                 "score": round(s, 4),
                 "probability": round(p, 4),
-                "event": FORECAST["event"].format(h=horizon),
+                "event": FORECAST["event"].format(h=horizon, index=label),
                 "resolution": (
                     f"resolves at the close {horizon} trading days after the dataset cutoff: "
-                    f"{code} cumulative return versus the anonymised index over that window"
+                    f"{code} cumulative return versus {label} over that window"
                 ),
                 "drivers": [
                     {

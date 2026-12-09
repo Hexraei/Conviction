@@ -19,7 +19,9 @@ FORECAST: dict[str, Any] = {
     "min_prob": 0.05,
     "max_prob": 0.95,
     "min_edge_to_act": 0.03,  # probability edge over base rate before we hold a name
-    "event": "beats the anonymised index over the next {h} trading days",
+    # {index} is filled from the run's own manifest: "the anonymised index" for the stub
+    # bundle, "the NIFTY 50" for a live pull (see forecast.index_label)
+    "event": "beats {index} over the next {h} trading days",
 }
 
 EVIDENCE: dict[str, Any] = {

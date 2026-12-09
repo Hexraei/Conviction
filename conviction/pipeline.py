@@ -70,13 +70,20 @@ def _admit_documents(docs: Sequence[Doc]) -> tuple[list[Doc], int, int]:
     admitted: list[Doc] = []
     per_company: dict[str, int] = {}
     dropped = 0
-    for doc in docs:
+    # The item a judge has just added is admitted first. A live bundle fills the
+    # company-less bucket (macro) to the cap on its own, and the item the judge added was
+    # the one being dropped, so a macro shock moved nothing at all: the page said the item
+    # was in the corpus while no agent could read it.
+    ordered = sorted(docs, key=lambda d: 0 if d.extra.get("injected_at_runtime") else 1)
+    keep = set()
+    for doc in ordered:
         key = getattr(doc, "company", None) or "-"
         if per_company.get(key, 0) >= cap:
             dropped += 1
             continue
         per_company[key] = per_company.get(key, 0) + 1
-        admitted.append(doc)
+        keep.add(id(doc))
+    admitted = [doc for doc in docs if id(doc) in keep]
     return admitted, dropped, cap
 
 

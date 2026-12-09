@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import time
@@ -28,6 +29,11 @@ DTD_MARKERS = (b"<!DOCTYPE", b"<!ENTITY")
 
 # symbol, search name, sector. Sector labels are maintained here, not fetched,
 # because Yahoo's sector endpoint now needs a crumb/cookie handshake.
+#
+# TATAMOTORS was here and no longer resolves at Yahoo ("No results for
+# 'TATAMOTORS.NS'"): the 2025 demerger left the passenger-vehicle business trading as
+# TMPV. A dead symbol is not cosmetic, because the adapter retries it on every run and
+# drops it with a warning, so the universe names TMPV.
 UNIVERSE: list[tuple[str, str, str]] = [
     ("RELIANCE", "Reliance Industries", "Energy"),
     ("ONGC", "ONGC", "Energy"),
@@ -46,7 +52,7 @@ UNIVERSE: list[tuple[str, str, str]] = [
     ("LT", "Larsen Toubro", "Industrials"),
     ("BHARTIARTL", "Bharti Airtel", "Telecom"),
     ("MARUTI", "Maruti Suzuki", "Consumer Discretionary"),
-    ("TATAMOTORS", "Tata Motors", "Consumer Discretionary"),
+    ("TMPV", "Tata Motors Passenger Vehicles", "Consumer Discretionary"),
     ("SUNPHARMA", "Sun Pharmaceutical", "Health Care"),
     ("DRREDDY", "Dr Reddys Laboratories", "Health Care"),
     ("TATASTEEL", "Tata Steel", "Materials"),
@@ -221,14 +227,19 @@ def _rss_items(payload: bytes, limit: int) -> list[dict]:
     root = ET.fromstring(payload)
     items = []
     for node in root.findall(".//item"):
-        title = (node.findtext("title") or "").strip()
+        title = html.unescape(node.findtext("title") or "").strip()
         link = (node.findtext("link") or "").strip()
         pub = (node.findtext("pubDate") or "").strip()
-        summary = re.sub(r"<[^>]+>", " ", node.findtext("description") or "")
-        summary = re.sub(r"\s+", " ", summary).strip()
         src_node = node.find("source")
-        source = (src_node.text or "").strip() if src_node is not None else ""
+        source = html.unescape(src_node.text or "").strip() if src_node is not None else ""
         source_url = src_node.get("url") if src_node is not None else ""
+        # Google News puts the headline back in <description>, then the publisher, with
+        # &nbsp; between them. Kept as-is, every quote would be the headline twice plus a
+        # publisher name, which is not a sentence anyone wrote.
+        summary = html.unescape(re.sub(r"<[^>]+>", " ", node.findtext("description") or ""))
+        summary = re.sub(r"\s+", " ", summary).strip()
+        if _restates(summary, title, source):
+            summary = ""
         if not title:
             continue
         try:
@@ -264,10 +275,49 @@ def _macro_parser(payload: bytes) -> dict:
     return {"items": _rss_items(payload, 5)}
 
 
+def _norm_source(name: str) -> str:
+    """A publisher name reduced to what identifies it, for trust lookup.
+
+    Google News reports the publisher as it prints it: "Moneycontrol.com",
+    "BusinessLine", "CNBC TV18", "The Financial Express". Compared literally against the
+    lists below, none of those matched, so a Reuters or Moneycontrol headline was scored
+    as untrusted and fell under the evidence floor: a live run produced no cards at all.
+    """
+    key = (name or "").strip().lower()
+    key = re.sub(r"\.(com|in|net|org|co\.in)$", "", key)
+    key = re.sub(r"[^a-z0-9]+", " ", key).strip()
+    return key[4:] if key.startswith("the ") else key
+
+
+_HIGH_NORM = {_norm_source(s) for s in HIGH_TRUST}
+_MID_NORM = {_norm_source(s) for s in MID_TRUST}
+
+
+def _flat(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+def _restates(summary: str, title: str, source: str) -> bool:
+    """True when the feed's description is just the headline again, plus the publisher.
+
+    Google News titles already end in " - Publisher", and <description> repeats the
+    headline followed by the publisher. Kept, every quote is the headline twice with a
+    publisher name after it, which is not a sentence anyone wrote.
+    """
+    core = summary
+    if source:
+        cut = core.lower().rfind(source.lower())
+        if cut >= 0 and not core[cut + len(source) :].strip(" -\u2013\u2014|:.,"):
+            core = core[:cut].strip(" -\u2013\u2014|:.,")
+    if not _flat(core):
+        return True
+    return _flat(core) in _flat(title) or _flat(title).startswith(_flat(core))
+
+
 def _reliability(source: str) -> float:
-    key = (source or "").strip().lower()
-    if key in HIGH_TRUST:
+    key = _norm_source(source)
+    if key in _HIGH_NORM:
         return 0.9
-    if key in MID_TRUST:
+    if key in _MID_NORM:
         return 0.7
     return 0.45

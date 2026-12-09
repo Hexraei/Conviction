@@ -215,8 +215,54 @@ class ResearchAgent:
                         break
         cards.sort(key=lambda c: -abs(c.signal) * c.reliability)
         cards = cards[: BUDGET["max_evidence_cards"]]
+        if not cards:
+            cards = self._headline_cards(company)
         self.ledger.spend(sum(len(c.quote) // 4 for c in cards))
         return EvidencePack(company=company, sector=sector, stats=stats, cards=cards)
+
+    def _headline_cards(self, company: str) -> list[EvidenceCard]:
+        """Cards from the company's own recent headlines, when no topic query matched.
+
+        A live pull has no filings, so its evidence is the headlines the desk downloaded,
+        and those rarely use the words the topic queries are built from ("operating
+        margin profitability"). Without this the desk reads 150 documents about 25
+        companies and cites none of them, which is the opposite of its promise. The gate
+        does not move: every card is a verbatim sentence from a passage it names, and the
+        verifier re-checks it like any other claim.
+        """
+        passages = [
+            p
+            for p in self.corpus.passages
+            if p.status == "usable"
+            and p.company == company
+            and p.reliability >= EVIDENCE["min_reliability"]
+        ]
+        passages.sort(key=lambda p: p.date, reverse=True)
+        cards: list[EvidenceCard] = []
+        for passage in passages:
+            for sent in split_sentences(passage.text):
+                cards.append(
+                    EvidenceCard(
+                        card_id=f"{passage.passage_id}-{len(cards):02d}",
+                        company=company,
+                        doc_id=passage.doc_id,
+                        passage_id=passage.passage_id,
+                        date=passage.date,
+                        source=passage.source,
+                        kind=passage.kind,
+                        reliability=passage.reliability,
+                        quote=sent.text,
+                        span=(sent.start, sent.end),
+                        signal=_polarity(sent.text),
+                        topic="headlines",
+                        source_url=passage.source_url,
+                        fetched_at=passage.fetched_at,
+                    )
+                )
+            if len(cards) >= BUDGET["max_evidence_cards"]:
+                break
+        cards.sort(key=lambda c: (-abs(c.signal) * c.reliability, c.date))
+        return cards[: BUDGET["max_evidence_cards"]]
 
 
 @dataclass

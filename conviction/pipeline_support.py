@@ -12,6 +12,7 @@ from .agents import (
     EvidencePack,
 )
 from .config import STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
+from .forecast import index_label
 
 
 def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]) -> dict:
@@ -231,10 +232,10 @@ def _model_note(model, mode: str, n_model: int, n_rules: int, use_model: bool, s
 
 
 def _thesis_markdown(outputs: dict) -> str:
+    label = index_label((outputs.get("dataset") or {}).get("manifest"))
     lines = [
         f"# Thesis sheet, cutoff {outputs['as_of']}\n",
-        f"Horizon: {outputs['horizon_days']} trading days. Probabilities are to beat the "
-        f"anonymised index.\n",
+        f"Horizon: {outputs['horizon_days']} trading days. Probabilities are to beat {label}.\n",
     ]
     for f in outputs["forecasts"]:
         t = f.get("thesis") or {}
