@@ -161,7 +161,7 @@
     <h2>Market shock: add one item, re-run the desk, read the change</h2>
     <div class="ctl">
       <div><label for="shock-preset">Shock</label>
-        <select id="shock-preset"><option value="macro">Macro: unscheduled rate hike</option><option value="fraud">Fraud rumour, one name</option><option value="poison">Poisoned filing, one name</option></select></div>
+        <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select></div>
       <div><label for="shock-company">Company code (blank for the default)</label><input id="shock-company" placeholder="A21" size="8"></div>
       <button class="act" type="button" id="shock-run">Run shock</button>
     </div>
@@ -613,7 +613,8 @@ async function load() {
   renderCertify(d);
   renderPlain(d);
   renderEvidence(d);
-  if (d.shocks && d.shocks.macro) renderShock(d.shocks[$("shock-preset").value] || d.shocks.macro);
+  if (d.shocks && d.shocks.poison) renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison);
+  else if (!window.__STATIC__) runShock();          // the live desk shows its default shock straight away
   else $("shock-summary").textContent = (d.shocks || {}).unavailable || "Press Run shock.";
   route();
 }
