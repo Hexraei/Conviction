@@ -27,8 +27,15 @@ class Plumbing(unittest.TestCase):
         blob = json.loads(html.split("window.__DATA__=", 1)[1].split(";window.__STATIC__", 1)[0].replace("<\\/", "</"))
         self.assertEqual(sorted(blob["shocks"]), ["fraud", "macro", "poison"])
         self.assertIn("certificate", blob)
+        self.assertIn("risk_panel", blob)
+        self.assertIn("investor_notes", blob)
+        self.assertTrue(blob["investor_notes"])
+        self.assertIn("exposure_vs_caps", blob["risk_panel"])
         self.assertIn("<noscript>", html)             # the key numbers survive with scripts off
         self.assertIn("NO", html.upper())
+        self.assertIn('data-view="risk"', html)
+        self.assertIn('data-view="investor"', html)
+        self.assertIn("speechSynthesis", html)
 
 
 class ShockEndpoint(unittest.TestCase):
