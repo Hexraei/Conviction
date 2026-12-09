@@ -21,6 +21,11 @@ CHART = "{host}/v8/finance/chart/{symbol}?range={range}&interval=1d"
 RSS = "https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"
 INDEX_SYMBOL = "^NSEI"
 
+# A third-party response is read to a cap, not to exhaustion: a feed or a two-year daily
+# chart is far under 2 MB, and anything larger is refused rather than buffered.
+MAX_RESPONSE_BYTES = 2_000_000
+DTD_MARKERS = (b"<!DOCTYPE", b"<!ENTITY")
+
 # symbol, search name, sector. Sector labels are maintained here, not fetched,
 # because Yahoo's sector endpoint now needs a crumb/cookie handshake.
 UNIVERSE: list[tuple[str, str, str]] = [
@@ -136,7 +141,7 @@ def _get(
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.status, resp.read()
+                return resp.status, _read_capped(resp, url)
         except urllib.error.HTTPError as exc:
             last = exc
             if attempt < retries:
@@ -155,6 +160,22 @@ def _get(
             if attempt < retries:
                 time.sleep(1.0 * (attempt + 1))
     raise RuntimeError(f"could not fetch {url}: {last}")
+
+
+def _read_capped(resp, url: str) -> bytes:
+    """Read a response body to the cap; a larger one is refused instead of buffered."""
+    body = resp.read(MAX_RESPONSE_BYTES + 1)
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise ValueError(f"could not fetch {url}: response over {MAX_RESPONSE_BYTES} bytes")
+    return body
+
+
+def _refuse_dtd(payload: bytes) -> None:
+    """An RSS feed has no business declaring a DTD; refuse one before a parser reads it."""
+    upper = payload.upper()
+    for marker in DTD_MARKERS:
+        if marker in upper:
+            raise ValueError(f"refused an RSS payload that declares {marker.decode()}")
 
 
 def _chart_url(symbol: str, rng: str = "2y", host: str = CHART_HOSTS[1]) -> str:
@@ -196,6 +217,7 @@ def _chart_rows(payload: bytes) -> tuple[list[dict], dict]:
 
 
 def _rss_items(payload: bytes, limit: int) -> list[dict]:
+    _refuse_dtd(payload)
     root = ET.fromstring(payload)
     items = []
     for node in root.findall(".//item"):

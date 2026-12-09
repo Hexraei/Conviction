@@ -24,7 +24,7 @@ os.environ["CONVICTION_OUT"] = _TMP
 os.environ["CONVICTION_FEED"] = os.path.join(_TMP, "feed_extra.jsonl")
 
 import wsgi  # noqa: E402
-from conviction import export, inputs  # noqa: E402
+from conviction import export, inputs, live_fetch  # noqa: E402
 from conviction.adapter import DatasetError, JsonDatasetAdapter  # noqa: E402
 
 HOSTILE = (
@@ -509,3 +509,34 @@ class BrowserEscaping(unittest.TestCase):
             body.count("&lt;img src=x onerror=alert(2)&gt;"), 0, "payload is not visible as text"
         )
         self.assertNotIn("javascript:alert(3)", body, "a javascript: link was rendered")
+
+
+class LiveFetch(unittest.TestCase):
+    """Third-party payloads are read to a cap and refused a DTD before a parser sees them."""
+
+    def test_a_response_over_the_cap_is_refused(self):
+        class Endless:
+            def read(self, n):
+                return b"x" * n
+
+        with self.assertRaises(ValueError):
+            live_fetch._read_capped(Endless(), "https://example.test/feed")
+
+    def test_a_response_under_the_cap_is_read_whole(self):
+        class Small:
+            def read(self, n):
+                return b"hello"
+
+        self.assertEqual(live_fetch._read_capped(Small(), "u"), b"hello")
+
+    def test_a_feed_that_declares_a_dtd_is_refused(self):
+        payload = (
+            b'<?xml version="1.0"?><!DOCTYPE rss [<!ENTITY a "b">]>'
+            b"<rss><channel><item><title>t</title></item></channel></rss>"
+        )
+        with self.assertRaises(ValueError):
+            live_fetch._rss_items(payload, 5)
+
+    def test_an_ordinary_feed_still_parses(self):
+        payload = b"<rss><channel><item><title>t</title></item></channel></rss>"
+        self.assertEqual(len(live_fetch._rss_items(payload, 5)), 1)

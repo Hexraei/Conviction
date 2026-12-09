@@ -42,6 +42,11 @@ what it may treat as evidence.
 - Unknown fields: `400`, naming the field. A payload is not a place to smuggle keys.
 - A feed that already holds 200 items: `400`. The feed is read on every run, so it is
   bounded rather than allowed to grow with each request.
+- A live-fetch response over 2,000,000 bytes: refused before it is buffered
+  (`live_fetch.MAX_RESPONSE_BYTES`), so a third party cannot make the desk hold an
+  unbounded body.
+- An RSS payload that declares a `DOCTYPE` or an `ENTITY`: refused before
+  ElementTree parses it, so a document type definition cannot expand in the parser.
 - Malformed JSON, or JSON that is not an object: `400`.
 - Rejections never echo the payload back, so an error message cannot be used to
   reflect content.
