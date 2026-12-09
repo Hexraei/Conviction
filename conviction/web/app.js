@@ -19,6 +19,8 @@ function row(cells, cls, head = 0) {
     return `<${tag}${cls && cls[i] ? ` class="${cls[i]}"` : ""}>${c}</${end}>`;
   }).join("") + "</tr>";
 }
+// The desk writes some lines as lower-case clauses; the page starts each sentence with a capital.
+const sentenceCase = t => String(t || "").replace(/(^|[.!?] )([a-z])/g, (m, a, b) => a + b.toUpperCase());
 const DASH = '<span class="dash" aria-label="no value">\u2013</span>';
 const GLYPH = {up: "\u25B2", down: "\u25BC"};
 // A change is never colour alone: a triangle and a sign carry it, colour only agrees.
@@ -184,7 +186,7 @@ function renderForecast(d) {
     `Brier ${b.calibrated} calibrated (${d.calibration.brier_scored_on || "visible history"}), ` +
     `${b.calibrated_in_sample == null ? "" : b.calibrated_in_sample + " in sample, "}` +
     `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip, over ${d.calibration.observations} resolved calls. ` +
-    `${d.calibration.reading || ""} Base rate ${pct(d.calibration.base_rate)}.`;
+    `${sentenceCase(d.calibration.reading || "")} Base rate ${pct(d.calibration.base_rate)}.`;
   const pf = d.portfolio;
   const book = pf.holdings.map(h => row([
     `<button type="button" class="lnk" data-company="${esc(h.company)}"><b>${esc(h.company)}</b></button>`, esc(h.sector), pct(h.weight),
@@ -271,7 +273,7 @@ function renderReasoning(data) {
 // ---- market shock ----------------------------------------------------------------
 function renderShock(r) {
   // the summary is written by the shock library in lower-case clauses; sentence case it for the page
-  $("shock-summary").textContent = String(r.summary || "").replace(/(^|[.!?] )([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  $("shock-summary").textContent = sentenceCase(r.summary);
   const bd = r.bound || {};
   $("shock-bound").hidden = !bd.sentence;
   $("shock-bound").textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
