@@ -118,7 +118,7 @@ def main(argv: Optional[list] = None) -> int:
     if args.cmd == "inspect":
         from .adapter import DatasetError, JsonDatasetAdapter
         try:
-            if args.dataset in ("live", "live-nse"):
+            if args.dataset in ("live", "live-nse", "live5"):
                 from .live import LiveAdapter
                 adapter = LiveAdapter(refresh=getattr(args, "refresh", False))
             else:

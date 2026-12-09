@@ -54,9 +54,12 @@ covers the span.
   hand-built claims, and nothing in the current pipeline produces such a claim.
 - **`citations.unsourced` is not called anywhere.** It would turn a claim with no citation into a refusal. Today the
   protection is structural instead: an agent cannot create a claim at all, only a card with a passage id.
-- **The optional model providers are not wired into the agents.** `BullAgent.argue`, `BearAgent.argue` and
-  `RiskAgent.argue` accept a `provider` argument and do not use it, so no model sentence is ever generated, and none
-  needs to pass the verifier. Arguments are built by joining card quotes. If a provider is wired in later, its output
-  has to be run through `verify` first. That step does not exist yet.
+- **The model path has its own gate, and it covers quotes only.** With a key set, `conviction/llm.py` has a model
+  choose the sentences and write the prose around them. `llm.verify_model_claims` accepts a claim only if its card is in
+  the evidence pack and its quote is a verbatim substring of that card's quote, and blocks and counts the rest
+  (`tests/test_agentic.py::test_a_quote_that_is_not_verbatim_is_blocked`). This is a second check, separate from
+  `citations.verify`, and the cards it checks against were already verified. The prose the model writes around its
+  quotes is not checked. With no key the desk joins card quotes itself (`BullAgent.argue` and the others), so every
+  word is a quote.
 - **Verbatim does not mean true.** The check proves the desk quoted its source accurately, not that the source is
   right. Source reliability and the manipulation screen are what guard against a wrong source.

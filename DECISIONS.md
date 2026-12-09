@@ -7,11 +7,11 @@ lost. It is not a record of meetings.
 | Decision | Chosen | Left out | What it cost |
 |---|---|---|---|
 | Quote or nothing | A claim must be an exact quote from a passage, checked by code (`citations.py`) | Letting agents summarise sources | Fewer claims, and clumsier sentences. Paraphrases are refused even when they are right. |
-| Agents are code, not models | Rule engines in Python; no model call in the shipped run | A language model for every agent | The arguments read plainer than model prose. In return: no key, no network, the same output every run, and judges can re-run it live. |
-| Optional model, bounded | A model may only reword arguments, and every sentence it writes must pass the quote check | Giving a model free rein over the thesis | Extra code for a path the shipped outputs never use. |
+| Rules first, model optional | Rule engines in Python by default; a model can argue the cases when a key is set (`conviction/llm.py`) | A language model for every agent, always on | Rules-only arguments read plainer than model prose. In return: no key, no network, the same output every run, and judges can re-run it live. With no key, or on any provider error, the desk falls back to rules-only. |
+| Model behind the quote check | Every claim a model returns must be an exact quote of an evidence card it names, or it is blocked and counted | Letting a model assert facts, or trusting its prose | The prose a model writes around its quotes is not checked, only the quotes. Extra code for a path the committed outputs may not use. |
 | Screen before reading | Injection, rumours and hype are removed before any agent reads text (`manipulation.py`) | Asking agents to ignore bad text | A scanner can miss things. Every removal is reported so a miss is visible. |
 | Quarantine by passage | A poisoned paragraph is dropped, the rest of the document stays usable | Dropping the whole document | More code. A mostly-instruction document is still dropped whole. |
-| Probability, calibrated | Platt scaling fitted walk-forward on the visible history only (`forecast.py`) | Raw scores, or a score fitted with future data | The honest result is modest: Brier 0.2543 against 0.25 for a coin flip (3.10.12). We report it as it is. |
+| Probability, calibrated | Platt scaling fitted walk-forward on the visible history only (`forecast.py`) | Raw scores, or a score fitted with future data | The honest result is modest: out-of-sample Brier 0.2582 against 0.25 for a coin flip, so no measurable skill; 0.2543 is the in-sample figure and is labelled as such. We report it as it is. |
 | Slope floor of 0.2 | The Platt slope cannot go below 0.2 | A free fit, which would put every name at 50% when the score has no skill | A small cost in Brier, which the calibration table shows. |
 | 20-day horizon | About four trading weeks | A shorter or longer window | Overlapping outcomes, so we sample every 10 sessions and scale the effective sample. |
 | Portfolio caps | 8% per name, 25% per sector, 5% cash, 10% drawdown trigger, 10 names (`config.py`) | Sizing by conviction alone | The book is often mostly cash: 38.4% invested in the stub run. |
@@ -23,8 +23,9 @@ lost. It is not a record of meetings.
 
 ## Things we know are not finished
 
-- **The token budget is recorded, not enforced.** `PARAMETERS.md` says the ledger stops a run that overspends and that
-  `max_docs_per_company` is a cap. In the code, the ledger only counts, and nothing reads `max_docs_per_company`.
-  Until the code or that file changes, trust the code. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- **Model prose is unchecked.** Only the quotes a model returns are verified; the sentences around them are not
+  (`docs/CITATIONS.md`).
+- **`max_passage_chars` does nothing yet.** `config.EVIDENCE["max_passage_chars"]` is read nowhere; `chunk_document` has
+  its own default of 1400. The drawdown estimate also writes `20/252` directly rather than reading `horizon_days`.
 - **No edge is claimed.** The calibrated score is slightly worse than a coin flip on the visible history.
 - **Interpreter drift.** The Brier numbers move by 0.0007 between Python 3.10.12 and 3.12.3.
