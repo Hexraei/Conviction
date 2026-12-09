@@ -270,7 +270,8 @@ function renderReasoning(data) {
 
 // ---- market shock ----------------------------------------------------------------
 function renderShock(r) {
-  $("shock-summary").textContent = r.summary || "";
+  // the summary is written by the shock library in lower-case clauses; sentence case it for the page
+  $("shock-summary").textContent = String(r.summary || "").replace(/(^|[.!?] )([a-z])/g, (m, a, b) => a + b.toUpperCase());
   const bd = r.bound || {};
   $("shock-bound").hidden = !bd.sentence;
   $("shock-bound").textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
