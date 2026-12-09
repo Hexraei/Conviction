@@ -128,12 +128,34 @@ def _doc_status(doc_id: str, screening: Dict) -> Tuple[str, List[Dict]]:
     return "usable", findings
 
 
+def _write_feed(path: str, items: Sequence[Dict[str, Any]]) -> None:
+    with open(path, "w", encoding="utf-8") as fh:
+        for item in items:
+            fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+
+
+def baseline(dataset: str, base_feed: Sequence[Dict[str, Any]] = (), as_of: Optional[str] = None,
+             refresh: bool = False) -> Dict[str, Any]:
+    """One clean desk run, with `base_feed` already in the feed. Pass it to `apply_shock`
+    as `baseline` to avoid re-running the clean desk for every shock."""
+    with tempfile.TemporaryDirectory(prefix="conviction-base-") as tmp:
+        feed = None
+        if base_feed:
+            feed = os.path.join(tmp, "base.jsonl")
+            _write_feed(feed, base_feed)
+        return pipeline.run(dataset, os.path.join(tmp, "out"), feed_path=feed,
+                            as_of=as_of, refresh=refresh)
+
+
 def apply_shock(dataset: str, items: Sequence[Dict[str, Any]], as_of: Optional[str] = None,
-                refresh: bool = False) -> Dict[str, Any]:
+                refresh: bool = False, base_feed: Sequence[Dict[str, Any]] = (),
+                baseline_run: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Run the desk clean and shocked on one dataset and return what the shock changed.
 
     `items` are feed items (see `preset`). Each goes through the same validation a
-    judge's typed item does. The result is JSON-serialisable:
+    judge's typed item does. `base_feed` is feed already present in both runs, and
+    `baseline_run` (from `baseline`, same dataset, as_of and base_feed) skips the clean
+    run. The result is JSON-serialisable:
 
         shock            the items as accepted, plus the doc id each was given
         documents        per shock document: status (usable, quarantined,
@@ -156,19 +178,18 @@ def apply_shock(dataset: str, items: Sequence[Dict[str, Any]], as_of: Optional[s
             raise ShockError(f"shock item {n} rejected: {problem}")
         clean.append(item)
 
+    base = list(base_feed)
     with tempfile.TemporaryDirectory(prefix="conviction-shock-") as tmp:
         feed = os.path.join(tmp, "shock.jsonl")
-        with open(feed, "w", encoding="utf-8") as fh:
-            for item in clean:
-                fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-        # separate output dirs: pipeline.run diffs against the last run in its out dir
-        before = pipeline.run(dataset, os.path.join(tmp, "before"), feed_path=None,
-                              as_of=as_of, refresh=refresh)
+        _write_feed(feed, base + clean)       # base items first, so their doc ids are stable
+        before = baseline_run or baseline(dataset, base, as_of=as_of, refresh=refresh)
+        # separate output dir: pipeline.run diffs against the last run in its out dir
         after = pipeline.run(dataset, os.path.join(tmp, "after"), feed_path=feed,
                              as_of=as_of, refresh=refresh)
-        feed_docs = pipeline.load_feed(feed)
+        all_feed_docs = pipeline.load_feed(feed)
+    feed_docs = all_feed_docs[len(base):]
 
-    owners = _company_of_docs(load_dataset(dataset, refresh=refresh), feed_docs)
+    owners = _company_of_docs(load_dataset(dataset, refresh=refresh), all_feed_docs)
     shock_ids = [d.doc_id for d in feed_docs]
     pool_before, pool_after = _pool(before, owners), _pool(after, owners)
     entered_keys = [k for k in pool_after if k not in pool_before]
@@ -176,6 +197,8 @@ def apply_shock(dataset: str, items: Sequence[Dict[str, Any]], as_of: Optional[s
 
     p_before = {f["company"]: f["probability"] for f in before["forecasts"]}
     p_after = {f["company"]: f["probability"] for f in after["forecasts"]}
+    stance_b = {f["company"]: (f.get("thesis") or {}).get("stance") for f in before["forecasts"]}
+    stance_a = {f["company"]: (f.get("thesis") or {}).get("stance") for f in after["forecasts"]}
     signals = _signals(feed_docs, after["screening"])
     companies = []
     for code in sorted(p_after):
@@ -184,6 +207,7 @@ def apply_shock(dataset: str, items: Sequence[Dict[str, Any]], as_of: Optional[s
         b, a = p_before.get(code), p_after[code]
         delta = round(a - b, 6) if b is not None else None
         companies.append({"company": code, "before": b, "after": a, "delta": delta,
+                          "stance_before": stance_b.get(code), "stance_after": stance_a.get(code),
                           "changed": bool(entered or left or (delta and abs(delta) >= 1e-6)),
                           "entered": entered, "left": left,
                           "signals": signals.get(code, [])})

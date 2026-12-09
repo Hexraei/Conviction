@@ -56,7 +56,7 @@ not aspire to a tidier shape. Every run prints the measured maximum beside each 
 | Lines per file | 500 | `MAX_FILE_LINES` | Keeps modules readable. Measured maximum: 446 lines (`live.py`). | `test_docs`; `tests/test_limits.py::CodeLimits.test_file_length` fails if any module grows past it. |
 | Lines per function | 120 | `MAX_FUNCTION_LINES` | Measured maximum: 120 lines (`pipeline.run`), so there is no headroom left. The comment in `test_limits.py` still says 111. | `test_docs`; `::test_function_length` |
 | Branches per function | 35 | `MAX_COMPLEXITY` | A McCabe-style count. Measured maximum: 34 (`portfolio.build`). | `test_docs`; `::test_function_complexity` |
-| Arguments per function | 8 | `MAX_ARGUMENTS` | Measured maximum: 7 (`forecast.walk_forward`). | `test_docs`; `::test_argument_count` |
+| Arguments per function | 8 | `MAX_ARGUMENTS` | Measured maximum: 8 (`certify._run_attack`), so there is no headroom left; `forecast.walk_forward` takes 7. | `test_docs`; `::test_argument_count` |
 
 These four limits sit inside a test file, so someone can raise them there. `test_docs` is what makes that visible: it
 fails until this page says the same number.
