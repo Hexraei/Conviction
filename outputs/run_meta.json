@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T20:35:43",
+  "generated_at": "2026-12-09T20:40:22",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
-    "root": "/home/hexraei/Projects/conviction/data/stub",
+    "root": "data/stub",
     "companies": 12,
     "documents": 99,
     "manifest": {
@@ -415,7 +415,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T20:34:30",
+    "previous_run": "2026-12-09T20:40:22",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],
