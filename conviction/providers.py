@@ -14,7 +14,7 @@ import json
 import os
 import urllib.request
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 
 DECLARATION = {
     "default_provider": "deterministic-local-engine (no network, no model call)",

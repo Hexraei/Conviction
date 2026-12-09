@@ -12,10 +12,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from .adapter import DataAdapter, Doc, PriceRow
-from .citations import Claim, verify_all
-from .config import BUDGET, EVIDENCE, FORECAST
-from .corpus import Corpus, Passage, split_sentences
+from .adapter import DataAdapter, PriceRow
+from .config import BUDGET, EVIDENCE
+from .corpus import Corpus, split_sentences
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 from .providers import Provider, TokenLedger
 

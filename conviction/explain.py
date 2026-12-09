@@ -5,7 +5,7 @@ sentence that carries a fact carries the passage it came from.
 """
 from __future__ import annotations
 
-from typing import Dict, List, Sequence
+from typing import Dict, List
 
 DISCLOSURES = [
     "This is research and education, not investment advice. Nothing here is a recommendation to buy or sell any security.",

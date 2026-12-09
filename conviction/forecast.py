@@ -18,7 +18,6 @@ from .adapter import DataAdapter
 from .agents import EvidencePack, price_stats, _polarity, _recency_weight
 from .config import FORECAST
 from .corpus import Corpus, split_sentences
-from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 
 FEATURE_WEIGHTS = {
     "momentum_20": 0.9,

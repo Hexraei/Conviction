@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from .corpus import Corpus, Passage
+from .corpus import Corpus
 
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 CURRENCY_UNITS = ("cr", "crore", "lakh", "bps", "rs", "inr", "%")
