@@ -63,18 +63,22 @@ Live pulls are cached on disk with their URL and fetch time, so a rerun is free 
 
 ## Cost model
 
-- **Default run: zero model calls.** The agents are deterministic code. No network call to a model, no API key, and
-  the same output on every run.
+- **Default run: zero model calls.** With no `CONVICTION_API_KEY` the agents are deterministic code: no network call
+  to a model, and the same output on every run. The run says it is rules-only.
 - **Retrieval is capped.** Six queries per company, 3 passages per query, at most 24 evidence cards per company
   (`config.py`, `EVIDENCE` and `BUDGET`). One card is one sentence.
 - **Time.** The stub pipeline takes about 0.3 seconds and the 127 tests about 25 seconds. Live data is pulled once per
   day and cached; later runs use the cache.
-- **If you switch on a model** (`CONVICTION_PROVIDER`), it is used only to reword arguments. That is at most three
-  calls per company (bull, bear, risk). Each sentence it writes must still pass the verifier or it is dropped.
-- **Token ledger.** `run_meta.json` records an estimate of tokens (characters divided by 4) against a 60,000 budget.
-  The stub run records 2,944, about 4.9%. This is a record and a ceiling we report against. The code does not yet stop
-  a run that goes over it. We would add that check before turning a model on for real.
-- `BUDGET["max_docs_per_company"]` exists in `config.py` but nothing reads it yet.
+- **If you set a key** (`conviction/llm.py`), a model argues the cases: up to four calls per company (bull, bear
+  answering the bull, risk, judge). Every reply is cached on disk by content hash. A claim the model returns must be an
+  exact quote of a card it names (`llm.verify_model_claims`) or it is blocked and counted. The prose the model writes
+  around its quotes is not checked. A provider failure drops the run back to rules-only.
+- **Token ledger.** The run is charged an estimate (characters divided by 4) for the evidence each company reads,
+  against a 60,000 budget. When it is spent the run stops cleanly and says which company it stopped at
+  (`pipeline.run`, `TokenLedger.can_spend`; `tests/test_budget.py`). The figure is an estimate, not a count of tokens a
+  provider billed.
+- **Document cap.** `BUDGET["max_docs_per_company"]` is applied where documents are admitted
+  (`pipeline._admit_documents`), and the number dropped is reported in `run_meta.json`.
 
 ## Forecast and portfolio, briefly
 
@@ -90,4 +94,5 @@ and the commands that reproduce them are in [`PROOF.md`](PROOF.md).
   still runs but has nothing to read live. `run_meta.json` says so.
 - Correlation between names, expected excess return per unit of edge, and the drawdown estimate are stated constants,
   not fitted models.
-- The token budget is reported, not enforced (see above).
+- Shocks and certificates re-run the desk many times, so they always run rules-only, whatever keys are set
+  (`shock.rules_only`).

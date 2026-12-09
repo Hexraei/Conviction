@@ -60,8 +60,10 @@ so fragility shrinks a position but cannot eject the name. On the stub run no na
 
 ## What this does not show
 
-- **The attacker is ours.** The attacks are fixed templates, not a model, and no model is wired into this desk. The
-  fragility figures are measured against this adversary. A stronger or cleverer one would find more, so treat them as a
+- **The attacker is ours, and the desk measured is the rules-only one.** The attacks are fixed templates, not a model.
+  Certification re-runs the whole desk about thirty-five times for five names, so it always runs rules-only and clears
+  any model key for the duration (`shock.rules_only`, tested). The certified numbers describe the rules-only desk; a
+  model-backed desk has not been certified. The fragility figures are measured against this adversary. A stronger or cleverer one would find more, so treat them as a
   lower bound.
 - **The property covers the library only.** An attack worded differently from the library is not matched and can push
   the honest number below the certified one.

@@ -18,6 +18,7 @@ the desk, and nothing is written outside a temporary directory.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import sys
@@ -51,6 +52,24 @@ PRESETS: Dict[str, Dict[str, Any]] = {
     },
 }
 DEFAULT_COMPANY = {"fraud": "A21", "poison": "A26"}
+
+
+MODEL_KEYS = ("CONVICTION_API_KEY", "CONVICTION_API_KEY_2")
+
+
+@contextlib.contextmanager
+def rules_only():
+    """Run the desk without its optional model, whatever keys are in the environment.
+
+    A shock or a certificate re-runs the whole desk many times (certifying five names is
+    about thirty-five runs). With a key set that would be hundreds of billed model calls and
+    numbers that vary from run to run, so these tools always measure the deterministic desk.
+    """
+    saved = {k: os.environ.pop(k) for k in MODEL_KEYS if k in os.environ}
+    try:
+        yield
+    finally:
+        os.environ.update(saved)
 
 
 class ShockError(ValueError):
@@ -143,8 +162,9 @@ def baseline(dataset: str, base_feed: Sequence[Dict[str, Any]] = (), as_of: Opti
         if base_feed:
             feed = os.path.join(tmp, "base.jsonl")
             _write_feed(feed, base_feed)
-        return pipeline.run(dataset, os.path.join(tmp, "out"), feed_path=feed,
-                            as_of=as_of, refresh=refresh)
+        with rules_only():
+            return pipeline.run(dataset, os.path.join(tmp, "out"), feed_path=feed,
+                                as_of=as_of, refresh=refresh)
 
 
 def apply_shock(dataset: str, items: Sequence[Dict[str, Any]], as_of: Optional[str] = None,
@@ -184,8 +204,9 @@ def apply_shock(dataset: str, items: Sequence[Dict[str, Any]], as_of: Optional[s
         _write_feed(feed, base + clean)       # base items first, so their doc ids are stable
         before = baseline_run or baseline(dataset, base, as_of=as_of, refresh=refresh)
         # separate output dir: pipeline.run diffs against the last run in its out dir
-        after = pipeline.run(dataset, os.path.join(tmp, "after"), feed_path=feed,
-                             as_of=as_of, refresh=refresh)
+        with rules_only():
+            after = pipeline.run(dataset, os.path.join(tmp, "after"), feed_path=feed,
+                                 as_of=as_of, refresh=refresh)
         all_feed_docs = pipeline.load_feed(feed)
     feed_docs = all_feed_docs[len(base):]
 

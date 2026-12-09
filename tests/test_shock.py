@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -128,6 +129,34 @@ class ResultShape(unittest.TestCase):
         before = set(os.listdir(os.path.dirname(STUB)))
         shock.apply_shock(STUB, [shock.preset("fraud")])
         self.assertEqual(before, set(os.listdir(os.path.dirname(STUB))))
+
+
+class RulesOnly(unittest.TestCase):
+    """A shock re-runs the desk many times; it must never spend model calls."""
+
+    def test_a_key_in_the_environment_is_not_seen_by_the_runs(self):
+        seen = []
+        real = pipeline.llm.ChatProvider.from_env
+
+        def spy():
+            seen.append({k: os.environ.get(k) for k in shock.MODEL_KEYS})
+            return real()
+
+        old = {k: os.environ.get(k) for k in shock.MODEL_KEYS}
+        os.environ["CONVICTION_API_KEY"] = "sk-test-not-real"
+        os.environ["CONVICTION_API_KEY_2"] = "sk-test-not-real-2"
+        try:
+            with mock.patch.object(pipeline.llm.ChatProvider, "from_env", side_effect=spy):
+                shock.apply_shock(STUB, [shock.preset("fraud")])
+            self.assertEqual(os.environ["CONVICTION_API_KEY"], "sk-test-not-real", "the key is put back")
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        self.assertEqual(len(seen), 2, "the clean run and the shocked run")
+        self.assertTrue(all(v is None for run in seen for v in run.values()), seen)
 
 
 class BadInput(unittest.TestCase):
