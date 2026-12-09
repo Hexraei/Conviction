@@ -1,0 +1,10 @@
+# The image runs the desk itself, so it needs the code and the stub bundle only:
+# not the history, not the tests, not the screenshots and not a previous run's files.
+.git
+.github
+tests
+docs/screenshots
+data/cache
+outputs
+__pycache__
+*.pyc
