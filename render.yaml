@@ -3,7 +3,7 @@ services:
     name: conviction
     runtime: docker
     plan: free
-    healthCheckPath: /api/outputs
+    healthCheckPath: /api/health
     envVars:
       - key: CONVICTION_DATASET
         value: data/stub

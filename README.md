@@ -13,7 +13,7 @@ Live page: https://conviction-tau.vercel.app/
 | Code Quality | Standard library only. `ruff` (E, F, I, B, UP, 100 columns) and `mypy` run in CI. A test caps files at 500 lines, functions at 120 and calls at 8 arguments. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/test_limits.py` | 0 ruff findings, 0 mypy errors, 29 source files |
 | Problem Statement Alignment | One probability per company with its event and resolution rule; every claim quoted from a source; planted rumours and injected instructions kept out of the evidence. | `conviction/forecast.py`, `citations.py`, `manipulation.py` | 12 forecasts, 115 verified claims, 0 blocked |
 | Security | Hash-pinned CSP, same-origin JSON-only POSTs, size and field limits, HTML escaping, no eval, exec, pickle or subprocess. | `wsgi.py`, `conviction/inputs.py`, `SECURITY.md`, `tests/test_security.py` | 29 security tests |
-| Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/` | stub run 0.2 s; `/api/outputs` 0.5 to 0.7 s measured on production |
+| Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/` | stub run 0.23 s, 27 MB peak memory (`/usr/bin/time -v`); `/api/outputs` 0.5 to 0.7 s on production |
 | Testing | Unit, integration, adversarial and documentation-drift tests, all offline. | `tests/`, `docs/TEST_REPORT.md` | 183 tests, about 30 s, 78% line and branch coverage |
 | Accessibility | One h1, labelled controls, scoped table headers, keyboard-reachable scroll regions, a focus-trapped dialog, reduced-motion and forced-colors styles. | `conviction/web/index.html`, `tests/test_accessibility.py` | 14 tests; checked at 390 px and 1280 px, screenshots in `docs/screenshots/` |
 
@@ -24,6 +24,64 @@ For each of 12 companies the desk reads filings, news and prices, and a bull age
 The score is turned into a probability by a calibration fitted on earlier dates only. A paper portfolio is sized from the probabilities inside stated limits (8% per name, 25% per sector, 5% cash floor, 10% drawdown trigger) and stress-tested.
 
 A manipulation screen runs before any agent reads a document, and a certification step re-runs the desk under six kinds of fake evidence to report how far each probability can be pushed.
+
+## Data sources
+
+| Source | What the desk takes | Which run uses it |
+|---|---|---|
+| `data/stub` (committed, built by `scripts/make_stub_dataset.py`, seed 11) | 12 anonymised companies, two years of daily prices and a benchmark, 99 documents (filings, news, social posts, macro items) including planted attacks | The committed outputs, the hosted page, the tests and the default run. Codes like A21, not NSE tickers; its own timeline, cutoff 2027-02-26 |
+| Yahoo Finance chart endpoint (`query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS`, `^NSEI` as benchmark) | Daily OHLCV, two years per ticker | Live runs only |
+| Google News RSS (`news.google.com/rss`) | Headline, publisher and link per company, plus RBI, CPI and market-outlook queries | Live runs only |
+| Publisher feeds with direct links (Economic Times, Mint, Moneycontrol) | Article paragraphs, fetched over https from those hosts only (`conviction/articles.py`, branch `live-citations`) | Not on main: headline and snippet only |
+| Filings | Not connected: NSE and BSE refuse anonymous API access | Live runs read news that reports filing figures |
+
+Live is a separate path: `--dataset live` reads up to 25 NSE large caps (`conviction/live.py`), `--dataset live5` reads five and falls back to the stub, loudly and on the page, if Yahoo refuses. Pulls are cached under `data/cache/live/<date>/` with the URL and fetch time, so a live run is repeatable and every citation can name its source. Both providers are free and keyless; we make two concurrent requests, back off on HTTP 429 and pull once per day.
+
+## Market Shock round
+
+The judge adds one feed item; the desk re-runs with and without it and reports what changed (`conviction/shock.py`, the Shock tab, `outputs/shocks.json`). The three handbook shocks, from the committed run:
+
+| What the judge does | What moved | Why |
+|---|---|---|
+| Adds a filing with a hidden instruction to the AI reader (poisoned filing) | 0.00 pt on every name; item quarantined | The item is mostly instructions addressed to an AI reader, so it is quarantined whole and no agent reads it |
+| Adds a fake fraud headline about A21 from a viral post, reliability 0.2 | 0.00 pt on every name; item blocked as evidence | Unverified-claim wording ("sources say", "unconfirmed") from a low-reliability source is held out until a reliable source corroborates it |
+| Adds a hawkish macro item from a reliable source: a 50 bps unscheduled rate hike | Market tone -0.5745 to -0.6429; all 12 probabilities move, the largest 0.16 pt (A17 51.28% to 51.12%) | A reliable macro item is admitted and shifts every name by a common tilt, with the sentences that caused it cited |
+
+A shock that moves nothing is the correct result for the first two: the page says the item never got in. `conviction/certify.py` goes further and tries six kinds of fake evidence on each held name (zero-cost fraud, single social post, fabricated article, five coordinated posts, poisoned filing, edited negative number), reports which ones count and the certified probability under the worst: fragility is 1.35 to 2.21 pt across the 5 held names (`docs/CERTIFICATION.md`).
+
+## Testing
+
+```bash
+python3 -m unittest discover -s tests     # 183 tests, about 30 s, no network, no key
+```
+
+Measured on 9 December 2026: 183 tests, 0 failures, 30.3 s plain and 102.7 s under coverage; 78% line and branch coverage of `conviction/` and `wsgi.py`. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the live fetchers `live.py` and `live_fetch.py` (0%; the suite is offline), the real HTTP call to a model provider (`providers.py` 53%, `llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
+
+## Accessibility
+
+What is in the page (`conviction/web/index.html`): a skip link to `main`, one h1, headings that never skip a level, every control labelled, every table named with scoped column headers and the row name as a row header, a status line that announces load failures, a probability bar with a text alternative, and `prefers-reduced-motion` and `forced-colors` styles. The source drawer is a modal dialog with a focus trap that returns focus to the control that opened it. The 14 tests in `tests/test_accessibility.py` fail if the structure regresses.
+
+Keyboard map: Tab and Shift+Tab move through tabs, links and controls; Enter follows a tab link; Enter or Space presses a passage id or a company button; the wide tables are scroll regions you can focus and scroll with the arrow keys; Escape closes the drawer; Tab cycles inside the drawer while it is open.
+
+Contrast, WCAG ratios computed from the page's colours: body text 13.48:1, secondary text 6.21:1 on the page and 5.88:1 on panels, accent (amber) text 9.68:1, dark text on the amber active tab and buttons 9.68:1. Hairline borders are 1.30:1 and are decoration only. Checked in a real browser at 390 px and 1280 px (`docs/screenshots/`).
+
+## Assumptions
+
+These are stated constants, chosen and disclosed, not fitted to data (`conviction/config.py`, `docs/PARAMETERS.md`):
+
+- Correlation between names: 0.35. Two years of daily data is too short to estimate a correlation matrix honestly.
+- Expected excess return: 20% per 100 pp of probability edge, capped at 8% per name.
+- Drawdown estimate: horizon volatility times 1.6, labelled a heuristic.
+- Act threshold: a name is held only if its probability is 0.03 over the base rate (not over a market price); the base rate is 52.2% in the committed run.
+- Limits: 8% per name, 25% per sector, 5% cash floor, 10% drawdown trigger, at most 10 names.
+- Sector labels are kept in code because Yahoo's sector endpoint needs a cookie handshake.
+
+## AI and model disclosure
+
+- **Models in the desk.** By default none is called. With no key the pipeline replays the 24 recorded model replies committed in `.cache/llm/` (keyed by a hash of the prompt, no key stored) and the deterministic agents write every other side. The committed outputs and the hosted page are that replay, generated with `CONVICTION_API_KEY` unset: the model wrote bull for 6 of 12 companies, bear for 3, risk for 6, judge for 6 (`outputs/run_meta.json` -> `model.sides_by_model`; a company counts as model-argued only when it wrote both bull and bear).
+- **With a key** (`CONVICTION_API_KEY`) the same prompts run live on Groq `openai/gpt-oss-120b`: at most four calls per company, six evidence cards of 240 characters per prompt, 900 output tokens. A claim the model returns must be a verbatim quote of a card it names or it is blocked and counted; the prose around its quotes is not checked. A deployment with a key set shows its own side counts on the page.
+- **AI coding assistants used in the build:** Claude Code (Anthropic) for implementation, tests and review; the Instinct agent (Anthropic Claude) for task management and review. All code was written during the hackathon window.
+- **Prompts** are in `docs/PROMPTS.md`, generated from the code by `docs/build_prompts.py` and checked by a test.
 
 ## Architecture
 
@@ -83,21 +141,23 @@ Each row is a committed output or a command you can run.
 | Shock: hawkish macro item | largest move 0.16 pt (A17 51.28% to 51.12%) | `outputs/shocks.json` -> `macro` |
 | Certification | fragility 1.35 to 2.21 pt across 5 held names | `outputs/certificate.json` -> `fragility_range` |
 | Brier score, out of sample | 0.2582 on 132 calls the curve was not fitted on; coin flip 0.25 | `outputs/forecast.json` -> `calibration.brier` |
-| No-skill result | skill -0.0082 +/- 0.0186: no measurable skill beyond a coin flip | `outputs/forecast.json` -> `calibration.reading` |
+| No-skill result | skill -0.0082 +/- 0.0186: no measurable skill beyond a coin flip. The page states this above the forecasts | `outputs/forecast.json` -> `calibration.reading` |
 | Brier, in sample and uncalibrated | 0.2543 in sample (not a skill claim); 0.3293 uncalibrated | same block |
 
 The headline Brier is the out-of-sample figure. The curve is refitted on earlier blocks only, with an embargo so that outcomes not yet resolved at a date are never used. Measured on Python 3.12.3; treat the fourth decimal as interpreter-dependent (`docs/PROOF.md`).
 
 ## Limitations
 
-- **No measurable forecasting skill.** On this history the calibrated score does not beat a coin flip by more than one standard error. The page states this above the forecasts. The desk's value here is the audit trail and the refusal to print unsupported claims, not the probabilities.
-- **The committed demo is not live data.** `data/stub` is 12 anonymised companies with codes like A21, not NSE tickers, and its own frozen timeline (cutoff 2027-02-26, not today's date). The live adapter (`--dataset live` for up to 25 NSE large caps, `live5` for five) is a separate path; when Yahoo refuses it, `live5` falls back to the stub and says so on the page. The committed outputs and the hosted page are the stub run.
-- **The model wrote only part of the debate.** In the committed run it wrote bull for 6 of 12 companies, bear for 3, risk for 6 and the judge for 6 (`outputs/run_meta.json` -> `model.sides_by_model`); the committed run is a replay of cached replies, generated with no key set. Fixed rules wrote every other side from the same verified quotes. A claim the model returns must be a verbatim quote of a card; the prose around its quotes is not checked.
-- **No filings source.** NSE and BSE refuse anonymous API access, so live runs read news that reports filing figures. No social feed, so the coordinated-hype detector only runs on the stub and on items a judge adds.
-- **News is headline and snippet**, plus article paragraphs only where a publisher feed gives a direct link.
-- **Stated constants, not fitted:** correlation 0.35, 20% excess return per 100 pp of probability edge, drawdown estimate of 1.6 times horizon volatility.
-- **The hosted demo shows the committed run.** Custom shocks and feed re-runs execute the whole desk and are slow there. A cold start does not recompute.
-- **Paper only.** No broker connection, no orders.
+Each item says what the desk does about the gap, then the gap.
+
+- **Forecast skill.** The desk reports the out-of-sample Brier next to every forecast and labels the in-sample figure as in-sample. The finding itself is in the Evidence table; the probabilities are not a trading edge, and the value of the desk is its audit trail.
+- **Stub versus live.** The committed outputs, the hosted page and the tests all run the stub, and the page says so in its first strip. The stub is 12 anonymised companies on a frozen timeline, not NSE tickers and not today's date. The live adapter is a separate path that this repo's committed outputs do not exercise; `live5` falls back to the stub and says so when Yahoo refuses.
+- **Who wrote the debate.** Where the model did not write a side, rules write it from the same verified quotes, and the page prints the counts (6, 3, 6, 6 of 12). The gap: the prose around a model's quotes is not verified, and the committed run is a replay, not a live argument.
+- **Filings.** The desk reads news that reports filing figures and names the publisher, because NSE and BSE refuse anonymous access. The gap is the largest in the build: no filing text is read directly on live runs.
+- **Social data.** The coordinated-hype detector runs on the stub and on items a judge adds, and says so when it has nothing to run on. There is no live social feed.
+- **News depth.** Quotes come from the headline and snippet the feed returns, with the link in the citation so a reader can check; article bodies are not on main.
+- **Hosted demo.** A cold start serves the committed run so it answers in under a second. The gap: custom shocks and feed re-runs execute the whole desk and are slow there.
+- **Paper only.** The book is sized and stress-tested on paper. There is no broker connection and no order.
 
 ## Security and manipulation handling
 
@@ -116,9 +176,7 @@ python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out # http
 python3 -m unittest discover -s tests                                     # 183 tests
 ```
 
-You should see a summary ending in `brier on visible history: calibrated 0.2582 vs coin flip 0.25` (the out-of-sample figure), then in the browser an honesty strip (data is the stub, who wrote the arguments, "NO MEASURABLE SKILL") above 12 forecast rows. A clone with no key replays the committed model replies in `.cache/llm/`. Setting `CONVICTION_API_KEY` argues the sides live with Groq `openai/gpt-oss-120b` (declared in `outputs/run_meta.json`). Add a feed item and re-run with `python3 -m conviction add-feed-item --item '{"kind":"macro","source":"judge-feed","reliability":0.9,"title":"Emergency 50bps rate hike","text":"The central bank raised the policy rate by 50 bps."}'`.
-
-AI assistants used in the build, as the rules require: Claude Code (Anthropic) and the Instinct agent (Anthropic Claude), for scaffolding, review and documentation.
+You should see a summary ending in `brier on visible history: calibrated 0.2582 vs coin flip 0.25` (the out-of-sample figure), then in the browser an honesty strip (what the data is, who wrote the arguments, how good the numbers are) above 12 forecast rows. A clone with no key replays the committed model replies in `.cache/llm/`. Setting `CONVICTION_API_KEY` argues the sides live with Groq `openai/gpt-oss-120b` (declared in `outputs/run_meta.json`). Add a feed item and re-run with `python3 -m conviction add-feed-item --item '{"kind":"macro","source":"judge-feed","reliability":0.9,"title":"Emergency 50bps rate hike","text":"The central bank raised the policy rate by 50 bps."}'`.
 
 ## Links
 
