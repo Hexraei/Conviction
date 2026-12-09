@@ -7,40 +7,40 @@ Horizon: 20 trading days after the dataset cutoff (2027-02-26).
 ## The paper portfolio
 
 **A21** (Industrials), about 8.0% of the paper book.
-In plain words: the desk gives A21 about a 72% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+In plain words: the desk gives A21 about a 69% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment." (A21-FIL-Q1#p1).
 Price context: +14.0% over the last month, 20% annualised volatility, 0.0% below its recent peak.
+
+**A26** (Information Technology), about 8.0% of the paper book.
+In plain words: the desk gives A26 about a 60% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment." (A26-FIL-Q1#p1).
+Price context: +5.0% over the last month, 18% annualised volatility, 0.1% below its recent peak.
 
 **A07** (Information Technology), about 8.0% of the paper book.
 In plain words: the desk gives A07 about a 59% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment." (A07-FIL-Q1#p1).
 Price context: +6.2% over the last month, 17% annualised volatility, 3.9% below its recent peak.
 
-**A26** (Information Technology), about 8.0% of the paper book.
-In plain words: the desk gives A26 about a 59% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment." (A26-FIL-Q1#p1).
-Price context: +5.0% over the last month, 18% annualised volatility, 0.1% below its recent peak.
-
-**A11** (Energy), about 8.0% of the paper book.
-In plain words: the desk gives A11 about a 58% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment." (A11-FIL-Q1#p1).
-Price context: +8.1% over the last month, 24% annualised volatility, 3.7% below its recent peak.
-
-**A23** (Consumer Discretionary), about 6.4% of the paper book.
-In plain words: the desk gives A23 about a 56% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+**A23** (Consumer Discretionary), about 8.0% of the paper book.
+In plain words: the desk gives A23 about a 60% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment." (A23-FIL-Q2#p1).
 Price context: +10.7% over the last month, 24% annualised volatility, 0.0% below its recent peak.
 
-Cash left over: 61.6%. Estimated worst dip over the horizon if things go badly: about 2.5% of the paper book.
+**A11** (Energy), about 8.0% of the paper book.
+In plain words: the desk gives A11 about a 59% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment." (A11-FIL-Q1#p1).
+Price context: +8.1% over the last month, 24% annualised volatility, 3.7% below its recent peak.
+
+Cash left over: 60.0%. Estimated worst dip over the horizon if things go badly: about 2.6% of the paper book.
 
 ## Names the desk looked at and passed on
 
-- A14 (Health Care): 51% to beat the market. Not held.
+- A14 (Health Care): 54% to beat the market. Not held.
 - A17 (Financials): 51% to beat the market. Not held.
-- A03 (Consumer Staples): 49% to beat the market. Not held.
-- A04 (Financials): 44% to beat the market. Not held.
+- A03 (Consumer Staples): 48% to beat the market. Not held.
+- A04 (Financials): 40% to beat the market. Not held.
 - A28 (Utilities): 35% to beat the market. Not held.
-- A09 (Materials): 29% to beat the market. Not held.
+- A09 (Materials): 31% to beat the market. Not held.
 
 ## The macro backdrop the desk read
 

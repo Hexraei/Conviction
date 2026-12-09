@@ -28,6 +28,30 @@
   button { grid-column:1 / -1; justify-self:start; padding:10px 18px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
   pre { white-space:pre-wrap; font-size:13px; background:#fbfbfd; border:1px solid var(--line); border-radius:8px; padding:12px; }
   .note { color:var(--muted); font-size:13px; }
+  .skip { position:absolute; left:-9999px; top:0; padding:10px 16px; background:var(--accent); color:#fff;
+          border-radius:0 0 8px 0; z-index:10; }
+  .skip:focus { left:0; }
+  blockquote { margin:8px 0; padding:8px 12px; border-left:3px solid var(--line); background:#fbfbfd;
+               font-size:14px; }
+  .catch { border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+  .catch p { margin:4px 0; }
+  .debate { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:12px 0; }
+  .side { border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .side h3 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; }
+  .side .claim { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; }
+  .side .claim:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .side blockquote { font-size:13px; }
+  .judge { background:#fbfbfd; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0 0 4px; }
+  @media (max-width: 700px) { .debate { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (forced-colors: active) {
+    section, table, td, th, .catch, blockquote { border-color: CanvasText; }
+    .bar { border:1px solid CanvasText; }
+    .bar > i { background: Highlight; }
+    .skip:focus { outline:2px solid CanvasText; }
+  }
   a { color:var(--accent); }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
   textarea:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
@@ -50,15 +74,34 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <h1>Conviction</h1>
   <div class="sub" id="sub" aria-live="polite">loading…</div>
 </header>
-<main>
+<main id="main">
   <section id="sec-forecasts">
     <h2>Forecasts (probability of beating the index over the horizon)</h2>
     <table id="fc" aria-label="Forecasts"><thead><tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Probability</th><th scope="col">Score</th><th scope="col">Stance</th><th scope="col">Top cited driver</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cal"></p>
+  </section>
+
+  <section id="sec-reasoning">
+    <h2>Why: the debate behind one probability</h2>
+    <p class="note">Pick a company to see the three cases the judge weighed, each claim as the exact quote it
+      came from, and the line that says where the probability landed between them.</p>
+    <p><label for="pick-company">Company</label>
+      <select id="pick-company"></select></p>
+    <p class="judge" id="judge-line"></p>
+    <div class="debate">
+      <div class="side"><h3>Bull case</h3><div id="side-bull"></div></div>
+      <div class="side"><h3>Bear case</h3><div id="side-bear"></div></div>
+      <div class="side"><h3>Risk case</h3><div id="side-risk"></div></div>
+    </div>
+    <p class="note">Every quote above is a verbatim substring of its passage; the span, source and fetch time
+      are in <a href="citations.json">citations.json</a>. A claim's direction comes from a fixed word list in
+      <code>conviction/manipulation.py</code>, not from a model, and a negative percentage decides the
+      direction on its own, so the same sentence always lands on the same side.</p>
   </section>
 
   <section id="sec-portfolio">
@@ -74,8 +117,20 @@
     <p class="note" id="cit"></p>
   </section>
 
+  <section id="sec-caught">
+    <h2>Caught on this run</h2>
+    <p class="note">A demo run that blocks nothing proves nothing, so this panel shows what the screen
+      actually stopped: the rumour it refused to treat as evidence, and the passage it cut out of a filing
+      before any agent could read it.</p>
+    <div id="caught"></div>
+    <p class="note">Full record: <a href="manipulation_report.json">manipulation_report.json</a> and
+      <a href="citations.json">citations.json</a>.</p>
+  </section>
+
   <section id="sec-citations">
     <h2>Citations: what the desk is allowed to say, and where it came from</h2>
+    <p><label for="pick-citation">Company</label>
+      <select id="pick-citation"></select></p>
     <p class="note" id="cit-pick"></p>
     <table id="ct" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col">Passage</th><th scope="col">Source</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cit-summary"></p>
@@ -103,11 +158,17 @@
 
   <section id="sec-explain">
     <h2>Plain language for a first-time investor</h2>
-    <pre id="explain"></pre>
+    <div id="explain"></div>
   </section>
 </main>
 <script>
 const pct = v => (v*100).toFixed(1) + "%";
+// Every value rendered below comes from a document or a feed item, which means a
+// stranger may have written it. Nothing reaches the DOM as markup except through
+// esc(); links only survive if they are http(s).
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? esc(u) : "";
 function row(cells) { return "<tr>" + cells.map(c => `<td>${c}</td>`).join("") + "</tr>"; }
 // Narrow screens turn every table row into a stacked card, so each cell needs the
 // header it belongs to printed next to it instead of relying on a column above.
@@ -122,6 +183,112 @@ function labelCells() {
 new MutationObserver(labelCells).observe(document.body, { childList: true, subtree: true });
 labelCells();
 
+// The reasoning view: three cases side by side for one company, every claim quoted.
+function claimHtml(claim) {
+  const source = safeUrl(claim.source_url)
+    ? ` <a href="${safeUrl(claim.source_url)}" target="_blank" rel="noopener">source</a>` : "";
+  return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
+         `<p class="note"><span class="pill">${esc(claim.passage_id)}</span> ` +
+         `${esc(claim.doc_id)} · reliability ${esc(claim.reliability)}${source}</p></div>`;
+}
+
+function renderReasoning(data) {
+  const picker = document.getElementById("pick-company");
+  if (!picker || !data.forecasts) return;
+  const byCode = {};
+  data.forecasts.forEach(f => { byCode[f.company] = f; });
+  const codes = data.forecasts.map(f => f.company);
+  picker.innerHTML = codes.map(c =>
+    `<option value="${esc(c)}">${esc(c)} — ${pct(byCode[c].probability)}</option>`).join("");
+  const wanted = new URLSearchParams(location.search).get("company");
+  const start = codes.includes(wanted) ? wanted : codes[0];
+  if (start) picker.value = start;
+  const show = code => {
+    const f = byCode[code] || {};
+    const r = f.reasoning || {bull: {}, bear: {}, risk: {}, judge_reason: ""};
+    document.getElementById("judge-line").textContent = `${code}: ${r.judge_reason || ""}`;
+    const fill = (id, claims, empty) => {
+      const node = document.getElementById(id);
+      node.innerHTML = (claims && claims.length)
+        ? claims.map(claimHtml).join("")
+        : `<p class="note">${esc(empty)}</p>`;
+    };
+    fill("side-bull", r.bull.claims, "No positive evidence survived screening for this company.");
+    fill("side-bear", r.bear.claims, "No negative evidence survived screening for this company.");
+    const risk = r.risk || {};
+    document.getElementById("side-risk").innerHTML = (risk.points && risk.points.length)
+      ? `<ul>${risk.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` +
+        `<p class="note">No claim is cited here because these are measured facts about the price, not statements from a document.</p>`
+      : `<p class="note">${esc("No risk flag crossed its threshold for this company.")}</p>`;
+  };
+  picker.onchange = () => show(picker.value);
+  show(start);
+}
+
+// The plain-language summary is written as markdown, so it is rendered rather than
+// dumped into a <pre> with its hashes and asterisks showing. Everything is escaped
+// before any markdown rule is applied, so a document cannot inject markup here.
+function renderMarkdown(md) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                             .replace(/`(.+?)`/g, "<code>$1</code>");
+  let html = "", inList = false;
+  String(md || "").split("\n").forEach(raw => {
+    const line = raw.trim();
+    if (!line) { if (inList) { html += "</ul>"; inList = false; } return; }
+    if (line.startsWith("- ")) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${inline(line.slice(2))}</li>`;
+      return;
+    }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (line.startsWith("#### ")) html += `<h5>${inline(line.slice(5))}</h5>`;
+    else if (line.startsWith("### ")) html += `<h4>${inline(line.slice(4))}</h4>`;
+    else if (line.startsWith("## ")) html += `<h3>${inline(line.slice(3))}</h3>`;
+    else if (line.startsWith("# ")) html += `<h3>${inline(line.slice(2))}</h3>`;
+    else html += `<p>${inline(line)}</p>`;
+  });
+  if (inList) html += "</ul>";
+  return html;
+}
+
+// The citations panel: one company at a time, every claim with the passage it came
+// from and something the reader can act on rather than the word "dataset".
+function renderCitations(data) {
+  const picker = document.getElementById("pick-citation");
+  const verified = (data.citations && data.citations.verified) || [];
+  const byCompany = {};
+  verified.forEach(c => {
+    const code = (c.doc_id || "").split("-")[0];
+    (byCompany[code] = byCompany[code] || []).push(c);
+  });
+  const codes = Object.keys(byCompany).sort((a, b) => byCompany[b].length - byCompany[a].length);
+  if (!codes.length) return;
+  picker.innerHTML = codes.map(c =>
+    `<option value="${esc(c)}">${esc(c)} — ${esc(byCompany[c].length)} verified claims</option>`).join("");
+  const wanted = new URLSearchParams(location.search).get("company");
+  const start = codes.includes(wanted) ? wanted : codes[0];
+  picker.value = start;
+  const show = code => {
+    const rows = (byCompany[code] || []).slice(0, 8);
+    document.getElementById("cit-pick").textContent =
+      `Showing ${rows.length} of ${byCompany[code].length} verified claims for ${code}. ` +
+      `Each quote is a verbatim substring of its passage; the character span and the full record are in citations.json.`;
+    document.querySelector("#ct tbody").innerHTML = rows.map(c => {
+      const link = safeUrl(c.source_url)
+        ? `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener">open the source</a>`
+        : `${esc(c.doc_id)} <span class="note">(in the submitted bundle)</span>`;
+      return row([
+        `\u201c${esc(c.quote.length > 150 ? c.quote.slice(0, 150) + "\u2026" : c.quote)}\u201d`,
+        `<span class="pill">${esc(c.passage_id)}</span><br><span class="note">characters ${esc(c.span[0])}\u2013${esc(c.span[1])}</span>`,
+        `${link}<br><span class="note">${esc((c.fetched_at || "").slice(0, 16).replace("T", " "))}</span>`]);
+    }).join("");
+    document.getElementById("cit-summary").textContent =
+      `${data.citations.counts.verified} claims verified word for word, ${data.citations.counts.blocked} left unsupported.`;
+  };
+  picker.onchange = () => show(picker.value);
+  show(start);
+}
+
 async function load() {
   const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
   if (!d || d.empty) return;
@@ -129,57 +296,89 @@ async function load() {
     const form = document.getElementById("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
   }
+  const keptOut = (d.screening.grouped_findings || []).filter(g => g.action !== "flagged").length;
   document.getElementById("sub").textContent =
     `cutoff ${d.as_of} · horizon ${d.horizon_days} trading days · ${d.dataset.companies} companies · ` +
-    `${d.citations.counts.verified} verified claims · ${d.citations.counts.blocked} blocked`;
+    `${d.citations.counts.verified} claims verified word for word against their passage · ` +
+    `${d.citations.counts.blocked} unsupported claims in the thesis · ` +
+    `${keptOut} manipulation findings kept out of the evidence pool`;
   const fcb = document.querySelector("#fc tbody");
   fcb.innerHTML = d.forecasts.map(f => row([
-    `<b>${f.company}</b>`, f.sector,
-    `<div class="bar"><i style="width:${f.probability*100}%"></i></div>${pct(f.probability)}`,
-    f.score.toFixed(2), (f.thesis && f.thesis.stance) || "-",
+    `<b>${esc(f.company)}</b>`, esc(f.sector),
+    `<div class="bar"><i style="width:${Math.max(0, Math.min(100, f.probability*100))}%"></i></div>${pct(f.probability)}`,
+    esc(f.score.toFixed(2)), esc((f.thesis && f.thesis.stance) || "-"),
     f.drivers && f.drivers[0]
-      ? `${f.drivers[0].claim.slice(0,95)}${f.drivers[0].claim.length>95?"…":""} <span class="pill">${f.drivers[0].passage_id}</span>`
+      ? `${esc(f.drivers[0].claim.slice(0,95))}${f.drivers[0].claim.length>95?"…":""} <span class="pill">${esc(f.drivers[0].passage_id)}</span>`
       : '<span class="flag">no verified driver</span>'])).join("");
   const b = d.calibration.brier;
   document.getElementById("cal").textContent =
     `Calibration on visible history (${d.calibration.observations} resolved calls): Brier ${b.calibrated} calibrated, ` +
     `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip. Base rate ${pct(d.calibration.base_rate)}.`;
   const pb = document.querySelector("#pf tbody");
-  pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${h.company}</b>`, h.sector, pct(h.weight),
-    h.paper_notional_inr.toLocaleString("en-IN")])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";
+  pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${esc(h.company)}</b>`, esc(h.sector), pct(h.weight),
+    esc(h.paper_notional_inr.toLocaleString("en-IN"))])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";
+  const LIMIT_WORDS = {
+    max_position: "no single name above 8% of the book",
+    max_sector: "no sector above 25%",
+    min_cash: "at least 5% held in cash",
+    max_names: "ten names at most",
+    drawdown_within_limit: "estimated worst dip inside the 10% limit",
+    max_drawdown: "estimated worst dip inside the 10% limit",
+    gross_target: "invested share at or below the 85% target",
+  };
+  const limits = Object.entries(d.portfolio.limit_checks || {}).map(([key, ok]) => {
+    const name = key.replace(/^ok_/, "").replace(/_ok$/, "");
+    return `${LIMIT_WORDS[name] || name.replace(/_/g, " ")}: ${ok ? "met" : "BREACHED"}`;
+  }).join("; ");
+  const edge = d.policy ? d.policy.min_edge_to_act : 0.03;
+  const held = (d.portfolio.holdings || []).length;
   document.getElementById("pfnote").textContent =
-    `Cash ${pct(d.portfolio.cash_weight)} · expected excess return ${pct(d.portfolio.expected_excess_return_horizon)} · ` +
-    `estimated worst dip ${pct(d.portfolio.estimated_max_drawdown_horizon)} · estimated Sharpe ${d.portfolio.estimated_sharpe} · ` +
-    `limits ${Object.entries(d.portfolio.limit_checks).map(([k,v])=>`${k}:${v?"ok":"BREACH"}`).join(" ")}`;
+    `${held} of ${d.dataset.companies} companies cleared the ${(edge * 100).toFixed(0)}-point edge over the base rate, ` +
+    `so ${pct(d.portfolio.cash_weight)} stays in cash: the desk does not hold a name it has no edge on. ` +
+    `Expected excess return over the horizon ${pct(d.portfolio.expected_excess_return_horizon)}, ` +
+    `estimated worst dip ${pct(d.portfolio.estimated_max_drawdown_horizon)}, estimated Sharpe ${d.portfolio.estimated_sharpe}. ` +
+    `Limits: ${limits}.`;
   document.querySelector("#st tbody").innerHTML = d.portfolio.stress_tests.map(s =>
-    row([s.scenario, pct(s.portfolio_impact)])).join("");
-  document.querySelector("#man tbody").innerHTML = (d.screening.grouped_findings || d.screening.findings).map(f =>
-    row([`<span class="flag">${f.kind.replace(/_/g," ")}</span>`, f.doc_ids.join(", "), f.action, f.reason])).join("")
-    || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
+    row([esc(s.scenario), pct(s.portfolio_impact)])).join("");
+  const KIND_WORDS = {coordinated_hype: "coordinated hype", planted_rumour: "planted rumour",
+                      prompt_injection: "hidden instruction", unverified_news: "unverified news"};
+  const ACTION_WORDS = {blocked_as_evidence: "kept out of the evidence",
+                        passages_quarantined: "passage removed",
+                        flagged: "flagged, still visible"};
+  document.querySelector("#man tbody").innerHTML = (d.screening.grouped_findings || d.screening.findings).map(f => {
+    const docs = f.doc_ids.length === 1 ? f.doc_ids[0]
+      : `${esc(f.doc_ids.length)} documents: ${esc(f.doc_ids.slice(0, 2).join(", "))}` +
+        (f.doc_ids.length > 2 ? " and others" : "");
+    const text = f.excerpt
+      ? `<details><summary>read the text that was stopped</summary><blockquote>${esc(f.excerpt)}</blockquote></details>`
+      : "";
+    return row([`<span class="flag">${esc(KIND_WORDS[f.kind] || f.kind.replace(/_/g, " "))}</span>`,
+                esc(docs), esc(ACTION_WORDS[f.action] || f.action),
+                `${esc(f.reason)}${text}`]);
+  }).join("") || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
   document.getElementById("cit").textContent =
     `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
-  document.getElementById("explain").textContent = d.explain_md;
+  renderReasoning(d);
 
-  // citations, grouped by company, one company at a time
-  const verified = (d.citations && d.citations.verified) || [];
-  const byCompany = {};
-  verified.forEach(c => {
-    const code = (c.doc_id || "").split("-")[0];
-    (byCompany[code] = byCompany[code] || []).push(c);
-  });
-  const wanted = new URLSearchParams(location.search).get("company");
-  const codes = Object.keys(byCompany).sort((a,b) => byCompany[b].length - byCompany[a].length);
-  const pick = (wanted && byCompany[wanted]) ? wanted : codes[0];
-  const rows = (byCompany[pick] || []).slice(0, 7);
-  document.getElementById("cit-pick").textContent =
-    `Showing ${rows.length} of ${(byCompany[pick]||[]).length} verified claims for ${pick || "-"}. ` +
-    `Every claim is a verbatim substring of its passage; the span and source link are in citations.json.`;
-  document.querySelector("#ct tbody").innerHTML = rows.map(c => row([
-    `\u201c${c.quote.length > 150 ? c.quote.slice(0,150) + "\u2026" : c.quote}\u201d`,
-    `<span class="pill">${c.passage_id}</span><br><span class="note">chars ${c.span[0]}-${c.span[1]}</span>`,
-    `${c.source_url ? `<a href="${c.source_url}" target="_blank" rel="noopener">source</a>` : "dataset"}<br>` +
-    `<span class="note">${(c.fetched_at || "").slice(0,16).replace("T"," ")}</span>`])).join("");
-  document.getElementById("cit-summary").textContent =
+  const caught = d.caught || {findings: [], passages: []};
+  const caughtHtml = [];
+  caught.findings.forEach(f => caughtHtml.push(
+    `<article class="catch"><p><span class="flag">${esc(String(f.kind).replace(/_/g, " "))}</span> ` +
+    `<span class="pill">${esc(f.action)}</span> <span class="note">${esc(f.doc_id)}` +
+    `${f.count > 1 ? " + " + esc(f.count - 1) + " more" : ""}</span></p>` +
+    `<blockquote>${esc(f.excerpt)}</blockquote>` +
+    `<p class="note">${esc(f.reason)}</p></article>`));
+  caught.passages.forEach(p => caughtHtml.push(
+    `<article class="catch"><p><span class="flag">quarantined passage</span> ` +
+    `<span class="pill">${esc(p.passage_id)}</span></p>` +
+    `<blockquote>${esc(p.excerpt)}</blockquote>` +
+    `<p class="note">This passage was removed from the corpus before any agent read it; the rest of ` +
+    `${esc(p.doc_id)} stayed usable.</p></article>`));
+  document.getElementById("caught").innerHTML =
+    caughtHtml.join("") || '<p class="note">Nothing was caught in this run.</p>';
+  document.getElementById("explain").innerHTML = renderMarkdown(d.explain_md);
+
+  renderCitations(d);
     `${d.citations.counts.verified} claims verified, ${d.citations.counts.blocked} blocked for want of a verifiable source.`;
 
   // ?view=<section> renders one panel, for screenshots and deep links

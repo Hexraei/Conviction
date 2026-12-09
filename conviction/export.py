@@ -46,6 +46,13 @@ def export(outputs: Dict, out_dir: str, site_dir: str) -> str:
     path = os.path.join(site_dir, "index.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
+    for name in ("manipulation_report.json", "citations.json", "forecast.json"):
+        source = os.path.join(out_dir, name)
+        if os.path.exists(source):
+            with open(source, encoding="utf-8") as fh:
+                payload = fh.read()
+            with open(os.path.join(site_dir, name), "w", encoding="utf-8") as fh:
+                fh.write(payload)
     with open(os.path.join(site_dir, ".nojekyll"), "w", encoding="utf-8") as fh:
         fh.write("")
     return path

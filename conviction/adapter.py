@@ -27,6 +27,7 @@ import csv
 import glob
 import json
 import os
+import pathlib
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional
 
@@ -133,9 +134,25 @@ def _resolve_base(root: str) -> str:
     return root
 
 
+def _safe_root(root: str) -> str:
+    """Resolve a dataset path and refuse one that is not a directory.
+
+    No request can influence this path: it comes from the command line or from
+    `CONVICTION_DATASET`. So the job here is not to sanitise a stranger's string but
+    to fail loudly on a wrong one. A path that is not a bundle fails at `validate()`
+    with a message naming what it looked for, which is the useful error.
+    """
+    if not root or not root.strip():
+        raise DatasetError("dataset path is empty")
+    resolved = os.path.abspath(root)
+    if not os.path.isdir(resolved):
+        raise DatasetError(f"dataset directory not found: {resolved}")
+    return resolved
+
+
 class JsonDatasetAdapter(DataAdapter):
     def __init__(self, root: str):
-        self.root = os.path.abspath(root)
+        self.root = _safe_root(root)
         self.base = _resolve_base(self.root)
         self._manifest = self._load_manifest()
         self._companies: Optional[List[str]] = None
