@@ -49,9 +49,6 @@ Drivers, each quoted from the dataset:
 - "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix." [A11-FIL-Q1#p2] (signal +1.00)
 - "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix." [A11-FIL-Q2#p2] (signal +1.00)
 
-Where the desk disagrees with itself:
-- bear case: Revenue growth has slowed, with the latest quarter showing an 18.6% year‑on‑year increase to 4542 crore. Operating margin is also weaker, expanding only 43 basis points to 10.4%.
-
 ## A07 (Information Technology), 59%
 
 Stance: constructive. Score +1.98 (cross-sectional).
@@ -64,7 +61,7 @@ Drivers, each quoted from the dataset:
 - "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix." [A07-FIL-Q3#p2] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: Operating margin has shown volatility, contracting in Q1 to 16.8% before modestly expanding to 18.8% in Q3. Revenue growth relies on volume expansion, which may not be sustainable if demand softens.
+- bear case: Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation. [A07-FIL-Q1#p2]
 
 ## A14 (Health Care), 54%
 
@@ -76,9 +73,6 @@ Drivers, each quoted from the dataset:
 - "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment." [A14-FIL-Q3#p1] (signal +1.00)
 - "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix." [A14-FIL-Q3#p2] (signal +1.00)
 - "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix." [A14-FIL-Q2#p2] (signal +1.00)
-
-Where the desk disagrees with itself:
-- bear case: Revenue growth, while still double‑digit, fell from 14.8% in Q1 to 11.3% in Q2, indicating a slowdown. Moreover, operating margins remain modest, at just 10.2% in Q3 despite occasional expansions, raising concerns about profitability.
 
 ## A17 (Financials), 51%
 
@@ -103,7 +97,7 @@ Drivers, each quoted from the dataset:
 - "Operating margin expanded 85 bps to 15.2%, helped by softer input costs and better mix." [A03-FIL-Q3#p2] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation. Even when it later expanded, the margin only rose 85 bps to 15.2%, indicating limited profitability improvement.
+- bear case: Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation. [A03-FIL-Q2#p2]
 
 ## A04 (Financials), 40%
 
@@ -131,7 +125,7 @@ Drivers, each quoted from the dataset:
 - "Operating margin expanded 46 bps to 21.0%, helped by softer input costs and better mix." [A28-FIL-Q2#p2] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: The latest quarter shows operating margin contracted 22 bps to 19.1% under input cost inflation. Even the revenue growth of only 5.6% YoY may not offset the margin pressure, raising concerns about future profitability.
+- bear case: Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation. [A28-FIL-Q3#p2]
 
 ## A09 (Materials), 31%
 
@@ -160,4 +154,4 @@ Drivers, each quoted from the dataset:
 
 Where the desk disagrees with itself:
 - bear case: Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1] Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation. [A31-FIL-Q2#p2] Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation. [A31-FIL-Q1#p2]
-- risk case: The stock has been under pressure, with 20‑day momentum of –5.99% and a 60‑day momentum of –4.95%, and a 120‑day drawdown of –21.03% indicating a significant decline from recent highs. The provided filings only discuss revenue and margin trends and do not comment on this price weakness.
+- risk case: Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.
