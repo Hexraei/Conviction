@@ -261,13 +261,19 @@ function renderShock(data) {
         `<div class="claim"><blockquote>${esc(typeof q === "string" ? q : (q.quote || ""))}</blockquote></div>`).join("");
       const explain = (why ? `<p class="note">Entered the pool:</p>${why}` : "") +
                       (left ? `<p class="note">Left the pool:</p>${left}` : "");
-      return row([esc(c.company),
-                  pct(c.probability_before),
-                  pct(c.probability_after),
-                  `<span class="${delta >= 0 ? "" : "flag"}">${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1)} pts</span>`,
-                  explain || `<span class="note">${Math.abs(delta) >= 0.005
-                    ? "Moved, but no claim entered or left the pool."
-                    : "No claim changed and the number did not move."}</span>`]);
+      // A probability may only move because a claim entered or left that company's pool.
+      // If the module reports a move with an empty claims list, that is a contradiction in
+      // the output, not a result: say so and refuse to present the number as a finding.
+      const unexplained = Math.abs(delta) > 1e-9 && !why && !left;
+      const change = unexplained
+        ? `<span class="flag">withheld</span>`
+        : `<span class="${delta >= 0 ? "" : "flag"}">${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1)} pts</span>`;
+      const reason = unexplained
+        ? `<span class="flag">Inconsistent output: the probability moved ${(delta * 100).toFixed(1)} ` +
+          `points but no claim entered or left the pool. A blocked document cannot move a number, ` +
+          `so this row is not shown as a result.</span>`
+        : (explain || `<span class="note">No claim entered or left the pool, so the number did not move.</span>`);
+      return row([esc(c.company), pct(c.probability_before), pct(c.probability_after), change, reason]);
     }).join("") || "<tr><td colspan=5>No company changed.</td></tr>";
 
     const docs = (r.documents || []).map(d => {
