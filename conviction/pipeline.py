@@ -62,6 +62,27 @@ def _admit_documents(docs: Sequence[Doc]) -> Tuple[List[Doc], int, int]:
     return admitted, dropped, cap
 
 
+def _caught(docs: Sequence[Doc], screened: Dict) -> Dict:
+    """The two things a demo run should be able to show: what was refused, and why.
+
+    Every finding that actually changed the evidence pool (blocked as evidence or
+    quarantined) carries the opening of the document that triggered it, so the page
+    can quote the thing it stopped instead of asserting that something was stopped.
+    """
+    docs_by_id = {d.doc_id: d for d in docs}
+    findings = []
+    for group in screened["grouped_findings"]:
+        if group["action"] == "flagged":
+            continue
+        first = docs_by_id.get(group["doc_ids"][0])
+        findings.append({
+            "kind": group["kind"], "action": group["action"], "reason": group["reason"],
+            "doc_id": group["doc_ids"][0], "count": len(group["doc_ids"]),
+            "excerpt": (first.text[:240] if first else ""),
+        })
+    return {"findings": findings[:3], "passages": screened["quarantined_passages"][:2]}
+
+
 def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         as_of: Optional[str] = None, provider_name: Optional[str] = None,
         refresh: bool = False) -> Dict:
@@ -76,8 +97,10 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     corpus = Corpus(passages)
     screened_dict = screened.to_dict()
     screened_dict["quarantined_passages"] = [
-        {"passage_id": p.passage_id, "doc_id": p.doc_id, "flags": list(p.flags)}
+        {"passage_id": p.passage_id, "doc_id": p.doc_id, "flags": list(p.flags),
+         "excerpt": p.text[:240]}
         for p in passages if p.status != "usable"]
+    caught = _caught(docs, screened_dict)
 
     ledger = TokenLedger(BUDGET["max_llm_tokens"])
     provider = get_provider()
@@ -158,6 +181,7 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
             "max_docs_per_company": cap,
         },
         "screening": screened_dict,
+        "caught": caught,
         "forecasts": forecasts,
         "calibration": calibration,
         "portfolio": book,

@@ -28,6 +28,22 @@
   button { grid-column:1 / -1; justify-self:start; padding:10px 18px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
   pre { white-space:pre-wrap; font-size:13px; background:#fbfbfd; border:1px solid var(--line); border-radius:8px; padding:12px; }
   .note { color:var(--muted); font-size:13px; }
+  .skip { position:absolute; left:-9999px; top:0; padding:10px 16px; background:var(--accent); color:#fff;
+          border-radius:0 0 8px 0; z-index:10; }
+  .skip:focus { left:0; }
+  blockquote { margin:8px 0; padding:8px 12px; border-left:3px solid var(--line); background:#fbfbfd;
+               font-size:14px; }
+  .catch { border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+  .catch p { margin:4px 0; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (forced-colors: active) {
+    section, table, td, th, .catch, blockquote { border-color: CanvasText; }
+    .bar { border:1px solid CanvasText; }
+    .bar > i { background: Highlight; }
+    .skip:focus { outline:2px solid CanvasText; }
+  }
   a { color:var(--accent); }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
   textarea:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
@@ -50,11 +66,12 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <h1>Conviction</h1>
   <div class="sub" id="sub" aria-live="polite">loading…</div>
 </header>
-<main>
+<main id="main">
   <section id="sec-forecasts">
     <h2>Forecasts (probability of beating the index over the horizon)</h2>
     <table id="fc" aria-label="Forecasts"><thead><tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Probability</th><th scope="col">Score</th><th scope="col">Stance</th><th scope="col">Top cited driver</th></tr></thead><tbody></tbody></table>
@@ -72,6 +89,16 @@
     <h2>Manipulation screen</h2>
     <table id="man" aria-label="Manipulation screen"><thead><tr><th scope="col">Finding</th><th scope="col">Documents</th><th scope="col">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cit"></p>
+  </section>
+
+  <section id="sec-caught">
+    <h2>Caught on this run</h2>
+    <p class="note">A demo run that blocks nothing proves nothing, so this panel shows what the screen
+      actually stopped: the rumour it refused to treat as evidence, and the passage it cut out of a filing
+      before any agent could read it.</p>
+    <div id="caught"></div>
+    <p class="note">Full record: <a href="manipulation_report.json">manipulation_report.json</a> and
+      <a href="citations.json">citations.json</a>.</p>
   </section>
 
   <section id="sec-citations">
@@ -165,6 +192,22 @@ async function load() {
     || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
   document.getElementById("cit").textContent =
     `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
+  const caught = d.caught || {findings: [], passages: []};
+  const caughtHtml = [];
+  caught.findings.forEach(f => caughtHtml.push(
+    `<article class="catch"><p><span class="flag">${esc(String(f.kind).replace(/_/g, " "))}</span> ` +
+    `<span class="pill">${esc(f.action)}</span> <span class="note">${esc(f.doc_id)}` +
+    `${f.count > 1 ? " + " + esc(f.count - 1) + " more" : ""}</span></p>` +
+    `<blockquote>${esc(f.excerpt)}</blockquote>` +
+    `<p class="note">${esc(f.reason)}</p></article>`));
+  caught.passages.forEach(p => caughtHtml.push(
+    `<article class="catch"><p><span class="flag">quarantined passage</span> ` +
+    `<span class="pill">${esc(p.passage_id)}</span></p>` +
+    `<blockquote>${esc(p.excerpt)}</blockquote>` +
+    `<p class="note">This passage was removed from the corpus before any agent read it; the rest of ` +
+    `${esc(p.doc_id)} stayed usable.</p></article>`));
+  document.getElementById("caught").innerHTML =
+    caughtHtml.join("") || '<p class="note">Nothing was caught in this run.</p>';
   document.getElementById("explain").textContent = d.explain_md;
 
   // citations, grouped by company, one company at a time

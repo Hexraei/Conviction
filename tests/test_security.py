@@ -9,6 +9,7 @@ import io
 import json
 import os
 import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -234,3 +235,62 @@ class NoDangerousCalls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class BrowserEscaping(unittest.TestCase):
+    """End-to-end: a payload in the data is text on the page, not an element.
+
+    This runs the real page in a headless browser when one is available and skips
+    when it is not, because a claim about escaping is worth checking where it
+    actually matters: the DOM. The static export is used so the run is hermetic.
+    """
+
+    CHROME = ("google-chrome", "chromium", "chromium-browser")
+
+    def _chrome(self):
+        for name in self.CHROME:
+            path = shutil.which(name)
+            if path:
+                return path
+        return None
+
+    def test_payload_is_text_not_markup(self):
+        import subprocess
+        chrome = self._chrome()
+        if not chrome:
+            self.skipTest("no headless browser available; static checks only")
+        payload = '<script>alert(1)</script><img src=x onerror=alert(2)>'
+        outputs = {
+            "as_of": "2027-02-26", "horizon_days": 20,
+            "dataset": {"companies": 1, "documents": 1, "manifest": {}},
+            "forecasts": [{"company": payload, "sector": payload, "probability": 0.5,
+                           "score": 0.1, "event": "e", "thesis": {"stance": payload},
+                           "drivers": [{"claim": payload, "passage_id": payload}]}],
+            "calibration": {"brier": {"calibrated": 0.25, "uncalibrated": 0.3,
+                                      "coin_flip_0_5": 0.25}, "observations": 1, "base_rate": 0.5},
+            "portfolio": {"holdings": [], "cash_weight": 1.0, "expected_excess_return_horizon": 0.0,
+                          "estimated_max_drawdown_horizon": 0.0, "estimated_sharpe": 0.0,
+                          "limit_checks": {}, "stress_tests": []},
+            "screening": {"grouped_findings": []},
+            "citations": {"counts": {"verified": 1, "blocked": 0},
+                          "verified": [{"quote": payload, "passage_id": payload, "doc_id": "A03-FIL",
+                                        "span": [0, 1], "source_url": "javascript:alert(3)",
+                                        "fetched_at": "2026-12-09T18:00:00"}]},
+            "caught": {"findings": [{"kind": "planted_rumour", "action": "blocked_as_evidence",
+                                     "reason": payload, "doc_id": "A09-RUM-0", "count": 1,
+                                     "excerpt": payload}],
+                       "passages": [{"passage_id": "A21#p1", "doc_id": "A21-FIL",
+                                     "flags": ["prompt_injection"], "excerpt": payload}]},
+            "explain_md": "", "thesis_md": "",
+        }
+        site = tempfile.mkdtemp(dir=_TMP)
+        path = export.export(outputs, tempfile.mkdtemp(dir=_TMP), site)
+        dom = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                              "--dump-dom", "--virtual-time-budget=4000", f"file://{path}"],
+                             capture_output=True, text=True, timeout=90).stdout
+        body = re.sub(r"<script\b.*?</script>", "", dom, flags=re.S)
+        self.assertEqual(body.count("<img src=x"), 0, "payload became an element")
+        self.assertEqual(body.count("<script>alert(1)"), 0, "payload became a script element")
+        self.assertGreater(body.count("&lt;img src=x onerror=alert(2)&gt;"), 0,
+                           "payload is not visible as text")
+        self.assertNotIn("javascript:alert(3)", body, "a javascript: link was rendered")
+

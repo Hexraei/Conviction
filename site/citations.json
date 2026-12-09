@@ -1,0 +1,1849 @@
+{
+  "counts": {
+    "verified": 115,
+    "blocked": 0
+  },
+  "verified": [
+    {
+      "claim_id": "C-A03-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
+      "doc_id": "A03-FIL-Q1",
+      "passage_id": "A03-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment.",
+      "doc_id": "A03-FIL-Q2",
+      "passage_id": "A03-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment.",
+      "doc_id": "A03-FIL-Q3",
+      "passage_id": "A03-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q1#p2-03",
+      "text": "Operating margin expanded 134 bps to 16.9%, helped by softer input costs and better mix.",
+      "doc_id": "A03-FIL-Q1",
+      "passage_id": "A03-FIL-Q1#p2",
+      "quote": "Operating margin expanded 134 bps to 16.9%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q3#p2-04",
+      "text": "Operating margin expanded 85 bps to 15.2%, helped by softer input costs and better mix.",
+      "doc_id": "A03-FIL-Q3",
+      "passage_id": "A03-FIL-Q3#p2",
+      "quote": "Operating margin expanded 85 bps to 15.2%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q2#p2-05",
+      "text": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation.",
+      "doc_id": "A03-FIL-Q2",
+      "passage_id": "A03-FIL-Q2#p2",
+      "quote": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation.",
+      "span": [
+        154,
+        233
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-NEWS-1#p0-06",
+      "text": "A03 said it won a multi-year order worth 304 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A03-NEWS-1",
+      "passage_id": "A03-NEWS-1#p0",
+      "quote": "A03 said it won a multi-year order worth 304 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        146
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q1#p3-07",
+      "text": "Net debt to equity stood at 0.7x and the company guided to 2104 crore of capex for the full year.",
+      "doc_id": "A03-FIL-Q1",
+      "passage_id": "A03-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.7x and the company guided to 2104 crore of capex for the full year.",
+      "span": [
+        244,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q2#p3-08",
+      "text": "Net debt to equity stood at 1.03x and the company guided to 936 crore of capex for the full year.",
+      "doc_id": "A03-FIL-Q2",
+      "passage_id": "A03-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.03x and the company guided to 936 crore of capex for the full year.",
+      "span": [
+        235,
+        332
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A03-FIL-Q3#p3-09",
+      "text": "Net debt to equity stood at 0.78x and the company guided to 632 crore of capex for the full year.",
+      "doc_id": "A03-FIL-Q3",
+      "passage_id": "A03-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.78x and the company guided to 632 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
+      "doc_id": "A04-FIL-Q1",
+      "passage_id": "A04-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 27.9% year on year to 1158 crore, driven by volume growth in the core segment.",
+      "doc_id": "A04-FIL-Q2",
+      "passage_id": "A04-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 27.9% year on year to 1158 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 32.9% year on year to 7193 crore, driven by volume growth in the core segment.",
+      "doc_id": "A04-FIL-Q3",
+      "passage_id": "A04-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 32.9% year on year to 7193 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 151 bps to 10.7%, helped by softer input costs and better mix.",
+      "doc_id": "A04-FIL-Q2",
+      "passage_id": "A04-FIL-Q2#p2",
+      "quote": "Operating margin expanded 151 bps to 10.7%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q1#p2-04",
+      "text": "Operating margin expanded 84 bps to 17.7%, helped by softer input costs and better mix.",
+      "doc_id": "A04-FIL-Q1",
+      "passage_id": "A04-FIL-Q1#p2",
+      "quote": "Operating margin expanded 84 bps to 17.7%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q3#p2-05",
+      "text": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation.",
+      "doc_id": "A04-FIL-Q3",
+      "passage_id": "A04-FIL-Q3#p2",
+      "quote": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation.",
+      "span": [
+        154,
+        233
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-NEWS-1#p0-06",
+      "text": "A04 said it won a multi-year order worth 319 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A04-NEWS-1",
+      "passage_id": "A04-NEWS-1#p0",
+      "quote": "A04 said it won a multi-year order worth 319 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        146
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q1#p3-07",
+      "text": "Net debt to equity stood at 0.3x and the company guided to 1870 crore of capex for the full year.",
+      "doc_id": "A04-FIL-Q1",
+      "passage_id": "A04-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.3x and the company guided to 1870 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q2#p3-08",
+      "text": "Net debt to equity stood at 0.74x and the company guided to 501 crore of capex for the full year.",
+      "doc_id": "A04-FIL-Q2",
+      "passage_id": "A04-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 0.74x and the company guided to 501 crore of capex for the full year.",
+      "span": [
+        244,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A04-FIL-Q3#p3-09",
+      "text": "Net debt to equity stood at 0.54x and the company guided to 584 crore of capex for the full year.",
+      "doc_id": "A04-FIL-Q3",
+      "passage_id": "A04-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.54x and the company guided to 584 crore of capex for the full year.",
+      "span": [
+        235,
+        332
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+      "doc_id": "A07-FIL-Q1",
+      "passage_id": "A07-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+      "doc_id": "A07-FIL-Q2",
+      "passage_id": "A07-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+      "doc_id": "A07-FIL-Q3",
+      "passage_id": "A07-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
+      "doc_id": "A07-FIL-Q2",
+      "passage_id": "A07-FIL-Q2#p2",
+      "quote": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q3#p2-04",
+      "text": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
+      "doc_id": "A07-FIL-Q3",
+      "passage_id": "A07-FIL-Q3#p2",
+      "quote": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q1#p2-05",
+      "text": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation.",
+      "doc_id": "A07-FIL-Q1",
+      "passage_id": "A07-FIL-Q1#p2",
+      "quote": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation.",
+      "span": [
+        154,
+        233
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-NEWS-1#p0-06",
+      "text": "A07 said it won a multi-year order worth 678 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A07-NEWS-1",
+      "passage_id": "A07-NEWS-1#p0",
+      "quote": "A07 said it won a multi-year order worth 678 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        146
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q1#p3-07",
+      "text": "Net debt to equity stood at 0.23x and the company guided to 1056 crore of capex for the full year.",
+      "doc_id": "A07-FIL-Q1",
+      "passage_id": "A07-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.23x and the company guided to 1056 crore of capex for the full year.",
+      "span": [
+        235,
+        333
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q3#p3-08",
+      "text": "Net debt to equity stood at 0.89x and the company guided to 560 crore of capex for the full year.",
+      "doc_id": "A07-FIL-Q3",
+      "passage_id": "A07-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.89x and the company guided to 560 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A07-FIL-Q2#p3-09",
+      "text": "Net debt to equity stood at 1.31x and the company guided to 622 crore of capex for the full year.",
+      "doc_id": "A07-FIL-Q2",
+      "passage_id": "A07-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.31x and the company guided to 622 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment.",
+      "doc_id": "A09-FIL-Q1",
+      "passage_id": "A09-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
+      "doc_id": "A09-FIL-Q2",
+      "passage_id": "A09-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 0.1% year on year to 6159 crore, driven by volume growth in the core segment.",
+      "doc_id": "A09-FIL-Q3",
+      "passage_id": "A09-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 0.1% year on year to 6159 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 122 bps to 15.8%, helped by softer input costs and better mix.",
+      "doc_id": "A09-FIL-Q2",
+      "passage_id": "A09-FIL-Q2#p2",
+      "quote": "Operating margin expanded 122 bps to 15.8%, helped by softer input costs and better mix.",
+      "span": [
+        153,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q3#p2-04",
+      "text": "Operating margin expanded 6 bps to 12.5%, helped by softer input costs and better mix.",
+      "doc_id": "A09-FIL-Q3",
+      "passage_id": "A09-FIL-Q3#p2",
+      "quote": "Operating margin expanded 6 bps to 12.5%, helped by softer input costs and better mix.",
+      "span": [
+        153,
+        239
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q1#p2-05",
+      "text": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation.",
+      "doc_id": "A09-FIL-Q1",
+      "passage_id": "A09-FIL-Q1#p2",
+      "quote": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation.",
+      "span": [
+        153,
+        232
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q1#p3-06",
+      "text": "Net debt to equity stood at 1.24x and the company guided to 401 crore of capex for the full year.",
+      "doc_id": "A09-FIL-Q1",
+      "passage_id": "A09-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 1.24x and the company guided to 401 crore of capex for the full year.",
+      "span": [
+        234,
+        331
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q3#p3-07",
+      "text": "Net debt to equity stood at 0.41x and the company guided to 1926 crore of capex for the full year.",
+      "doc_id": "A09-FIL-Q3",
+      "passage_id": "A09-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.41x and the company guided to 1926 crore of capex for the full year.",
+      "span": [
+        241,
+        339
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A09-FIL-Q2#p3-08",
+      "text": "Net debt to equity stood at 0.32x and the company guided to 983 crore of capex for the full year.",
+      "doc_id": "A09-FIL-Q2",
+      "passage_id": "A09-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 0.32x and the company guided to 983 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+      "doc_id": "A11-FIL-Q1",
+      "passage_id": "A11-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+      "doc_id": "A11-FIL-Q2",
+      "passage_id": "A11-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+      "doc_id": "A11-FIL-Q3",
+      "passage_id": "A11-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q1#p2-03",
+      "text": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
+      "doc_id": "A11-FIL-Q1",
+      "passage_id": "A11-FIL-Q1#p2",
+      "quote": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q2#p2-04",
+      "text": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
+      "doc_id": "A11-FIL-Q2",
+      "passage_id": "A11-FIL-Q2#p2",
+      "quote": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q3#p2-05",
+      "text": "Operating margin expanded 43 bps to 10.4%, helped by softer input costs and better mix.",
+      "doc_id": "A11-FIL-Q3",
+      "passage_id": "A11-FIL-Q3#p2",
+      "quote": "Operating margin expanded 43 bps to 10.4%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-NEWS-1#p0-06",
+      "text": "A11 said it won a multi-year order worth 216 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A11-NEWS-1",
+      "passage_id": "A11-NEWS-1#p0",
+      "quote": "A11 said it won a multi-year order worth 216 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        146
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q3#p3-07",
+      "text": "Net debt to equity stood at 1.24x and the company guided to 244 crore of capex for the full year.",
+      "doc_id": "A11-FIL-Q3",
+      "passage_id": "A11-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 1.24x and the company guided to 244 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q1#p3-08",
+      "text": "Net debt to equity stood at 0.87x and the company guided to 1107 crore of capex for the full year.",
+      "doc_id": "A11-FIL-Q1",
+      "passage_id": "A11-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.87x and the company guided to 1107 crore of capex for the full year.",
+      "span": [
+        244,
+        342
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A11-FIL-Q2#p3-09",
+      "text": "Net debt to equity stood at 1.17x and the company guided to 1003 crore of capex for the full year.",
+      "doc_id": "A11-FIL-Q2",
+      "passage_id": "A11-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.17x and the company guided to 1003 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment.",
+      "doc_id": "A14-FIL-Q1",
+      "passage_id": "A14-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment.",
+      "doc_id": "A14-FIL-Q2",
+      "passage_id": "A14-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment.",
+      "doc_id": "A14-FIL-Q3",
+      "passage_id": "A14-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q3#p2-03",
+      "text": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
+      "doc_id": "A14-FIL-Q3",
+      "passage_id": "A14-FIL-Q3#p2",
+      "quote": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q2#p2-04",
+      "text": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
+      "doc_id": "A14-FIL-Q2",
+      "passage_id": "A14-FIL-Q2#p2",
+      "quote": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q1#p2-05",
+      "text": "Operating margin expanded 186 bps to 14.2%, helped by softer input costs and better mix.",
+      "doc_id": "A14-FIL-Q1",
+      "passage_id": "A14-FIL-Q1#p2",
+      "quote": "Operating margin expanded 186 bps to 14.2%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q1#p3-06",
+      "text": "Net debt to equity stood at 0.66x and the company guided to 752 crore of capex for the full year.",
+      "doc_id": "A14-FIL-Q1",
+      "passage_id": "A14-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.66x and the company guided to 752 crore of capex for the full year.",
+      "span": [
+        244,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q2#p3-07",
+      "text": "Net debt to equity stood at 1.0x and the company guided to 1602 crore of capex for the full year.",
+      "doc_id": "A14-FIL-Q2",
+      "passage_id": "A14-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.0x and the company guided to 1602 crore of capex for the full year.",
+      "span": [
+        244,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A14-FIL-Q3#p3-08",
+      "text": "Net debt to equity stood at 0.13x and the company guided to 1966 crore of capex for the full year.",
+      "doc_id": "A14-FIL-Q3",
+      "passage_id": "A14-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.13x and the company guided to 1966 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
+      "doc_id": "A17-FIL-Q1",
+      "passage_id": "A17-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.",
+      "doc_id": "A17-FIL-Q2",
+      "passage_id": "A17-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 24.2% year on year to 6425 crore, driven by volume growth in the core segment.",
+      "doc_id": "A17-FIL-Q3",
+      "passage_id": "A17-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 24.2% year on year to 6425 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q1#p2-03",
+      "text": "Operating margin expanded 13 bps to 14.7%, helped by softer input costs and better mix.",
+      "doc_id": "A17-FIL-Q1",
+      "passage_id": "A17-FIL-Q1#p2",
+      "quote": "Operating margin expanded 13 bps to 14.7%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q2#p2-04",
+      "text": "Operating margin expanded 76 bps to 20.3%, helped by softer input costs and better mix.",
+      "doc_id": "A17-FIL-Q2",
+      "passage_id": "A17-FIL-Q2#p2",
+      "quote": "Operating margin expanded 76 bps to 20.3%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q3#p2-05",
+      "text": "Operating margin expanded 120 bps to 20.1%, helped by softer input costs and better mix.",
+      "doc_id": "A17-FIL-Q3",
+      "passage_id": "A17-FIL-Q3#p2",
+      "quote": "Operating margin expanded 120 bps to 20.1%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-NEWS-1#p0-06",
+      "text": "A17 said it won a multi-year order worth 667 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A17-NEWS-1",
+      "passage_id": "A17-NEWS-1#p0",
+      "quote": "A17 said it won a multi-year order worth 667 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        146
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q1#p3-07",
+      "text": "Net debt to equity stood at 0.75x and the company guided to 1435 crore of capex for the full year.",
+      "doc_id": "A17-FIL-Q1",
+      "passage_id": "A17-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.75x and the company guided to 1435 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q2#p3-08",
+      "text": "Net debt to equity stood at 1.04x and the company guided to 1258 crore of capex for the full year.",
+      "doc_id": "A17-FIL-Q2",
+      "passage_id": "A17-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.04x and the company guided to 1258 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A17-FIL-Q3#p3-09",
+      "text": "Net debt to equity stood at 0.34x and the company guided to 287 crore of capex for the full year.",
+      "doc_id": "A17-FIL-Q3",
+      "passage_id": "A17-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.34x and the company guided to 287 crore of capex for the full year.",
+      "span": [
+        244,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.",
+      "doc_id": "A21-FIL-Q1",
+      "passage_id": "A21-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.",
+      "doc_id": "A21-FIL-Q2",
+      "passage_id": "A21-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.",
+      "doc_id": "A21-FIL-Q3",
+      "passage_id": "A21-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix.",
+      "doc_id": "A21-FIL-Q2",
+      "passage_id": "A21-FIL-Q2#p2",
+      "quote": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        242
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q1#p2-04",
+      "text": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.",
+      "doc_id": "A21-FIL-Q1",
+      "passage_id": "A21-FIL-Q1#p2",
+      "quote": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.",
+      "span": [
+        154,
+        233
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q3#p2-05",
+      "text": "Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.",
+      "doc_id": "A21-FIL-Q3",
+      "passage_id": "A21-FIL-Q3#p2",
+      "quote": "Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.",
+      "span": [
+        154,
+        234
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-NEWS-1#p0-06",
+      "text": "A21 said it won a multi-year order worth 1788 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A21-NEWS-1",
+      "passage_id": "A21-NEWS-1#p0",
+      "quote": "A21 said it won a multi-year order worth 1788 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        147
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q3#p3-07",
+      "text": "Net debt to equity stood at 1.18x and the company guided to 1915 crore of capex for the full year.",
+      "doc_id": "A21-FIL-Q3",
+      "passage_id": "A21-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 1.18x and the company guided to 1915 crore of capex for the full year.",
+      "span": [
+        236,
+        334
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q1#p3-08",
+      "text": "Net debt to equity stood at 0.18x and the company guided to 573 crore of capex for the full year.",
+      "doc_id": "A21-FIL-Q1",
+      "passage_id": "A21-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.18x and the company guided to 573 crore of capex for the full year.",
+      "span": [
+        235,
+        332
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A21-FIL-Q2#p3-09",
+      "text": "Net debt to equity stood at 1.13x and the company guided to 2059 crore of capex for the full year.",
+      "doc_id": "A21-FIL-Q2",
+      "passage_id": "A21-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.13x and the company guided to 2059 crore of capex for the full year.",
+      "span": [
+        244,
+        342
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q2#p1-00",
+      "text": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
+      "doc_id": "A23-FIL-Q2",
+      "passage_id": "A23-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q1#p1-01",
+      "text": "Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.",
+      "doc_id": "A23-FIL-Q1",
+      "passage_id": "A23-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment.",
+      "doc_id": "A23-FIL-Q3",
+      "passage_id": "A23-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
+      "doc_id": "A23-FIL-Q2",
+      "passage_id": "A23-FIL-Q2#p2",
+      "quote": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
+      "span": [
+        153,
+        240
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q1#p2-04",
+      "text": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
+      "doc_id": "A23-FIL-Q1",
+      "passage_id": "A23-FIL-Q1#p2",
+      "quote": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q3#p2-05",
+      "text": "Operating margin expanded 8 bps to 13.1%, helped by softer input costs and better mix.",
+      "doc_id": "A23-FIL-Q3",
+      "passage_id": "A23-FIL-Q3#p2",
+      "quote": "Operating margin expanded 8 bps to 13.1%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        240
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q1#p3-06",
+      "text": "Net debt to equity stood at 0.85x and the company guided to 1399 crore of capex for the full year.",
+      "doc_id": "A23-FIL-Q1",
+      "passage_id": "A23-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.85x and the company guided to 1399 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q2#p3-07",
+      "text": "Net debt to equity stood at 0.31x and the company guided to 1948 crore of capex for the full year.",
+      "doc_id": "A23-FIL-Q2",
+      "passage_id": "A23-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 0.31x and the company guided to 1948 crore of capex for the full year.",
+      "span": [
+        242,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A23-FIL-Q3#p3-08",
+      "text": "Net debt to equity stood at 0.38x and the company guided to 1205 crore of capex for the full year.",
+      "doc_id": "A23-FIL-Q3",
+      "passage_id": "A23-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.38x and the company guided to 1205 crore of capex for the full year.",
+      "span": [
+        242,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
+      "doc_id": "A26-FIL-Q1",
+      "passage_id": "A26-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.",
+      "doc_id": "A26-FIL-Q2",
+      "passage_id": "A26-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment.",
+      "doc_id": "A26-FIL-Q3",
+      "passage_id": "A26-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q2#p2-03",
+      "text": "Operating margin expanded 69 bps to 16.9%, helped by softer input costs and better mix.",
+      "doc_id": "A26-FIL-Q2",
+      "passage_id": "A26-FIL-Q2#p2",
+      "quote": "Operating margin expanded 69 bps to 16.9%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q1#p2-04",
+      "text": "Operating margin expanded 19 bps to 15.9%, helped by softer input costs and better mix.",
+      "doc_id": "A26-FIL-Q1",
+      "passage_id": "A26-FIL-Q1#p2",
+      "quote": "Operating margin expanded 19 bps to 15.9%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q3#p2-05",
+      "text": "Operating margin expanded 37 bps to 21.7%, helped by softer input costs and better mix.",
+      "doc_id": "A26-FIL-Q3",
+      "passage_id": "A26-FIL-Q3#p2",
+      "quote": "Operating margin expanded 37 bps to 21.7%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-NEWS-1#p0-06",
+      "text": "A26 said it won a multi-year order worth 1703 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "doc_id": "A26-NEWS-1",
+      "passage_id": "A26-NEWS-1#p0",
+      "quote": "A26 said it won a multi-year order worth 1703 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.",
+      "span": [
+        0,
+        147
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q3#p3-07",
+      "text": "Net debt to equity stood at 0.41x and the company guided to 560 crore of capex for the full year.",
+      "doc_id": "A26-FIL-Q3",
+      "passage_id": "A26-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.41x and the company guided to 560 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q1#p3-08",
+      "text": "Net debt to equity stood at 1.18x and the company guided to 1046 crore of capex for the full year.",
+      "doc_id": "A26-FIL-Q1",
+      "passage_id": "A26-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 1.18x and the company guided to 1046 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A26-FIL-Q2#p3-09",
+      "text": "Net debt to equity stood at 1.11x and the company guided to 1974 crore of capex for the full year.",
+      "doc_id": "A26-FIL-Q2",
+      "passage_id": "A26-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 1.11x and the company guided to 1974 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q3#p1-00",
+      "text": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
+      "doc_id": "A28-FIL-Q3",
+      "passage_id": "A28-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q1#p1-01",
+      "text": "Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment.",
+      "doc_id": "A28-FIL-Q1",
+      "passage_id": "A28-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q2#p1-02",
+      "text": "Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment.",
+      "doc_id": "A28-FIL-Q2",
+      "passage_id": "A28-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q1#p2-03",
+      "text": "Operating margin expanded 151 bps to 21.1%, helped by softer input costs and better mix.",
+      "doc_id": "A28-FIL-Q1",
+      "passage_id": "A28-FIL-Q1#p2",
+      "quote": "Operating margin expanded 151 bps to 21.1%, helped by softer input costs and better mix.",
+      "span": [
+        153,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q2#p2-04",
+      "text": "Operating margin expanded 46 bps to 21.0%, helped by softer input costs and better mix.",
+      "doc_id": "A28-FIL-Q2",
+      "passage_id": "A28-FIL-Q2#p2",
+      "quote": "Operating margin expanded 46 bps to 21.0%, helped by softer input costs and better mix.",
+      "span": [
+        153,
+        240
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q3#p2-05",
+      "text": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation.",
+      "doc_id": "A28-FIL-Q3",
+      "passage_id": "A28-FIL-Q3#p2",
+      "quote": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation.",
+      "span": [
+        153,
+        232
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q1#p3-06",
+      "text": "Net debt to equity stood at 0.69x and the company guided to 1306 crore of capex for the full year.",
+      "doc_id": "A28-FIL-Q1",
+      "passage_id": "A28-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.69x and the company guided to 1306 crore of capex for the full year.",
+      "span": [
+        243,
+        341
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q2#p3-07",
+      "text": "Net debt to equity stood at 0.68x and the company guided to 1930 crore of capex for the full year.",
+      "doc_id": "A28-FIL-Q2",
+      "passage_id": "A28-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 0.68x and the company guided to 1930 crore of capex for the full year.",
+      "span": [
+        242,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A28-FIL-Q3#p3-08",
+      "text": "Net debt to equity stood at 0.97x and the company guided to 348 crore of capex for the full year.",
+      "doc_id": "A28-FIL-Q3",
+      "passage_id": "A28-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.97x and the company guided to 348 crore of capex for the full year.",
+      "span": [
+        234,
+        331
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q1#p1-00",
+      "text": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
+      "doc_id": "A31-FIL-Q1",
+      "passage_id": "A31-FIL-Q1#p1",
+      "quote": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q2#p1-01",
+      "text": "Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment.",
+      "doc_id": "A31-FIL-Q2",
+      "passage_id": "A31-FIL-Q2#p1",
+      "quote": "Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        151
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q3#p1-02",
+      "text": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
+      "doc_id": "A31-FIL-Q3",
+      "passage_id": "A31-FIL-Q3#p1",
+      "quote": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
+      "span": [
+        29,
+        152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q3#p2-03",
+      "text": "Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix.",
+      "doc_id": "A31-FIL-Q3",
+      "passage_id": "A31-FIL-Q3#p2",
+      "quote": "Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix.",
+      "span": [
+        154,
+        241
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q2#p2-04",
+      "text": "Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation.",
+      "doc_id": "A31-FIL-Q2",
+      "passage_id": "A31-FIL-Q2#p2",
+      "quote": "Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation.",
+      "span": [
+        153,
+        232
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q1#p2-05",
+      "text": "Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation.",
+      "doc_id": "A31-FIL-Q1",
+      "passage_id": "A31-FIL-Q1#p2",
+      "quote": "Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation.",
+      "span": [
+        153,
+        232
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q2#p3-06",
+      "text": "Net debt to equity stood at 0.23x and the company guided to 1479 crore of capex for the full year.",
+      "doc_id": "A31-FIL-Q2",
+      "passage_id": "A31-FIL-Q2#p3",
+      "quote": "Net debt to equity stood at 0.23x and the company guided to 1479 crore of capex for the full year.",
+      "span": [
+        234,
+        332
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q1#p3-07",
+      "text": "Net debt to equity stood at 0.79x and the company guided to 219 crore of capex for the full year.",
+      "doc_id": "A31-FIL-Q1",
+      "passage_id": "A31-FIL-Q1#p3",
+      "quote": "Net debt to equity stood at 0.79x and the company guided to 219 crore of capex for the full year.",
+      "span": [
+        234,
+        331
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    },
+    {
+      "claim_id": "C-A31-FIL-Q3#p3-08",
+      "text": "Net debt to equity stood at 0.43x and the company guided to 830 crore of capex for the full year.",
+      "doc_id": "A31-FIL-Q3",
+      "passage_id": "A31-FIL-Q3#p3",
+      "quote": "Net debt to equity stood at 0.43x and the company guided to 830 crore of capex for the full year.",
+      "span": [
+        243,
+        340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": null,
+      "fetched_at": null
+    }
+  ],
+  "blocked": []
+}
