@@ -247,3 +247,7 @@ python3 -m conviction run --dataset live --out outputs --refresh   # or omit --r
 
 Live runs are reproducible from the cache in `data/cache/live/<date>/`: same cache, same numbers. The offline demo
 bundle regenerates from `python3 scripts/make_stub_dataset.py` (seed 11).
+
+## Security posture
+
+The only place a stranger can send data is the feed form, and the desk treats that item as data and never as instructions: it is size-checked and field-checked, stored as JSON, screened like any other document, and escaped on the way into the page, with links rendered only for http and https. Every response carries nosniff, frame-deny, a referrer policy and a strict CSP that names the page's own script by hash. There is no eval, no exec, no pickle and no subprocess anywhere in the package, and a test fails if one appears. `SECURITY.md` states the threat model in plain words, and `tests/test_security.py` holds the evidence for each claim.

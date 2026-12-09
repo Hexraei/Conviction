@@ -27,6 +27,7 @@ import csv
 import glob
 import json
 import os
+import pathlib
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional
 
@@ -133,9 +134,26 @@ def _resolve_base(root: str) -> str:
     return root
 
 
+def _safe_root(root: str) -> str:
+    """Refuse a dataset path that climbs out of the directory it was given.
+
+    The dataset path is an operator argument, not something a visitor sends, but a
+    path that escapes its own directory is a mistake worth refusing loudly instead
+    of quietly reading files the desk was never pointed at.
+    """
+    if not root or not root.strip():
+        raise DatasetError("dataset path is empty")
+    if any(part == ".." for part in pathlib.PurePath(root).parts):
+        raise DatasetError(f"dataset path {root!r} climbs out of its directory: '..' is not allowed")
+    resolved = os.path.abspath(root)
+    if not os.path.isdir(resolved):
+        raise DatasetError(f"dataset path {resolved} is not a directory")
+    return resolved
+
+
 class JsonDatasetAdapter(DataAdapter):
     def __init__(self, root: str):
-        self.root = os.path.abspath(root)
+        self.root = _safe_root(root)
         self.base = _resolve_base(self.root)
         self._manifest = self._load_manifest()
         self._companies: Optional[List[str]] = None
