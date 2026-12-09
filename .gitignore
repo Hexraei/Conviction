@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 data/feed_extra.jsonl
 .DS_Store
+
+# live-pull cache is written at runtime, never committed
+data/cache/

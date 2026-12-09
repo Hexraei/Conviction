@@ -39,6 +39,14 @@ what makes two runs comparable.
 | 90 days | sentiment half-life (`sentiment_by_company`) | Tone decays faster than a filing's factual content, so it gets a shorter half-life than the 120-day evidence weight. |
 | step 10 sessions | walk-forward sampling (`calibration_report`) | Overlapping 20-day outcomes sampled every 10 sessions; the effective sample is scaled by step/horizon so the standard error is not overstated. |
 
+### Calibration numbers and the interpreter
+
+The Brier figures quoted in the README and stored in `outputs/forecast.json` (0.2545 calibrated,
+0.3347 uncalibrated, 180 resolved calls) were computed on Python 3.10.12. The same tree on Python
+3.12.3 gives 0.2538 and 0.3298: a 0.0007 difference between interpreters, with the same conclusion,
+since neither beats a coin flip by more than one standard error on this history. The number is
+stated with the interpreter that produced it so it can be reproduced rather than argued about.
+
 ## Portfolio (`conviction/config.py`, `LIMITS`; `conviction/portfolio.py`)
 
 | Value | Setting | Why |
