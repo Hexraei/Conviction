@@ -1,0 +1,1735 @@
+{
+  "as_of": "2027-02-26",
+  "horizon_days": 20,
+  "event_template": "beats the anonymised index over the next 20 trading days",
+  "calibration": {
+    "platt": {
+      "a": 0.2,
+      "b": 0.0,
+      "n": 180,
+      "fitted": true,
+      "brier": 0.2545,
+      "slope_floor": 0.2,
+      "note": "slope is floored at 0.2 so a score with no measurable skill still produces a differentiated call instead of collapsing every name to 50%; the Brier numbers above show what that floor costs on the visible history"
+    },
+    "base_rate": 0.5222,
+    "observations": 180,
+    "brier": {
+      "coin_flip_0_5": 0.25,
+      "uncalibrated": 0.3347,
+      "calibrated": 0.2545
+    },
+    "reliability_buckets": [
+      {
+        "bucket": "0-20%",
+        "n": 1,
+        "observed_rate": 1.0
+      },
+      {
+        "bucket": "20-40%",
+        "n": 43,
+        "observed_rate": 0.465
+      },
+      {
+        "bucket": "40-60%",
+        "n": 94,
+        "observed_rate": 0.489
+      },
+      {
+        "bucket": "60-80%",
+        "n": 42,
+        "observed_rate": 0.643
+      }
+    ],
+    "method": "walk-forward over the visible history only: score computed at each date with data up to that date, outcome resolved 20 trading days later against the anonymised index",
+    "macro_tone": {
+      "tone": -0.5745,
+      "tilt_applied_to_every_score": -0.2585,
+      "sources": [
+        {
+          "doc_id": "MACRO-RBI-1",
+          "passage_id": "MACRO-RBI-1#p0",
+          "quote": "The central bank held the policy rate and flagged food inflation as the main risk to the outlook.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-CPI-1",
+          "passage_id": "MACRO-CPI-1#p0",
+          "quote": "Consumer price inflation came in above consensus, led by food and fuel components.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-CRUDE-1",
+          "passage_id": "MACRO-CRUDE-1#p0",
+          "quote": "Crude oil prices rose on supply concerns, a headwind for import-heavy sectors.",
+          "signal": -1.0
+        }
+      ],
+      "note": "a market-wide shock moves every name's probability in the same direction; relative ranking is unchanged, the book de-risks"
+    }
+  },
+  "forecasts": [
+    {
+      "company": "A21",
+      "sector": "Industrials",
+      "score": 5.102,
+      "probability": 0.7249,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A21 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.",
+          "doc_id": "A21-FIL-Q1",
+          "passage_id": "A21-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.",
+          "doc_id": "A21-FIL-Q2",
+          "passage_id": "A21-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.",
+          "doc_id": "A21-FIL-Q3",
+          "passage_id": "A21-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix.",
+          "doc_id": "A21-FIL-Q2",
+          "passage_id": "A21-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.",
+          "doc_id": "A21-FIL-Q1",
+          "passage_id": "A21-FIL-Q1#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1224.27,
+        "momentum_20": 0.1401,
+        "momentum_60": 0.41,
+        "vol_60": 0.205,
+        "drawdown_120": 0.0,
+        "rel_strength_20": 0.1097,
+        "volume_trend": -0.0325,
+        "avg_turnover": 48813089.8345
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A21",
+        "sector": "Industrials",
+        "stance": "constructive",
+        "probability": 0.7249,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.",
+            "doc_id": "A21-FIL-Q1",
+            "passage_id": "A21-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.",
+            "doc_id": "A21-FIL-Q2",
+            "passage_id": "A21-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.",
+            "doc_id": "A21-FIL-Q3",
+            "passage_id": "A21-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix.",
+            "doc_id": "A21-FIL-Q2",
+            "passage_id": "A21-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.",
+            "doc_id": "A21-FIL-Q1",
+            "passage_id": "A21-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.",
+            "doc_id": "A21-FIL-Q3",
+            "passage_id": "A21-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment. [A21-FIL-Q1#p1] Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment. [A21-FIL-Q2#p1] Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment. [A21-FIL-Q3#p1]",
+            "card_ids": [
+              "A21-FIL-Q1#p1-00",
+              "A21-FIL-Q2#p1-01",
+              "A21-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A26",
+      "sector": "Information Technology",
+      "score": 2.0584,
+      "probability": 0.589,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A26 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
+          "doc_id": "A26-FIL-Q1",
+          "passage_id": "A26-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.",
+          "doc_id": "A26-FIL-Q2",
+          "passage_id": "A26-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment.",
+          "doc_id": "A26-FIL-Q3",
+          "passage_id": "A26-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 69 bps to 16.9%, helped by softer input costs and better mix.",
+          "doc_id": "A26-FIL-Q2",
+          "passage_id": "A26-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 19 bps to 15.9%, helped by softer input costs and better mix.",
+          "doc_id": "A26-FIL-Q1",
+          "passage_id": "A26-FIL-Q1#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 429.24,
+        "momentum_20": 0.0504,
+        "momentum_60": 0.1263,
+        "vol_60": 0.1849,
+        "drawdown_120": -0.0007,
+        "rel_strength_20": 0.0199,
+        "volume_trend": 0.0342,
+        "avg_turnover": 32130364.1485
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A26",
+        "sector": "Information Technology",
+        "stance": "constructive",
+        "probability": 0.589,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
+            "doc_id": "A26-FIL-Q1",
+            "passage_id": "A26-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.",
+            "doc_id": "A26-FIL-Q2",
+            "passage_id": "A26-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment.",
+            "doc_id": "A26-FIL-Q3",
+            "passage_id": "A26-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 69 bps to 16.9%, helped by softer input costs and better mix.",
+            "doc_id": "A26-FIL-Q2",
+            "passage_id": "A26-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 19 bps to 15.9%, helped by softer input costs and better mix.",
+            "doc_id": "A26-FIL-Q1",
+            "passage_id": "A26-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 37 bps to 21.7%, helped by softer input costs and better mix.",
+            "doc_id": "A26-FIL-Q3",
+            "passage_id": "A26-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment. [A26-FIL-Q1#p1] Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment. [A26-FIL-Q2#p1] Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment. [A26-FIL-Q3#p1]",
+            "card_ids": [
+              "A26-FIL-Q1#p1-00",
+              "A26-FIL-Q2#p1-01",
+              "A26-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A07",
+      "sector": "Information Technology",
+      "score": 1.9932,
+      "probability": 0.5859,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A07 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+          "doc_id": "A07-FIL-Q1",
+          "passage_id": "A07-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+          "doc_id": "A07-FIL-Q2",
+          "passage_id": "A07-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+          "doc_id": "A07-FIL-Q3",
+          "passage_id": "A07-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
+          "doc_id": "A07-FIL-Q2",
+          "passage_id": "A07-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
+          "doc_id": "A07-FIL-Q3",
+          "passage_id": "A07-FIL-Q3#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 633.47,
+        "momentum_20": 0.0621,
+        "momentum_60": 0.0469,
+        "vol_60": 0.1652,
+        "drawdown_120": -0.0388,
+        "rel_strength_20": 0.0316,
+        "volume_trend": 0.0309,
+        "avg_turnover": 58421516.292
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A07",
+        "sector": "Information Technology",
+        "stance": "constructive",
+        "probability": 0.5859,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment.",
+            "doc_id": "A07-FIL-Q1",
+            "passage_id": "A07-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment.",
+            "doc_id": "A07-FIL-Q2",
+            "passage_id": "A07-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment.",
+            "doc_id": "A07-FIL-Q3",
+            "passage_id": "A07-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 79 bps to 12.8%, helped by softer input costs and better mix.",
+            "doc_id": "A07-FIL-Q2",
+            "passage_id": "A07-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 64 bps to 18.8%, helped by softer input costs and better mix.",
+            "doc_id": "A07-FIL-Q3",
+            "passage_id": "A07-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 21 bps to 16.8%, pressured by input cost inflation.",
+            "doc_id": "A07-FIL-Q1",
+            "passage_id": "A07-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment. [A07-FIL-Q1#p1] Revenue from operations for the quarter grew 20.0% year on year to 7852 crore, driven by volume growth in the core segment. [A07-FIL-Q2#p1] Revenue from operations for the quarter grew 20.5% year on year to 6649 crore, driven by volume growth in the core segment. [A07-FIL-Q3#p1]",
+            "card_ids": [
+              "A07-FIL-Q1#p1-00",
+              "A07-FIL-Q2#p1-01",
+              "A07-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A11",
+      "sector": "Energy",
+      "score": 1.8328,
+      "probability": 0.5781,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A11 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+          "doc_id": "A11-FIL-Q1",
+          "passage_id": "A11-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+          "doc_id": "A11-FIL-Q2",
+          "passage_id": "A11-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+          "doc_id": "A11-FIL-Q3",
+          "passage_id": "A11-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
+          "doc_id": "A11-FIL-Q1",
+          "passage_id": "A11-FIL-Q1#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
+          "doc_id": "A11-FIL-Q2",
+          "passage_id": "A11-FIL-Q2#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 210.29,
+        "momentum_20": 0.0813,
+        "momentum_60": 0.1151,
+        "vol_60": 0.2446,
+        "drawdown_120": -0.0373,
+        "rel_strength_20": 0.0509,
+        "volume_trend": 0.0331,
+        "avg_turnover": 12858303.676
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A11",
+        "sector": "Energy",
+        "stance": "neutral",
+        "probability": 0.5781,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment.",
+            "doc_id": "A11-FIL-Q1",
+            "passage_id": "A11-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment.",
+            "doc_id": "A11-FIL-Q2",
+            "passage_id": "A11-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment.",
+            "doc_id": "A11-FIL-Q3",
+            "passage_id": "A11-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 123 bps to 12.3%, helped by softer input costs and better mix.",
+            "doc_id": "A11-FIL-Q1",
+            "passage_id": "A11-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
+            "doc_id": "A11-FIL-Q2",
+            "passage_id": "A11-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 43 bps to 10.4%, helped by softer input costs and better mix.",
+            "doc_id": "A11-FIL-Q3",
+            "passage_id": "A11-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment. [A11-FIL-Q1#p1] Revenue from operations for the quarter grew 19.7% year on year to 4467 crore, driven by volume growth in the core segment. [A11-FIL-Q2#p1] Revenue from operations for the quarter grew 18.6% year on year to 4542 crore, driven by volume growth in the core segment. [A11-FIL-Q3#p1]",
+            "card_ids": [
+              "A11-FIL-Q1#p1-00",
+              "A11-FIL-Q2#p1-01",
+              "A11-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A23",
+      "sector": "Consumer Discretionary",
+      "score": 1.477,
+      "probability": 0.5606,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A23 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
+          "doc_id": "A23-FIL-Q2",
+          "passage_id": "A23-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.",
+          "doc_id": "A23-FIL-Q1",
+          "passage_id": "A23-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment.",
+          "doc_id": "A23-FIL-Q3",
+          "passage_id": "A23-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
+          "doc_id": "A23-FIL-Q1",
+          "passage_id": "A23-FIL-Q1#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
+          "doc_id": "A23-FIL-Q2",
+          "passage_id": "A23-FIL-Q2#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 413.85,
+        "momentum_20": 0.1066,
+        "momentum_60": 0.1171,
+        "vol_60": 0.2416,
+        "drawdown_120": -0.0004,
+        "rel_strength_20": 0.0761,
+        "volume_trend": 0.0343,
+        "avg_turnover": 23386097.56
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A23",
+        "sector": "Consumer Discretionary",
+        "stance": "neutral",
+        "probability": 0.5606,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
+            "doc_id": "A23-FIL-Q2",
+            "passage_id": "A23-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.",
+            "doc_id": "A23-FIL-Q1",
+            "passage_id": "A23-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment.",
+            "doc_id": "A23-FIL-Q3",
+            "passage_id": "A23-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 36 bps to 15.8%, helped by softer input costs and better mix.",
+            "doc_id": "A23-FIL-Q1",
+            "passage_id": "A23-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 47 bps to 13.9%, helped by softer input costs and better mix.",
+            "doc_id": "A23-FIL-Q2",
+            "passage_id": "A23-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 8 bps to 13.1%, helped by softer input costs and better mix.",
+            "doc_id": "A23-FIL-Q3",
+            "passage_id": "A23-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment. [A23-FIL-Q2#p1] Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment. [A23-FIL-Q1#p1] Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment. [A23-FIL-Q3#p1]",
+            "card_ids": [
+              "A23-FIL-Q2#p1-00",
+              "A23-FIL-Q1#p1-01",
+              "A23-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A14",
+      "sector": "Health Care",
+      "score": 0.4193,
+      "probability": 0.508,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A14 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment.",
+          "doc_id": "A14-FIL-Q1",
+          "passage_id": "A14-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment.",
+          "doc_id": "A14-FIL-Q2",
+          "passage_id": "A14-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment.",
+          "doc_id": "A14-FIL-Q3",
+          "passage_id": "A14-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
+          "doc_id": "A14-FIL-Q2",
+          "passage_id": "A14-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
+          "doc_id": "A14-FIL-Q3",
+          "passage_id": "A14-FIL-Q3#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 189.9,
+        "momentum_20": 0.099,
+        "momentum_60": -0.0572,
+        "vol_60": 0.1895,
+        "drawdown_120": -0.109,
+        "rel_strength_20": 0.0685,
+        "volume_trend": -0.0009,
+        "avg_turnover": 8546813.2845
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A14",
+        "sector": "Health Care",
+        "stance": "neutral",
+        "probability": 0.508,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment.",
+            "doc_id": "A14-FIL-Q1",
+            "passage_id": "A14-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment.",
+            "doc_id": "A14-FIL-Q2",
+            "passage_id": "A14-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment.",
+            "doc_id": "A14-FIL-Q3",
+            "passage_id": "A14-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
+            "doc_id": "A14-FIL-Q2",
+            "passage_id": "A14-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 13 bps to 10.2%, helped by softer input costs and better mix.",
+            "doc_id": "A14-FIL-Q3",
+            "passage_id": "A14-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 186 bps to 14.2%, helped by softer input costs and better mix.",
+            "doc_id": "A14-FIL-Q1",
+            "passage_id": "A14-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment. [A14-FIL-Q1#p1] Revenue from operations for the quarter grew 11.3% year on year to 7816 crore, driven by volume growth in the core segment. [A14-FIL-Q2#p1] Revenue from operations for the quarter grew 13.0% year on year to 3376 crore, driven by volume growth in the core segment. [A14-FIL-Q3#p1]",
+            "card_ids": [
+              "A14-FIL-Q1#p1-00",
+              "A14-FIL-Q2#p1-01",
+              "A14-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A17",
+      "sector": "Financials",
+      "score": 0.3659,
+      "probability": 0.5054,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A17 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
+          "doc_id": "A17-FIL-Q1",
+          "passage_id": "A17-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.",
+          "doc_id": "A17-FIL-Q2",
+          "passage_id": "A17-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 24.2% year on year to 6425 crore, driven by volume growth in the core segment.",
+          "doc_id": "A17-FIL-Q3",
+          "passage_id": "A17-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 13 bps to 14.7%, helped by softer input costs and better mix.",
+          "doc_id": "A17-FIL-Q1",
+          "passage_id": "A17-FIL-Q1#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 76 bps to 20.3%, helped by softer input costs and better mix.",
+          "doc_id": "A17-FIL-Q2",
+          "passage_id": "A17-FIL-Q2#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 1474.56,
+        "momentum_20": 0.0187,
+        "momentum_60": 0.1293,
+        "vol_60": 0.225,
+        "drawdown_120": -0.0248,
+        "rel_strength_20": -0.0118,
+        "volume_trend": -0.0436,
+        "avg_turnover": 141663075.6625
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A17",
+        "sector": "Financials",
+        "stance": "neutral",
+        "probability": 0.5054,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
+            "doc_id": "A17-FIL-Q1",
+            "passage_id": "A17-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.",
+            "doc_id": "A17-FIL-Q2",
+            "passage_id": "A17-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 24.2% year on year to 6425 crore, driven by volume growth in the core segment.",
+            "doc_id": "A17-FIL-Q3",
+            "passage_id": "A17-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 13 bps to 14.7%, helped by softer input costs and better mix.",
+            "doc_id": "A17-FIL-Q1",
+            "passage_id": "A17-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 76 bps to 20.3%, helped by softer input costs and better mix.",
+            "doc_id": "A17-FIL-Q2",
+            "passage_id": "A17-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 120 bps to 20.1%, helped by softer input costs and better mix.",
+            "doc_id": "A17-FIL-Q3",
+            "passage_id": "A17-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment. [A17-FIL-Q1#p1] Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment. [A17-FIL-Q2#p1] Revenue from operations for the quarter grew 24.2% year on year to 6425 crore, driven by volume growth in the core segment. [A17-FIL-Q3#p1]",
+            "card_ids": [
+              "A17-FIL-Q1#p1-00",
+              "A17-FIL-Q2#p1-01",
+              "A17-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A03",
+      "sector": "Consumer Staples",
+      "score": 0.0221,
+      "probability": 0.4882,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A03 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
+          "doc_id": "A03-FIL-Q1",
+          "passage_id": "A03-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment.",
+          "doc_id": "A03-FIL-Q2",
+          "passage_id": "A03-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment.",
+          "doc_id": "A03-FIL-Q3",
+          "passage_id": "A03-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 134 bps to 16.9%, helped by softer input costs and better mix.",
+          "doc_id": "A03-FIL-Q1",
+          "passage_id": "A03-FIL-Q1#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 85 bps to 15.2%, helped by softer input costs and better mix.",
+          "doc_id": "A03-FIL-Q3",
+          "passage_id": "A03-FIL-Q3#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 620.96,
+        "momentum_20": -0.0088,
+        "momentum_60": 0.0093,
+        "vol_60": 0.1706,
+        "drawdown_120": -0.083,
+        "rel_strength_20": -0.0393,
+        "volume_trend": 0.0667,
+        "avg_turnover": 83067293.0745
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A03",
+        "sector": "Consumer Staples",
+        "stance": "neutral",
+        "probability": 0.4882,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
+            "doc_id": "A03-FIL-Q1",
+            "passage_id": "A03-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment.",
+            "doc_id": "A03-FIL-Q2",
+            "passage_id": "A03-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment.",
+            "doc_id": "A03-FIL-Q3",
+            "passage_id": "A03-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 134 bps to 16.9%, helped by softer input costs and better mix.",
+            "doc_id": "A03-FIL-Q1",
+            "passage_id": "A03-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 85 bps to 15.2%, helped by softer input costs and better mix.",
+            "doc_id": "A03-FIL-Q3",
+            "passage_id": "A03-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation.",
+            "doc_id": "A03-FIL-Q2",
+            "passage_id": "A03-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment. [A03-FIL-Q1#p1] Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment. [A03-FIL-Q2#p1] Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment. [A03-FIL-Q3#p1]",
+            "card_ids": [
+              "A03-FIL-Q1#p1-00",
+              "A03-FIL-Q2#p1-01",
+              "A03-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A04",
+      "sector": "Financials",
+      "score": -1.0377,
+      "probability": 0.4355,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A04 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
+          "doc_id": "A04-FIL-Q1",
+          "passage_id": "A04-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 27.9% year on year to 1158 crore, driven by volume growth in the core segment.",
+          "doc_id": "A04-FIL-Q2",
+          "passage_id": "A04-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 32.9% year on year to 7193 crore, driven by volume growth in the core segment.",
+          "doc_id": "A04-FIL-Q3",
+          "passage_id": "A04-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 151 bps to 10.7%, helped by softer input costs and better mix.",
+          "doc_id": "A04-FIL-Q2",
+          "passage_id": "A04-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 84 bps to 17.7%, helped by softer input costs and better mix.",
+          "doc_id": "A04-FIL-Q1",
+          "passage_id": "A04-FIL-Q1#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 711.42,
+        "momentum_20": -0.0444,
+        "momentum_60": 0.0011,
+        "vol_60": 0.2083,
+        "drawdown_120": -0.0493,
+        "rel_strength_20": -0.0749,
+        "volume_trend": 0.0997,
+        "avg_turnover": 79147797.37
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A04",
+        "sector": "Financials",
+        "stance": "neutral",
+        "probability": 0.4355,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
+            "doc_id": "A04-FIL-Q1",
+            "passage_id": "A04-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 27.9% year on year to 1158 crore, driven by volume growth in the core segment.",
+            "doc_id": "A04-FIL-Q2",
+            "passage_id": "A04-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 32.9% year on year to 7193 crore, driven by volume growth in the core segment.",
+            "doc_id": "A04-FIL-Q3",
+            "passage_id": "A04-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 151 bps to 10.7%, helped by softer input costs and better mix.",
+            "doc_id": "A04-FIL-Q2",
+            "passage_id": "A04-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 84 bps to 17.7%, helped by softer input costs and better mix.",
+            "doc_id": "A04-FIL-Q1",
+            "passage_id": "A04-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation.",
+            "doc_id": "A04-FIL-Q3",
+            "passage_id": "A04-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment. [A04-FIL-Q1#p1] Revenue from operations for the quarter grew 27.9% year on year to 1158 crore, driven by volume growth in the core segment. [A04-FIL-Q2#p1] Revenue from operations for the quarter grew 32.9% year on year to 7193 crore, driven by volume growth in the core segment. [A04-FIL-Q3#p1]",
+            "card_ids": [
+              "A04-FIL-Q1#p1-00",
+              "A04-FIL-Q2#p1-01",
+              "A04-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A28",
+      "sector": "Utilities",
+      "score": -2.7557,
+      "probability": 0.3537,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A28 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
+          "doc_id": "A28-FIL-Q3",
+          "passage_id": "A28-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment.",
+          "doc_id": "A28-FIL-Q1",
+          "passage_id": "A28-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment.",
+          "doc_id": "A28-FIL-Q2",
+          "passage_id": "A28-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 151 bps to 21.1%, helped by softer input costs and better mix.",
+          "doc_id": "A28-FIL-Q1",
+          "passage_id": "A28-FIL-Q1#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 46 bps to 21.0%, helped by softer input costs and better mix.",
+          "doc_id": "A28-FIL-Q2",
+          "passage_id": "A28-FIL-Q2#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 641.86,
+        "momentum_20": -0.0494,
+        "momentum_60": -0.0571,
+        "vol_60": 0.1322,
+        "drawdown_120": -0.1817,
+        "rel_strength_20": -0.0799,
+        "volume_trend": -0.0129,
+        "avg_turnover": 21193609.451
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A28",
+        "sector": "Utilities",
+        "stance": "cautious",
+        "probability": 0.3537,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
+            "doc_id": "A28-FIL-Q3",
+            "passage_id": "A28-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment.",
+            "doc_id": "A28-FIL-Q1",
+            "passage_id": "A28-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment.",
+            "doc_id": "A28-FIL-Q2",
+            "passage_id": "A28-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 151 bps to 21.1%, helped by softer input costs and better mix.",
+            "doc_id": "A28-FIL-Q1",
+            "passage_id": "A28-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 46 bps to 21.0%, helped by softer input costs and better mix.",
+            "doc_id": "A28-FIL-Q2",
+            "passage_id": "A28-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation.",
+            "doc_id": "A28-FIL-Q3",
+            "passage_id": "A28-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment. [A28-FIL-Q3#p1] Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment. [A28-FIL-Q1#p1] Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment. [A28-FIL-Q2#p1]",
+            "card_ids": [
+              "A28-FIL-Q3#p1-00",
+              "A28-FIL-Q1#p1-01",
+              "A28-FIL-Q2#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A09",
+      "sector": "Materials",
+      "score": -4.2164,
+      "probability": 0.2901,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A09 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment.",
+          "doc_id": "A09-FIL-Q1",
+          "passage_id": "A09-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
+          "doc_id": "A09-FIL-Q2",
+          "passage_id": "A09-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 0.1% year on year to 6159 crore, driven by volume growth in the core segment.",
+          "doc_id": "A09-FIL-Q3",
+          "passage_id": "A09-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 122 bps to 15.8%, helped by softer input costs and better mix.",
+          "doc_id": "A09-FIL-Q2",
+          "passage_id": "A09-FIL-Q2#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 6 bps to 12.5%, helped by softer input costs and better mix.",
+          "doc_id": "A09-FIL-Q3",
+          "passage_id": "A09-FIL-Q3#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 270.96,
+        "momentum_20": -0.06,
+        "momentum_60": -0.0772,
+        "vol_60": 0.2374,
+        "drawdown_120": -0.103,
+        "rel_strength_20": -0.0905,
+        "volume_trend": -0.0426,
+        "avg_turnover": 20006277.485
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A09",
+        "sector": "Materials",
+        "stance": "cautious",
+        "probability": 0.2901,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment.",
+            "doc_id": "A09-FIL-Q1",
+            "passage_id": "A09-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
+            "doc_id": "A09-FIL-Q2",
+            "passage_id": "A09-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 0.1% year on year to 6159 crore, driven by volume growth in the core segment.",
+            "doc_id": "A09-FIL-Q3",
+            "passage_id": "A09-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 122 bps to 15.8%, helped by softer input costs and better mix.",
+            "doc_id": "A09-FIL-Q2",
+            "passage_id": "A09-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 6 bps to 12.5%, helped by softer input costs and better mix.",
+            "doc_id": "A09-FIL-Q3",
+            "passage_id": "A09-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation.",
+            "doc_id": "A09-FIL-Q1",
+            "passage_id": "A09-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment. [A09-FIL-Q1#p1] Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment. [A09-FIL-Q2#p1] Revenue from operations for the quarter grew 0.1% year on year to 6159 crore, driven by volume growth in the core segment. [A09-FIL-Q3#p1]",
+            "card_ids": [
+              "A09-FIL-Q1#p1-00",
+              "A09-FIL-Q2#p1-01",
+              "A09-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "contained",
+            "text": "No risk flag crossed its threshold.",
+            "card_ids": [],
+            "strength": 0.0
+          }
+        ],
+        "evidence_score": 2.85,
+        "feature_score": 0.0
+      }
+    },
+    {
+      "company": "A31",
+      "sector": "Materials",
+      "score": -5.2609,
+      "probability": 0.249,
+      "event": "beats the anonymised index over the next 20 trading days",
+      "resolution": "resolves at the close 20 trading days after the dataset cutoff: A31 cumulative return versus the anonymised index over that window",
+      "drivers": [
+        {
+          "claim": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
+          "doc_id": "A31-FIL-Q1",
+          "passage_id": "A31-FIL-Q1#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment.",
+          "doc_id": "A31-FIL-Q2",
+          "passage_id": "A31-FIL-Q2#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
+          "doc_id": "A31-FIL-Q3",
+          "passage_id": "A31-FIL-Q3#p1",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix.",
+          "doc_id": "A31-FIL-Q3",
+          "passage_id": "A31-FIL-Q3#p2",
+          "signal": 1.0
+        },
+        {
+          "claim": "Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation.",
+          "doc_id": "A31-FIL-Q2",
+          "passage_id": "A31-FIL-Q2#p2",
+          "signal": 1.0
+        }
+      ],
+      "price_context": {
+        "last_close": 144.72,
+        "momentum_20": -0.0599,
+        "momentum_60": -0.0495,
+        "vol_60": 0.3187,
+        "drawdown_120": -0.2103,
+        "rel_strength_20": -0.0903,
+        "volume_trend": 0.0186,
+        "avg_turnover": 4127328.674
+      },
+      "horizon_days": 20,
+      "thesis": {
+        "company": "A31",
+        "sector": "Materials",
+        "stance": "cautious",
+        "probability": 0.249,
+        "horizon_days": 20,
+        "drivers": [
+          {
+            "claim": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
+            "doc_id": "A31-FIL-Q1",
+            "passage_id": "A31-FIL-Q1#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment.",
+            "doc_id": "A31-FIL-Q2",
+            "passage_id": "A31-FIL-Q2#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.",
+            "doc_id": "A31-FIL-Q3",
+            "passage_id": "A31-FIL-Q3#p1",
+            "topic": "revenue growth",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix.",
+            "doc_id": "A31-FIL-Q3",
+            "passage_id": "A31-FIL-Q3#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation.",
+            "doc_id": "A31-FIL-Q2",
+            "passage_id": "A31-FIL-Q2#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          },
+          {
+            "claim": "Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation.",
+            "doc_id": "A31-FIL-Q1",
+            "passage_id": "A31-FIL-Q1#p2",
+            "topic": "margins",
+            "signal": 1.0,
+            "source_reliability": 0.95
+          }
+        ],
+        "dissent": [
+          {
+            "view": "risk case",
+            "text": "Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.",
+            "card_ids": []
+          }
+        ],
+        "arguments": [
+          {
+            "agent": "bull",
+            "stance": "constructive",
+            "text": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment. [A31-FIL-Q1#p1] Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment. [A31-FIL-Q2#p1] Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1]",
+            "card_ids": [
+              "A31-FIL-Q1#p1-00",
+              "A31-FIL-Q2#p1-01",
+              "A31-FIL-Q3#p1-02"
+            ],
+            "strength": 2.85
+          },
+          {
+            "agent": "bear",
+            "stance": "no_case",
+            "text": "No negative evidence survived screening for this name.",
+            "card_ids": [],
+            "strength": 0.0
+          },
+          {
+            "agent": "risk",
+            "stance": "cautious",
+            "text": "Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.",
+            "card_ids": [],
+            "strength": 0.8
+          }
+        ],
+        "evidence_score": 2.61,
+        "feature_score": 0.0
+      }
+    }
+  ]
+}

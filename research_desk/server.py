@@ -1,0 +1,83 @@
+"""A dependency-free UI so a judge can add a feed item and re-run live."""
+from __future__ import annotations
+
+import json
+import os
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Dict, Optional
+
+from . import pipeline, report
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.join(HERE, "web")
+_LOCK = threading.Lock()
+_STATE: Dict = {}
+
+
+class Handler(BaseHTTPRequestHandler):
+    dataset = "data/stub"
+    out = "outputs"
+    feed = "data/feed_extra.jsonl"
+    as_of: Optional[str] = None
+
+    def log_message(self, fmt, *args):        # keep the console clean
+        return
+
+    def _send(self, code: int, body: bytes, ctype: str) -> None:
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, code: int, payload: Dict) -> None:
+        self._send(code, json.dumps(payload, ensure_ascii=False).encode(), "application/json")
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            with open(os.path.join(WEB, "index.html"), "rb") as fh:
+                self._send(200, fh.read(), "text/html; charset=utf-8")
+            return
+        if self.path == "/api/outputs":
+            self._json(200, _STATE or {"empty": True})
+            return
+        self._send(404, b"not found", "text/plain")
+
+    def do_POST(self):
+        if self.path != "/api/feed":
+            self._send(404, b"not found", "text/plain")
+            return
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length).decode("utf-8") if length else "{}"
+        try:
+            item = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            self._json(400, {"error": f"invalid JSON: {exc}"})
+            return
+        if not item.get("text"):
+            self._json(400, {"error": "an item needs text"})
+            return
+        with _LOCK:
+            os.makedirs(os.path.dirname(self.feed) or ".", exist_ok=True)
+            with open(self.feed, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+            out = pipeline.run(self.dataset, self.out, feed_path=self.feed, as_of=self.as_of)
+            report.write(out, self.out)
+            _STATE.clear()
+            _STATE.update(out)
+        self._json(200, {"ok": True, "diff": out.get("diff_vs_previous", {}),
+                         "feed_items_used": out.get("feed_items_used", [])})
+
+
+def serve(dataset: str, out: str, feed: str, host: str, port: int, as_of: Optional[str] = None) -> None:
+    Handler.dataset, Handler.out, Handler.feed, Handler.as_of = dataset, out, feed, as_of
+    out_run = pipeline.run(dataset, out, feed_path=feed, as_of=as_of)
+    report.write(out_run, out)
+    _STATE.update(out_run)
+    httpd = ThreadingHTTPServer((host, port), Handler)
+    print(f"Signal Desk on http://{host}:{port}  (dataset {dataset}, cutoff {out_run['as_of']})")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass

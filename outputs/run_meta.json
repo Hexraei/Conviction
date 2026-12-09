@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-12-09T18:14:15",
+  "as_of": "2027-02-26",
+  "horizon_days": 20,
+  "dataset": {
+    "root": "/home/sandbox/work/pw/data/stub",
+    "companies": 12,
+    "documents": 99,
+    "manifest": {
+      "name": "stub-market",
+      "as_of": "2027-02-26",
+      "index_code": "IDX",
+      "companies": [
+        "A03",
+        "A04",
+        "A07",
+        "A09",
+        "A11",
+        "A14",
+        "A17",
+        "A21",
+        "A23",
+        "A26",
+        "A28",
+        "A31"
+      ],
+      "note": "stub bundle in the shape of the organisers' dataset; swap with --dataset"
+    }
+  },
+  "providers": {
+    "declaration": {
+      "default_provider": "deterministic-local-engine (no network, no model call)",
+      "optional_providers": {
+        "openai": "gpt-4o-mini (phrasing only, requires OPENAI_API_KEY)",
+        "anthropic": "claude-sonnet (phrasing only, requires ANTHROPIC_API_KEY)",
+        "ollama": "local open-weight model via http://localhost:11434 (phrasing only)"
+      },
+      "ai_coding_assistants": [
+        "Claude Code (Anthropic) used by the team during the build",
+        "Instinct agent (Anthropic Claude) used for scaffolding, review and docs"
+      ]
+    },
+    "active": "deterministic",
+    "token_ledger": {
+      "budget_tokens": 60000,
+      "spent_tokens": 2944,
+      "utilisation": 0.0491
+    }
+  },
+  "calibration": {
+    "platt": {
+      "a": 0.2,
+      "b": 0.0,
+      "n": 180,
+      "fitted": true,
+      "brier": 0.2545,
+      "slope_floor": 0.2,
+      "note": "slope is floored at 0.2 so a score with no measurable skill still produces a differentiated call instead of collapsing every name to 50%; the Brier numbers above show what that floor costs on the visible history"
+    },
+    "base_rate": 0.5222,
+    "observations": 180,
+    "brier": {
+      "coin_flip_0_5": 0.25,
+      "uncalibrated": 0.3347,
+      "calibrated": 0.2545
+    },
+    "reliability_buckets": [
+      {
+        "bucket": "0-20%",
+        "n": 1,
+        "observed_rate": 1.0
+      },
+      {
+        "bucket": "20-40%",
+        "n": 43,
+        "observed_rate": 0.465
+      },
+      {
+        "bucket": "40-60%",
+        "n": 94,
+        "observed_rate": 0.489
+      },
+      {
+        "bucket": "60-80%",
+        "n": 42,
+        "observed_rate": 0.643
+      }
+    ],
+    "method": "walk-forward over the visible history only: score computed at each date with data up to that date, outcome resolved 20 trading days later against the anonymised index",
+    "macro_tone": {
+      "tone": -0.5745,
+      "tilt_applied_to_every_score": -0.2585,
+      "sources": [
+        {
+          "doc_id": "MACRO-RBI-1",
+          "passage_id": "MACRO-RBI-1#p0",
+          "quote": "The central bank held the policy rate and flagged food inflation as the main risk to the outlook.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-CPI-1",
+          "passage_id": "MACRO-CPI-1#p0",
+          "quote": "Consumer price inflation came in above consensus, led by food and fuel components.",
+          "signal": -1.0
+        },
+        {
+          "doc_id": "MACRO-CRUDE-1",
+          "passage_id": "MACRO-CRUDE-1#p0",
+          "quote": "Crude oil prices rose on supply concerns, a headwind for import-heavy sectors.",
+          "signal": -1.0
+        }
+      ],
+      "note": "a market-wide shock moves every name's probability in the same direction; relative ranking is unchanged, the book de-risks"
+    }
+  },
+  "diff_vs_previous": {
+    "previous_run": "2026-12-09T18:14:09",
+    "probability_changes": [],
+    "added_positions": [],
+    "removed_positions": [],
+    "new_feed_items": [],
+    "feed_item_effects": []
+  },
+  "feed_items_used": [],
+  "forecasts": [
+    {
+      "company": "A21",
+      "probability": 0.7249
+    },
+    {
+      "company": "A26",
+      "probability": 0.589
+    },
+    {
+      "company": "A07",
+      "probability": 0.5859
+    },
+    {
+      "company": "A11",
+      "probability": 0.5781
+    },
+    {
+      "company": "A23",
+      "probability": 0.5606
+    },
+    {
+      "company": "A14",
+      "probability": 0.508
+    },
+    {
+      "company": "A17",
+      "probability": 0.5054
+    },
+    {
+      "company": "A03",
+      "probability": 0.4882
+    },
+    {
+      "company": "A04",
+      "probability": 0.4355
+    },
+    {
+      "company": "A28",
+      "probability": 0.3537
+    },
+    {
+      "company": "A09",
+      "probability": 0.2901
+    },
+    {
+      "company": "A31",
+      "probability": 0.249
+    }
+  ],
+  "portfolio": {
+    "holdings": [
+      {
+        "company": "A21",
+        "sector": "Industrials",
+        "weight": 0.08,
+        "probability": 0.7249,
+        "edge_over_base": 0.2027,
+        "annualised_vol": 0.205,
+        "paper_notional_inr": 80000
+      },
+      {
+        "company": "A07",
+        "sector": "Information Technology",
+        "weight": 0.08,
+        "probability": 0.5859,
+        "edge_over_base": 0.0637,
+        "annualised_vol": 0.1652,
+        "paper_notional_inr": 80000
+      },
+      {
+        "company": "A26",
+        "sector": "Information Technology",
+        "weight": 0.08,
+        "probability": 0.589,
+        "edge_over_base": 0.0668,
+        "annualised_vol": 0.1849,
+        "paper_notional_inr": 80000
+      },
+      {
+        "company": "A11",
+        "sector": "Energy",
+        "weight": 0.08,
+        "probability": 0.5781,
+        "edge_over_base": 0.0559,
+        "annualised_vol": 0.2446,
+        "paper_notional_inr": 80000
+      },
+      {
+        "company": "A23",
+        "sector": "Consumer Discretionary",
+        "weight": 0.0636,
+        "probability": 0.5606,
+        "edge_over_base": 0.0384,
+        "annualised_vol": 0.2416,
+        "paper_notional_inr": 63632
+      }
+    ]
+  }
+}

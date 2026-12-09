@@ -1,0 +1,86 @@
+"""Command line entry point.
+
+    python -m research_desk run --dataset data/stub --out outputs
+    python -m research_desk add-feed-item --dataset data/stub --out outputs \
+        --item '{"kind":"news","title":"...","text":"...","company":"A17"}'
+    python -m research_desk serve --dataset data/stub --out outputs --port 8000
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from typing import Dict, Optional
+
+from . import pipeline, report
+
+
+def _print_summary(out: Dict) -> None:
+    print(f"cutoff {out['as_of']}  horizon {out['horizon_days']} trading days")
+    print(f"documents screened: {out['dataset']['documents']}  quarantined: "
+          f"{len(out['screening']['quarantined_docs'])}  findings: {len(out['screening']['findings'])}")
+    print(f"claims verified: {out['citations']['counts']['verified']}  "
+          f"blocked: {out['citations']['counts']['blocked']}")
+    print("forecasts:")
+    for f in out["forecasts"]:
+        print(f"  {f['company']:>4} {f['sector']:<20} {f['probability']*100:5.1f}%  score {f['score']:+.2f}")
+    book = out["portfolio"]
+    print(f"portfolio: {len(book['holdings'])} names, invested {book['invested_weight']*100:.1f}%, "
+          f"cash {book['cash_weight']*100:.1f}%, est drawdown {book['estimated_max_drawdown_horizon']*100:.1f}%")
+    for h in book["holdings"]:
+        print(f"  {h['company']:>4} {h['weight']*100:5.1f}%  {h['sector']}")
+    diff = out.get("diff_vs_previous", {})
+    if diff.get("probability_changes"):
+        print("moved since last run:")
+        for d in diff["probability_changes"]:
+            print(f"  {d['company']}: {d['before']*100:.1f}% -> {d['after']*100:.1f}%")
+    print(f"brier on visible history: calibrated {out['calibration']['brier']['calibrated']} "
+          f"vs coin flip {out['calibration']['brier']['coin_flip_0_5']}")
+
+
+def main(argv: Optional[list] = None) -> int:
+    parser = argparse.ArgumentParser(prog="research_desk", description="Signal Desk research pipeline")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    def common(p):
+        p.add_argument("--dataset", default="data/stub")
+        p.add_argument("--out", default="outputs")
+        p.add_argument("--feed", default="data/feed_extra.jsonl")
+        p.add_argument("--as-of", default=None)
+
+    p_run = sub.add_parser("run", help="run the whole desk once")
+    common(p_run)
+
+    p_add = sub.add_parser("add-feed-item", help="append an item to the feed and re-run")
+    common(p_add)
+    p_add.add_argument("--item", required=True, help="JSON object for the feed item")
+
+    p_serve = sub.add_parser("serve", help="serve the desk UI")
+    common(p_serve)
+    p_serve.add_argument("--port", type=int, default=8000)
+    p_serve.add_argument("--host", default="127.0.0.1")
+
+    args = parser.parse_args(argv)
+
+    if args.cmd in ("run", "add-feed-item"):
+        if args.cmd == "add-feed-item":
+            item = json.loads(args.item)
+            os.makedirs(os.path.dirname(args.feed) or ".", exist_ok=True)
+            with open(args.feed, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+        out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of)
+        written = report.write(out, args.out)
+        _print_summary(out)
+        print("wrote: " + ", ".join(sorted(written)))
+        return 0
+
+    if args.cmd == "serve":
+        from .server import serve
+        serve(args.dataset, args.out, args.feed, args.host, args.port, args.as_of)
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

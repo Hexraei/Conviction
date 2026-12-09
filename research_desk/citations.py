@@ -1,0 +1,97 @@
+"""Citation discipline.
+
+A claim is only published if it carries a passage id and a quote that is a
+verbatim substring of that passage. Numeric claims additionally require the
+number to appear inside the quote. Everything else is dropped into
+`blocked_claims` with the reason, so a reviewer can see what was refused
+rather than trusting a clean-looking report.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from .corpus import Corpus, Passage
+
+NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
+CURRENCY_UNITS = ("cr", "crore", "lakh", "bps", "rs", "inr", "%")
+
+
+@dataclass
+class Claim:
+    claim_id: str
+    text: str
+    doc_id: str
+    passage_id: str
+    quote: str
+    span: Tuple[int, int]
+    kind: str = "statement"     # statement | number | event
+    verified: bool = False
+    check: str = ""
+
+    def to_dict(self) -> Dict:
+        return {"claim_id": self.claim_id, "text": self.text, "doc_id": self.doc_id,
+                "passage_id": self.passage_id, "quote": self.quote,
+                "span": list(self.span), "kind": self.kind,
+                "verified": self.verified, "check": self.check}
+
+
+@dataclass
+class VerificationResult:
+    verified: List[Claim] = field(default_factory=list)
+    blocked: List[Dict] = field(default_factory=list)
+
+    def to_dict(self) -> Dict:
+        return {"verified_claims": [c.to_dict() for c in self.verified],
+                "blocked_claims": self.blocked,
+                "counts": {"verified": len(self.verified), "blocked": len(self.blocked)}}
+
+
+def _numbers(text: str) -> List[str]:
+    return NUMBER.findall(text)
+
+
+def verify(claim: Claim, corpus: Corpus) -> Claim:
+    """Re-check one claim against the corpus. Mutates and returns the claim."""
+    passage = corpus.by_id(claim.passage_id)
+    if passage is None:
+        claim.verified, claim.check = False, "passage_id not in corpus"
+        return claim
+    if passage.doc_id != claim.doc_id:
+        claim.verified, claim.check = False, "doc_id does not match passage"
+        return claim
+    if passage.status != "usable":
+        claim.verified, claim.check = False, f"passage status is {passage.status}"
+        return claim
+    if not claim.quote or claim.quote.strip() not in passage.text:
+        claim.verified, claim.check = False, "quote is not a verbatim substring of the passage"
+        return claim
+    start = passage.text.index(claim.quote)
+    claim.span = (passage.start + start, passage.start + start + len(claim.quote))
+    if claim.kind == "number":
+        missing = [n for n in _numbers(claim.text) if n not in claim.quote]
+        if missing:
+            claim.verified = False
+            claim.check = f"numbers {missing} are not in the cited quote"
+            return claim
+    claim.verified, claim.check = True, "verbatim span + numbers grounded"
+    return claim
+
+
+def verify_all(claims: Sequence[Claim], corpus: Corpus) -> VerificationResult:
+    result = VerificationResult()
+    for c in claims:
+        c = verify(c, corpus)
+        if c.verified:
+            result.verified.append(c)
+        else:
+            result.blocked.append({"claim_id": c.claim_id, "text": c.text,
+                                   "doc_id": c.doc_id, "reason": c.check})
+    return result
+
+
+def unsourced(claim_text: str, claim_id: str) -> Dict:
+    """Anything an agent asserts without a passage is refused, not softened."""
+    return {"claim_id": claim_id, "text": claim_text,
+            "reason": "no citation attached: unsourced claims are blocked by policy"}

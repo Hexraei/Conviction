@@ -1,0 +1,20 @@
+{
+  "name": "stub-market",
+  "as_of": "2027-02-26",
+  "index_code": "IDX",
+  "companies": [
+    "A03",
+    "A04",
+    "A07",
+    "A09",
+    "A11",
+    "A14",
+    "A17",
+    "A21",
+    "A23",
+    "A26",
+    "A28",
+    "A31"
+  ],
+  "note": "stub bundle in the shape of the organisers' dataset; swap with --dataset"
+}

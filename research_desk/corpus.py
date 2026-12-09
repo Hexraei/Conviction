@@ -1,0 +1,173 @@
+"""Passage-level corpus with a small TF-IDF index.
+
+Every passage keeps its character offsets inside its source document, so a
+citation can point at a document *and* a passage *and* a span, and the verifier
+can re-check the quote byte for byte.
+"""
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+from .adapter import Doc
+
+_TOKEN = re.compile(r"[a-z0-9][a-z0-9%.\-]*")
+_SENT = re.compile(r"[^.!?\n]+[.!?]?")
+
+
+@dataclass
+class Passage:
+    doc_id: str
+    passage_id: str
+    date: str
+    kind: str
+    source: str
+    reliability: float
+    company: Optional[str]
+    text: str
+    start: int
+    end: int
+    status: str = "usable"          # usable | quarantined | unverified
+    flags: Tuple[str, ...] = ()
+
+
+@dataclass
+class Sentence:
+    text: str
+    start: int          # offset inside the passage text
+    end: int
+
+
+def tokenize(text: str) -> List[str]:
+    return _TOKEN.findall(text.lower())
+
+
+def split_sentences(text: str) -> List[Sentence]:
+    """Sentence spans with offsets. A full stop between digits is a decimal, not a break."""
+    out: List[Sentence] = []
+    start = 0
+    n = len(text)
+    for i, ch in enumerate(text):
+        if ch not in ".!?":
+            continue
+        prev = text[i - 1] if i else " "
+        nxt = text[i + 1] if i + 1 < n else " "
+        if ch == "." and prev.isdigit() and nxt.isdigit():
+            continue
+        if nxt in " \n\t" or i + 1 == n:
+            seg = text[start:i + 1]
+            stripped = seg.strip()
+            if len(stripped) >= 12:
+                lead = len(seg) - len(seg.lstrip())
+                out.append(Sentence(stripped, start + lead, i + 1))
+            start = i + 1
+    tail = text[start:].strip()
+    if len(tail) >= 12:
+        out.append(Sentence(tail, start + (len(text[start:]) - len(text[start:].lstrip())), n))
+    return out
+
+
+def chunk_document(doc: Doc, max_chars: int = 1400) -> List[Passage]:
+    """Split a document into paragraph-ish passages, keeping offsets."""
+    passages: List[Passage] = []
+    if not doc.text.strip():
+        return passages
+    pos = 0
+    text = doc.text
+    paras: List[Tuple[int, int]] = []
+    for m in re.finditer(r"\n\s*\n", text):
+        paras.append((pos, m.start()))
+        pos = m.end()
+    paras.append((pos, len(text)))
+    idx = 0
+    for start, end in paras:
+        if end <= start:
+            continue
+        block = text[start:end]
+        # hard-split very long paragraphs on sentence boundaries
+        if len(block) > max_chars:
+            cursor = start
+            while cursor < end:
+                window_end = min(cursor + max_chars, end)
+                if window_end < end:
+                    cut = text.rfind(". ", cursor, window_end)
+                    if cut > cursor + 200:
+                        window_end = cut + 1
+                passages.append(Passage(doc.doc_id, f"{doc.doc_id}#p{idx}", doc.date, doc.kind,
+                                        doc.source, doc.reliability, doc.company,
+                                        text[cursor:window_end], cursor, window_end))
+                idx += 1
+                cursor = window_end
+        else:
+            passages.append(Passage(doc.doc_id, f"{doc.doc_id}#p{idx}", doc.date, doc.kind,
+                                    doc.source, doc.reliability, doc.company,
+                                    block, start, end))
+            idx += 1
+    return passages
+
+
+class Corpus:
+    def __init__(self, passages: Sequence[Passage]):
+        self.passages: List[Passage] = list(passages)
+        self._tf: List[Dict[str, float]] = []
+        self._idf: Dict[str, float] = {}
+        self._norm: List[float] = []
+        self._build()
+
+    def _build(self) -> None:
+        df: Dict[str, int] = {}
+        for p in self.passages:
+            toks = tokenize(p.text)
+            tf: Dict[str, float] = {}
+            for t in toks:
+                tf[t] = tf.get(t, 0.0) + 1.0
+            self._tf.append(tf)
+            for t in tf:
+                df[t] = df.get(t, 0) + 1
+        n = max(len(self.passages), 1)
+        self._idf = {t: math.log((1 + n) / (1 + d)) + 1.0 for t, d in df.items()}
+        for tf in self._tf:
+            vec = {t: (1 + math.log(c)) * self._idf.get(t, 0.0) for t, c in tf.items()}
+            norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+            self._norm.append(norm)
+
+    def usable(self) -> List[Passage]:
+        return [p for p in self.passages if p.status == "usable"]
+
+    def by_id(self, passage_id: str) -> Optional[Passage]:
+        for p in self.passages:
+            if p.passage_id == passage_id:
+                return p
+        return None
+
+    def retrieve(self, query: str, k: int = 5, company: Optional[str] = None,
+                 kinds: Optional[Iterable[str]] = None,
+                 min_reliability: float = 0.0) -> List[Tuple[Passage, float]]:
+        qtoks = tokenize(query)
+        qtf: Dict[str, float] = {}
+        for t in qtoks:
+            qtf[t] = qtf.get(t, 0.0) + 1.0
+        qvec = {t: (1 + math.log(c)) * self._idf.get(t, 0.0) for t, c in qtf.items()}
+        qnorm = math.sqrt(sum(v * v for v in qvec.values())) or 1.0
+        kind_set = set(kinds) if kinds else None
+        scored: List[Tuple[Passage, float]] = []
+        for i, p in enumerate(self.passages):
+            if p.status != "usable":
+                continue
+            if company and p.company and p.company != company:
+                continue
+            if company and not p.company and p.kind == "filing":
+                continue
+            if kind_set and p.kind not in kind_set:
+                continue
+            if p.reliability < min_reliability:
+                continue
+            tf = self._tf[i]
+            dot = sum(v * tf.get(t, 0.0) * self._idf.get(t, 0.0) for t, v in qvec.items())
+            score = dot / (qnorm * self._norm[i])
+            if score > 0:
+                scored.append((p, score))
+        scored.sort(key=lambda x: (-x[1], x[0].date))
+        return scored[:k]

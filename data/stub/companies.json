@@ -1,0 +1,50 @@
+[
+  {
+    "code": "A03",
+    "sector": "Consumer Staples"
+  },
+  {
+    "code": "A04",
+    "sector": "Financials"
+  },
+  {
+    "code": "A07",
+    "sector": "Information Technology"
+  },
+  {
+    "code": "A09",
+    "sector": "Materials"
+  },
+  {
+    "code": "A11",
+    "sector": "Energy"
+  },
+  {
+    "code": "A14",
+    "sector": "Health Care"
+  },
+  {
+    "code": "A17",
+    "sector": "Financials"
+  },
+  {
+    "code": "A21",
+    "sector": "Industrials"
+  },
+  {
+    "code": "A23",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "code": "A26",
+    "sector": "Information Technology"
+  },
+  {
+    "code": "A28",
+    "sector": "Utilities"
+  },
+  {
+    "code": "A31",
+    "sector": "Materials"
+  }
+]

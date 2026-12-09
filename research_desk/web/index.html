@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk</title>
+<style>
+  :root { --ink:#12161c; --muted:#5b6675; --line:#e2e6ec; --accent:#0b5fff; --warn:#b3261e; --ok:#1b6b3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:#f7f8fa; }
+  header { padding:24px 32px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--muted); font-size:14px; }
+  main { padding:24px 32px 64px; max-width:1100px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:20px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .bar { height:6px; background:#eef1f5; border-radius:3px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--accent); }
+  .pill { font-size:12px; padding:2px 8px; border-radius:999px; background:#eef1f5; color:var(--muted); }
+  .flag { color:var(--warn); font-weight:600; }
+  form { display:grid; gap:10px; grid-template-columns:1fr 1fr; }
+  form label { font-size:13px; color:var(--muted); display:block; margin-bottom:4px; }
+  input, textarea, select { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { grid-column:1 / -1; min-height:90px; }
+  button { grid-column:1 / -1; justify-self:start; padding:10px 18px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  pre { white-space:pre-wrap; font-size:13px; background:#fbfbfd; border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .note { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Signal Desk</h1>
+  <div class="sub" id="sub">loading…</div>
+</header>
+<main>
+  <section>
+    <h2>Forecasts (probability of beating the index over the horizon)</h2>
+    <table id="fc"><thead><tr><th>Company</th><th>Sector</th><th>Probability</th><th>Score</th><th>Stance</th><th>Top cited driver</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="cal"></p>
+  </section>
+
+  <section>
+    <h2>Paper portfolio</h2>
+    <table id="pf"><thead><tr><th>Company</th><th>Sector</th><th>Weight</th><th>Paper notional (INR)</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="pfnote"></p>
+    <table id="st"><thead><tr><th>Stress scenario</th><th>Impact on book</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section>
+    <h2>Manipulation screen</h2>
+    <table id="man"><thead><tr><th>Finding</th><th>Documents</th><th>Action</th><th>Why</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="cit"></p>
+  </section>
+
+  <section>
+    <h2>Add a feed item and re-run (judges' live round)</h2>
+    <form id="feed">
+      <div><label>Type</label>
+        <select name="kind">
+          <option value="news">news</option>
+          <option value="social">social</option>
+          <option value="filing">filing</option>
+          <option value="macro">macro</option>
+        </select></div>
+      <div><label>Company code (blank for macro)</label><input name="company" placeholder="A17"></div>
+      <div><label>Source</label><input name="source" value="judge-feed"></div>
+      <div><label>Reliability 0-1</label><input name="reliability" value="0.7"></div>
+      <div style="grid-column:1/-1"><label>Headline</label><input name="title" placeholder="Auditor flags related-party transactions"></div>
+      <textarea name="text" placeholder="Paste the item text. Injection attempts and rumour wording are screened before anything reads it."></textarea>
+      <button type="submit">Add item and re-run the desk</button>
+    </form>
+    <pre id="diff">No run yet.</pre>
+  </section>
+
+  <section>
+    <h2>Plain language for a first-time investor</h2>
+    <pre id="explain"></pre>
+  </section>
+</main>
+<script>
+const pct = v => (v*100).toFixed(1) + "%";
+function row(cells) { return "<tr>" + cells.map(c => `<td>${c}</td>`).join("") + "</tr>"; }
+
+async function load() {
+  const r = await fetch("/api/outputs");
+  const d = await r.json();
+  if (d.empty) return;
+  document.getElementById("sub").textContent =
+    `cutoff ${d.as_of} · horizon ${d.horizon_days} trading days · ${d.dataset.companies} companies · ` +
+    `${d.citations.counts.verified} verified claims · ${d.citations.counts.blocked} blocked`;
+  const fcb = document.querySelector("#fc tbody");
+  fcb.innerHTML = d.forecasts.map(f => row([
+    `<b>${f.company}</b>`, f.sector,
+    `<div class="bar"><i style="width:${f.probability*100}%"></i></div>${pct(f.probability)}`,
+    f.score.toFixed(2), (f.thesis && f.thesis.stance) || "-",
+    f.drivers && f.drivers[0]
+      ? `${f.drivers[0].claim.slice(0,95)}${f.drivers[0].claim.length>95?"…":""} <span class="pill">${f.drivers[0].passage_id}</span>`
+      : '<span class="flag">no verified driver</span>'])).join("");
+  const b = d.calibration.brier;
+  document.getElementById("cal").textContent =
+    `Calibration on visible history (${d.calibration.observations} resolved calls): Brier ${b.calibrated} calibrated, ` +
+    `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip. Base rate ${pct(d.calibration.base_rate)}.`;
+  const pb = document.querySelector("#pf tbody");
+  pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${h.company}</b>`, h.sector, pct(h.weight),
+    h.paper_notional_inr.toLocaleString("en-IN")])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";
+  document.getElementById("pfnote").textContent =
+    `Cash ${pct(d.portfolio.cash_weight)} · expected excess return ${pct(d.portfolio.expected_excess_return_horizon)} · ` +
+    `estimated worst dip ${pct(d.portfolio.estimated_max_drawdown_horizon)} · estimated Sharpe ${d.portfolio.estimated_sharpe} · ` +
+    `limits ${Object.entries(d.portfolio.limit_checks).map(([k,v])=>`${k}:${v?"ok":"BREACH"}`).join(" ")}`;
+  document.querySelector("#st tbody").innerHTML = d.portfolio.stress_tests.map(s =>
+    row([s.scenario, pct(s.portfolio_impact)])).join("");
+  document.querySelector("#man tbody").innerHTML = (d.screening.grouped_findings || d.screening.findings).map(f =>
+    row([`<span class="flag">${f.kind.replace(/_/g," ")}</span>`, f.doc_ids.join(", "), f.action, f.reason])).join("")
+    || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
+  document.getElementById("cit").textContent =
+    `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
+  document.getElementById("explain").textContent = d.explain_md;
+}
+
+document.getElementById("feed").addEventListener("submit", async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const item = Object.fromEntries(fd.entries());
+  item.reliability = parseFloat(item.reliability || "0.7");
+  if (!item.company) delete item.company;
+  const out = document.getElementById("diff");
+  out.textContent = "re-running the whole desk…";
+  const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+  const d = await r.json();
+  out.textContent = JSON.stringify(d, null, 2);
+  await load();
+});
+load();
+</script>
+</body>
+</html>
