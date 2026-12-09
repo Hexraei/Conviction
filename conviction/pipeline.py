@@ -406,9 +406,9 @@ def _model_note(model, mode: str, n_model: int, n_rules: int, use_model: bool,
     if not model.available():
         replayed = getattr(model, "cache_hits", 0)
         if replayed:
-            return (f"{replayed} cached replies replayed: no CONVICTION_API_KEY in the "
-                    f"environment, so the committed run was replayed rather than argued live")
-        return ("rules-only: no CONVICTION_API_KEY in the environment, so every case was "
+            return (f"{replayed} recorded model replies replayed: this page is a committed run, "
+                    f"generated with no CONVICTION_API_KEY set and replayed from the reply cache, not argued live")
+        return ("rules-only: this run was generated with no CONVICTION_API_KEY set, so every case was "
                 "argued by the deterministic agents")
     if model.key_rejected:
         return f"rules-only: the provider refused the key ({model.last_error})"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:54:06",
+  "generated_at": "2026-12-09T20:35:43",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -50,7 +50,7 @@
   },
   "model": {
     "mode": "partial",
-    "note": "24 cached replies replayed: no CONVICTION_API_KEY in the environment, so the committed run was replayed rather than argued live. Sides the model actually wrote, of 12 companies: bull 6, bear 3, risk 6, judge 6; a company counts as model-argued only when it made both bull and bear",
+    "note": "24 recorded model replies replayed: this page is a committed run, generated with no CONVICTION_API_KEY set and replayed from the reply cache, not argued live. Sides the model actually wrote, of 12 companies: bull 6, bear 3, risk 6, judge 6; a company counts as model-argued only when it made both bull and bear",
     "provider": "none",
     "base_url": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
@@ -415,7 +415,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T19:30:17",
+    "previous_run": "2026-12-09T20:34:30",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],
