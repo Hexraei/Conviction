@@ -62,6 +62,28 @@ def _shocks(outputs: Dict) -> Dict:
         return {"unavailable": f"shocks could not be computed: {type(exc).__name__}: {exc}"}
 
 
+def static_summary(data: Dict) -> str:
+    """The key numbers as plain HTML, for a reader with scripts off and for scrapers.
+
+    It sits in a <noscript> element, so a browser with scripts on never shows it.
+    """
+    from html import escape as e
+    cal = data.get("calibration") or {}
+    brier = cal.get("brier") or {}
+    ds = data.get("dataset") or {}
+    rows = "".join(f"<li>{e(str(f.get('company')))} ({e(str(f.get('sector')))}): {float(f.get('probability') or 0) * 100:.1f}% chance of beating "
+                   f"the index, {e(str(((f.get('thesis') or {}).get('stance')) or 'no stance'))}</li>"
+                   for f in data.get("forecasts", []))
+    live = "live" in str(ds.get("root", "")).lower()
+    sides = (data.get("model") or {}).get("sides_by_model") or {}
+    return ("<noscript><section><p><b>This page needs JavaScript for its full views. Key numbers, as of "
+            f"{e(str(data.get('as_of')))}:</b></p>"
+            f"<p>Data: {'live NSE' if live else 'anonymised frozen dataset, codes are not NSE tickers, cutoff is its own timeline'}. "
+            f"Arguments written by the model: {e(', '.join(f'{k} {v}' for k, v in sides.items()) or 'none')}. Brier {e(str(brier.get('calibrated')))} "
+            f"({e(str(cal.get('brier_scored_on') or ''))}) against {e(str(brier.get('coin_flip_0_5')))} for a coin flip. "
+            f"{e(str(cal.get('reading') or ''))}</p><ul>{rows}</ul></section></noscript>")
+
+
 def export(outputs: Dict, out_dir: str, site_dir: str) -> str:
     os.makedirs(site_dir, exist_ok=True)
     data = _collect(out_dir, outputs)
@@ -69,6 +91,7 @@ def export(outputs: Dict, out_dir: str, site_dir: str) -> str:
     data["shocks"] = _shocks(outputs)
     with open(TEMPLATE, encoding="utf-8") as fh:
         html = fh.read()
+    html = html.replace("<!--NOSCRIPT-->", static_summary(data))
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     inject = f"<script>window.__DATA__={blob};window.__STATIC__=true;</script>\n<script>\n"
     html = html.replace("<script>\n", inject, 1)

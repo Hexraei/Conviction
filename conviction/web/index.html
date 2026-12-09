@@ -120,6 +120,7 @@
     <a href="#evidence" data-view="evidence">Evidence</a>
   </nav>
 </header>
+<!--NOSCRIPT-->
 <main id="main">
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast: chance each name beats the index over the horizon</h2>
@@ -281,12 +282,15 @@ function renderHonesty(d) {
   const n = Array.isArray(ds.companies) ? ds.companies.length : ds.companies;
   const isLive = /live/i.test(String(ds.root || "")) && !failed;
   const mode = failed ? "STUB BUNDLE — the live fetch failed" : (isLive ? "LIVE NSE" : "STUB BUNDLE (offline, anonymised)");
-  $("h-data").innerHTML = `<span class="${isLive ? "" : "hot"}">${esc(mode)}</span><br>${esc(n)} names · cutoff ${esc(d.as_of)}`;
+  $("h-data").innerHTML = `<span class="${isLive ? "" : "hot"}">${esc(mode)}</span><br>` + (isLive
+    ? `${esc(n)} NSE names · cutoff ${esc(d.as_of)}`
+    : `${esc(n)} anonymised names: codes like A21, not NSE tickers<br>cutoff ${esc(d.as_of)} is this frozen dataset's own timeline, not today's date`);
   const m = d.model || {};
   const s = m.sides_by_model;
   const label = m.mode === "model" ? "MODEL" : (m.mode === "partial" ? "PARTLY MODEL" : "RULES ONLY");
   $("h-desk").innerHTML = `<span class="hot">${esc(label)}</span><br>` + (s
-    ? `bull ${esc(s.bull)} · bear ${esc(s.bear)} · risk ${esc(s.risk)} · judge ${esc(s.judge)} of ${esc(n)}`
+    ? `bull ${esc(s.bull)} · bear ${esc(s.bear)} · risk ${esc(s.risk)} · judge ${esc(s.judge)} of ${esc(n)}<br>` +
+      `<span class="note">Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.</span>`
     : esc(m.note || "no model record in this run"));
   const c = d.calibration || {}, b = c.brier || {};
   const none = /no measurable skill/.test(c.reading || "");
@@ -305,7 +309,7 @@ function renderForecast(d) {
     return row([String(i + 1), `<b>${esc(f.company)}</b>`, esc(f.sector),
       `<button type="button" class="lnk mono" data-company="${esc(f.company)}">${(f.probability * 100).toFixed(1)}%</button>`,
       `<span class="meter"><i style="width:${Math.max(0, Math.min(100, f.probability * 100))}%"></i></span>`,
-      esc(f2(f.score)), held ? pct(held.weight) : "—", esc((f.thesis && f.thesis.stance) || "-"), lead],
+      esc(f2(f.score)), held ? pct(held.weight) : "—", esc((f.thesis && f.thesis.stance) || (f.reasoning && f.reasoning.stance) || "no stance"), lead],
       ["n", "", "", "n", "", "n", "n", "", ""]);
   }).join("");
   const b = d.calibration.brier;
@@ -422,7 +426,7 @@ async function runShock() {
       $("shock-note").innerHTML += '<p class="note">Static snapshot: the three handbook shocks were run when it was exported. Open the live desk to choose another company.</p>';
       return;
     }
-    const resp = await fetch(`/api/shock?preset=${encodeURIComponent(preset)}&company=${encodeURIComponent(company)}`);
+    const resp = await fetch("/api/shock", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({preset, company}) });
     const out = await resp.json();
     if (!resp.ok) { $("shock-summary").textContent = out.error || "shock failed"; return; }
     renderShock(out);

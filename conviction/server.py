@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 _LOCK = threading.Lock()
 _STATE: Dict = {}
+_SHOCKS: Dict = {}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -41,31 +42,43 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
-            with open(os.path.join(WEB, "index.html"), "rb") as fh:
-                self._send(200, fh.read(), "text/html; charset=utf-8")
+            with open(os.path.join(WEB, "index.html"), encoding="utf-8") as fh:
+                page = fh.read().replace("<!--NOSCRIPT-->", export.static_summary(_STATE))
+            self._send(200, page.encode(), "text/html; charset=utf-8")
             return
         if path == "/api/outputs":
             self._json(200, dict(_STATE, certificate=export.read_certificate(self.out)) if _STATE
                        else {"empty": True})
             return
-        if path == "/api/shock":
-            query = parse_qs(urlparse(self.path).query)
-            company = (query.get("company") or [""])[0].upper()
-            if company and not re.fullmatch(r"[A-Z0-9]{1,12}", company):
-                self._json(400, {"error": "company must be a short code such as A21"})
-                return
-            try:
-                result = export.run_shock(self.dataset, (query.get("preset") or [""])[0], company)
-            except ShockError as exc:
-                self._json(400, {"error": str(exc)})
-                return
-            self._json(200, result)
-            return
         self._send(404, b"not found", "text/plain")
 
+    def _shock(self, payload: Dict) -> None:
+        """POST /api/shock {preset, company}. JSON only (a cross-site form cannot send it), one
+        run at a time, and each answer is kept: the desk is deterministic, so a repeat is free."""
+        preset, company = str(payload.get("preset") or ""), str(payload.get("company") or "").upper()
+        if company and not re.fullmatch(r"[A-Z0-9]{1,12}", company):
+            self._json(400, {"error": "company must be a short code such as A21"})
+            return
+        key = (self.dataset, preset, company)
+        with _LOCK:           # shock runs clear model keys from os.environ for their duration
+            if key not in _SHOCKS:
+                try:
+                    result = export.run_shock(self.dataset, preset, company)
+                except ShockError as exc:
+                    self._json(400, {"error": str(exc)})
+                    return
+                if len(_SHOCKS) >= 32:
+                    _SHOCKS.pop(next(iter(_SHOCKS)))
+                _SHOCKS[key] = result
+            self._json(200, _SHOCKS[key])
+
     def do_POST(self):
-        if self.path.split("?", 1)[0] != "/api/feed":
+        route = self.path.split("?", 1)[0]
+        if route not in ("/api/feed", "/api/shock"):
             self._send(404, b"not found", "text/plain")
+            return
+        if "application/json" not in (self.headers.get("Content-Type") or ""):
+            self._json(415, {"error": "send application/json"})
             return
         try:
             length = int(self.headers.get("Content-Length") or 0)
@@ -81,6 +94,9 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(raw)
         except json.JSONDecodeError as exc:
             self._json(400, {"error": f"invalid JSON: {exc}"})
+            return
+        if route == "/api/shock":
+            self._shock(payload if isinstance(payload, dict) else {})
             return
         item, problem = inputs.validate_item(payload)
         if problem:
