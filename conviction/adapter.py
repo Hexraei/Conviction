@@ -291,6 +291,8 @@ class JsonDatasetAdapter(DataAdapter):
                         text=f.get("text") or f.get("body") or "",
                         reliability=float(f.get("reliability", 0.95)),
                         company=f.get("company"),
+                        url=f.get("url") or f.get("source_url"),
+                        fetched_at=f.get("fetched_at"),
                     )
                 )
         else:
@@ -308,6 +310,8 @@ class JsonDatasetAdapter(DataAdapter):
                         text=n.get("text") or n.get("body") or "",
                         reliability=float(n.get("reliability", 0.65)),
                         company=n.get("company"),
+                        url=n.get("url") or n.get("source_url"),
+                        fetched_at=n.get("fetched_at"),
                     )
                 )
         social_path = self._doc_file("social")
@@ -344,6 +348,8 @@ class JsonDatasetAdapter(DataAdapter):
                         title=m.get("title", ""),
                         text=m.get("text") or m.get("body") or "",
                         reliability=float(m.get("reliability", 0.9)),
+                        url=m.get("url") or m.get("source_url"),
+                        fetched_at=m.get("fetched_at"),
                     )
                 )
         docs.sort(key=lambda d: (d.date, d.doc_id))

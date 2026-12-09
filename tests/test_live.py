@@ -261,6 +261,72 @@ class HeadlineText(unittest.TestCase):
             self.assertNotIn("&nbsp;", item["summary"])
 
 
+def _freeze_module():
+    """scripts/ is not a package, so load the freeze script by path."""
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "freeze_live_bundle.py"
+    spec = importlib.util.spec_from_file_location("freeze_live_bundle", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+class FrozenBundle(unittest.TestCase):
+    """A pull frozen into the repo's dataset format is what the page would serve."""
+
+    @classmethod
+    def setUpClass(cls):
+        from conviction import serving
+        from conviction.adapter import JsonDatasetAdapter
+
+        cls.serving = serving
+        cls.tmp = tempfile.mkdtemp(prefix="conviction-freeze-")
+        cls.bundle = os.path.join(cls.tmp, "data", "live")
+        cls.out = os.path.join(cls.tmp, "outputs", "live")
+        patches = [
+            mock.patch.object(live, "UNIVERSE", FIVE_UNIVERSE),
+            mock.patch.object(live, "_get", _recorded_get),
+            mock.patch.object(live.time, "sleep"),
+        ]
+        for patch in patches:
+            patch.start()
+            cls.addClassCleanup(patch.stop)
+        adapter = live.LiveAdapter(cache_root=os.path.join(cls.tmp, "cache"))
+        adapter.validate()
+        cls.written = _freeze_module().write_bundle(adapter, Path(cls.bundle))
+        cls.outputs = pipeline.run(cls.bundle, cls.out, use_model=False)
+        report.write(cls.outputs, cls.out)
+        cls.frozen = JsonDatasetAdapter(cls.bundle)
+        cls.frozen.validate()
+
+    def test_the_bundle_reads_back_as_a_live_dataset(self):
+        self.assertEqual(self.written["companies"], len(FIVE))
+        self.assertEqual(self.frozen.manifest()["name"], "live-nse")
+        self.assertEqual(self.frozen.companies(), list(FIVE))
+        self.assertGreaterEqual(len(self.frozen.prices("TCS")), 65)
+
+    def test_the_documents_survive_the_freeze_with_their_provenance(self):
+        news = [d for d in self.frozen.docs() if d.kind == "news"]
+        self.assertTrue(news)
+        self.assertTrue(all(d.url for d in news), "a frozen headline must keep its link")
+        self.assertTrue(all(d.fetched_at for d in news))
+
+    def test_the_sources_a_live_pull_does_not_have_are_empty_not_invented(self):
+        for name in ("filings.jsonl", "social.jsonl"):
+            path = os.path.join(self.bundle, name)
+            self.assertTrue(os.path.exists(path), name)
+            self.assertEqual(os.path.getsize(path), 0, f"{name} should be empty on a live pull")
+
+    def test_the_frozen_run_is_served_as_live_and_cites_its_sources(self):
+        self.assertEqual(self.serving.committed_live(self.bundle, self.out), self.bundle)
+        self.assertEqual(self.serving.ran_name(self.serving.run_meta(self.out)), "live-nse")
+        counts = self.outputs["citations"]["counts"]
+        self.assertGreater(counts["verified"], 0)
+        self.assertEqual(counts["blocked"], 0)
+
+
 class CommittedLiveBundle(unittest.TestCase):
     """Dropping a live bundle into the repo switches the page; half a bundle does not."""
 
