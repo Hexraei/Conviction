@@ -6,6 +6,7 @@ it names, so a number cannot change in one place and not the other.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unittest
@@ -121,6 +122,33 @@ class TestCountInDocs(unittest.TestCase):
         ):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn(needle, text, f"{name} must say {count} tests: {needle!r}")
+
+
+class ShockEvidencePage(unittest.TestCase):
+    """docs/shock-evidence.md states the limit of the bound and quotes the committed bounds."""
+
+    @classmethod
+    def setUpClass(cls):
+        text = (ROOT / "docs" / "shock-evidence.md").read_text(encoding="utf-8")
+        cls.page = " ".join(text.split())
+        cls.shocks = json.loads((ROOT / "outputs" / "shocks.json").read_text(encoding="utf-8"))
+
+    def test_the_first_paragraph_says_what_the_bound_covers(self):
+        self.assertIn(
+            "The bound below covers six attack classes only, and the five held names only.",
+            self.page,
+        )
+
+    def test_every_committed_bound_sentence_is_quoted(self):
+        for name, result in self.shocks.items():
+            self.assertIn(
+                result["bound"]["sentence"], self.page, f"{name} bound sentence is not on the page"
+            )
+
+    def test_a_shock_without_a_bound_says_so_in_words(self):
+        without = [r for r in self.shocks.values() if not r["bound"]["available"]]
+        self.assertTrue(without, "the committed run should keep one shock with no bound")
+        self.assertIn("| no number |", self.page)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 
 | Measure | Figure |
 |---|---|
-| Tests discovered and run | 231 |
+| Tests discovered and run | 234 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 51.5 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | about 176 s, run in three chunks (63 s, 19 s, 94 s) |
@@ -14,7 +14,7 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 32 source files |
 
-## What the 231 tests are
+## What the 234 tests are
 
 | File | Tests | What it checks |
 |---|---|---|
@@ -26,13 +26,13 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 | `tests/test_cli.py` | 9 | `run`, `inspect`, `export`, `serve`, `add-feed-item` and their refusals |
 | `tests/test_ui_plumbing.py` | 10 | Shock endpoint, cold-start serving of the committed run, static export |
 | `tests/test_agentic.py`, `test_polarity.py`, `test_reasoning.py` | 7, 7, 7 | Model path with a fake provider and the reply cache, sentence polarity, the reasoning block |
-| `tests/test_docs.py` | 5 | Numbers in the docs match the constants in code, and the test count quoted in the docs matches discovery |
+| `tests/test_docs.py` | 8 | Numbers in the docs match the constants in code, and the test count quoted in the docs matches discovery |
 | `tests/test_wsgi.py` | 9 | The hosted entry point answers the same routes, gzips the big bodies, and answers a matching ETag with a 304 |
 | `tests/test_limits.py`, `test_budget.py`, `test_prompts_doc.py` | 4, 3, 1 | File, function and argument size caps; the token budget; PROMPTS.md equals the prompts the code sends |
 
 ## What is covered
 
-Per-module line and branch coverage from the same run, every module in `conviction/` plus `wsgi.py` (the four modules split out of larger ones, `adapter_files`, `certify_render`, `live_fetch` and `pipeline_support`, are included):
+Per-module line and branch coverage from the same run, every module in `conviction/` plus `wsgi.py` (the modules split out of larger ones, `adapter_files`, `bound`, `certify_render`, `live_fetch`, `pipeline_support` and `shock_render`, are included):
 
 | Module | Statements | Cover |
 |---|---|---|
@@ -81,7 +81,7 @@ Per-module line and branch coverage from the same run, every module in `convicti
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 231 tests, about 50 s
+python3 -m unittest discover -s tests                 # 234 tests, about 50 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report
