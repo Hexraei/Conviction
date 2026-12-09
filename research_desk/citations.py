@@ -52,6 +52,29 @@ def _numbers(text: str) -> List[str]:
     return NUMBER.findall(text)
 
 
+_STOP = {"the", "a", "an", "of", "in", "on", "for", "and", "or", "to", "was", "were", "is",
+         "are", "it", "its", "with", "at", "as", "by", "from", "that", "this", "had", "has",
+         "have", "be", "been", "said", "reported", "company"}
+
+
+def _words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z]+", text.lower()) if w not in _STOP and len(w) > 2}
+
+
+def best_overlap(passage_text: str, quote: str) -> float:
+    """Highest token overlap between the quote and any sentence of the passage."""
+    q = _words(quote)
+    if not q:
+        return 0.0
+    best = 0.0
+    for sentence in re.split(r"(?<=[.!?])\s+", passage_text):
+        s = _words(sentence)
+        if not s:
+            continue
+        best = max(best, len(q & s) / len(q | s))
+    return best
+
+
 def verify(claim: Claim, corpus: Corpus) -> Claim:
     """Re-check one claim against the corpus. Mutates and returns the claim."""
     passage = corpus.by_id(claim.passage_id)
@@ -65,11 +88,25 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
         claim.verified, claim.check = False, f"passage status is {passage.status}"
         return claim
     if not claim.quote or claim.quote.strip() not in passage.text:
-        claim.verified, claim.check = False, "quote is not a verbatim substring of the passage"
+        overlap = best_overlap(passage.text, claim.quote or "")
+        if overlap >= 0.6:
+            claim.verified = False
+            claim.check = (f"paraphrase: the closest sentence in the cited passage shares "
+                           f"{overlap:.0%} of its wording, but the quote is not verbatim, so it "
+                           f"cannot be checked")
+        else:
+            claim.verified, claim.check = False, "quote is not a verbatim substring of the passage"
         return claim
     start = passage.text.index(claim.quote)
     claim.span = (passage.start + start, passage.start + start + len(claim.quote))
     if claim.kind == "number":
+        absent = [n for n in _numbers(claim.text) if n not in passage.text]
+        if absent:
+            claim.verified = False
+            claim.check = (f"numbers {absent} do not appear anywhere in the cited passage "
+                           f"{claim.passage_id}; a number that exists elsewhere in the dataset "
+                           f"cannot borrow this passage's authority")
+            return claim
         missing = [n for n in _numbers(claim.text) if n not in claim.quote]
         if missing:
             claim.verified = False

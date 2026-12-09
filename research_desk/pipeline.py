@@ -51,6 +51,10 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     for doc in screened.usable:
         passages.extend(chunk_document(doc))
     corpus = Corpus(passages)
+    screened_dict = screened.to_dict()
+    screened_dict["quarantined_passages"] = [
+        {"passage_id": p.passage_id, "doc_id": p.doc_id, "flags": list(p.flags)}
+        for p in passages if p.status != "usable"]
 
     ledger = TokenLedger(BUDGET["max_llm_tokens"])
     provider = get_provider()
@@ -107,7 +111,7 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
                     "documents": len(docs), "manifest": adapter.manifest()},
         "providers": {"declaration": DECLARATION, "active": provider.name,
                       "token_ledger": ledger.to_dict()},
-        "screening": screened.to_dict(),
+        "screening": screened_dict,
         "forecasts": forecasts,
         "calibration": calibration,
         "portfolio": book,

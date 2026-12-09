@@ -85,9 +85,12 @@ const pct = v => (v*100).toFixed(1) + "%";
 function row(cells) { return "<tr>" + cells.map(c => `<td>${c}</td>`).join("") + "</tr>"; }
 
 async function load() {
-  const r = await fetch("/api/outputs");
-  const d = await r.json();
-  if (d.empty) return;
+  const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
+  if (!d || d.empty) return;
+  if (window.__STATIC__) {
+    const form = document.getElementById("feed");
+    if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m research_desk add-feed-item ...</code>.</p>"; }
+  }
   document.getElementById("sub").textContent =
     `cutoff ${d.as_of} · horizon ${d.horizon_days} trading days · ${d.dataset.companies} companies · ` +
     `${d.citations.counts.verified} verified claims · ${d.citations.counts.blocked} blocked`;

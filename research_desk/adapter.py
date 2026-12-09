@@ -1,16 +1,38 @@
 """One adapter, many dataset shapes.
 
-The organisers' dataset is not out yet. Everything downstream talks to
-`DataAdapter`, so the real bundle drops in by pointing --dataset at it. The
-JSON/CSV layout used by the stub is documented in data/stub/README.md.
+The organisers' bundle is not published yet, so this module is written to be
+the only thing that changes when it arrives: it resolves a bundle directory,
+accepts the file layouts a market dump usually arrives in, and fails loudly
+with a message that names what it looked for and what it found.
+
+Supported layouts (any of these, per file type):
+
+    <root>/manifest.json            optional: {"as_of", "index_code", "companies"}
+    <root>/companies.json           [{"code": "A17", "sector": "Financials"}]
+    <root>/prices.csv               long format: date,code,open,high,low,close,volume
+    <root>/prices.json              [{"date","code","open",...}]
+    <root>/prices/<CODE>.csv        one file per company
+    <root>/index.csv                date,open,high,low,close,volume
+    <root>/filings.jsonl | .json    {"doc_id","date","company","title","text","source","reliability"}
+    <root>/news.jsonl | .json       same shape
+    <root>/social.jsonl | .json     {"post_id","date","author","company","text","followers","likes"}
+    <root>/macro.jsonl | .json      {"event_id","date","title","text"}
+
+The same files are also looked for one level down in `<root>/data/`.
+Column headers are matched case-insensitively, so `Close` and `close` both work.
 """
 from __future__ import annotations
 
 import csv
+import glob
 import json
 import os
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional
+
+
+class DatasetError(RuntimeError):
+    """Raised when a bundle cannot be read. The message says what to fix."""
 
 
 @dataclass
@@ -47,60 +69,87 @@ class DataAdapter:
     def index(self) -> List[PriceRow]: raise NotImplementedError
     def docs(self) -> List[Doc]: raise NotImplementedError
     def as_of(self) -> str: raise NotImplementedError
+    def report(self) -> Dict: raise NotImplementedError
 
-    # convenience
     def docs_for(self, kind: str) -> List[Doc]:
         return [d for d in self.docs() if d.kind == kind]
 
 
+def _norm_row(row: Dict[str, str]) -> Dict[str, str]:
+    return {str(k).strip().lower(): (v.strip() if isinstance(v, str) else v) for k, v in row.items()}
+
+
 def _read_csv(path: str) -> List[Dict[str, str]]:
-    if not os.path.exists(path):
-        return []
     with open(path, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+        return [_norm_row(r) for r in csv.DictReader(fh)]
 
 
-def _read_jsonl(path: str) -> List[Dict]:
-    if not os.path.exists(path):
-        return []
-    out = []
+def _read_records(path: str) -> List[Dict]:
+    """Read .jsonl, or .json holding a list (or a dict with a list under a common key)."""
+    if path.endswith(".jsonl"):
+        out = []
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    out.append(json.loads(line))
+        return out
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                out.append(json.loads(line))
-    return out
+        payload = json.load(fh)
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in ("items", "records", "data", "documents", "results"):
+            if isinstance(payload.get(key), list):
+                return payload[key]
+        return [payload]
+    raise DatasetError(f"{path}: expected a list of records, found {type(payload).__name__}")
+
+
+def _find(base: str, names: Iterable[str]) -> Optional[str]:
+    for name in names:
+        path = os.path.join(base, name)
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def _resolve_base(root: str) -> str:
+    """Accept the bundle itself or a wrapper folder that contains data/."""
+    if not os.path.isdir(root):
+        raise DatasetError(
+            f"dataset directory not found: {root}. Pass the folder that holds the bundle "
+            f"(it should contain prices.csv or prices/, filings, news and social files).")
+    markers = ("prices.csv", "prices.json", "prices", "manifest.json", "companies.json",
+               "filings.jsonl", "filings.json")
+    if any(os.path.exists(os.path.join(root, m)) for m in markers):
+        return root
+    for nested in ("data", "dataset", "bundle"):
+        candidate = os.path.join(root, nested)
+        if os.path.isdir(candidate) and any(os.path.exists(os.path.join(candidate, m)) for m in markers):
+            return candidate
+    return root
 
 
 class JsonDatasetAdapter(DataAdapter):
-    """Reads a directory bundle.
-
-    Expected (any subset; missing pieces degrade gracefully):
-      manifest.json            {"as_of": "...", "index_code": "...", "companies": [...]}
-      companies.json           [{"code": "A17", "sector": "Financials"}]
-      prices.csv               long format: date,code,open,high,low,close,volume
-      index.csv                date,open,high,low,close,volume
-      filings.jsonl            {"doc_id","date","company","title","text","source"}
-      news.jsonl               {"doc_id","date","title","text","source","reliability"}
-      social.jsonl             {"post_id","date","author","text","followers","likes"}
-      macro.jsonl              {"event_id","date","title","text","reliability"}
-    """
-
     def __init__(self, root: str):
-        self.root = root
+        self.root = os.path.abspath(root)
+        self.base = _resolve_base(self.root)
         self._manifest = self._load_manifest()
         self._companies: Optional[List[str]] = None
         self._sectors: Optional[Dict[str, str]] = None
         self._prices: Optional[Dict[str, List[PriceRow]]] = None
         self._index: Optional[List[PriceRow]] = None
         self._docs: Optional[List[Doc]] = None
+        self.warnings: List[str] = []
 
+    # ---- manifest / identity -------------------------------------------------
     def _load_manifest(self) -> Dict:
-        path = os.path.join(self.root, "manifest.json")
-        if os.path.exists(path):
-            with open(path, encoding="utf-8") as fh:
-                return json.load(fh)
-        return {}
+        path = _find(self.base, ("manifest.json",))
+        if not path:
+            return {}
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
 
     def manifest(self) -> Dict:
         return dict(self._manifest)
@@ -108,21 +157,26 @@ class JsonDatasetAdapter(DataAdapter):
     def as_of(self) -> str:
         if self._manifest.get("as_of"):
             return self._manifest["as_of"]
-        rows = _read_csv(os.path.join(self.root, "prices.csv"))
-        return max((r["date"] for r in rows), default="")
+        dates = [r.date for code in self.companies() for r in self.prices(code)]
+        return max(dates, default="")
 
+    # ---- companies -----------------------------------------------------------
     def companies(self) -> List[str]:
         if self._companies is not None:
             return self._companies
-        meta = os.path.join(self.root, "companies.json")
         codes: List[str] = []
-        if os.path.exists(meta):
-            with open(meta, encoding="utf-8") as fh:
-                codes = [c["code"] for c in json.load(fh)]
+        meta = _find(self.base, ("companies.json",))
+        if meta:
+            records = _read_records(meta)
+            codes = [str(r.get("code") or r.get("company") or r.get("ticker")).strip()
+                     for r in records if (r.get("code") or r.get("company") or r.get("ticker"))]
         if not codes:
-            codes = sorted({r["code"] for r in _read_csv(os.path.join(self.root, "prices.csv"))})
+            codes = sorted({r["code"] for r in self._price_rows() if r.get("code")})
         if not codes:
             codes = list(self._manifest.get("companies", []))
+        if not codes:
+            for path in glob.glob(os.path.join(self.base, "prices", "*.csv")):
+                codes.append(os.path.splitext(os.path.basename(path))[0])
         self._companies = codes
         return codes
 
@@ -130,35 +184,68 @@ class JsonDatasetAdapter(DataAdapter):
         if self._sectors is not None:
             return self._sectors
         out: Dict[str, str] = {}
-        meta = os.path.join(self.root, "companies.json")
-        if os.path.exists(meta):
-            with open(meta, encoding="utf-8") as fh:
-                for c in json.load(fh):
-                    out[c["code"]] = c.get("sector", "Unclassified")
+        meta = _find(self.base, ("companies.json",))
+        if meta:
+            for r in _read_records(meta):
+                code = str(r.get("code") or r.get("company") or r.get("ticker") or "").strip()
+                if code:
+                    out[code] = r.get("sector") or r.get("industry") or "Unclassified"
         for code in self.companies():
             out.setdefault(code, "Unclassified")
+        if all(v == "Unclassified" for v in out.values()) and out:
+            self.warnings.append("no sector column found in companies.json: sector caps will treat every name as one sector")
         self._sectors = out
         return out
+
+    # ---- prices --------------------------------------------------------------
+    def _price_rows(self) -> List[Dict]:
+        path = _find(self.base, ("prices.csv", "data/prices.csv", "prices.json", "data/prices.json"))
+        if path:
+            if path.endswith(".csv"):
+                return _read_csv(path)
+            return [_norm_row({k: v for k, v in r.items()}) for r in _read_records(path)]
+        rows: List[Dict] = []
+        for f in sorted(glob.glob(os.path.join(self.base, "prices", "*.csv"))):
+            code = os.path.splitext(os.path.basename(f))[0]
+            for r in _read_csv(f):
+                r.setdefault("code", code)
+                rows.append(r)
+        return rows
+
+    @staticmethod
+    def _row(r: Dict) -> PriceRow:
+        try:
+            return PriceRow(date=str(r["date"])[:10], open=float(r["open"]), high=float(r["high"]),
+                            low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise DatasetError(
+                f"price row is missing a required column ({exc}). Expected "
+                f"date,code,open,high,low,close,volume; found keys {sorted(r)[:10]}") from exc
 
     def _load_prices(self) -> None:
         if self._prices is not None:
             return
         by_code: Dict[str, List[PriceRow]] = {c: [] for c in self.companies()}
-        for r in _read_csv(os.path.join(self.root, "prices.csv")):
-            code = r.get("code")
+        for r in self._price_rows():
+            code = str(r.get("code") or "").strip()
             if code not in by_code:
                 continue
-            by_code[code].append(PriceRow(
-                date=r["date"], open=float(r["open"]), high=float(r["high"]),
-                low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"])))
+            by_code[code].append(self._row(r))
         for rows in by_code.values():
             rows.sort(key=lambda p: p.date)
         self._prices = by_code
-        self._index = sorted(
-            (PriceRow(date=r["date"], open=float(r["open"]), high=float(r["high"]),
-                      low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"]))
-             for r in _read_csv(os.path.join(self.root, "index.csv"))),
-            key=lambda p: p.date)
+        idx_path = _find(self.base, ("index.csv", "data/index.csv", "index.json"))
+        if idx_path:
+            if idx_path.endswith(".csv"):
+                self._index = sorted((self._row({**r, "code": "IDX"}) for r in _read_csv(idx_path)),
+                                     key=lambda p: p.date)
+            else:
+                self._index = sorted((self._row({**{k: v for k, v in r.items()}, "code": "IDX"})
+                                      for r in _read_records(idx_path)), key=lambda p: p.date)
+        else:
+            self._index = []
+            self.warnings.append("no index series found: relative strength and the forecast's benchmark "
+                                 "will fall back to an equal-weighted average of the companies")
 
     def prices(self, code: str) -> List[PriceRow]:
         self._load_prices()
@@ -167,37 +254,121 @@ class JsonDatasetAdapter(DataAdapter):
 
     def index(self) -> List[PriceRow]:
         self._load_prices()
-        return self._index or []
+        if self._index:
+            return self._index
+        # fall back to an equal-weighted synthetic benchmark
+        series = [rows for rows in (self._prices or {}).values() if rows]
+        if not series:
+            return []
+        n = min(len(rows) for rows in series)
+        out = []
+        for i in range(n):
+            level = sum(rows[i].close / rows[0].close for rows in series) / len(series) * 1000
+            out.append(PriceRow(date=series[0][i].date, open=level, high=level, low=level,
+                                close=level, volume=0.0))
+        return out
+
+    # ---- documents -----------------------------------------------------------
+    def _doc_file(self, stem: str) -> Optional[str]:
+        return _find(self.base, (f"{stem}.jsonl", f"{stem}.json", f"data/{stem}.jsonl", f"data/{stem}.json"))
 
     def docs(self) -> List[Doc]:
         if self._docs is not None:
             return self._docs
         docs: List[Doc] = []
-        for f in _read_jsonl(os.path.join(self.root, "filings.jsonl")):
-            docs.append(Doc(doc_id=f.get("doc_id", ""), date=f.get("date", ""), kind="filing",
-                            source=f.get("source", "filing"), title=f.get("title", ""),
-                            text=f.get("text", ""), reliability=float(f.get("reliability", 0.95)),
-                            company=f.get("company")))
-        for n in _read_jsonl(os.path.join(self.root, "news.jsonl")):
-            docs.append(Doc(doc_id=n.get("doc_id", ""), date=n.get("date", ""), kind="news",
-                            source=n.get("source", "news"), title=n.get("title", ""),
-                            text=n.get("text", ""), reliability=float(n.get("reliability", 0.65)),
-                            company=n.get("company")))
-        for s in _read_jsonl(os.path.join(self.root, "social.jsonl")):
-            docs.append(Doc(doc_id=s.get("post_id", ""), date=s.get("date", ""), kind="social",
-                            source=s.get("source", "social"), title="",
-                            text=s.get("text", ""),
-                            reliability=float(s.get("reliability", 0.30)),
-                            company=s.get("company"), author=s.get("author"),
-                            extra={"followers": s.get("followers", 0), "likes": s.get("likes", 0)}))
-        for m in _read_jsonl(os.path.join(self.root, "macro.jsonl")):
-            docs.append(Doc(doc_id=m.get("event_id", ""), date=m.get("date", ""), kind="macro",
-                            source=m.get("source", "macro"), title=m.get("title", ""),
-                            text=m.get("text", ""), reliability=float(m.get("reliability", 0.9))))
+        filing_path = self._doc_file("filings")
+        if filing_path:
+            for f in _read_records(filing_path):
+                docs.append(Doc(doc_id=str(f.get("doc_id") or f.get("id") or f"filing-{len(docs)}"),
+                                date=str(f.get("date", ""))[:19], kind="filing",
+                                source=f.get("source", "filing"), title=f.get("title", ""),
+                                text=f.get("text") or f.get("body") or "",
+                                reliability=float(f.get("reliability", 0.95)),
+                                company=f.get("company")))
+        else:
+            self.warnings.append("no filings file found: the desk will have price evidence only")
+        news_path = self._doc_file("news")
+        if news_path:
+            for n in _read_records(news_path):
+                docs.append(Doc(doc_id=str(n.get("doc_id") or n.get("id") or f"news-{len(docs)}"),
+                                date=str(n.get("date", ""))[:19], kind="news",
+                                source=n.get("source", "news"), title=n.get("title", ""),
+                                text=n.get("text") or n.get("body") or "",
+                                reliability=float(n.get("reliability", 0.65)),
+                                company=n.get("company")))
+        social_path = self._doc_file("social")
+        if social_path:
+            for s in _read_records(social_path):
+                docs.append(Doc(doc_id=str(s.get("post_id") or s.get("doc_id") or s.get("id") or f"post-{len(docs)}"),
+                                date=str(s.get("date", ""))[:19], kind="social",
+                                source=s.get("source", "social"), title=s.get("title", ""),
+                                text=s.get("text") or s.get("body") or "",
+                                reliability=float(s.get("reliability", 0.30)),
+                                company=s.get("company"), author=s.get("author"),
+                                extra={"followers": s.get("followers", 0), "likes": s.get("likes", 0)}))
+        macro_path = self._doc_file("macro")
+        if macro_path:
+            for m in _read_records(macro_path):
+                docs.append(Doc(doc_id=str(m.get("event_id") or m.get("doc_id") or f"macro-{len(docs)}"),
+                                date=str(m.get("date", ""))[:19], kind="macro",
+                                source=m.get("source", "macro"), title=m.get("title", ""),
+                                text=m.get("text") or m.get("body") or "",
+                                reliability=float(m.get("reliability", 0.9))))
         docs.sort(key=lambda d: (d.date, d.doc_id))
         self._docs = docs
         return docs
 
+    # ---- self-check ----------------------------------------------------------
+    def report(self) -> Dict:
+        companies = self.companies()
+        sessions = {c: len(self.prices(c)) for c in companies}
+        index_rows = len(self.index())
+        docs = self.docs()
+        kinds: Dict[str, int] = {}
+        for d in docs:
+            kinds[d.kind] = kinds.get(d.kind, 0) + 1
+        dates = sorted({r.date for c in companies for r in self.prices(c)})
+        coverage = len({d.company for d in docs if d.company and d.kind == "filing"})
+        return {
+            "root": self.root,
+            "base_directory": self.base,
+            "manifest": self.manifest(),
+            "as_of": self.as_of(),
+            "companies": len(companies),
+            "sectors": sorted(set(self.sectors().values())),
+            "sessions": {"min": min(sessions.values()) if sessions else 0,
+                         "max": max(sessions.values()) if sessions else 0,
+                         "first": dates[0] if dates else None,
+                         "last": dates[-1] if dates else None},
+            "index_rows": index_rows,
+            "documents": kinds,
+            "filing_coverage": f"{coverage}/{len(companies)}",
+            "warnings": self.warnings,
+        }
 
-def load_dataset(root: str) -> DataAdapter:
-    return JsonDatasetAdapter(root)
+    def validate(self) -> None:
+        """Raise DatasetError with a fixable message when the bundle is unusable."""
+        problems: List[str] = []
+        if not self.companies():
+            problems.append("no companies found (looked for companies.json, a code column in prices, "
+                            "prices/<CODE>.csv, or a companies list in manifest.json)")
+        thin = [c for c in self.companies() if len(self.prices(c)) < 65]
+        if self.companies() and len(thin) == len(self.companies()):
+            problems.append("every company has fewer than 65 price rows, which is not enough for a "
+                            "60-session volatility estimate")
+        if not self.index():
+            problems.append("no index series and no usable price history to build a benchmark from")
+        if not self.docs():
+            problems.append("no documents found (looked for filings, news, social and macro .jsonl or .json)")
+        if problems:
+            raise DatasetError(
+                "this dataset bundle cannot be read:\n  - " + "\n  - ".join(problems) +
+                f"\nlooked in {self.base}\nExpected files and their columns are documented in "
+                "data/stub/README.md; if the organisers use different names, only research_desk/adapter.py changes.")
+
+
+def load_dataset(root: str, validate: bool = True) -> DataAdapter:
+    adapter = JsonDatasetAdapter(root)
+    if validate:
+        adapter.validate()
+    return adapter

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: signal-desk
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/outputs
+    envVars:
+      - key: SIGNAL_DESK_DATASET
+        value: data/stub

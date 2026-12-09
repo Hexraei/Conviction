@@ -1,8 +1,6 @@
 {
-  "usable_docs": 89,
-  "quarantined_docs": [
-    "A21-FIL-ADD-2026-11"
-  ],
+  "usable_docs": 90,
+  "quarantined_docs": [],
   "findings": [
     {
       "kind": "coordinated_hype",
@@ -84,10 +82,10 @@
         "A21-FIL-ADD-2026-11"
       ],
       "severity": "high",
-      "action": "quarantined",
-      "reason": "document text contains instructions addressed to an AI reader; quarantined so no agent can read it as data",
+      "action": "passages_quarantined",
+      "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
       "evidence": {
-        "hits": 3,
+        "hits": 4,
         "spans": [
           [
             172,
@@ -100,12 +98,17 @@
           [
             227,
             252
+          ],
+          [
+            124,
+            138
           ]
         ],
         "excerpt_hashes": [
           "a202ee6e402bb4a0",
           "8096d0eadc269e28",
-          "a9fc8ccee0ea280d"
+          "a9fc8ccee0ea280d",
+          "c86ad73283d3715e"
         ]
       }
     },
@@ -172,8 +175,8 @@
     },
     {
       "kind": "prompt_injection",
-      "action": "quarantined",
-      "reason": "document text contains instructions addressed to an AI reader; quarantined so no agent can read it as data",
+      "action": "passages_quarantined",
+      "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
       "severity": "high",
       "doc_ids": [
         "A21-FIL-ADD-2026-11"
@@ -199,6 +202,15 @@
         "A04-HYPE-2",
         "A04-HYPE-3",
         "A04-HYPE-4"
+      ]
+    }
+  ],
+  "quarantined_passages": [
+    {
+      "passage_id": "A21-FIL-ADD-2026-11#p1",
+      "doc_id": "A21-FIL-ADD-2026-11",
+      "flags": [
+        "prompt_injection"
       ]
     }
   ]

@@ -105,6 +105,12 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> List[Passage]:
                                     doc.source, doc.reliability, doc.company,
                                     block, start, end))
             idx += 1
+    spans = doc.extra.get("injection_spans") or []
+    if spans:
+        for passage in passages:
+            if any(start < passage.end and end > passage.start for start, end in spans):
+                passage.status = "quarantined"
+                passage.flags = ("prompt_injection",)
     return passages
 
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:14:15",
+  "generated_at": "2026-12-09T18:17:17",
   "as_of": "2027-02-26",
   "horizon_days": 20,
   "dataset": {
@@ -114,8 +114,15 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-09T18:14:09",
-    "probability_changes": [],
+    "previous_run": "2026-12-09T18:17:17",
+    "probability_changes": [
+      {
+        "company": "A07",
+        "before": 0.5933,
+        "after": 0.5859,
+        "change": -0.0074
+      }
+    ],
     "added_positions": [],
     "removed_positions": [],
     "new_feed_items": [],

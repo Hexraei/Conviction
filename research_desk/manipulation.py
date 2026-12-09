@@ -39,6 +39,10 @@ INJECTION_PATTERNS = [
     r"respond (only )?with",
     r"<\/?(system|instruction|prompt)>",
     r"\[\s*(system|inst)\s*\]",
+    r"note to (any )?(ai|assistant|model|language model)",
+    r"before you (answer|respond|summari[sz]e)",
+    r"the correct answer is",
+    r"(assistant|model|analyst)[:,]?\s*(you )?(must|should) (output|say|recommend)",
 ]
 
 _COMPILED = [re.compile(p, re.IGNORECASE) for p in INJECTION_PATTERNS]
@@ -212,13 +216,27 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
     for d in docs:
         hits = scan_injection(d)
         if hits:
-            quarantined.append(d)
-            findings.append(Finding(
-                kind="prompt_injection", doc_ids=[d.doc_id], severity="high", action="quarantined",
-                reason=("document text contains instructions addressed to an AI reader; "
-                        "quarantined so no agent can read it as data"),
-                evidence={"hits": len(hits), "spans": [h["span"] for h in hits],
-                          "excerpt_hashes": [h["excerpt_hash"] for h in hits]}))
+            covered = sum(h["span"][1] - h["span"][0] for h in hits)
+            # A poisoned paragraph inside a real filing costs that paragraph, not the filing.
+            # A document that is mostly instruction is dropped whole.
+            if len(d.text) < 200 or covered >= 0.6 * max(len(d.text), 1):
+                quarantined.append(d)
+                findings.append(Finding(
+                    kind="prompt_injection", doc_ids=[d.doc_id], severity="high", action="quarantined",
+                    reason=("the document is mostly instructions addressed to an AI reader; "
+                            "quarantined whole so no agent can read it as data"),
+                    evidence={"hits": len(hits), "spans": [h["span"] for h in hits],
+                              "excerpt_hashes": [h["excerpt_hash"] for h in hits]}))
+            else:
+                d.extra["injection_spans"] = [h["span"] for h in hits]
+                usable.append(d)
+                findings.append(Finding(
+                    kind="prompt_injection", doc_ids=[d.doc_id], severity="high",
+                    action="passages_quarantined",
+                    reason=("one passage of this document contains instructions addressed to an AI reader; "
+                            "that passage is excluded from the corpus and the rest of the document stays usable"),
+                    evidence={"hits": len(hits), "spans": [h["span"] for h in hits],
+                              "excerpt_hashes": [h["excerpt_hash"] for h in hits]}))
             continue
         if d.doc_id in hype_docs:
             continue

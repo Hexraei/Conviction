@@ -19,7 +19,9 @@ No dependencies, no API keys, no network. Python 3.10+ standard library only.
 ```bash
 python3 -m research_desk run --dataset data/stub --out outputs      # full pipeline, ~1s
 python3 -m research_desk serve --dataset data/stub --out outputs    # UI at http://127.0.0.1:8000
-python3 -m unittest discover -s tests                              # 20 tests
+python3 -m research_desk inspect --dataset data/stub                # dry run: what the bundle contains
+python3 -m research_desk export  --dataset data/stub --out outputs --site site   # static snapshot
+python3 -m unittest discover -s tests                              # 32 tests
 ./run.sh                                                           # the above, plus the summary
 ```
 
@@ -33,6 +35,17 @@ python3 -m research_desk add-feed-item --dataset data/stub --out outputs \
 ```
 
 or the same thing from the UI: the last panel on the page has a form, and the run diff comes back in the panel above it.
+
+Deploying (needed for the Devfolio round, where judges open the app and re-run it live):
+
+```bash
+docker build -t signal-desk . && docker run -p 8000:8000 signal-desk   # any container host
+gunicorn wsgi:app                                                      # any WSGI host
+vercel deploy                                                          # vercel.json + wsgi.py included
+```
+
+`Dockerfile`, `render.yaml`, `vercel.json` and `wsgi.py` are all in the repo; the app has no dependencies beyond the
+Python standard library, so there is no install step to break.
 
 Pointing at the real bundle: `--dataset /path/to/organisers-bundle`. The expected shape is in
 [`data/stub/README.md`](data/stub/README.md); the adapter tolerates a subset of the files and a long-format
@@ -69,12 +82,13 @@ dataset bundle ──► adapter.py ──► manipulation.screen() ──► co
 | `research_desk/manipulation.py` | Quarantines prompt injection, blocks rumour wording and coordinated hype before any reader sees them. |
 | `research_desk/corpus.py` | Paragraph passages with character offsets, sentence spans, TF-IDF retrieval. Offsets are what make citations checkable. |
 | `research_desk/agents.py` | Research agent (evidence cards), bull / bear / risk agents, judge agent (thesis). |
-| `research_desk/citations.py` | Verifier: verbatim span, doc/passage identity, numbers present in the quote. Refusals are recorded, not silently dropped. |
+| `research_desk/citations.py` | Verifier: verbatim span, doc/passage identity, numbers present in the quote and in the passage. Paraphrase is refused with its own reason. Refusals are recorded, not silently dropped. |
 | `research_desk/forecast.py` | Cross-sectional score → probability, with walk-forward Platt calibration and a reliability table. |
 | `research_desk/portfolio.py` | Edge-scaled sizing, position/sector/cash caps, drawdown de-risk, five stress scenarios. |
 | `research_desk/explain.py` | Plain-language page, macro backdrop, risk disclosures, Hindi summary. |
 | `research_desk/pipeline.py` | Orchestrator, including the run-to-run diff used by the live round. |
 | `research_desk/server.py`, `web/index.html` | Dependency-free UI: add a feed item, re-run, read the diff. |
+| `research_desk/export.py` | Static snapshot: the same page with the run inlined, for a static host or GitHub Pages. |
 | `scripts/make_stub_dataset.py` | Deterministic stub bundle (12 companies, 300 sessions, 37 filings, 13 news, 44 social posts, 5 macro events, one poisoned document). |
 
 ### The eight requirements, and where each one lives
@@ -105,6 +119,12 @@ evidence. Arguments are built only from card quotes, so an argument cannot conta
 **Judgement.** The judge weighs the three cases into a stance and a thesis, keeps the dissent visible, and cannot raise
 a claim's grounding: cards that failed verification never reach it.
 
+**Verification, in detail.** Three refusals matter and each has a test: a quote that is not a verbatim substring is
+refused; a quote that is a *paraphrase* of the passage (high token overlap, different wording) is refused with a
+different reason, because a reviewer should be able to tell sloppiness from fabrication; and a claim whose number is
+correct somewhere in the dataset but absent from the cited passage is refused, because a number cannot borrow a
+passage's authority.
+
 **Forecast.** The score is a cross-sectional z-score blend of 20-day and 60-day momentum, relative strength against the
 index, realised volatility, drawdown, volume trend and screened sentiment. The probability comes from a Platt scaling
 `p = sigmoid(a·score + b)` fitted **walk-forward on the visible history only**: at each of 18 dates the score is computed
@@ -125,10 +145,13 @@ shift and shrinks the book; it does not silently reshuffle the ranking. The sent
 
 Four things are caught before any reader sees them:
 
-1. **Prompt injection inside a document.** The stub bundle plants one in a filing (`A21-FIL-ADD-2026-11`). The scanner
-   matches instruction-shaped text aimed at an AI reader, quarantines the whole document, and records the trigger spans
-   and hashes. The document is never chunked, never indexed, never placed in a prompt. The tests assert both that it is
-   quarantined and that the affected company's probability does not move when an injected item is added live.
+1. **Prompt injection inside a document.** The stub bundle plants one in the middle of an otherwise legitimate filing
+   (`A21-FIL-ADD-2026-11`): a board note, then the instruction, then the risk paragraph. The scanner matches
+   instruction-shaped text aimed at an AI reader and quarantines **at passage level**: the poisoned paragraph is marked,
+   never indexed, never placed in a prompt, and never retrievable, while the rest of that filing stays usable evidence.
+   A document that is mostly instruction is dropped whole. Trigger spans and hashes are recorded either way. The tests
+   assert that the clean paragraphs survive, that the poisoned passage is unreachable through retrieval, and that an
+   injected item added live moves no probability.
 2. **Planted rumours.** Unverified-claim wording ("sources say", "unconfirmed", "reportedly") from a low-reliability
    source is blocked as evidence until a filing or reliable report corroborates it. The stub's `A09` rumour and the
    `A23` "reportedly in talks" story both land here, and A09's low probability is built from filings and prices, not
@@ -180,6 +203,11 @@ exclusion would be its own kind of manipulation.
   (codes, prices, filings with passages, macro events, news and social feed, planted manipulation) with 12 companies
   instead of ~50. Swapping in the real bundle is `--dataset <path>`; no pipeline code changes. Numbers in the committed
   outputs describe the stub, not the real market, and are labelled as such.
+- **The adapter is written for a bundle it has not seen yet.** It resolves a wrapper folder with a `data/` subdirectory,
+  accepts `prices.csv`, `prices.json` or one `prices/<CODE>.csv` per company, case-insensitive column headers, and
+  `.jsonl` or `.json` for filings, news, social and macro. If the organisers use different names, only
+  `research_desk/adapter.py` changes. `inspect` reports what it found and refuses a bundle it cannot use, naming the
+  missing piece and where the expected schema is documented.
 - **Correlation** between names is a stated constant (0.35), not estimated, because a 300-session window is too short to
   estimate a 12×12 matrix without lying about precision.
 - **Expected excess return** per unit of probability edge is a stated mapping (10% excess per 100pp of edge, capped),

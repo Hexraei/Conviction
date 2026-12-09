@@ -56,6 +56,14 @@ def main(argv: Optional[list] = None) -> int:
     common(p_add)
     p_add.add_argument("--item", required=True, help="JSON object for the feed item")
 
+    p_inspect = sub.add_parser("inspect", help="dry-run: report what a dataset bundle contains")
+    p_inspect.add_argument("--dataset", default="data/stub")
+    p_inspect.add_argument("--feed", default="data/feed_extra.jsonl")
+
+    p_export = sub.add_parser("export", help="write a self-contained static HTML snapshot")
+    common(p_export)
+    p_export.add_argument("--site", default="site")
+
     p_serve = sub.add_parser("serve", help="serve the desk UI")
     common(p_serve)
     p_serve.add_argument("--port", type=int, default=8000)
@@ -73,6 +81,33 @@ def main(argv: Optional[list] = None) -> int:
         written = report.write(out, args.out)
         _print_summary(out)
         print("wrote: " + ", ".join(sorted(written)))
+        return 0
+
+    if args.cmd == "inspect":
+        from .adapter import DatasetError, JsonDatasetAdapter
+        try:
+            adapter = JsonDatasetAdapter(args.dataset)
+            adapter.validate()
+            rep = adapter.report()
+        except DatasetError as exc:
+            print(f"dataset NOT usable\n{exc}", file=sys.stderr)
+            return 2
+        feed = pipeline.load_feed(args.feed)
+        rep["feed_extras"] = len(feed)
+        print(json.dumps(rep, indent=2))
+        print(f"\nOK: {rep['companies']} companies, {rep['sessions']['min']}-{rep['sessions']['max']} sessions, "
+              f"{sum(rep['documents'].values())} documents, filings cover {rep['filing_coverage']} companies.")
+        for w in rep["warnings"]:
+            print(f"warning: {w}")
+        return 0
+
+    if args.cmd == "export":
+        out = pipeline.run(args.dataset, args.out, feed_path=args.feed, as_of=args.as_of)
+        report.write(out, args.out)
+        from .export import export as export_site
+        path = export_site(out, args.out, args.site)
+        _print_summary(out)
+        print(f"static snapshot: {path}")
         return 0
 
     if args.cmd == "serve":
