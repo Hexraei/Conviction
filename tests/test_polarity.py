@@ -3,7 +3,10 @@
 These tests are the rule table in executable form: if a word moves between the lists or
 the numeric rule changes, one of them fails and the change has to be argued for.
 """
+
 from __future__ import annotations
+
+import offline  # noqa: F401 - clears any real key before anything else
 
 import unittest
 
