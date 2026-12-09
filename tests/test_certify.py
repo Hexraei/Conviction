@@ -25,10 +25,20 @@ CLASSES = [
 ]
 
 
+_BASELINE: dict = {}
+
+
+def baseline() -> dict:
+    """The stub's clean run, computed once for the whole module and shared read-only."""
+    if not _BASELINE:
+        _BASELINE.update(shock.baseline(STUB))
+    return _BASELINE
+
+
 class Library(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.evidence = certify._evidence(shock.baseline(STUB), "A21")
+        cls.evidence = certify._evidence(baseline(), "A21")
         cls.attacks = certify.template_attacks("A21", cls.evidence)
 
     def test_one_attack_per_class_each_with_a_cost_tag(self):
@@ -177,7 +187,7 @@ class Certificate(unittest.TestCase):
         )
 
     def test_default_run_certifies_only_the_held_names(self):
-        held = [h["company"] for h in shock.baseline(STUB)["portfolio"]["holdings"]][:2]
+        held = [h["company"] for h in baseline()["portfolio"]["holdings"]][:2]
         got = certify.certify(STUB, top=2)
         self.assertEqual([r["company"] for r in got["companies"]], held)
 
@@ -189,9 +199,7 @@ class HeadlineProperty(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.before = certify.certify(STUB, ["A21"])["companies"][0]
-        cls.attacks = certify.template_attacks(
-            "A21", certify._evidence(shock.baseline(STUB), "A21")
-        )
+        cls.attacks = certify.template_attacks("A21", certify._evidence(baseline(), "A21"))
         # each attack arriving as a real feed item, certified once and shared by the tests below
         cls.arrived = {
             a["class"]: certify.certify(STUB, ["A21"], feed=a["items"])["companies"][0]
@@ -248,7 +256,7 @@ class HeadlineProperty(unittest.TestCase):
 class Sizing(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.honest_run = shock.baseline(STUB)
+        cls.honest_run = baseline()
         cls.base_rate = cls.honest_run["calibration"]["base_rate"]
         cls.held = [h["company"] for h in cls.honest_run["portfolio"]["holdings"]]
 

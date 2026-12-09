@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "web", "index.html")
 
 
-def _collect(out_dir: str, outputs: dict) -> dict:
+def collect(out_dir: str, outputs: dict) -> dict:
     """Rebuild the same payload the live API returns, from the written files."""
     data = dict(outputs)
     for name, key in (
@@ -115,7 +115,7 @@ def static_summary(data: dict) -> str:
 
 def export(outputs: dict, out_dir: str, site_dir: str) -> str:
     os.makedirs(site_dir, exist_ok=True)
-    data = _collect(out_dir, outputs)
+    data = collect(out_dir, outputs)
     data["certificate"] = read_certificate(out_dir)
     data["shocks"] = _shocks(outputs)
     if "unavailable" not in data["shocks"]:  # the hosted app reads these instead of running them

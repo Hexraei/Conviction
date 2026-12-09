@@ -12,6 +12,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
+from functools import lru_cache
 
 from .adapter import DataAdapter, PriceRow
 from .config import BUDGET, EVIDENCE
@@ -143,11 +144,18 @@ def _polarity(sentence: str) -> float:
     return (pos - neg) / max(pos + neg, 1)
 
 
-def _recency_weight(date: str, as_of: str, half_life: float) -> float:
+@lru_cache(maxsize=4096)
+def _parse_day(text: str) -> datetime | None:
+    """Parse the date part of a timestamp once per distinct string."""
     try:
-        d0 = datetime.strptime(date[:10], "%Y-%m-%d")
-        d1 = datetime.strptime(as_of[:10], "%Y-%m-%d")
+        return datetime.strptime(text[:10], "%Y-%m-%d")
     except ValueError:
+        return None
+
+
+def _recency_weight(date: str, as_of: str, half_life: float) -> float:
+    d0, d1 = _parse_day(date), _parse_day(as_of)
+    if d0 is None or d1 is None:
         return 0.5
     age = max((d1 - d0).days, 0)
     return 0.5 ** (age / half_life)

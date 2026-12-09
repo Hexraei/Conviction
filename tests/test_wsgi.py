@@ -29,6 +29,7 @@ def call(method: str, path: str, body: str = ""):
     raw = body.encode()
     env["wsgi.input"] = io.BytesIO(raw)
     env["CONTENT_LENGTH"] = str(len(raw))
+    env["CONTENT_TYPE"] = "application/json"
     captured = {}
 
     def start(status, headers):

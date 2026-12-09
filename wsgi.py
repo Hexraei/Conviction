@@ -18,8 +18,11 @@ import os
 import re
 import shutil
 import tempfile
+import threading
+from urllib.parse import urlsplit
 
 from conviction import export, inputs, pipeline, report
+from conviction.shock import ShockError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Default to the committed stub, resolved from this file so the working directory
@@ -34,6 +37,12 @@ MAX_BODY_BYTES = inputs.MAX_BODY_BYTES  # Vercel's request body cap, enforced in
 
 _STATE: dict = {}
 _DIRS: dict[str, str] = {}
+_SHOCKS: dict = {}
+_CFG: dict = {"as_of": None}
+_LOCK = threading.Lock()  # one run at a time: runs share the feed file, _STATE and os.environ
+MAX_SHOCK_CACHE = 32
+COMPANY_CODE = re.compile(r"[A-Z0-9]{1,12}")
+JSON = "application/json"
 
 # Every response carries these. They are cheap, they close the obvious holes
 # (sniffing, framing, referrer leakage) and a reviewer can check them with curl.
@@ -122,6 +131,16 @@ def _cache_dir() -> str | None:
     return _DIRS["cache"]
 
 
+def configure(dataset: str, out: str, feed: str, as_of: str | None = None) -> None:
+    """Point the app at a dataset and output paths (the local server does this at start-up)."""
+    global DATASET
+    DATASET = dataset
+    _DIRS["out"], _DIRS["feed"] = out, feed
+    _CFG["as_of"] = as_of
+    _STATE.clear()
+    _SHOCKS.clear()
+
+
 def _feed_count(path: str) -> int:
     """How many items the feed already holds, so a run cannot grow without bound."""
     if not os.path.exists(path):
@@ -130,8 +149,11 @@ def _feed_count(path: str) -> int:
         return sum(1 for line in fh if line.strip())
 
 
-def _run() -> dict:
-    out = pipeline.run(DATASET, _out_dir(), feed_path=_feed_path())
+def _run(model_focus: list[str] | None = None) -> dict:
+    """One full pass of the desk. The caller holds _LOCK."""
+    out = pipeline.run(
+        DATASET, _out_dir(), feed_path=_feed_path(), as_of=_CFG["as_of"], model_focus=model_focus
+    )
     try:
         report.write(out, _out_dir())
     except OSError:
@@ -141,6 +163,24 @@ def _run() -> dict:
     return out
 
 
+def _committed() -> dict | None:
+    """The committed run, rebuilt from outputs/. None when it does not describe this dataset."""
+    meta = os.path.join(REPO_OUTPUTS, "run_meta.json")
+    if not _committed_dataset() or not os.path.exists(meta):
+        return None
+    with open(meta, encoding="utf-8") as fh:
+        return export.collect(REPO_OUTPUTS, json.load(fh))
+
+
+def _state() -> dict:
+    """The data the page shows. A cold start serves the committed run instead of computing one:
+    a serverless request is killed long before a model-argued run could finish."""
+    with _LOCK:
+        if not _STATE:
+            _STATE.update(_committed() or _run())
+        return dict(_STATE)
+
+
 def _respond(start_response, status: str, payload: bytes, ctype: str):
     headers = [("Content-Type", ctype), ("Content-Length", str(len(payload)))]
     headers += SECURITY_HEADERS + [("Content-Security-Policy", _csp())]
@@ -148,96 +188,122 @@ def _respond(start_response, status: str, payload: bytes, ctype: str):
     return [payload]
 
 
-def application(environ: dict, start_response):
-    method = environ.get("REQUEST_METHOD", "GET").upper()
-    path = environ.get("PATH_INFO", "/") or "/"
+def _json(start_response, status: str, payload: dict):
+    return _respond(start_response, status, json.dumps(payload, ensure_ascii=False).encode(), JSON)
 
-    if method == "GET" and path in ("/", "/index.html"):
-        with open(WEB, encoding="utf-8") as fh:
-            page = fh.read().replace(
-                "<!--NOSCRIPT-->", export.static_summary(_STATE) if _STATE else ""
-            )
-        return _respond(start_response, "200 OK", page.encode(), "text/html; charset=utf-8")
 
-    if method == "GET" and path == "/api/health":
-        return _respond(
-            start_response,
-            "200 OK",
-            json.dumps(
-                {"ok": True, "dataset": DATASET, "cache": _cache_dir(), "out": _out_dir()}
-            ).encode(),
-            "application/json",
+def _read_json(environ: dict, start_response):
+    """The request body as a JSON value, or (None, a ready error response)."""
+    host = environ.get("HTTP_HOST", "")
+    origin = environ.get("HTTP_ORIGIN")
+    if origin and urlsplit(origin).netloc != host:
+        return None, _json(start_response, "403 Forbidden", {"error": "cross-origin request"})
+    if JSON not in (environ.get("CONTENT_TYPE") or ""):
+        return None, _json(
+            start_response, "415 Unsupported Media Type", {"error": "send application/json"}
         )
-
-    if method == "GET" and path == "/api/outputs":
-        if not _STATE:
-            _run()
-        # the committed certificate and the three precomputed shocks ride along: this host
-        # has no route that runs a shock, so the page must never need one
-        payload = dict(_STATE, **export.hosted_extras(REPO_OUTPUTS))
-        return _respond(
-            start_response,
-            "200 OK",
-            json.dumps(payload, ensure_ascii=False).encode(),
-            "application/json",
+    try:
+        length = int(environ.get("CONTENT_LENGTH") or 0)
+    except ValueError:
+        return None, _json(
+            start_response, "400 Bad Request", {"error": "Content-Length must be a number"}
         )
+    problem = inputs.check_body_size(length)
+    if problem:
+        return None, _json(start_response, "413 Payload Too Large", {"error": problem})
+    raw = environ["wsgi.input"].read(length).decode("utf-8", "replace") if length else "{}"
+    try:
+        return json.loads(raw), None
+    except json.JSONDecodeError as exc:
+        return None, _json(start_response, "400 Bad Request", {"error": f"invalid JSON: {exc}"})
 
-    if method == "POST" and path == "/api/feed":
-        try:
-            length = int(environ.get("CONTENT_LENGTH") or 0)
-        except ValueError:
-            length = 0
-        problem = inputs.check_body_size(length)
-        if problem:
-            return _respond(
-                start_response,
-                "413 Payload Too Large",
-                json.dumps({"error": problem}).encode(),
-                "application/json",
-            )
-        raw = environ["wsgi.input"].read(length).decode("utf-8", "replace") if length else "{}"
-        try:
-            payload = json.loads(raw)
-        except json.JSONDecodeError as exc:
-            return _respond(
-                start_response,
-                "400 Bad Request",
-                json.dumps({"error": f"invalid JSON: {exc}"}).encode(),
-                "application/json",
-            )
-        item, problem = inputs.validate_item(payload)
-        if problem:
-            return _respond(
-                start_response,
-                "400 Bad Request",
-                json.dumps({"error": problem}).encode(),
-                "application/json",
-            )
+
+def _shock(payload: object, start_response):
+    """POST /api/shock {preset, company}. One run at a time; each answer is kept, because
+    the desk is deterministic and a repeat is free."""
+    body = payload if isinstance(payload, dict) else {}
+    preset, company = str(body.get("preset") or ""), str(body.get("company") or "").upper()
+    if company and not COMPANY_CODE.fullmatch(company):
+        return _json(
+            start_response, "400 Bad Request", {"error": "company must be a short code such as A21"}
+        )
+    key = (DATASET, preset, company)
+    with _LOCK:  # shock runs clear model keys from os.environ for their duration
+        if key not in _SHOCKS:
+            try:
+                result = export.run_shock(DATASET, preset, company)
+            except ShockError as exc:
+                return _json(start_response, "400 Bad Request", {"error": str(exc)})
+            if len(_SHOCKS) >= MAX_SHOCK_CACHE:
+                _SHOCKS.pop(next(iter(_SHOCKS)))
+            _SHOCKS[key] = result
+        return _json(start_response, "200 OK", _SHOCKS[key])
+
+
+def _feed(payload: object, start_response):
+    """POST /api/feed: validate, append, re-run the desk with the model on that company only."""
+    item, problem = inputs.validate_item(payload)
+    if problem:
+        return _json(start_response, "400 Bad Request", {"error": problem})
+    with _LOCK:
         room = inputs.check_feed_room(_feed_count(_feed_path()))
         if room:
-            return _respond(
-                start_response,
-                "400 Bad Request",
-                json.dumps({"error": room}).encode(),
-                "application/json",
-            )
+            return _json(start_response, "400 Bad Request", {"error": room})
         with open(_feed_path(), "a", encoding="utf-8") as fh:
             fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-        out = _run()
-        return _respond(
-            start_response,
-            "200 OK",
-            json.dumps(
-                {
-                    "ok": True,
-                    "diff": out.get("diff_vs_previous", {}),
-                    "feed_items_used": out.get("feed_items_used", []),
-                }
-            ).encode(),
-            "application/json",
-        )
+        focus = [str(item["company"]).upper()] if item.get("company") else None
+        out = _run(focus)
+    return _json(
+        start_response,
+        "200 OK",
+        {
+            "ok": True,
+            "diff": out.get("diff_vs_previous", {}),
+            "feed_items_used": out.get("feed_items_used", []),
+        },
+    )
 
+
+def _committed_dataset() -> bool:
+    return os.path.realpath(DATASET) == os.path.join(os.path.realpath(HERE), "data", "stub")
+
+
+def _health() -> dict:
+    """Labels and booleans only: no server path leaves this process."""
+    live = DATASET in ("live", "live-nse")
+    return {
+        "ok": True,
+        "dataset": "live" if live else "committed stub" if _committed_dataset() else "custom",
+        "committed_run_available": os.path.exists(os.path.join(REPO_OUTPUTS, "run_meta.json")),
+    }
+
+
+def _dispatch(environ: dict, start_response):
+    method = environ.get("REQUEST_METHOD", "GET").upper()
+    path = environ.get("PATH_INFO", "/") or "/"
+    if method == "GET" and path in ("/", "/index.html"):
+        with open(WEB, encoding="utf-8") as fh:
+            page = fh.read().replace("<!--NOSCRIPT-->", export.static_summary(_state()))
+        return _respond(start_response, "200 OK", page.encode(), "text/html; charset=utf-8")
+    if method == "GET" and path == "/api/health":
+        return _json(start_response, "200 OK", _health())
+    if method == "GET" and path == "/api/outputs":
+        # the committed certificate and the three precomputed shocks ride along, so the page
+        # never needs a route that runs a shock just to be complete
+        return _json(start_response, "200 OK", dict(_state(), **export.hosted_extras(REPO_OUTPUTS)))
+    if method == "POST" and path in ("/api/feed", "/api/shock"):
+        payload, error = _read_json(environ, start_response)
+        if error is not None:
+            return error
+        return (_feed if path == "/api/feed" else _shock)(payload, start_response)
     return _respond(start_response, "404 Not Found", b"not found", "text/plain")
+
+
+def application(environ: dict, start_response):
+    try:
+        return _dispatch(environ, start_response)
+    except Exception:  # never leak a traceback or a path to the caller
+        return _json(start_response, "500 Internal Server Error", {"error": "internal error"})
 
 
 app = application  # gunicorn wsgi:app and Vercel both look for this

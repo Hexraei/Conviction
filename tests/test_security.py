@@ -35,13 +35,24 @@ HOSTILE = (
 )
 
 
-def wsgi_call(method: str = "GET", path: str = "/", body: bytes = b"", length: int = None):
+def wsgi_call(
+    method: str = "GET",
+    path: str = "/",
+    body: bytes = b"",
+    length: int | None = None,
+    ctype: str = "application/json",
+    origin: str | None = None,
+):
     env = {
         "REQUEST_METHOD": method,
         "PATH_INFO": path,
         "CONTENT_LENGTH": str(len(body) if length is None else length),
+        "CONTENT_TYPE": ctype,
+        "HTTP_HOST": "desk.example",
         "wsgi.input": io.BytesIO(body),
     }
+    if origin:
+        env["HTTP_ORIGIN"] = origin
     captured = {}
 
     def start_response(status, headers):
@@ -85,6 +96,21 @@ class SecurityHeaders(unittest.TestCase):
         self.assertIn("404", captured["status"])
         self.assert_headers(captured["headers"])
 
+    def test_vercel_csp_pins_the_page_script_and_has_no_script_unsafe_inline(self):
+        config = json.loads((ROOT / "vercel.json").read_text())
+        csp = next(
+            h["value"]
+            for block in config["headers"]
+            for h in block["headers"]
+            if h["key"] == "Content-Security-Policy"
+        )
+        script = next(d for d in csp.split(";") if d.strip().startswith("script-src"))
+        self.assertNotIn("unsafe-inline", script)
+        served = next(d for d in wsgi._csp().split(";") if d.strip().startswith("script-src"))
+        self.assertEqual(
+            script.strip(), served.strip(), "re-hash vercel.json after editing the page script"
+        )
+
     def test_vercel_declares_the_same_headers(self):
         config = json.loads((ROOT / "vercel.json").read_text())
         keys = {h["key"] for block in config.get("headers", []) for h in block["headers"]}
@@ -95,6 +121,41 @@ class SecurityHeaders(unittest.TestCase):
             "Content-Security-Policy",
         ):
             self.assertIn(key, keys)
+
+
+class RequestGate(unittest.TestCase):
+    """A POST is refused before its body is read unless it is same-origin JSON."""
+
+    ITEM = json.dumps({"text": "ok"}).encode()
+
+    def test_a_text_plain_post_is_415(self):
+        captured, _ = wsgi_call("POST", "/api/feed", self.ITEM, ctype="text/plain")
+        self.assertIn("415", captured["status"])
+
+    def test_a_cross_origin_post_is_403(self):
+        captured, _ = wsgi_call(
+            "POST", "/api/feed", self.ITEM, origin="https://evil.example", ctype="text/plain"
+        )
+        self.assertIn("403", captured["status"])
+
+    def test_the_same_origin_passes_the_gate(self):
+        captured, _ = wsgi_call("POST", "/api/feed", b"{not json", origin="http://desk.example")
+        self.assertIn("400", captured["status"])  # past the gate, refused as bad JSON
+
+    def test_health_names_no_path(self):
+        captured, body = wsgi_call("GET", "/api/health")
+        text = body.decode()
+        self.assertNotIn(str(ROOT), text)
+        self.assertNotIn("/tmp", text)
+        self.assertTrue(json.loads(text)["ok"])
+
+    def test_an_internal_failure_is_a_generic_500(self):
+        from unittest import mock
+
+        with mock.patch.object(wsgi, "_state", side_effect=RuntimeError("/secret/path")):
+            captured, body = wsgi_call("GET", "/api/outputs")
+        self.assertIn("500", captured["status"])
+        self.assertNotIn(b"secret", body)
 
 
 class InputLimits(unittest.TestCase):

@@ -4,8 +4,16 @@ import json
 import os
 import tempfile
 import unittest
+from wsgiref.simple_server import make_server
 
-from conviction import export, pipeline, shock
+import offline  # noqa: F401 - clears any real key before anything else
+
+# wsgi reads these once, on import: keep every write out of the tracked outputs/ and data/
+os.environ.setdefault("CONVICTION_FEED", os.path.join(tempfile.mkdtemp(), "feed.jsonl"))
+os.environ.setdefault("CONVICTION_OUT", tempfile.mkdtemp())
+os.environ.setdefault("CONVICTION_DATASET", "data/stub")
+
+from conviction import export, pipeline, shock  # noqa: E402
 
 
 class Plumbing(unittest.TestCase):
@@ -41,12 +49,20 @@ class ShockEndpoint(unittest.TestCase):
 
     def start(self):
         import threading
-        from http.server import ThreadingHTTPServer
 
+        import wsgi
         from conviction import server
 
-        server.Handler.dataset, server.Handler.out = "data/stub", tempfile.mkdtemp()
-        httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        saved = (wsgi.DATASET, dict(wsgi._DIRS), dict(wsgi._CFG))
+        self.addCleanup(lambda: (setattr(wsgi, "DATASET", saved[0]), wsgi._DIRS.update(saved[1])))
+        wsgi.configure("data/stub", tempfile.mkdtemp(), os.path.join(tempfile.mkdtemp(), "f.jsonl"))
+        httpd = make_server(
+            "127.0.0.1",
+            0,
+            wsgi.application,
+            server_class=server._Threading,
+            handler_class=server._Quiet,
+        )
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         self.addCleanup(httpd.shutdown)
         return httpd.server_address[1]
@@ -84,10 +100,6 @@ class ShockEndpoint(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class HostedApp(unittest.TestCase):
     """The hosted app has one function and no shock route, so the data must already be in it."""
 
@@ -110,8 +122,28 @@ class HostedApp(unittest.TestCase):
         self.assertEqual(sorted(data["shocks"]), ["fraud", "macro", "poison"])
         self.assertTrue(data["certificate"].get("companies"))
 
-    def test_there_is_no_shock_route_and_the_page_survives_that(self):
+    def test_a_cold_start_serves_the_committed_run_without_running_the_desk(self):
+        from unittest import mock
+
+        import wsgi
+
+        wsgi._STATE.clear()
+        with mock.patch.object(pipeline, "run", side_effect=AssertionError("ran the desk")):
+            status, body = self.get("/api/outputs")
+            self.assertTrue(status.startswith("200"))
+            self.assertEqual(len(json.loads(body)["forecasts"]), 12)
+            wsgi._STATE.clear()
+            page = self.get("/")[1].decode()
+        self.assertIn("<noscript>", page)
+        self.assertNotIn("<!--NOSCRIPT-->", page)
+        self.assertIn("Brier", page)
+
+    def test_the_shock_route_takes_post_only_and_the_page_has_a_fallback(self):
         self.assertTrue(self.get("/api/shock")[0].startswith("404"))
         page = open("conviction/web/index.html", encoding="utf-8").read()
         self.assertIn("not available on the hosted demo", page)
         self.assertIn("if (stored && !company)", page)
+
+
+if __name__ == "__main__":
+    unittest.main()

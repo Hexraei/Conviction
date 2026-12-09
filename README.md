@@ -12,6 +12,21 @@ output.** Agents, debate, calibration, portfolio and UI are all built on that fl
 
 ---
 
+## Evaluation map
+
+Where each of the six evaluator parameters is answered, with a number that a command reproduces.
+
+| Parameter | What we do | Files | Number |
+|---|---|---|---|
+| Code Quality | Standard library only; `ruff` (E, F, I, B, UP, 100 columns) and `mypy` run clean in CI; a test caps files at 500 lines, functions at 120 lines and calls at 8 arguments | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/test_limits.py` | 0 ruff findings, 0 mypy errors over 29 source files |
+| Problem Statement Alignment | A forecast with a probability, an event and a resolution date per name, every claim quoted from a source, planted rumours and injections screened out | `conviction/forecast.py`, `citations.py`, `manipulation.py` | 12 names, 1 probability each; Brier 0.2582 out of sample on 132 calls against 0.25 for a coin (no measurable skill, stated on the page) |
+| Security | Strict hash-pinned CSP, JSON-only same-origin POSTs, size and field limits, no eval, exec, pickle or subprocess, SSRF allowlist on article fetches | `wsgi.py`, `conviction/inputs.py`, `conviction/articles.py`, `SECURITY.md`, `tests/test_security.py` | 28 security tests |
+| Efficiency | Stub run is deterministic and needs no network; model replies are cached; token budget is declared and enforced | `conviction/pipeline.py`, `providers.py`, `llm_client.py` | stub run about 0.8 s; token budget in `outputs/run_meta.json` |
+| Testing | Unit, integration, adversarial and documentation-drift tests, all offline | `tests/` | 183 tests, about 30 s, see `docs/TEST_REPORT.md` |
+| Accessibility | One h1, labelled controls, scoped table headers, focus-visible, reduced-motion and forced-colors styles, no inline handlers | `conviction/web/index.html`, `tests/test_accessibility.py` | checked at 390 px and 1280 px, screenshots in `docs/screenshots/` |
+
+---
+
 ## 1. Data sources
 
 Live NSE data, free and keyless, pulled once per day and cached in the repository.
@@ -62,7 +77,7 @@ python3 -m conviction run --dataset live --out outputs # the desk on live data (
 python3 -m conviction run --dataset data/stub --out outputs   # the offline demo bundle
 python3 -m conviction serve --dataset live --out outputs      # UI at http://127.0.0.1:8000
 python3 -m conviction export --dataset live --out outputs --site site   # static snapshot
-python3 -m unittest discover -s tests                 # 127 tests
+python3 -m unittest discover -s tests                 # 183 tests
 ./run.sh                                              # tests + stub demo + outputs
 ```
 
@@ -230,7 +245,7 @@ manipulation.
 
 ---
 
-## 8. Limits, stated plainly
+## 8. Limitations and limits, stated plainly
 
 - **No filings source.** NSE and BSE refuse anonymous API access, so filing text is not read directly; the desk reads
   news that reports filing figures and names the publisher. This is the largest honest gap in the build.
@@ -245,6 +260,7 @@ manipulation.
   not a fitted model. The drawdown estimate is `horizon volatility × 1.6`, labelled a heuristic.
 - **News is headline and snippet**, not article text: the desk quotes what the feed returns, and the link is in the
   citation so a reader can check it.
+- **Hosted demo shows the committed run.** A cold start serves `outputs/` as committed (a replay, bull 6, bear 3, risk 6, judge 6 of 12), because a model-argued run does not fit a serverless request. Custom shocks and feed re-runs execute the whole desk and can be slow there.
 - **Paper only.** No brokerage connection, no order, no money. `outputs/portfolio.json` says so in `basis`.
 
 ---

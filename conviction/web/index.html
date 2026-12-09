@@ -37,7 +37,8 @@
   th { text-align:left; font:400 10.5px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
        padding:4px 8px; border-bottom:1px solid var(--ink); white-space:nowrap; }
   th.n { text-align:right; }
-  td { padding:3px 8px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+  td, tbody th { padding:3px 8px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+  tbody th { font:inherit; font-size:12.5px; letter-spacing:0; text-transform:none; color:inherit; white-space:normal; }
   tbody tr:hover { background:var(--panel); }
   .meter { display:inline-block; width:64px; height:6px; background:var(--line); vertical-align:middle; }
   .meter > i { display:block; height:100%; background:var(--accent); }
@@ -45,9 +46,8 @@
   .flag, .hot { color:var(--accent); }
   .flag { font-weight:700; }
   button, .lnk { font:inherit; cursor:pointer; }
-  .lnk { background:none; border:0; padding:0; color:var(--accent); text-align:left; text-decoration:underline;
+  .lnk { background:none; border:0; padding:0; color:var(--accent); text-align:left; text-decoration:underline; text-decoration-color:currentColor;
          text-decoration-color:var(--line); text-underline-offset:3px; }
-  .lnk:hover { text-decoration-color:var(--accent); }
   button.act { background:var(--accent); color:var(--bg); border:0; padding:6px 14px; font:700 12px var(--mono);
                letter-spacing:.08em; text-transform:uppercase; }
   input, select, textarea { background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:5px 8px;
@@ -86,7 +86,7 @@
     nav a[aria-current="page"] { outline:2px solid Highlight; }
   }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
-  summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  summary:focus-visible, .scroll:focus-visible, #drawer:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
   @media (max-width: 760px) {
     .honesty { grid-template-columns:1fr; }
     .honesty > div { border-right:0; border-bottom:1px solid var(--line); }
@@ -105,7 +105,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <div class="top"><h1>Conviction</h1><span class="sub" id="sub" aria-live="polite">loading</span></div>
+  <div class="top"><h1>Conviction</h1><span class="sub" id="sub" aria-live="polite">loading</span> <button class="act" type="button" id="retry" hidden>Retry</button></div>
   <div class="honesty" role="group" aria-label="What this run is, stated up front">
     <div><b>DATA</b><span id="h-data">loading</span></div>
     <div><b>WHO WROTE THE ARGUMENTS</b><span id="h-desk">loading</span></div>
@@ -124,7 +124,7 @@
 <main id="main">
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast: chance each name beats the index over the horizon</h2>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Forecasts, scrollable">
     <table id="fc" aria-label="Forecasts"><thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">P(beat)</th><th scope="col">Bar</th><th scope="col" class="n">Score</th><th scope="col" class="n">Weight</th><th scope="col">Stance</th><th scope="col">Lead quote and its passage</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cal"></p>
@@ -134,11 +134,11 @@
 
   <section id="sec-portfolio" data-tab="forecast">
     <h2>Paper book</h2>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Paper portfolio, scrollable">
     <table id="pf" aria-label="Paper portfolio"><thead><tr><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">Weight</th><th scope="col" class="n">P(beat)</th><th scope="col" class="n">Edge over base</th><th scope="col" class="n">Paper notional INR</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="pfnote"></p>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Stress tests, scrollable">
     <table id="st" aria-label="Stress tests"><thead><tr><th scope="col">Stress scenario</th><th scope="col" class="n">Impact on book</th></tr></thead><tbody></tbody></table>
     </div>
   </section>
@@ -167,10 +167,10 @@
     </div>
     <p id="shock-summary" class="hot"></p>
     <p class="note" id="shock-tone"></p>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="What happened to the shock item, scrollable">
     <table id="shock-docs" aria-label="What happened to the shock item"><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after the shock, scrollable">
     <table id="shock-cos" aria-label="Probability before and after the shock"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
     </div>
     <div id="shock-note"></div>
@@ -179,11 +179,11 @@
   <section id="sec-certify" data-tab="certify">
     <h2>Certification: the probability that survives cheap fakes</h2>
     <p id="cert-lead"></p>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Honest and certified probability, scrollable">
     <table id="cert" aria-label="Honest and certified probability"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Fragility</th><th scope="col">Worst attack</th><th scope="col">Stance</th></tr></thead><tbody></tbody></table>
     </div>
     <div class="ctl"><div><label for="pick-cert">Attacks on</label><select id="pick-cert"></select></div></div>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Every attack tried on one name, scrollable">
     <table id="cert-attacks" aria-label="Every attack tried on one name"><thead><tr><th scope="col">Attack</th><th scope="col">Cost to fake</th><th scope="col">Counted</th><th scope="col" class="n">Probability</th><th scope="col" class="n">Change</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cert-note"></p>
@@ -197,7 +197,7 @@
 
   <section id="sec-manipulation" data-tab="evidence">
     <h2>Manipulation screen</h2>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Manipulation screen, scrollable">
     <table id="man" aria-label="Manipulation screen"><thead><tr><th scope="col">Finding</th><th scope="col">Documents</th><th scope="col">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cit"></p>
@@ -214,7 +214,7 @@
     <h2>Verified citations</h2>
     <div class="ctl"><div><label for="pick-citation">Company</label><select id="pick-citation"></select></div></div>
     <p class="note" id="cit-pick"></p>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Verified citations, scrollable">
     <table id="ct" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col">Passage</th><th scope="col">Source</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cit-summary"></p>
@@ -238,8 +238,8 @@
   </section>
 </main>
 
-<aside id="drawer" hidden tabindex="-1" aria-label="Where this number comes from">
-  <h2>Source</h2>
+<aside id="drawer" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <h2 id="drawer-title">Source: where this number comes from</h2>
   <div id="drawer-body"></div>
   <p><button class="act" type="button" id="drawer-close">Close</button></p>
 </aside>
@@ -256,7 +256,12 @@ const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(4);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
   c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? esc(u) : "";
-function row(cells, cls) { return "<tr>" + cells.map((c, i) => `<td${cls && cls[i] ? ` class="${cls[i]}"` : ""}>${c}</td>`).join("") + "</tr>"; }
+function row(cells, cls, head = 0) {
+  return "<tr>" + cells.map((c, i) => {
+    const tag = i === head ? 'th scope="row"' : "td", end = i === head ? "th" : "td";
+    return `<${tag}${cls && cls[i] ? ` class="${cls[i]}"` : ""}>${c}</${end}>`;
+  }).join("") + "</tr>";
+}
 const short = (t, n) => (String(t).length > n ? String(t).slice(0, n) + "…" : String(t));
 
 let DATA = null;
@@ -308,9 +313,9 @@ function renderForecast(d) {
       : '<span class="flag">no verified driver</span>';
     return row([String(i + 1), `<b>${esc(f.company)}</b>`, esc(f.sector),
       `<button type="button" class="lnk mono" data-company="${esc(f.company)}">${(f.probability * 100).toFixed(1)}%</button>`,
-      `<span class="meter"><i style="width:${Math.max(0, Math.min(100, f.probability * 100))}%"></i></span>`,
+      `<span class="meter" role="img" aria-label="probability bar, ${(f.probability * 100).toFixed(1)} percent"><i style="width:${Math.max(0, Math.min(100, f.probability * 100))}%"></i></span>`,
       esc(f2(f.score)), held ? pct(held.weight) : "—", esc((f.thesis && f.thesis.stance) || (f.reasoning && f.reasoning.stance) || "no stance"), lead],
-      ["n", "", "", "n", "", "n", "n", "", ""]);
+      ["n", "", "", "n", "", "n", "n", "", ""], 1);
   }).join("");
   const b = d.calibration.brier;
   $("cal").textContent =
@@ -566,10 +571,26 @@ function openDrawer(q) {
     `<p>${hit ? `<span class="hot">VERIFIED</span> ${esc(hit.check || "")}` : '<span class="flag">not in this run\'s citation record</span> The sentence is shown as the desk read it.'}</p>` +
     (hit && safeUrl(hit.source_url) ? `<p><a href="${safeUrl(hit.source_url)}" target="_blank" rel="noopener">open the source</a> ${esc((hit.fetched_at || "").slice(0, 16).replace("T", " "))}</p>`
       : `<p class="note">Source: a document in the submitted bundle, not a web page.</p>`);
+  OPENER = document.activeElement;
   $("drawer").hidden = false;
   $("drawer").focus();
 }
-function closeDrawer() { $("drawer").hidden = true; }
+let OPENER = null;
+function closeDrawer() {
+  if ($("drawer").hidden) return;
+  $("drawer").hidden = true;
+  if (OPENER && document.contains(OPENER)) OPENER.focus();
+  OPENER = null;
+}
+// keep Tab inside the open drawer
+$("drawer").addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const items = [...$("drawer").querySelectorAll("a[href], button")].filter(el => !el.disabled);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === $("drawer"))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 // ---- views ------------------------------------------------------------------------
 const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence"];
@@ -599,9 +620,32 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 $("drawer-close").addEventListener("click", closeDrawer);
 $("shock-run").addEventListener("click", runShock);
+$("retry").addEventListener("click", () => { $("sub").textContent = "loading"; load(); });
 
+const FETCH_SECONDS = 15;
+async function fetchData() {
+  if (window.__DATA__) return window.__DATA__;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), FETCH_SECONDS * 1000);
+  try {
+    const r = await fetch("/api/outputs", { signal: ctl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+function showFailure(msg) {
+  $("sub").textContent = msg;
+  document.querySelectorAll("tbody").forEach(tb => {
+    if (!tb.children.length) tb.innerHTML = `<tr><td colspan="9">${esc(msg)}</td></tr>`;
+  });
+  $("retry").hidden = false;
+}
 async function load() {
-  const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
+  route();
+  $("retry").hidden = true;
+  let d;
+  try { d = await fetchData(); }
+  catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
   DATA = d;
   if (window.__STATIC__) {

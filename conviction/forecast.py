@@ -142,14 +142,16 @@ def _price_at(rows, date: str):
 
 
 def features_at(
-    adapter: DataAdapter, corpus: Corpus, company: str, as_of: str
+    adapter: DataAdapter, sentiment: dict[str, float], company: str, as_of: str
 ) -> dict[str, float] | None:
+    """Features for one name at one date. `sentiment` is sentiment_by_company(corpus, as_of),
+    computed once per date by the caller rather than once per company."""
     rows = [r for r in adapter.prices(company) if r.date <= as_of]
     idx = [r for r in adapter.index() if r.date <= as_of]
     if len(rows) < 65:
         return None
     st = price_stats(rows, idx)
-    sent = sentiment_by_company(corpus, as_of).get(company, 0.0)
+    sent = sentiment.get(company, 0.0)
     return {
         "momentum_20": st.momentum_20,
         "momentum_60": st.momentum_60,
@@ -206,8 +208,9 @@ def walk_forward_blocks(
     blocks: list[list[tuple[float, int]]] = []
     for date in dates[-lookback_days:][::step]:
         feats = {}
+        sentiment = sentiment_by_company(corpus, date)
         for code in companies:
-            f = features_at(adapter, corpus, code, date)
+            f = features_at(adapter, sentiment, code, date)
             if f:
                 feats[code] = f
         if len(feats) < 4:
@@ -381,8 +384,9 @@ def build_forecast(
     horizon = FORECAST["horizon_days"]
     companies = list(packs.keys())
     feats = {}
+    sentiment = sentiment_by_company(corpus, as_of)
     for code in companies:
-        f = features_at(adapter, corpus, code, as_of)
+        f = features_at(adapter, sentiment, code, as_of)
         if f:
             feats[code] = f
     sc = scores(feats)

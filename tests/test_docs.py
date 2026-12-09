@@ -107,5 +107,19 @@ class LimitsPage(unittest.TestCase):
         )
 
 
+class TestCountInDocs(unittest.TestCase):
+    """The test count the docs quote is the number discovery finds, not a number from last week."""
+
+    def test_readme_proof_and_architecture_quote_the_real_count(self):
+        count = unittest.TestLoader().discover(str(ROOT / "tests")).countTestCases()
+        for name, needle in (
+            ("README.md", f"# {count} tests"),
+            ("docs/PROOF.md", f"`Ran {count} tests`"),
+            ("docs/ARCHITECTURE.md", f"the {count} tests"),
+        ):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(needle, text, f"{name} must say {count} tests: {needle!r}")
+
+
 if __name__ == "__main__":
     unittest.main()
