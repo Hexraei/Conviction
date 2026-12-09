@@ -31,8 +31,8 @@ Sector labels are maintained in code because Yahoo's sector endpoint now require
 
 **The default run is a committed replay, so a clone costs nothing.** The desk's model calls are stored in `.cache/llm/`
 under a hash of their prompt and committed with the code. A clone with no key replays those recorded replies and the
-page says so. The model did not write every side: on the committed run it wrote bull for 6 of 12 companies, bear for 3,
-risk for 6 and the judge for 6, and a company counts as model-argued only when it made both bull and bear. The
+page says so. The model did not write every side: in the committed outputs (`outputs/run_meta.json`, `model.sides_by_model`) it wrote bull for 6 of 12 companies, bear for 3,
+risk for 6 and the judge for 6; a deployment with a key set argues more sides live, so its page can show higher counts (the page always prints its own). A company counts as model-argued only when it made both bull and bear. The
 rule-based agents write every other side from the same verified quotes, so each name still gets all four views. Set
 `CONVICTION_API_KEY` and the same prompts are argued live instead. The cache holds reply text only, never a key.
 
