@@ -32,7 +32,7 @@ def serve(
     wsgi.configure(dataset, out, feed, as_of)
     first = pipeline.run(dataset, out, feed_path=feed, as_of=as_of)
     report.write(first, out)
-    wsgi._STATE.update(first)
+    wsgi.set_state(first)
     httpd = make_server(host, port, wsgi.application, server_class=_Threading, handler_class=_Quiet)
     print(f"Conviction on http://{host}:{port}  (dataset {dataset}, cutoff {first['as_of']})")
     try:

@@ -52,7 +52,7 @@ APP_JS_BYTES = _read_asset(APP_JS)
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
 
 _STATE: dict = {}
-_DIRS: dict[str, str] = {}
+_PATHS: dict[str, str] = {}
 _SHOCKS: dict = {}
 _CFG: dict = {"as_of": None}
 _LOCK = threading.Lock()  # one run at a time: runs share the feed file, _STATE and os.environ
@@ -102,45 +102,52 @@ def _writable(preferred: str, prefix: str) -> str:
 
 
 def _out_dir() -> str:
-    if "out" not in _DIRS:
-        _DIRS["out"] = os.environ.get("CONVICTION_OUT") or _writable(
+    if "out" not in _PATHS:
+        _PATHS["out"] = os.environ.get("CONVICTION_OUT") or _writable(
             REPO_OUTPUTS, "conviction-out-"
         )
-    return _DIRS["out"]
+    return _PATHS["out"]
 
 
 def _feed_path() -> str:
-    if "feed" not in _DIRS:
-        _DIRS["feed"] = os.environ.get("CONVICTION_FEED") or os.path.join(
+    if "feed" not in _PATHS:
+        _PATHS["feed"] = os.environ.get("CONVICTION_FEED") or os.path.join(
             _writable(os.path.join(HERE, "data"), "conviction-feed-"), "feed_extra.jsonl"
         )
-    return _DIRS["feed"]
+    return _PATHS["feed"]
 
 
 def _cache_dir() -> str | None:
     """On a read-only host, copy the committed cache to /tmp so live runs still work."""
-    if "cache" not in _DIRS:
+    if "cache" not in _PATHS:
         if os.path.isdir(REPO_CACHE):
             probe = os.path.join(REPO_CACHE, ".write-test")
             try:
                 with open(probe, "w", encoding="utf-8") as fh:
                     fh.write("ok")
                 os.remove(probe)
-                _DIRS["cache"] = REPO_CACHE
+                _PATHS["cache"] = REPO_CACHE
             except OSError:
                 target = os.path.join(tempfile.mkdtemp(prefix="conviction-cache-"), "live")
                 shutil.copytree(REPO_CACHE, target)
-                _DIRS["cache"] = target
+                _PATHS["cache"] = target
         else:
-            _DIRS["cache"] = os.path.join(tempfile.mkdtemp(prefix="conviction-cache-"), "live")
-    return _DIRS["cache"]
+            _PATHS["cache"] = os.path.join(tempfile.mkdtemp(prefix="conviction-cache-"), "live")
+    return _PATHS["cache"]
+
+
+def set_state(outputs: dict) -> None:
+    """Publish a finished run to the app. The local server runs the desk once before it serves."""
+    with _LOCK:
+        _STATE.clear()
+        _STATE.update(outputs)
 
 
 def configure(dataset: str, out: str, feed: str, as_of: str | None = None) -> None:
     """Point the app at a dataset and output paths (the local server does this at start-up)."""
     global DATASET
     DATASET = dataset
-    _DIRS["out"], _DIRS["feed"] = out, feed
+    _PATHS["out"], _PATHS["feed"] = out, feed
     _CFG["as_of"] = as_of
     _STATE.clear()
     _SHOCKS.clear()

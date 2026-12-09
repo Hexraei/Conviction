@@ -57,8 +57,8 @@ class ShockEndpoint(unittest.TestCase):
         import wsgi
         from conviction import server
 
-        saved = (wsgi.DATASET, dict(wsgi._DIRS), dict(wsgi._CFG))
-        self.addCleanup(lambda: (setattr(wsgi, "DATASET", saved[0]), wsgi._DIRS.update(saved[1])))
+        saved = (wsgi.DATASET, dict(wsgi._PATHS), dict(wsgi._CFG))
+        self.addCleanup(lambda: (setattr(wsgi, "DATASET", saved[0]), wsgi._PATHS.update(saved[1])))
         wsgi.configure("data/stub", tempfile.mkdtemp(), os.path.join(tempfile.mkdtemp(), "f.jsonl"))
         httpd = make_server(
             "127.0.0.1",
