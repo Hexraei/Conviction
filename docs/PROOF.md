@@ -12,7 +12,7 @@ python3 -m conviction run --dataset data/stub --out outputs
 
 | Number | How to get it | Expected |
 |---|---|---|
-| 95 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 95 tests` then `OK` |
+| 127 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 127 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |
 | Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3293`, `0.2543` (the same on 3.10.12 and on 3.12.3; see the note below) |

@@ -1,6 +1,8 @@
 """Tests that pin the promises the scoring rubric cares about."""
 from __future__ import annotations
 
+import offline  # noqa: F401 - clears any real key before anything else
+
 import json
 import os
 import shutil
@@ -236,6 +238,7 @@ class LiveRerun(unittest.TestCase):
 
 def _write_bundle(root, *, prices_csv=True, nested=False, thin=False, prices_json=False, per_company=False):
     """Build a small bundle on disk in one of the shapes the adapter accepts."""
+
     import csv as _csv
     import json as _json
     base = os.path.join(root, "data") if nested else root

@@ -76,7 +76,11 @@ class Handler(BaseHTTPRequestHandler):
             os.makedirs(os.path.dirname(self.feed) or ".", exist_ok=True)
             with open(self.feed, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-            out = pipeline.run(self.dataset, self.out, feed_path=self.feed, as_of=self.as_of)
+            # the live re-run argues the company whose feed item was added, and nothing
+            # else: the rest of the page keeps the arguments it already had
+            focus = [str(item["company"]).upper()] if item.get("company") else None
+            out = pipeline.run(self.dataset, self.out, feed_path=self.feed,
+                               as_of=self.as_of, model_focus=focus)
             report.write(out, self.out)
             _STATE.clear()
             _STATE.update(out)
