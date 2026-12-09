@@ -142,6 +142,15 @@ class HostedApp(unittest.TestCase):
         self.assertNotIn("<!--NOSCRIPT-->", page)
         self.assertIn("Brier", page)
 
+    def test_a_cold_start_payload_keeps_every_field_the_page_renders(self):
+        import wsgi
+
+        wsgi._STATE.clear()
+        first = json.loads(self.get("/api/outputs")[1])["forecasts"][0]
+        for key in ("sector", "score", "thesis", "reasoning", "drivers"):
+            self.assertIn(key, first, f"run_meta's trimmed forecast lost {key}")
+        self.assertTrue(first["drivers"])
+
     def test_the_payload_holds_no_absolute_path(self):
         import re
 

@@ -181,7 +181,11 @@ def _committed() -> dict | None:
     if not _committed_dataset() or not os.path.exists(meta):
         return None
     with open(meta, encoding="utf-8") as fh:
-        return export.collect(REPO_OUTPUTS, json.load(fh))
+        summary = json.load(fh)
+    # run_meta.json keeps a trimmed forecast list (company and probability only). The per-file
+    # JSON holds the full records, so drop those keys here and let collect() fill them in.
+    trimmed = ("forecasts", "calibration", "portfolio", "screening", "citations")
+    return export.collect(REPO_OUTPUTS, {k: v for k, v in summary.items() if k not in trimmed})
 
 
 def _state() -> dict:
