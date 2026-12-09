@@ -182,6 +182,12 @@ def _committed() -> dict | None:
         return None
     with open(meta, encoding="utf-8") as fh:
         summary = json.load(fh)
+    # The plain-English copy is committed as Markdown alongside the JSON outputs.
+    # Keep it byte-for-text intact; it includes per-name explanations and disclosures.
+    explain_path = os.path.join(REPO_OUTPUTS, "explain.md")
+    if os.path.isfile(explain_path):
+        with open(explain_path, encoding="utf-8") as fh:
+            summary["explain_md"] = fh.read()
     # run_meta.json keeps a trimmed forecast list (company and probability only). The per-file
     # JSON holds the full records, so drop those keys here and let collect() fill them in.
     trimmed = ("forecasts", "calibration", "portfolio", "screening", "citations")

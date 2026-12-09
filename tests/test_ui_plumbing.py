@@ -146,10 +146,20 @@ class HostedApp(unittest.TestCase):
         import wsgi
 
         wsgi._STATE.clear()
-        first = json.loads(self.get("/api/outputs")[1])["forecasts"][0]
+        body = self.get("/api/outputs")[1]
+        payload = json.loads(body)
+        first = payload["forecasts"][0]
         for key in ("sector", "score", "thesis", "reasoning", "drivers"):
             self.assertIn(key, first, f"run_meta's trimmed forecast lost {key}")
         self.assertTrue(first["drivers"])
+        explain = os.path.join(
+            os.path.dirname(os.path.dirname(__file__)), "outputs", "explain.md"
+        )
+        with open(explain, encoding="utf-8") as fh:
+            expected = fh.read()
+        self.assertEqual(payload["explain_md"], expected)
+        self.assertIn("In plain words:", payload["explain_md"])
+        self.assertIn("Risk disclosures", payload["explain_md"])
 
     def test_the_payload_holds_no_absolute_path(self):
         import re

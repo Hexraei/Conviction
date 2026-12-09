@@ -1,0 +1,292 @@
+{
+ "panel_calls": 180,
+ "dates": 17,
+ "bh": {
+  "0.05": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 0,
+    "share_of_runs_publishing": 0.0,
+    "mean_names_published": 0.0,
+    "mean_realised_fdr": 0.0,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.1": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 68,
+    "share_of_runs_publishing": 0.034,
+    "mean_names_published": 0.068,
+    "mean_realised_fdr": 0.0014545454545454536,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.2": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 1096,
+    "share_of_runs_publishing": 0.548,
+    "mean_names_published": 1.7025,
+    "mean_realised_fdr": 0.03998030303030344,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.3": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 1526,
+    "share_of_runs_publishing": 0.763,
+    "mean_names_published": 3.3075,
+    "mean_realised_fdr": 0.07421363636363677,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.4": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 2,
+   "names_published": 4,
+   "false_published": 2,
+   "realised_fdr": 0.09090909090909091,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 1994,
+    "share_of_runs_publishing": 0.997,
+    "mean_names_published": 6.6405,
+    "mean_realised_fdr": 0.14172727272727154,
+    "observed_names_published": 4,
+    "observed_realised_fdr": 0.09090909090909091,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 0.9145
+   }
+  },
+  "0.5": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 5,
+   "names_published": 13,
+   "false_published": 7,
+   "realised_fdr": 0.2636363636363636,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 2000,
+    "share_of_runs_publishing": 1.0,
+    "mean_names_published": 9.1395,
+    "mean_realised_fdr": 0.18568798701298647,
+    "observed_names_published": 13,
+    "observed_realised_fdr": 0.2636363636363636,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 0.16
+   }
+  }
+ },
+ "by": {
+  "0.05": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 0,
+    "share_of_runs_publishing": 0.0,
+    "mean_names_published": 0.0,
+    "mean_realised_fdr": 0.0,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.1": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 0,
+    "share_of_runs_publishing": 0.0,
+    "mean_names_published": 0.0,
+    "mean_realised_fdr": 0.0,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.2": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 0,
+    "share_of_runs_publishing": 0.0,
+    "mean_names_published": 0.0,
+    "mean_realised_fdr": 0.0,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.3": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 48,
+    "share_of_runs_publishing": 0.024,
+    "mean_names_published": 0.048,
+    "mean_realised_fdr": 0.0010909090909090903,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.4": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 80,
+    "share_of_runs_publishing": 0.04,
+    "mean_names_published": 0.084,
+    "mean_realised_fdr": 0.0017409090909090896,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  },
+  "0.5": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 0,
+   "names_published": 0,
+   "false_published": 0,
+   "realised_fdr": 0.0,
+   "permutation": {
+    "permutations": 2000,
+    "runs_that_publish_anything": 321,
+    "share_of_runs_publishing": 0.1605,
+    "mean_names_published": 0.3695,
+    "mean_realised_fdr": 0.007281818181818187,
+    "observed_names_published": 0,
+    "observed_realised_fdr": 0.0,
+    "share_of_runs_publishing_at_least_as_many_as_observed": 1.0
+   }
+  }
+ },
+ "naive_top_k": {
+  "0.05": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 11,
+   "names_published": 33,
+   "false_published": 13,
+   "realised_fdr": 0.3939393939393939,
+   "stated_alpha": 0.05,
+   "k": 3,
+   "breaches_alpha": true
+  },
+  "0.1": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 11,
+   "names_published": 33,
+   "false_published": 13,
+   "realised_fdr": 0.3939393939393939,
+   "stated_alpha": 0.1,
+   "k": 3,
+   "breaches_alpha": true
+  },
+  "0.2": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 11,
+   "names_published": 33,
+   "false_published": 13,
+   "realised_fdr": 0.3939393939393939,
+   "stated_alpha": 0.2,
+   "k": 3,
+   "breaches_alpha": true
+  },
+  "0.3": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 11,
+   "names_published": 33,
+   "false_published": 13,
+   "realised_fdr": 0.3939393939393939,
+   "stated_alpha": 0.3,
+   "k": 3,
+   "breaches_alpha": true
+  },
+  "0.4": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 11,
+   "names_published": 33,
+   "false_published": 13,
+   "realised_fdr": 0.3939393939393939,
+   "stated_alpha": 0.4,
+   "k": 3,
+   "breaches_alpha": false
+  },
+  "0.5": {
+   "dates_tested": 11,
+   "calls_tested": 132,
+   "dates_published": 11,
+   "names_published": 33,
+   "false_published": 13,
+   "realised_fdr": 0.3939393939393939,
+   "stated_alpha": 0.5,
+   "k": 3,
+   "breaches_alpha": false
+  }
+ }
+}

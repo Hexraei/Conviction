@@ -46,7 +46,10 @@ FILES = {
 def write(outputs: dict, out_dir: str) -> dict[str, str]:
     os.makedirs(out_dir, exist_ok=True)
     written = {}
-    for name, fn in FILES.items():
+    files = dict(FILES)
+    if outputs.get("selection") is not None:  # the certified shortlist, when the run has one
+        files["selection.json"] = lambda o: o["selection"]
+    for name, fn in files.items():
         path = os.path.join(out_dir, name)
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(fn(outputs), fh, indent=2, ensure_ascii=False)

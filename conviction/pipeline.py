@@ -10,6 +10,7 @@ from typing import Any
 
 from . import explain as explain_mod
 from . import llm
+from . import select as select_mod
 from .adapter import Doc, load_dataset
 from .agents import (
     BearAgent,
@@ -116,6 +117,9 @@ def run(
     packs, verification, forecasts, calibration, theses, debate, budget_stop = _argued(
         adapter, corpus, ledger, provider, as_of, model, bool(use_model), model_focus
     )
+    selection = select_mod.build_for_run(
+        adapter, corpus, forecasts, as_of, FORECAST["horizon_days"]
+    )
 
     book = build_book(forecasts, calibration["base_rate"])
     book["stress_tests"] = stress(book)
@@ -141,6 +145,7 @@ def run(
             "model_focus": model_focus,
             "forecasts": forecasts,
             "calibration": calibration,
+            "selection": selection,
             "book": book,
             "verification": verification,
             "theses": theses,
@@ -231,6 +236,7 @@ def _record(state: dict[str, Any]) -> dict:
         "policy": _policy_block(),
         "forecasts": state["forecasts"],
         "calibration": state["calibration"],
+        "selection": state["selection"],
         "portfolio": state["book"],
         "citations": _citations_block(state["verification"]),
         "theses": [t.to_dict() for t in state["theses"]],
