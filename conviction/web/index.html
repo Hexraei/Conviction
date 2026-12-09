@@ -222,7 +222,6 @@ function labelCells() {
     }));
   });
 }
-new MutationObserver(labelCells).observe(document.body, { childList: true, subtree: true });
 labelCells();
 
 function passageHighlight(passageId, span, passages) {
@@ -433,7 +432,10 @@ function renderCitations(data) {
 }
 
 async function load() {
-  const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
+  let d = window.__DATA__;
+  if (d == null && !window.__STATIC__) {
+    d = await (await fetch("/api/outputs")).json();
+  }
   if (!d || d.empty) return;
   __STORE = d;
   if (window.__STATIC__) {
@@ -546,6 +548,7 @@ async function load() {
       if (el.id !== "sec-" + view) el.style.display = "none";
     });
   }
+  labelCells();
 }
 
 document.getElementById("feed").addEventListener("submit", async e => {
