@@ -1,0 +1,82 @@
+{
+  "claim": "names listed here passed a conformal p-value and false-discovery-rate step at the stated alpha; an empty list is the answer, not an error",
+  "does_not_claim": "that any name will beat the index, or that the error rate holds outside this panel; the guarantee assumes exchangeability the market does not promise",
+  "procedure": "bh",
+  "today": [
+    {
+      "alpha": 0.05,
+      "procedure": "bh",
+      "names_tested": 12,
+      "calibration_non_winners": 86,
+      "smallest_possible_p": 0.0115,
+      "smallest_p_today": 0.0575,
+      "published": [],
+      "verdict": "no name can be certified at alpha 0.05: nothing published"
+    },
+    {
+      "alpha": 0.1,
+      "procedure": "bh",
+      "names_tested": 12,
+      "calibration_non_winners": 86,
+      "smallest_possible_p": 0.0115,
+      "smallest_p_today": 0.0575,
+      "published": [],
+      "verdict": "no name can be certified at alpha 0.1: nothing published"
+    },
+    {
+      "alpha": 0.2,
+      "procedure": "bh",
+      "names_tested": 12,
+      "calibration_non_winners": 86,
+      "smallest_possible_p": 0.0115,
+      "smallest_p_today": 0.0575,
+      "published": [],
+      "verdict": "no name can be certified at alpha 0.2: nothing published"
+    },
+    {
+      "alpha": 0.3,
+      "procedure": "bh",
+      "names_tested": 12,
+      "calibration_non_winners": 86,
+      "smallest_possible_p": 0.0115,
+      "smallest_p_today": 0.0575,
+      "published": [],
+      "verdict": "no name can be certified at alpha 0.3: nothing published"
+    }
+  ],
+  "walk_forward_record": {
+    "0.05": {
+      "dates_tested": 11,
+      "calls_tested": 132,
+      "dates_published": 0,
+      "names_published": 0,
+      "false_published": 0,
+      "realised_fdr": 0.0
+    },
+    "0.1": {
+      "dates_tested": 11,
+      "calls_tested": 132,
+      "dates_published": 0,
+      "names_published": 0,
+      "false_published": 0,
+      "realised_fdr": 0.0
+    },
+    "0.2": {
+      "dates_tested": 11,
+      "calls_tested": 132,
+      "dates_published": 0,
+      "names_published": 0,
+      "false_published": 0,
+      "realised_fdr": 0.0
+    },
+    "0.3": {
+      "dates_tested": 11,
+      "calls_tested": 132,
+      "dates_published": 0,
+      "names_published": 0,
+      "false_published": 0,
+      "realised_fdr": 0.0
+    }
+  },
+  "smallest_alpha_that_can_publish_a_single_name": 0.1379
+}
