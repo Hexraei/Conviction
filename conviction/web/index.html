@@ -256,7 +256,7 @@ function renderReasoning(data) {
         (answers.target ? `<blockquote>${esc(answers.target)}</blockquote>` : "") +
         `<p class="${answers.no_counter ? "flag" : "note"}">${esc(answers.text)}</p></div>`
       : `<p class="note">No rebuttal round ran for this company.</p>`;
-    document.getElementById("side-bear").innerHTML += rebuttal + pill;
+    document.getElementById("side-bear").innerHTML += rebuttal;
     const risk = r.risk || {};
     document.getElementById("side-risk").innerHTML = (risk.points && risk.points.length)
       ? `<ul>${risk.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` +
