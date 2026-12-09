@@ -9,9 +9,6 @@ from typing import Dict, List
 
 DISCLOSURES = [
     "This is research and education, not investment advice. Nothing here is a recommendation to buy or sell any security.",
-    "SEBI-style AI note: when enabled, phrasing may use Google Gemma 4 via the Gemini API (or other declared providers). "
-    "Probabilities and portfolio weights come from code; model text is optional and every sentence still must pass "
-    "the verbatim quote check. Reasoning traces in outputs/ may be unfaithful to the actual logic used.",
     "All trading is simulated on paper. No order was placed, no brokerage account is connected, and no money moved.",
     "Companies and dates in the dataset are anonymised on purpose. Any resemblance to a real listed company is coincidental and must not be inferred.",
     "Every figure comes from the supplied dataset only. No external market data was used.",

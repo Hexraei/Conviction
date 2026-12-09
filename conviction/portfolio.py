@@ -4,33 +4,13 @@ from __future__ import annotations
 import math
 from typing import Dict, List, Sequence
 
-from .config import EDGE_TO_EXCESS, EDGE_TO_EXCESS_CAP, FORECAST, LIMITS
+from .config import FORECAST, LIMITS
 
 CORRELATION = 0.35      # stated assumption, deliberately conservative for a single-market book
 
 
 def _clip(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
-
-
-def _exposure_vs_caps(holdings: Sequence[Dict], cash: float, est_dd: float) -> Dict:
-    sector_totals: Dict[str, float] = {}
-    for h in holdings:
-        sector_totals[h["sector"]] = sector_totals.get(h["sector"], 0.0) + h["weight"]
-    max_name = max((h["weight"] for h in holdings), default=0.0)
-    return {
-        "max_position": {"cap": LIMITS["max_position"], "largest_holding": round(max_name, 4),
-                         "headroom": round(LIMITS["max_position"] - max_name, 4)},
-        "max_sector": {"cap": LIMITS["max_sector"],
-                       "sectors": [{"sector": s, "weight": round(w, 4),
-                                    "headroom": round(LIMITS["max_sector"] - w, 4)}
-                                   for s, w in sorted(sector_totals.items())]},
-        "min_cash": {"cap": LIMITS["min_cash"], "actual": round(cash, 4),
-                     "surplus": round(cash - LIMITS["min_cash"], 4)},
-        "max_names": {"cap": LIMITS["max_names"], "held": len(holdings)},
-        "max_drawdown": {"cap": LIMITS["max_drawdown"], "estimated": round(est_dd, 4),
-                         "headroom": round(LIMITS["max_drawdown"] - est_dd, 4)},
-    }
 
 
 def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -> Dict:
@@ -81,7 +61,7 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
         cash = 1.0 - invested
 
     # stated mapping: 20% excess return per 100pp of probability edge, i.e. a 20pp edge is ~4% over the horizon
-    exp_excess = sum(c["weight"] * min(c["edge"] * EDGE_TO_EXCESS, EDGE_TO_EXCESS_CAP) for c in cands)
+    exp_excess = sum(c["weight"] * min(c["edge"] * 0.20, 0.08) for c in cands)
     var = 0.0
     for i, ci in enumerate(cands):
         for j, cj in enumerate(cands):
@@ -107,15 +87,12 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
     for c in cands:
         if c["weight"] <= 0:
             continue
-        reason = (f"{c['edge']*100:.1f}pp edge at {c['prob']*100:.0f}% beat-the-index probability, "
-                  f"vol {c['vol']:.0%}, risk-parity sizing")
         holdings.append({"company": c["company"], "sector": c["sector"],
                          "weight": round(c["weight"], 4),
                          "probability": round(c["prob"], 4),
                          "edge_over_base": round(c["edge"], 4),
                          "annualised_vol": round(c["vol"], 4),
-                         "paper_notional_inr": round(c["weight"] * 1_000_000),
-                         "size_reason": reason})
+                         "paper_notional_inr": round(c["weight"] * 1_000_000)})
     checks = {
         "max_position_ok": all(h["weight"] <= LIMITS["max_position"] + 1e-9 for h in holdings),
         "max_sector_ok": all(sum(h["weight"] for h in holdings if h["sector"] == s) <= LIMITS["max_sector"] + 1e-9
@@ -127,7 +104,6 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
     return {
         "basis": "paper only, 10,00,000 INR notional, no brokerage connection, no real orders",
         "holdings": holdings,
-        "exposure_vs_caps": _exposure_vs_caps(holdings, cash, est_dd),
         "cash_weight": round(cash, 4),
         "invested_weight": round(invested, 4),
         "expected_excess_return_horizon": round(exp_excess, 4),
@@ -138,8 +114,7 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
         "limits": LIMITS,
         "limit_checks": checks,
         "assumptions": {"correlation": CORRELATION,
-                        "edge_to_excess_return": (f"{EDGE_TO_EXCESS:.0%} excess return per 100pp of probability edge, "
-                                                  f"capped at {EDGE_TO_EXCESS_CAP:.0%} per name"),
+                        "edge_to_excess_return": "20% excess return per 100pp of probability edge, capped at 8% per name",
                         "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model"},
     }
 
@@ -147,18 +122,9 @@ def build(forecasts: Sequence[Dict], base_rate: float, min_edge: float = None) -
 def stress(book: Dict) -> List[Dict]:
     holdings = book["holdings"]
     invested = book["invested_weight"] or 1.0
-    from .config import SECTOR_RATE_SENSITIVITY
-
-    def _rate_hike_moves() -> Dict[str, float]:
-        moves = {}
-        for h in holdings:
-            beta = SECTOR_RATE_SENSITIVITY.get(h["sector"], 1.0)
-            moves[h["company"]] = -0.02 * beta - 0.12 * h["annualised_vol"] * beta
-        return moves
-
     scenarios = [
-        ("policy rate hike +100bps", _rate_hike_moves(),
-         "per-sector rate sensitivity (Financials hardest, IT lightest) plus vol overlay"),
+        ("policy rate hike +100bps", {h["company"]: -0.03 - 0.15 * h["annualised_vol"] for h in holdings},
+         "every holding marked down; high-volatility names marked down harder"),
         ("largest sector -15%", {h["company"]: (-0.15 if h["sector"] == _biggest_sector(holdings) else -0.04)
                                  for h in holdings},
          "the book's heaviest sector is shocked on its own"),

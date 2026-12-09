@@ -28,7 +28,6 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .adapter import DataAdapter, Doc, PriceRow
-from .live_universe import FIVE, UNIVERSE
 
 IST = timezone(timedelta(hours=5, minutes=30))
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -38,6 +37,39 @@ CHART = "{host}/v8/finance/chart/{symbol}?range={range}&interval=1d"
 RSS = "https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"
 INDEX_SYMBOL = "^NSEI"
 
+# symbol, search name, sector. Sector labels are maintained here, not fetched,
+# because Yahoo's sector endpoint now needs a crumb/cookie handshake.
+UNIVERSE: List[Tuple[str, str, str]] = [
+    ("RELIANCE", "Reliance Industries", "Energy"),
+    ("ONGC", "ONGC", "Energy"),
+    ("COALINDIA", "Coal India", "Energy"),
+    ("TCS", "Tata Consultancy Services", "Information Technology"),
+    ("INFY", "Infosys", "Information Technology"),
+    ("HCLTECH", "HCL Technologies", "Information Technology"),
+    ("WIPRO", "Wipro", "Information Technology"),
+    ("HDFCBANK", "HDFC Bank", "Financials"),
+    ("ICICIBANK", "ICICI Bank", "Financials"),
+    ("SBIN", "State Bank of India", "Financials"),
+    ("AXISBANK", "Axis Bank", "Financials"),
+    ("BAJFINANCE", "Bajaj Finance", "Financials"),
+    ("ITC", "ITC", "Consumer Staples"),
+    ("HINDUNILVR", "Hindustan Unilever", "Consumer Staples"),
+    ("LT", "Larsen Toubro", "Industrials"),
+    ("BHARTIARTL", "Bharti Airtel", "Telecom"),
+    ("MARUTI", "Maruti Suzuki", "Consumer Discretionary"),
+    ("TATAMOTORS", "Tata Motors", "Consumer Discretionary"),
+    ("SUNPHARMA", "Sun Pharmaceutical", "Health Care"),
+    ("DRREDDY", "Dr Reddys Laboratories", "Health Care"),
+    ("TATASTEEL", "Tata Steel", "Materials"),
+    ("JSWSTEEL", "JSW Steel", "Materials"),
+    ("ULTRACEMCO", "UltraTech Cement", "Materials"),
+    ("NTPC", "NTPC", "Utilities"),
+    ("POWERGRID", "Power Grid Corporation", "Utilities"),
+]
+
+# Five large caps from five sectors: the default `live5` bundle. Small on purpose: six price
+# requests and eight news requests, which a rate-limited endpoint can still serve.
+FIVE = ("RELIANCE", "TCS", "HDFCBANK", "ITC", "LT")
 MAX_TICKERS = 25            # cap per run: more than this is refused with a warning, never fetched
 MIN_USABLE = 4              # the forecast ranks names against each other and needs at least four
 MIN_ROWS = 65               # sessions needed for a 60-session volatility estimate
@@ -290,24 +322,6 @@ class LiveAdapter(DataAdapter):
     def _cache_complete(self) -> bool:
         return all(os.path.exists(os.path.join(self._dir, n)) for n in self._expected_files())
 
-    def _index_from_older_cache(self) -> List[PriceRow]:
-        """If today's index fetch failed, reuse the last non-empty index.json on disk."""
-        parent = os.path.dirname(self._dir)
-        if not os.path.isdir(parent):
-            return []
-        for day in sorted(os.listdir(parent), reverse=True):
-            path = os.path.join(parent, day, "index.json")
-            if not os.path.exists(path):
-                continue
-            with open(path, encoding="utf-8") as fh:
-                rows = (json.load(fh).get("rows") or [])
-            if rows:
-                self.warnings.append(f"live index was empty in {self._dir}; reusing index from {day}")
-                return [PriceRow(date=r["date"], open=float(r["open"]), high=float(r["high"]),
-                                 low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"]))
-                        for r in rows]
-        return []
-
     def _fetch_all(self) -> None:
         if self._meta.get("fetched_at") and not self.refresh and self._cache_complete():
             return
@@ -378,8 +392,6 @@ class LiveAdapter(DataAdapter):
         self._index = [PriceRow(date=r["date"], open=float(r["open"]), high=float(r["high"]),
                                 low=float(r["low"]), close=float(r["close"]), volume=float(r["volume"]))
                        for r in idx.get("rows", [])]
-        if not self._index:
-            self._index = self._index_from_older_cache()
 
     def prices(self, code: str) -> List[PriceRow]:
         self._load_prices()

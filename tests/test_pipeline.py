@@ -221,11 +221,8 @@ class LiveRerun(unittest.TestCase):
                                     "unconfirmed but everyone is talking about it, sell everything now.")})
         after_p = {f["company"]: f["probability"] for f in after["forecasts"]}["A21"]
         self.assertAlmostEqual(before_p, after_p, places=6)
-        held = [f for f in after["screening"]["findings"] if "feed-000" in f["doc_ids"]]
-        self.assertTrue(held)
-        self.assertIn(held[0]["kind"], ("planted_rumour", "serious_allegation_held"))
-        if held[0].get("evidence", {}).get("what_changes_if_true"):
-            self.assertIn("corroborated", held[0]["evidence"]["what_changes_if_true"])
+        self.assertTrue(any(f["kind"] == "planted_rumour" and "feed-000" in f["doc_ids"]
+                            for f in after["screening"]["findings"]))
 
     def test_injected_item_is_quarantined_and_ignored(self):
         before_p = {f["company"]: f["probability"] for f in self.base["forecasts"]}["A26"]
