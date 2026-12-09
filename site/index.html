@@ -122,6 +122,7 @@
   .flag, .hot { color:var(--ink); font-weight:600; }
   .empty { border:1px dashed var(--line); border-radius:8px; padding:16px; margin:12px 0; }
   .empty.err-tone { border-color:var(--down); }
+  .bound { border-left:2px solid var(--down); padding:4px 0 4px 12px; margin:12px 0; font-weight:600; }
   .cards { display:grid; gap:12px; margin-bottom:16px; }
   .qcard { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
   .qcard .hd { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px; }
@@ -234,7 +235,7 @@
     <h2>Forecast: chance each name beats the index over the horizon</h2>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
-      <colgroup><col style="width:40px"><col style="width:112px"><col style="width:132px"><col style="width:96px"><col style="width:88px"><col style="width:64px"><col style="width:64px"><col style="width:112px"><col></colgroup>
+      <colgroup><col style="width:48px"><col style="width:144px"><col style="width:132px"><col style="width:96px"><col style="width:88px"><col style="width:64px"><col style="width:64px"><col style="width:112px"><col></colgroup>
       <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cal"></p>
     <p class="note">P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.</p>
@@ -277,11 +278,12 @@
     <div class="ctl">
       <div><label for="shock-preset">Shock</label>
         <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select></div>
-      <div><label for="shock-company">Company code (blank for the default)</label><input id="shock-company" placeholder="A21" size="8"></div>
+      <div><label for="shock-company">Company code (blank for the default)</label><input id="shock-company" placeholder="default" size="8"></div>
       <button class="act" type="button" id="shock-run">Run shock</button>
     </div>
     <p id="shock-summary" class="hot" aria-live="polite"></p>
     <p class="note" id="shock-tone"></p>
+    <p id="shock-bound" class="bound" hidden></p>
     <div class="cards" id="shock-docs"></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after the shock, scrollable">
     <table id="shock-cos" class="wraptable" aria-label="Probability before and after the shock"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
@@ -340,7 +342,7 @@
       <div class="ctl">
         <div><label for="f-kind">Kind</label>
           <select id="f-kind" name="kind"><option value="news">news</option><option value="filing">filing</option><option value="social">social</option><option value="macro">macro</option></select></div>
-        <div><label for="f-company">Company code (blank for macro)</label><input id="f-company" name="company" placeholder="A17" size="8"></div>
+        <div><label for="f-company">Company code (blank for macro)</label><input id="f-company" name="company" placeholder="blank for macro" size="14"></div>
         <div><label for="f-source">Source</label><input id="f-source" name="source" value="judge-feed"></div>
         <div><label for="f-reliability">Reliability 0-1</label><input id="f-reliability" name="reliability" value="0.7" size="5"><p class="err" id="e-reliability" role="alert"></p></div>
       </div>
@@ -642,7 +644,11 @@ function renderReasoning(data) {
 
 // ---- market shock ----------------------------------------------------------------
 function renderShock(r) {
-  $("shock-summary").textContent = r.summary || "";
+  // the summary is written by the shock library in lower-case clauses; sentence case it for the page
+  $("shock-summary").textContent = String(r.summary || "").replace(/(^|[.!?] )([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  const bd = r.bound || {};
+  $("shock-bound").hidden = !bd.sentence;
+  $("shock-bound").textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
   const t = r.market_tone || {};
   $("shock-tone").textContent = `Market tone ${f4(t.before)} → ${f4(t.after)}. ` +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}, reliability ${s.reliability})`).join(" ");
