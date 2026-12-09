@@ -35,8 +35,9 @@ market. [`docs/PROOF.md`](docs/PROOF.md) gives the command that produces each on
 | Python | 3.10 or newer, standard library only. The Brier numbers were computed on 3.10.12. |
 
 How to read Brier: lower is better, and 0.25 is what you get by always guessing 50%. Our calibrated score is a little
-worse than a coin flip on the past data (0.2545 against 0.25). On Python 3.12.3 the same code gives 0.2538 and 0.3298; see PROOF. The program reports this openly instead of hiding it.
-Calibration still helps a lot over the raw score, which is 0.3347.
+worse than a coin flip on the past data (0.2545 against 0.25), so we do not claim an edge. What calibration does is cut
+the error from 0.3347 to 0.2545. The value of the desk is the audit trail: every claim is a quote you can check. On
+Python 3.12.3 the same code gives 0.2538 and 0.3298; see PROOF.
 
 ## Data sources
 

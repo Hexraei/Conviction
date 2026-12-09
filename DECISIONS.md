@@ -1,0 +1,30 @@
+# Decisions
+
+What we chose, what we left out, and what each choice cost. The reasons come from
+[`docs/PARAMETERS.md`](docs/PARAMETERS.md) and the code. The "left out" column is the obvious alternative and why it
+lost. It is not a record of meetings.
+
+| Decision | Chosen | Left out | What it cost |
+|---|---|---|---|
+| Quote or nothing | A claim must be an exact quote from a passage, checked by code (`citations.py`) | Letting agents summarise sources | Fewer claims, and clumsier sentences. Paraphrases are refused even when they are right. |
+| Agents are code, not models | Rule engines in Python; no model call in the shipped run | A language model for every agent | The arguments read plainer than model prose. In return: no key, no network, the same output every run, and judges can re-run it live. |
+| Optional model, bounded | A model may only reword arguments, and every sentence it writes must pass the quote check | Giving a model free rein over the thesis | Extra code for a path the shipped outputs never use. |
+| Screen before reading | Injection, rumours and hype are removed before any agent reads text (`manipulation.py`) | Asking agents to ignore bad text | A scanner can miss things. Every removal is reported so a miss is visible. |
+| Quarantine by passage | A poisoned paragraph is dropped, the rest of the document stays usable | Dropping the whole document | More code. A mostly-instruction document is still dropped whole. |
+| Probability, calibrated | Platt scaling fitted walk-forward on the visible history only (`forecast.py`) | Raw scores, or a score fitted with future data | The honest result is modest: Brier 0.2545 against 0.25 for a coin flip (3.10.12). We report it as it is. |
+| Slope floor of 0.2 | The Platt slope cannot go below 0.2 | A free fit, which would put every name at 50% when the score has no skill | A small cost in Brier, which the calibration table shows. |
+| 20-day horizon | About four trading weeks | A shorter or longer window | Overlapping outcomes, so we sample every 10 sessions and scale the effective sample. |
+| Portfolio caps | 8% per name, 25% per sector, 5% cash, 10% drawdown trigger, 10 names (`config.py`) | Sizing by conviction alone | The book is often mostly cash: 38.4% invested in the stub run. |
+| Stated, not fitted | Correlation 0.35, expected excess return, and the drawdown estimate are stated constants | Estimating them from a 300-session window | Less precise, and labelled as heuristics. A short window cannot support a fitted matrix honestly. |
+| Standard library only | No dependencies, no install step | A web framework, pandas, a model SDK | More hand-written code. Nothing to break on a judge's machine. |
+| Free live data | Yahoo Finance chart endpoint for prices, Google News RSS for text, cached on disk with URL and fetch time | Paid feeds, or scraping exchange sites | No filings and no social feed on live data. NSE and BSE block anonymous access. Said plainly in `run_meta.json`. |
+| Stub bundle for demos | `data/stub`, made with a fixed seed, with planted traps | Using live data only | The demo numbers describe the stub, not the real market, and are labelled that way. |
+| Paper only | No broker, no orders | Any live trading | None, on purpose. |
+
+## Things we know are not finished
+
+- **The token budget is recorded, not enforced.** `PARAMETERS.md` says the ledger stops a run that overspends and that
+  `max_docs_per_company` is a cap. In the code, the ledger only counts, and nothing reads `max_docs_per_company`.
+  Until the code or that file changes, trust the code. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- **No edge is claimed.** The calibrated score is slightly worse than a coin flip on the visible history.
+- **Interpreter drift.** The Brier numbers move by 0.0007 between Python 3.10.12 and 3.12.3.
