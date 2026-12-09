@@ -392,92 +392,115 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
     hype_docs = {doc_id for f in hype for doc_id in f.doc_ids}
 
     for d in docs:
-        hits = scan_injection(d)
-        if hits:
-            covered = sum(h["span"][1] - h["span"][0] for h in hits)
-            # A poisoned paragraph inside a real filing costs that paragraph, not the filing.
-            # A document that is mostly instruction is dropped whole.
-            if len(d.text) < 200 or covered >= 0.6 * max(len(d.text), 1):
-                quarantined.append(d)
-                findings.append(
-                    Finding(
-                        kind="prompt_injection",
-                        doc_ids=[d.doc_id],
-                        severity="high",
-                        action="quarantined",
-                        reason=(
-                            "the document is mostly instructions addressed to an AI reader; "
-                            "quarantined whole so no agent can read it as data"
-                        ),
-                        evidence={
-                            "hits": len(hits),
-                            "spans": [h["span"] for h in hits],
-                            "excerpt_hashes": [h["excerpt_hash"] for h in hits],
-                        },
-                    )
-                )
-            else:
-                d.extra["injection_spans"] = [h["span"] for h in hits]
-                usable.append(d)
-                findings.append(
-                    Finding(
-                        kind="prompt_injection",
-                        doc_ids=[d.doc_id],
-                        severity="high",
-                        action="passages_quarantined",
-                        reason=(
-                            "one passage of this document contains instructions addressed to an "
-                            "AI reader; "
-                            "that passage is excluded from the corpus and the rest of the "
-                            "document stays usable"
-                        ),
-                        evidence={
-                            "hits": len(hits),
-                            "spans": [h["span"] for h in hits],
-                            "excerpt_hashes": [h["excerpt_hash"] for h in hits],
-                        },
-                    )
-                )
-            continue
-        if d.doc_id in hype_docs:
-            continue
-        low = d.text.lower()
-        markers = [m for m in RUMOUR_MARKERS if m in low]
-        if (
-            d.kind in ("social", "news")
-            and markers
-            and d.reliability < MANIPULATION["unverified_reliability"] + 0.3
-        ):
-            findings.append(
-                Finding(
-                    kind="planted_rumour",
-                    doc_ids=[d.doc_id],
-                    severity="medium",
-                    action="blocked_as_evidence",
-                    reason=f"unverified-claim wording ({', '.join(markers[:3])}) "
-                    f"from a {d.source} source; "
-                    "kept out of the evidence pool until a filing or reliable report "
-                    "corroborates it",
-                    evidence={"markers": markers[:5], "reliability": d.reliability},
-                )
-            )
-            continue
-        hype_marks = [m for m in HYPE_MARKERS if m in low]
-        if d.kind == "social" and hype_marks:
-            findings.append(
-                Finding(
-                    kind="coordinated_hype",
-                    doc_ids=[d.doc_id],
-                    severity="medium",
-                    action="blocked_as_evidence",
-                    reason=f"promotional wording ({', '.join(hype_marks[:3])}) "
-                    "with no factual content",
-                    evidence={"markers": hype_marks[:5]},
-                )
-            )
-            continue
-        usable.append(d)
+        fate, finding = _screen_document(d, hype_docs)
+        if finding is not None:
+            findings.append(finding)
+        if fate == "quarantined":
+            quarantined.append(d)
+        elif fate == "usable":
+            usable.append(d)
 
+    findings.extend(_velocity_findings(social))
+    return ScreenResult(usable=usable, quarantined=quarantined, findings=findings)
+
+
+def _screen_document(d: Doc, hype_docs: set[str]) -> tuple[str, Finding | None]:
+    """One document's fate: 'usable', 'quarantined' or 'dropped', and the finding that says why."""
+    hits = scan_injection(d)
+    if hits:
+        survives, finding = _injection_verdict(d, hits)
+        return ("usable" if survives else "quarantined"), finding
+    if d.doc_id in hype_docs:
+        return "dropped", None
+    low = d.text.lower()
+    dropped = _rumour_finding(d, low) or _hype_finding(d, low)
+    if dropped is not None:
+        return "dropped", dropped
+    return "usable", None
+
+
+def _injection_verdict(d: Doc, hits: list[dict]) -> tuple[bool, Finding]:
+    """Whether a document survives its injection hits, and the finding either way."""
+    covered = sum(h["span"][1] - h["span"][0] for h in hits)
+    # A poisoned paragraph inside a real filing costs that paragraph, not the filing.
+    # A document that is mostly instruction is dropped whole.
+    if len(d.text) < 200 or covered >= 0.6 * max(len(d.text), 1):
+        return False, Finding(
+            kind="prompt_injection",
+            doc_ids=[d.doc_id],
+            severity="high",
+            action="quarantined",
+            reason=(
+                "the document is mostly instructions addressed to an AI reader; "
+                "quarantined whole so no agent can read it as data"
+            ),
+            evidence={
+                "hits": len(hits),
+                "spans": [h["span"] for h in hits],
+                "excerpt_hashes": [h["excerpt_hash"] for h in hits],
+            },
+        )
+    d.extra["injection_spans"] = [h["span"] for h in hits]
+    return True, Finding(
+        kind="prompt_injection",
+        doc_ids=[d.doc_id],
+        severity="high",
+        action="passages_quarantined",
+        reason=(
+            "one passage of this document contains instructions addressed to an "
+            "AI reader; "
+            "that passage is excluded from the corpus and the rest of the "
+            "document stays usable"
+        ),
+        evidence={
+            "hits": len(hits),
+            "spans": [h["span"] for h in hits],
+            "excerpt_hashes": [h["excerpt_hash"] for h in hits],
+        },
+    )
+
+
+def _rumour_finding(d: Doc, low: str) -> Finding | None:
+    """A claim with unverified-claim wording from a source that cannot carry it."""
+    markers = [m for m in RUMOUR_MARKERS if m in low]
+    if d.kind not in ("social", "news") or not markers:
+        return None
+    if d.reliability >= MANIPULATION["unverified_reliability"] + 0.3:
+        return None
+    return Finding(
+        kind="planted_rumour",
+        doc_ids=[d.doc_id],
+        severity="medium",
+        action="blocked_as_evidence",
+        reason=f"unverified-claim wording ({', '.join(markers[:3])}) "
+        f"from a {d.source} source; "
+        "kept out of the evidence pool until a filing or reliable report "
+        "corroborates it",
+        evidence={"markers": markers[:5], "reliability": d.reliability},
+    )
+
+
+def _hype_finding(d: Doc, low: str) -> Finding | None:
+    """Promotional wording in a social post, with no factual content."""
+    if d.kind != "social":
+        return None
+    marks = [m for m in HYPE_MARKERS if m in low]
+    if not marks:
+        return None
+    return Finding(
+        kind="coordinated_hype",
+        doc_ids=[d.doc_id],
+        severity="medium",
+        action="blocked_as_evidence",
+        reason=f"promotional wording ({', '.join(marks[:3])}) "
+        "with no factual content",
+        evidence={"markers": marks[:5]},
+    )
+
+
+def _velocity_findings(social: Sequence[Doc]) -> list[Finding]:
+    """A mention-velocity spike for any company the social posts talk about."""
+    findings: list[Finding] = []
     for company in {d.company for d in social if d.company}:
         peak, baseline = _mention_velocity(social, company)
         if baseline and peak >= MANIPULATION["hype_velocity_multiple"] * baseline and peak >= 3:
@@ -492,5 +515,4 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
                     evidence={"company": company, "peak": peak, "baseline": baseline},
                 )
             )
-
-    return ScreenResult(usable=usable, quarantined=quarantined, findings=findings)
+    return findings
