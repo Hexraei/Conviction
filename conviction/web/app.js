@@ -380,7 +380,7 @@ function renderPlain(d) {
   const failed = (ds.warnings || []).some(w => String(w).startsWith("LIVE FETCH FAILED"));
   const live = /live/i.test(String(ds.root || "")) && !failed;
   $("plain-box").innerHTML =
-    `<p><b>Before you read on.</b> ${live ? "These prices are real NSE prices." : "This is an offline, anonymised practice market, not today's prices" + (failed ? " (a live fetch was tried and failed)" : "")}.</p>` +
+    `<p><b>Before you read on.</b> ${live ? "These prices are real NSE prices." : "This is an offline, anonymised practice market, not today's prices" + (failed ? " (a live fetch was tried and failed)." : ".")}</p>` +
     `<p>${s ? `The model wrote the bull case for ${esc(s.bull)} of ${esc(n)} companies and the bear case for ${esc(s.bear)}; fixed rules wrote the rest.` : esc(m.note || "")} Every quoted sentence is checked word for word against its source.</p>` +
     `<p>${/no measurable skill/.test(c.reading || "")
       ? `On past data the score was <b>no better than flipping a coin</b> (error ${esc(f4(b.calibrated))} against ${esc(f4(b.coin_flip_0_5))} for a coin, measured on data it was not fitted to). The percentages below rank names; they are not a promise.`
