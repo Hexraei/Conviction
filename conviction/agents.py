@@ -274,18 +274,44 @@ class Argument:
     strength: float
     # how this side answered the other side's strongest point, when a debate ran
     answers: dict | None = None
+    # the verified sentences a side with no case screened, shown to a reader but kept out
+    # of `text` so the model prompt and its cache key do not move
+    cited: str = ""
 
     def to_dict(self) -> dict:
+        shown = f"{self.text} {self.cited}".strip() if self.cited else self.text
         out = {
             "agent": self.agent,
             "stance": self.stance,
-            "text": self.text,
+            "text": shown,
             "card_ids": self.card_ids,
             "strength": round(self.strength, 3),
         }
         if self.answers:
             out["answers"] = self.answers
         return out
+
+
+def _cited(cards, limit: int = 2) -> str:
+    """The verified sentences a side was handed, quoted with their passage ids.
+
+    Used only when a side found no directional case: the panel then shows the evidence it
+    actually screened instead of a bare sentence, and the reader can see that the quotes
+    carry no positive or negative wording rather than taking the desk's word for it.
+    """
+    return " ".join(f'"{c.quote}" [{c.passage_id}]' for c in cards[:limit])
+
+
+def _screened(cards) -> str:
+    """What a side with no case screened, when the desk verified anything at all.
+
+    The stance stays no_case and the strength stays 0.0, so nothing downstream moves: the
+    probability is set by the scoring code, not by how much a side has to say. Only the
+    sentence a reader sees gains the quotes.
+    """
+    if not cards:
+        return ""
+    return f"The verified statements it screened: {_cited(cards)}"
 
 
 class BullAgent:
@@ -300,6 +326,7 @@ class BullAgent:
                 "No positive evidence survived screening for this name.",
                 [],
                 0.0,
+                cited=_screened(pack.cards),
             )
         text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         strength = sum(c.signal * c.reliability for c in picks)
@@ -318,6 +345,7 @@ class BearAgent:
                 "No negative evidence survived screening for this name.",
                 [],
                 0.0,
+                cited=_screened(pack.cards),
             )
         text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         strength = sum(-c.signal * c.reliability for c in picks)

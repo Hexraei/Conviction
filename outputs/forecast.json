@@ -447,7 +447,7 @@
           {
             "agent": "bear",
             "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
+            "text": "No negative evidence survived screening for this name. The verified statements it screened: \"Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.\" [A26-FIL-Q1#p1] \"Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.\" [A26-FIL-Q2#p1]",
             "card_ids": [],
             "strength": 0.0
           },
@@ -656,7 +656,7 @@
           {
             "agent": "bear",
             "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
+            "text": "No negative evidence survived screening for this name. The verified statements it screened: \"Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.\" [A23-FIL-Q2#p1] \"Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.\" [A23-FIL-Q1#p1]",
             "card_ids": [],
             "strength": 0.0
           },
@@ -1615,7 +1615,7 @@
           {
             "agent": "bear",
             "stance": "no_case",
-            "text": "No negative evidence survived screening for this name.",
+            "text": "No negative evidence survived screening for this name. The verified statements it screened: \"Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.\" [A17-FIL-Q1#p1] \"Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.\" [A17-FIL-Q2#p1]",
             "card_ids": [],
             "strength": 0.0
           },

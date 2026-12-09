@@ -18,7 +18,14 @@ import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction import llm, pipeline
 from conviction.adapter import load_dataset
-from conviction.agents import ResearchAgent
+from conviction.agents import (
+    BearAgent,
+    BullAgent,
+    EvidenceCard,
+    EvidencePack,
+    PriceStats,
+    ResearchAgent,
+)
 from conviction.config import BUDGET
 from conviction.corpus import Corpus, chunk_document
 from conviction.manipulation import screen
@@ -206,3 +213,62 @@ class CachedReplies(unittest.TestCase):
                 self.assertEqual(reader.cache_hits, 1)
             finally:
                 os.environ["CONVICTION_CACHE_DIR"] = ""
+
+
+class NoCaseStillNamesItsEvidence(unittest.TestCase):
+    """A side with no directional case quotes what it screened, and moves no number.
+
+    On a live pull the desk reads headlines, and a headline rarely carries the positive or
+    negative wording the polarity check looks for. Both sides then report no_case, which is
+    honest but leaves a reader unable to see that the desk did read anything. The quotes
+    are shown; the stance and the strength are untouched, so the probability cannot move.
+    """
+
+    def _pack_with(self, signals):
+        cards = [
+            EvidenceCard(
+                card_id=f"p-{i:02d}",
+                company="HDFCBANK",
+                doc_id="HDFCBANK-NEWS-03",
+                passage_id=f"HDFCBANK-NEWS-03#p{i}",
+                date="2026-12-08",
+                source="BusinessLine",
+                kind="news",
+                reliability=0.9,
+                quote=f"Headline number {i}",
+                span=(0, 10),
+                signal=signal,
+                topic="headlines",
+            )
+            for i, signal in enumerate(signals)
+        ]
+        return EvidencePack("HDFCBANK", "Financials", PriceStats(), cards=cards)
+
+    def test_a_neutral_pack_is_quoted_by_both_sides(self):
+        pack = self._pack_with([0.0, 0.0])
+        bull = BullAgent().argue(pack)
+        bear = BearAgent().argue(pack)
+        for argument in (bull, bear):
+            self.assertEqual(argument.stance, "no_case")
+            self.assertEqual(argument.strength, 0.0)
+            self.assertEqual(argument.card_ids, [])
+            shown = argument.to_dict()["text"]
+            self.assertIn('"Headline number 0"', shown)
+            self.assertIn("[HDFCBANK-NEWS-03#p0]", shown)
+            self.assertIn("The verified statements it screened:", shown)
+            # the prompt-facing text is unchanged, so the model cache key cannot move
+            self.assertNotIn("verified statements", argument.text)
+
+    def test_an_empty_pack_keeps_the_bare_sentence(self):
+        bull = BullAgent().argue(self._pack_with([]))
+        bare = "No positive evidence survived screening for this name."
+        self.assertEqual(bull.to_dict()["text"], bare)
+        self.assertEqual(bull.stance, "no_case")
+
+    def test_a_signed_pack_still_argues_from_its_own_side(self):
+        pack = self._pack_with([0.6, -0.4])
+        bull = BullAgent().argue(pack)
+        bear = BearAgent().argue(pack)
+        self.assertEqual(bull.stance, "constructive")
+        self.assertEqual(bear.stance, "cautious")
+        self.assertNotIn("verified statements", bull.text)
