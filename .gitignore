@@ -5,4 +5,3 @@ data/feed_extra.jsonl
 
 # live-pull cache is written at runtime, never committed
 data/cache/
-.cache/

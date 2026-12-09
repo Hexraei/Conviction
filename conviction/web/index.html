@@ -208,7 +208,8 @@ function renderMode(data) {
   document.getElementById("mode-line").textContent = `${label}: ${m.note || ""}`;
   const calls = `${m.calls_ok + m.calls_failed || 0} model calls: ${m.calls_ok || 0} produced a usable ` +
     `case, ${m.calls_failed || 0} fell back to rules` +
-    (m.cache_hits ? `; ${m.cache_hits} replies replayed from the run cache` : "") +
+    (m.cache_hits ? `; ${m.cache_hits} replies replayed from the run cache, and with a key set ` +
+                    `the same prompts are argued live instead` : "") +
     `. Tokens in ${m.tokens_in || 0}, out ${m.tokens_out || 0}.`;
   const blocked = (m.blocked_model_claims || []).length;
   document.getElementById("mode-detail").textContent =
