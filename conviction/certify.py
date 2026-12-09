@@ -49,6 +49,7 @@ from typing import Any
 
 from . import pipeline, portfolio, shock
 from .adapter import load_dataset
+from .bound import worst_case  # noqa: F401 - re-exported: the shock and the page read it here
 from .certify_render import render as render
 from .citations import Claim, verify
 from .config import FORECAST
@@ -491,3 +492,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

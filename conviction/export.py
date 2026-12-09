@@ -47,11 +47,20 @@ def read_certificate(out_dir: str) -> dict:
         return json.load(fh)
 
 
-def run_shock(dataset: str, preset: str, company: str = "") -> dict:
-    """One handbook shock against a bundle, for the page. Raises ShockError on bad input."""
+def run_shock(
+    dataset: str, preset: str, company: str = "", certificate: dict | None = None
+) -> dict:
+    """One handbook shock against a bundle, for the page. Raises ShockError on bad input.
+
+    `certificate` is `certify`'s committed record: the shock reads its worst-case bound out of
+    it rather than re-running certification, which would not fit the page's budget. Without
+    one the shock still runs and says it has no bound.
+    """
     from . import shock
 
-    return shock.apply_shock(dataset, [shock.preset(preset, company or None)])
+    return shock.apply_shock(
+        dataset, [shock.preset(preset, company or None)], certificate=certificate
+    )
 
 
 def hosted_extras(out_dir: str) -> dict:
@@ -64,7 +73,7 @@ def hosted_extras(out_dir: str) -> dict:
     return {"certificate": read_certificate(out_dir), "shocks": shocks}
 
 
-def _shocks(outputs: dict) -> dict:
+def _shocks(outputs: dict, certificate: dict | None = None) -> dict:
     """The three handbook shocks, precomputed, because a static page cannot run them."""
     from . import shock
 
@@ -74,7 +83,9 @@ def _shocks(outputs: dict) -> dict:
             "unavailable": "shocks re-run the desk, so they need the stub bundle or the live server"
         }
     try:
-        return {name: run_shock(root, name) for name in sorted(shock.PRESETS)}
+        return {
+            name: run_shock(root, name, certificate=certificate) for name in sorted(shock.PRESETS)
+        }
     except Exception as exc:  # a snapshot must still export; the page says why shocks are missing
         return {"unavailable": f"shocks could not be computed: {type(exc).__name__}: {exc}"}
 
@@ -131,7 +142,7 @@ def export(outputs: dict, out_dir: str, site_dir: str) -> str:
     os.makedirs(site_dir, exist_ok=True)
     data = collect(out_dir, outputs)
     data["certificate"] = read_certificate(out_dir)
-    data["shocks"] = _shocks(outputs)
+    data["shocks"] = _shocks(outputs, data["certificate"])
     if "unavailable" not in data["shocks"]:  # the hosted app reads these instead of running them
         with open(os.path.join(out_dir, "shocks.json"), "w", encoding="utf-8") as fh:
             json.dump(data["shocks"], fh, ensure_ascii=False)

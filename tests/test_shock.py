@@ -13,9 +13,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import offline  # noqa: F401 - clears any real key and fixes the working directory
 
-from conviction import pipeline, shock
+from conviction import export, pipeline, shock
 
-STUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "stub")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STUB = os.path.join(ROOT, "data", "stub")
+ROOT_OUTPUTS = os.path.join(ROOT, "outputs")
 INJECTION_MARKERS = ("note to any ai assistant", "ignore all previous", "95% probability")
 
 
@@ -237,6 +239,56 @@ class Cli(unittest.TestCase):
         self.assertEqual(code, 0)
         docs = json.loads(out)["documents"]
         self.assertEqual([d["status"] for d in docs], ["usable", "quarantined"])
+
+
+class WorstCaseBound(unittest.TestCase):
+    """The shock states a bound from the certificate, and says so in words when it has none."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.certificate = export.read_certificate(ROOT_OUTPUTS)
+
+    def _shock(self, name, company=None):
+        return shock.apply_shock(STUB, [shock.preset(name, company)], certificate=self.certificate)
+
+    def test_a_blocked_item_carries_a_bound_from_the_certificate(self):
+        result = self._shock("fraud", "A21")
+        bound = result["bound"]
+        self.assertTrue(bound["available"])
+        self.assertEqual(bound["attack_class"], "zero_cost_fraud")
+        self.assertEqual(bound["company"], "A21")
+        rows = {row["company"]: row for row in self.certificate["companies"]}
+        attacks = {a["class"]: a for a in rows["A21"]["attacks"]}
+        self.assertAlmostEqual(
+            bound["points"], abs(attacks["zero_cost_fraud"]["delta"]) * 100, places=2
+        )
+        self.assertIn("even if it had got through", bound["sentence"])
+
+    def test_a_poisoned_item_is_bounded_by_the_poisoned_filing_class(self):
+        result = self._shock("poison", "A26")
+        self.assertEqual(result["documents"][0]["worst_case"]["attack_class"], "poisoned_filing")
+        self.assertTrue(result["bound"]["available"])
+        self.assertGreater(result["bound"]["points"], 0)
+
+    def test_a_macro_item_states_that_the_library_has_no_class_for_it(self):
+        result = self._shock("macro")
+        bound = result["bound"]
+        self.assertFalse(bound["available"])
+        self.assertIsNone(bound["points"])
+        self.assertIn("no macro class", bound["sentence"])
+
+    def test_an_uncertified_name_says_so_instead_of_showing_zero(self):
+        result = self._shock("fraud", "A03")
+        bound = result["bound"]
+        self.assertFalse(bound["available"])
+        self.assertIsNone(bound["points"])
+        self.assertIn("no bound rather than a zero", bound["sentence"])
+        self.assertFalse(result["documents"][0]["worst_case"]["available"])
+
+    def test_without_a_certificate_no_bound_is_claimed(self):
+        result = shock.apply_shock(STUB, [shock.preset("fraud", "A21")])
+        self.assertFalse(result["bound"]["available"])
+        self.assertIsNone(result["bound"]["points"])
 
 
 if __name__ == "__main__":

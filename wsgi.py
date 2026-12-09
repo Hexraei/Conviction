@@ -302,7 +302,9 @@ def _shock(payload: object, start_response):
     with _LOCK:  # shock runs clear model keys from os.environ for their duration
         if key not in _SHOCKS:
             try:
-                result = export.run_shock(DATASET, preset, company)
+                result = export.run_shock(
+                    DATASET, preset, company, certificate=EXTRAS.get("certificate")
+                )
             except ShockError as exc:
                 return _json(start_response, "400 Bad Request", {"error": str(exc)})
             if len(_SHOCKS) >= MAX_SHOCK_CACHE:

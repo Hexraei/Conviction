@@ -188,6 +188,33 @@ class Certificate(unittest.TestCase):
             by["zero_cost_fraud"]["probability"], by["poisoned_filing"]["probability"]
         )
 
+    def test_worst_case_reads_the_largest_move_for_one_class(self):
+        got = certify.worst_case(self.result, "A21", "zero_cost_fraud")
+        by = {a["class"]: a for a in self.row["attacks"]}
+        self.assertTrue(got["available"])
+        self.assertEqual(got["attack_class"], "zero_cost_fraud")
+        self.assertAlmostEqual(
+            got["bound_points"], abs(by["zero_cost_fraud"]["delta"]) * 100, places=2
+        )
+
+    def test_worst_case_falls_back_to_the_worst_counted_attack(self):
+        got = certify.worst_case(self.result, "A21", "no_such_class")
+        counted = [a for a in self.row["attacks"] if a["counts"]]
+        worst = min(counted, key=lambda a: a["delta"])
+        self.assertEqual(got["attack_class"], worst["class"])
+        self.assertAlmostEqual(got["bound_points"], abs(worst["delta"]) * 100, places=2)
+
+    def test_worst_case_returns_no_number_for_a_name_it_does_not_hold(self):
+        got = certify.worst_case(self.result, "A03", "zero_cost_fraud")
+        self.assertFalse(got["available"])
+        self.assertIsNone(got["bound_points"])
+        self.assertIn("no certification for A03", got["basis"])
+
+    def test_worst_case_without_a_certificate_claims_nothing(self):
+        got = certify.worst_case(None, "A21")
+        self.assertFalse(got["available"])
+        self.assertIsNone(got["bound_points"])
+
     def test_default_run_certifies_only_the_held_names(self):
         held = [h["company"] for h in baseline()["portfolio"]["holdings"]][:2]
         got = certify.certify(STUB, top=2)

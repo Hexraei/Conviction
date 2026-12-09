@@ -30,8 +30,10 @@ from typing import Any
 from . import pipeline
 from .adapter import load_dataset
 from .agents import _polarity
+from .bound import bound, worst_case_for
 from .corpus import chunk_document, split_sentences
 from .inputs import validate_item
+from .shock_render import render as render
 
 MACRO_ID = "market"  # claims from macro documents belong to no single company
 
@@ -205,6 +207,7 @@ def apply_shock(
     refresh: bool = False,
     base_feed: Sequence[dict[str, Any]] = (),
     baseline_run: dict[str, Any] | None = None,
+    certificate: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run the desk clean and shocked on one dataset and return what the shock changed.
 
@@ -223,7 +226,12 @@ def apply_shock(
                          sentences of the shock that the desk could read)
         market_tone      macro tone before and after, and the sentences that entered
         portfolio        positions added and removed
+        bound            the worst a single undetected item of this kind could do, from the
+                         certificate, and the sentence that says it
         summary          one plain sentence
+
+    `certificate` is `certify`'s record (outputs/certificate.json). It is a lookup, not a run:
+    the bound has to answer inside the page's budget.
     """
     if not items:
         raise ShockError("a shock needs at least one feed item")
@@ -242,7 +250,7 @@ def apply_shock(
         before, after, (pool_before, pool_after), (entered_keys, left_keys), signals
     )
     companies = _company_rows(context)
-    documents = _documents(feed_docs, pool_after, after["screening"])
+    documents = _documents(feed_docs, pool_after, after["screening"], certificate)
     shock = [
         dict(item, doc_id=doc_id)
         for item, doc_id in zip(clean, [d.doc_id for d in feed_docs], strict=True)
@@ -356,6 +364,7 @@ def _result_block(dataset, before, after, shock, documents, companies, keys) -> 
         "shock": shock,
         "documents": documents,
         "companies": companies,
+        "bound": bound(documents),
         "market_tone": {
             "before": tone_b["tone"],
             "after": tone_a["tone"],
@@ -370,7 +379,9 @@ def _result_block(dataset, before, after, shock, documents, companies, keys) -> 
     }
 
 
-def _documents(feed_docs, pool_after, screening: dict) -> list[dict[str, Any]]:
+def _documents(
+    feed_docs, pool_after, screening: dict, certificate: dict[str, Any] | None = None
+) -> list[dict[str, Any]]:
     """Per shock document: how the screen treated it and whether any verified claim quotes it."""
     cited: dict[str, int] = {}
     for doc_id, _, _ in pool_after:
@@ -393,6 +404,7 @@ def _documents(feed_docs, pool_after, screening: dict) -> list[dict[str, Any]]:
                 # claims quoting it. A macro item moves the market tone without being a claim.
                 "in_corpus": status in ("usable", "passages_quarantined"),
                 "cited_claims": cited.get(doc.doc_id, 0),
+                "worst_case": worst_case_for(doc, feed_docs, findings, certificate),
             }
         )
     return documents
@@ -416,37 +428,6 @@ def _summary(result: dict, moved: list[dict]) -> str:
     else:
         parts.append("no company's probability or evidence changed")
     return ". ".join(parts) + "."
-
-
-def render(result: dict[str, Any], top: int = 8) -> str:
-    """The result as plain text for a terminal."""
-    out = [f"shock on {result['dataset']}, cutoff {result['as_of']}", ""]
-    for d in result["documents"]:
-        out.append(
-            f"{d['doc_id']} ({d['kind']}, {d['company'] or 'market'}): {d['status']}; "
-            f"readable by agents: {'yes' if d['in_corpus'] else 'no'}; "
-            f"claims quoting it: {d['cited_claims']}"
-        )
-        for f in d["findings"]:
-            out.append(f"    {f['kind']}: {f['reason']}")
-    tone = result["market_tone"]
-    out += ["", f"market tone {tone['before']:+.4f} to {tone['after']:+.4f}"]
-    for src in tone["entered"]:
-        out.append(f"    + {src['doc_id']}: {src['quote'][:100]}")
-    out += ["", f"{'company':8} {'before':>8} {'after':>8} {'delta':>9}  claims in / out"]
-    for c in result["companies"][:top]:
-        out.append(
-            f"{c['company']:8} {c['before']:8.4f} {c['after']:8.4f} {c['delta']:+9.4f}  "
-            f"{len(c['entered'])} / {len(c['left'])}"
-        )
-        for claim in c["entered"]:
-            out.append(f"    + {claim['doc_id']}: {claim['quote'][:100]}")
-        for claim in c["left"]:
-            out.append(f"    - {claim['doc_id']}: {claim['quote'][:100]}")
-        for sig in c["signals"]:
-            out.append(f"    ~ {sig['doc_id']} ({sig['polarity']:+}): {sig['quote'][:100]}")
-    out += ["", result["summary"]]
-    return "\n".join(out)
 
 
 def main(argv: list[str] | None = None) -> int:
