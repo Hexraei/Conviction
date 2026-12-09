@@ -247,6 +247,19 @@ function renderReasoning(data) {
       const claims = side && side.claims;
       $(id).innerHTML = head(side) + ((claims && claims.length) ? claims.map(claimHtml).join("") : `<p class="note">${esc(empty)}</p>`);
     };
+    // When neither side found a quotable passage, say why in one sentence and show what the name does have.
+    const silent = !((r.bull && r.bull.claims) || []).length && !((r.bear && r.bear.claims) || []).length;
+    const box = $("debate-empty");
+    box.hidden = !silent;
+    if (silent) {
+      const own = (f.drivers || []).slice(0, 3).map(x => claimHtml({quote: x.claim, passage_id: x.passage_id, doc_id: x.doc_id,
+        reliability: x.source_reliability, source_url: x.source_url}));
+      box.innerHTML = `<b>${esc(code)} has no bull or bear case in this run.</b> ` +
+        `${r.argued_by === "model" ? "" : "This run argued with rules only, and the bull and bear speak only when a quoted passage survives screening; for this name none did. "}` +
+        `The probability above still comes from the scoring code and the price.` +
+        (own.length ? `<p class="note">Verified quotes this name does have:</p>${own.join("")}`
+                    : `<p class="note">No verified quote exists for this name in this run.</p>`);
+    }
     fill("side-bull", r.bull, "No positive evidence survived screening for this company.");
     fill("side-bear", r.bear, "No negative evidence survived screening for this company.");
     const answers = (r.bear && r.bear.answers) || {};
