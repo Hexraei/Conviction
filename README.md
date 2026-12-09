@@ -116,14 +116,17 @@ data/stub (demo, tests) ─────────► adapter.py ────�
 | `conviction/manipulation.py` | Quarantines prompt injection at passage level, blocks rumour wording and coordinated hype before any reader sees them. |
 | `conviction/corpus.py` | Paragraph passages with character offsets, sentence spans, TF-IDF retrieval, provenance carried through. |
 | `conviction/agents.py` | Research agent (evidence cards), bull / bear / risk agents, judge agent (thesis). |
+| `conviction/agent_llm.py` | Optional Gemma phrasing, citation re-check, reasoning traces, median-of-three judge nudges at forecast time. |
 | `conviction/citations.py` | Verifier: verbatim span, doc/passage identity, numbers in the quote and in the passage, paraphrase refused with its own reason. |
 | `conviction/forecast.py` | Cross-sectional score → probability, walk-forward Platt calibration with standard errors, macro tilt. |
 | `conviction/portfolio.py` | Edge-scaled sizing, position/sector/cash caps, drawdown de-risk, five stress scenarios. |
+| `conviction/investor_copy.py` | Per-stock plain-language copy with English / Hindi / Tamil fallbacks (Gemma when keyed). |
 | `conviction/explain.py` | Plain-language page, macro backdrop, risk disclosures, Hindi summary. |
 | `conviction/pipeline.py` | Orchestrator, run-to-run diff, provenance into claims. |
 | `conviction/server.py`, `web/index.html` | Dependency-free UI: add a feed item, re-run, read the diff. |
 | `conviction/export.py` | Static snapshot with the run inlined, for a static host. |
 | `conviction/providers.py` | Model access, declared and bounded; deterministic engine by default. |
+| `scripts/fetch_live.py` | Writes a bundle-shaped live snapshot for `adapter.py` (Yahoo, optional jugaad-data, cache, stub). |
 | `scripts/make_stub_dataset.py` | Deterministic demo bundle with the planted attacks, used for tests and offline demos. |
 
 ### The eight requirements, and where each one lives

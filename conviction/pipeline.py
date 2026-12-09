@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from . import explain as explain_mod
+from . import investor_copy as investor_mod
 from . import llm
 from .adapter import Doc, load_dataset
 from .agents import (AgentRuntime, Argument, BearAgent, BullAgent, EvidencePack, JudgeAgent,
@@ -265,6 +266,22 @@ def _caught(docs: Sequence[Doc], screened: Dict) -> Dict:
     return {"findings": findings[:3], "passages": screened["quarantined_passages"][:2]}
 
 
+def _attach_derived(outputs: Dict, book: Dict, provider=None, ledger=None) -> None:
+    gemini_map = investor_mod.build_gemini_map(outputs, provider, ledger) if provider else {}
+    outputs["investor_notes"] = investor_mod.build_investor_notes(outputs, gemini_map)
+    outputs["risk_panel"] = {
+        "limits": LIMITS,
+        "exposure_vs_caps": book.get("exposure_vs_caps", {}),
+        "limit_checks": book.get("limit_checks", {}),
+        "stress_tests": book.get("stress_tests", []),
+        "holdings": [{"company": h["company"], "weight": h["weight"],
+                      "size_reason": h.get("size_reason", "")} for h in book.get("holdings", [])],
+        "disclaimer": investor_mod.DISCLAIMER,
+    }
+    outputs["explain_md"] = explain_mod.build(outputs)["explain_md"]
+    outputs["thesis_md"] = _thesis_markdown(outputs)
+
+
 def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         as_of: Optional[str] = None, provider_name: Optional[str] = None,
         refresh: bool = False, model_focus: Optional[Sequence[str]] = None,
@@ -314,7 +331,8 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
     verification = _verify_packs(packs, corpus)
 
     theses = []
-    forecasts, calibration = build_forecast(adapter, corpus, packs, as_of)
+    forecasts, calibration = build_forecast(adapter, corpus, packs, as_of,
+                                            provider=provider, ledger=ledger, out_dir=out_dir)
     prob_by_company = {f["company"]: f["probability"] for f in forecasts}
     runtime = AgentRuntime(provider=provider, corpus=corpus, ledger=ledger, out_dir=out_dir)
     models_used = [provider.name] if provider.name != "deterministic" else []
@@ -373,6 +391,10 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         },
         "rate_shock_view": rate_view,
         "model": _model_block(model, debate, bool(use_model), model_focus),
+        "passage_index": {
+            p.passage_id: {"text": p.text, "start": p.start, "doc_id": p.doc_id,
+                           "source_url": p.source_url, "fetched_at": p.fetched_at}
+            for p in corpus.passages if p.status == "usable"},
         "budget": {
             "stopped_at": budget_stop,
             "message": (f"token budget of {ledger.budget} spent before {budget_stop}; "
@@ -401,8 +423,7 @@ def run(dataset_dir: str, out_dir: str, feed_path: Optional[str] = None,
         "_feed_docs": [{"doc_id": d.doc_id, "company": d.company, "kind": d.kind,
                         "title": d.title} for d in docs if d.extra.get("injected_at_runtime")],
     }
-    outputs["explain_md"] = explain_mod.build(outputs)["explain_md"]
-    outputs["thesis_md"] = _thesis_markdown(outputs)
+    _attach_derived(outputs, book, provider=provider, ledger=ledger)
     outputs["diff_vs_previous"] = _diff(out_dir, outputs)
     return outputs
 

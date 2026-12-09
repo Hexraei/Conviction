@@ -9,7 +9,7 @@ import json
 import os
 import re
 from datetime import datetime
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple  # Sequence used by _median
 
 from .agents import EvidenceCard, EvidencePack
 from .citations import Claim, verify
@@ -132,3 +132,48 @@ def phrase_from_cards(
                         "output": data, "published": joined, "blocked": blocked,
                         "verify": audit, "at": datetime.now().isoformat(timespec="seconds")})
     return joined, card_ids, blocked, audit
+
+
+def median_judge_score_nudges(packs, provider, ledger, out_dir=None) -> Dict[str, float]:
+    """Three Gemma judge score nudges per company; median; falls back to {} on any error."""
+    if not provider or provider.name != "gemini":
+        return {}
+    out: Dict[str, float] = {}
+    for code, pack in packs.items():
+        payload = {
+            "company": code,
+            "cards": [{"card_id": c.card_id, "quote": c.quote, "signal": c.signal}
+                      for c in pack.cards[:4]],
+            "price_context": pack.stats.to_dict(),
+        }
+        samples: List[float] = []
+        for i in range(3):
+            if ledger and not ledger.can_spend(50):
+                break
+            try:
+                completion = provider.phrase(f"judge_score_nudge_{i}", payload)
+            except Exception as exc:
+                log_trace(out_dir, {"model": provider.name, "task": "judge_score_nudge",
+                                    "company": code, "error": str(exc)})
+                continue
+            if not completion or not completion.text:
+                continue
+            if ledger:
+                ledger.spend(completion.tokens_in + completion.tokens_out)
+            try:
+                data = json.loads(completion.text)
+                delta = float(data.get("score_nudge", 0.0))
+                samples.append(max(-0.4, min(0.4, delta)))
+            except (json.JSONDecodeError, TypeError, ValueError):
+                continue
+        if samples:
+            out[code] = _median(samples)
+    return out
+
+
+def _median(values: Sequence[float]) -> float:
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2.0

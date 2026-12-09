@@ -72,6 +72,7 @@ class PriceStats:
     last_close: float = 0.0
     momentum_20: float = 0.0
     momentum_60: float = 0.0
+    momentum_120: float = 0.0
     vol_60: float = 0.0
     drawdown_120: float = 0.0
     rel_strength_20: float = 0.0
@@ -121,9 +122,10 @@ def price_stats(rows: Sequence[PriceRow], index: Sequence[PriceRow]) -> PriceSta
     v20 = sum(vols[-20:]) / 20
     v60 = sum(vols[-60:]) / 60
     turnover = sum(r.close * r.volume for r in rows[-20:]) / 20
+    m120 = window_momentum(120) if len(closes) > 120 else window_momentum(60)
     return PriceStats(last_close=closes[-1], momentum_20=window_momentum(20),
-                      momentum_60=window_momentum(60), vol_60=vol, drawdown_120=drawdown,
-                      rel_strength_20=window_momentum(20) - idx20,
+                      momentum_60=window_momentum(60), momentum_120=m120, vol_60=vol,
+                      drawdown_120=drawdown, rel_strength_20=window_momentum(20) - idx20,
                       volume_trend=(v20 / v60 - 1.0) if v60 else 0.0, avg_turnover=turnover)
 
 

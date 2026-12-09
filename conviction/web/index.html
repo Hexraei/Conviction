@@ -42,6 +42,15 @@
   .side .claim:first-of-type { border-top:0; padding-top:0; margin-top:0; }
   .side blockquote { font-size:13px; }
   .judge { background:#fbfbfd; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0 0 4px; }
+  .hl { background:#fff3b0; padding:0 2px; border-radius:2px; }
+  .passage-box { font-size:13px; background:#fbfbfd; border:1px solid var(--line); border-radius:8px;
+                 padding:10px; margin-top:6px; }
+  .investor-box { border-left:3px solid var(--accent); padding:10px 12px; background:#f8faff; margin:8px 0; }
+  .disc-bar { position:sticky; bottom:0; background:#fff8e6; border-top:1px solid #eadbb5;
+              padding:10px 32px; font-size:13px; color:#5b4a1a; }
+  .lang-btn { font:inherit; padding:4px 10px; margin-right:6px; border:1px solid var(--line);
+              border-radius:6px; background:#fff; cursor:pointer; }
+  .lang-btn[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
   @media (max-width: 700px) { .debate { grid-template-columns:1fr; } }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -112,11 +121,33 @@
       direction on its own, so the same sentence always lands on the same side.</p>
   </section>
 
+  <section id="sec-risk">
+    <h2>Risk panel (limits, exposure, stress)</h2>
+    <table id="risk" aria-label="Risk limits"><thead><tr>
+      <th scope="col">Limit</th><th scope="col">Cap</th><th scope="col">Current</th><th scope="col">Headroom</th>
+    </tr></thead><tbody></tbody></table>
+    <p class="note" id="risknote"></p>
+    <table id="st" aria-label="Stress tests"><thead><tr><th scope="col">Stress scenario</th><th scope="col">Impact on book</th></tr></thead><tbody></tbody></table>
+    <table id="sz" aria-label="Position sizing reasons"><thead><tr>
+      <th scope="col">Company</th><th scope="col">Weight</th><th scope="col">Why this size</th>
+    </tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="sec-investor">
+    <h2>What this means for you (per stock)</h2>
+    <div id="langbar">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button>
+      <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+    <p class="note" id="inv-disc"></p>
+    <div id="investor"></div>
+  </section>
+
   <section id="sec-portfolio">
     <h2>Paper portfolio</h2>
     <table id="pf" aria-label="Paper portfolio"><thead><tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Weight</th><th scope="col">Paper notional (INR)</th></tr></thead><tbody></tbody></table>
     <p class="note" id="pfnote"></p>
-    <table id="st" aria-label="Stress tests"><thead><tr><th scope="col">Stress scenario</th><th scope="col">Impact on book</th></tr></thead><tbody></tbody></table>
   </section>
 
   <section id="sec-manipulation">
@@ -169,8 +200,11 @@
     <div id="explain"></div>
   </section>
 </main>
+<div class="disc-bar" id="sticky-disc" role="note"></div>
 <script>
 const pct = v => (v*100).toFixed(1) + "%";
+let __STORE = null;
+let __LANG = "en";
 // Every value rendered below comes from a document or a feed item, which means a
 // stranger may have written it. Nothing reaches the DOM as markup except through
 // esc(); links only survive if they are http(s).
@@ -190,6 +224,68 @@ function labelCells() {
 }
 new MutationObserver(labelCells).observe(document.body, { childList: true, subtree: true });
 labelCells();
+
+function passageHighlight(passageId, span, passages) {
+  const p = (passages || {})[passageId];
+  if (!p || !p.text) return esc(passageId);
+  const s0 = (span && span[0] != null) ? span[0] - (p.start || 0) : -1;
+  const s1 = (span && span[1] != null) ? span[1] - (p.start || 0) : -1;
+  if (s0 < 0 || s1 <= s0 || s1 > p.text.length) {
+    return `<div class="passage-box" id="passage-${esc(passageId)}">${esc(p.text.slice(0,220))}${p.text.length>220?"…":""}</div>`;
+  }
+  const t = p.text;
+  return (`<a href="#passage-${esc(passageId)}">${esc(passageId)}</a>`
+    + `<div class="passage-box" id="passage-${esc(passageId)}">`
+    + esc(t.slice(0, s0)) + `<mark class="hl">${esc(t.slice(s0, s1))}</mark>` + esc(t.slice(s1))
+    + `</div>`);
+}
+
+function renderInvestor(d) {
+  const notes = d.investor_notes || [];
+  document.getElementById("inv-disc").textContent = (notes[0] && notes[0].disclaimer) || d.risk_panel?.disclaimer || "";
+  document.getElementById("sticky-disc").textContent = document.getElementById("inv-disc").textContent;
+  document.getElementById("investor").innerHTML = notes.map(n => {
+    const text = n[__LANG] || n.en || "";
+    return `<div class="investor-box"><b>${esc(n.company)}</b><p>${esc(text)}</p></div>`;
+  }).join("");
+}
+
+function renderRisk(d) {
+  const rp = d.risk_panel || {};
+  const ex = rp.exposure_vs_caps || d.portfolio.exposure_vs_caps || {};
+  const rows = [];
+  if (ex.max_position) {
+    rows.push(["Max single stock", pct(ex.max_position.cap), pct(ex.max_position.largest_holding),
+               pct(ex.max_position.headroom)]);
+  }
+  (ex.max_sector?.sectors || []).forEach(s => {
+    rows.push([`Sector ${s.sector}`, pct(ex.max_sector.cap), pct(s.weight), pct(s.headroom)]);
+  });
+  if (ex.min_cash) {
+    rows.push(["Min cash", pct(ex.min_cash.cap), pct(ex.min_cash.actual), pct(ex.min_cash.surplus)]);
+  }
+  if (ex.max_drawdown) {
+    rows.push(["Est. drawdown", pct(ex.max_drawdown.cap), pct(ex.max_drawdown.estimated),
+               pct(ex.max_drawdown.headroom)]);
+  }
+  document.querySelector("#risk tbody").innerHTML = rows.map(r => row(r.map(c => esc(c)))).join("")
+    || "<tr><td colspan=4>No holdings</td></tr>";
+  document.getElementById("risknote").textContent =
+    `Limit checks: ${Object.entries(rp.limit_checks || d.portfolio.limit_checks || {}).map(([k,v]) => `${k}:${v?"ok":"BREACH"}`).join(" ")}`;
+  document.querySelector("#st tbody").innerHTML = (rp.stress_tests || d.portfolio.stress_tests || []).map(s =>
+    row([esc(s.scenario), pct(s.portfolio_impact)])).join("");
+  const holds = rp.holdings || d.portfolio.holdings || [];
+  document.querySelector("#sz tbody").innerHTML = holds.map(h =>
+    row([`<b>${esc(h.company)}</b>`, pct(h.weight), esc(h.size_reason || "")])).join("");
+}
+
+document.getElementById("langbar").addEventListener("click", e => {
+  const btn = e.target.closest(".lang-btn");
+  if (!btn) return;
+  __LANG = btn.dataset.lang || "en";
+  document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  if (__STORE) renderInvestor(__STORE);
+});
 
 // The reasoning view: three cases side by side for one company, every claim quoted.
 function claimHtml(claim) {
@@ -314,6 +410,7 @@ function renderCitations(data) {
   const wanted = new URLSearchParams(location.search).get("company");
   const start = codes.includes(wanted) ? wanted : codes[0];
   picker.value = start;
+  const passages = data.passage_index || {};
   const show = code => {
     const rows = (byCompany[code] || []).slice(0, 8);
     document.getElementById("cit-pick").textContent =
@@ -324,8 +421,8 @@ function renderCitations(data) {
         ? `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener">open the source</a>`
         : `${esc(c.doc_id)} <span class="note">(in the submitted bundle)</span>`;
       return row([
-        `\u201c${esc(c.quote.length > 150 ? c.quote.slice(0, 150) + "\u2026" : c.quote)}\u201d`,
-        `<span class="pill">${esc(c.passage_id)}</span><br><span class="note">characters ${esc(c.span[0])}\u2013${esc(c.span[1])}</span>`,
+        `<a href="#passage-${esc(c.passage_id)}">\u201c${esc(c.quote.length > 150 ? c.quote.slice(0, 150) + "\u2026" : c.quote)}\u201d</a>`,
+        passageHighlight(c.passage_id, c.span, passages),
         `${link}<br><span class="note">${esc((c.fetched_at || "").slice(0, 16).replace("T", " "))}</span>`]);
     }).join("");
     document.getElementById("cit-summary").textContent =
@@ -338,6 +435,7 @@ function renderCitations(data) {
 async function load() {
   const d = window.__DATA__ || await (await fetch("/api/outputs")).json();
   if (!d || d.empty) return;
+  __STORE = d;
   if (window.__STATIC__) {
     const form = document.getElementById("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
@@ -366,9 +464,14 @@ async function load() {
       ? `${esc(f.drivers[0].claim.slice(0,95))}${f.drivers[0].claim.length>95?"…":""} <span class="pill">${esc(f.drivers[0].passage_id)}</span>`
       : '<span class="flag">no verified driver</span>'])).join("");
   const b = d.calibration.brier;
+  const bh = (d.calibration.brier_holdout || {});
   document.getElementById("cal").textContent =
     `Calibration on visible history (${d.calibration.observations} resolved calls): Brier ${b.calibrated} calibrated, ` +
-    `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip. Base rate ${pct(d.calibration.base_rate)}.`;
+    `${b.uncalibrated} uncalibrated, ${b.coin_flip_0_5} for a coin flip. ` +
+    (bh.after_new_features != null
+      ? `Holdout ${bh.split}: legacy ${bh.before_legacy_features} → new ${bh.after_new_features}. `
+      : "") +
+    `Base rate ${pct(d.calibration.base_rate)}.`;
   const pb = document.querySelector("#pf tbody");
   pb.innerHTML = d.portfolio.holdings.map(h => row([`<b>${esc(h.company)}</b>`, esc(h.sector), pct(h.weight),
     esc(h.paper_notional_inr.toLocaleString("en-IN"))])).join("") || "<tr><td colspan=4>No positions cleared the bar; the book is in cash.</td></tr>";
@@ -393,8 +496,8 @@ async function load() {
     `Expected excess return over the horizon ${pct(d.portfolio.expected_excess_return_horizon)}, ` +
     `estimated worst dip ${pct(d.portfolio.estimated_max_drawdown_horizon)}, estimated Sharpe ${d.portfolio.estimated_sharpe}. ` +
     `Limits: ${limits}.`;
-  document.querySelector("#st tbody").innerHTML = d.portfolio.stress_tests.map(s =>
-    row([esc(s.scenario), pct(s.portfolio_impact)])).join("");
+  renderRisk(d);
+  renderInvestor(d);
   const KIND_WORDS = {coordinated_hype: "coordinated hype", planted_rumour: "planted rumour",
                       prompt_injection: "hidden instruction", unverified_news: "unverified news"};
   const ACTION_WORDS = {blocked_as_evidence: "kept out of the evidence",
@@ -435,7 +538,6 @@ async function load() {
   document.getElementById("explain").innerHTML = renderMarkdown(d.explain_md);
 
   renderCitations(d);
-    `${d.citations.counts.verified} claims verified, ${d.citations.counts.blocked} blocked for want of a verifiable source.`;
 
   // ?view=<section> renders one panel, for screenshots and deep links
   const view = new URLSearchParams(location.search).get("view");

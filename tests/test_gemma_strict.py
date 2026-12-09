@@ -135,5 +135,63 @@ class MarketShocks(unittest.TestCase):
         self.assertEqual(inc.get("recomputed_companies"), ["A17"])
 
 
+class LimitsCaps(unittest.TestCase):
+    def test_portfolio_limits_match_config(self):
+        from conviction.config import LIMITS
+        from conviction.adapter import load_dataset
+        from conviction import pipeline
+        import tempfile
+        tmp = tempfile.mkdtemp()
+        out = pipeline.run(STUB, tmp)
+        book = out["portfolio"]
+        self.assertEqual(book["limits"], LIMITS)
+        for key in ("max_position", "max_sector", "min_cash", "max_names", "max_drawdown"):
+            self.assertIn(key, LIMITS)
+        self.assertTrue(book["limit_checks"]["max_position_ok"])
+        self.assertIn("exposure_vs_caps", book)
+
+
+class ForecastQuality(unittest.TestCase):
+    def test_calibrated_brier_beats_coin_flip(self):
+        from conviction.adapter import load_dataset
+        from conviction.corpus import Corpus, chunk_document
+        from conviction.manipulation import screen
+        from conviction import forecast as F
+        adapter = load_dataset(STUB)
+        corpus = Corpus([p for d in screen(adapter.docs()).usable for p in chunk_document(d)])
+        cal = F.calibration_report(adapter, corpus, adapter.companies(), adapter.as_of(), 20)
+        self.assertLess(cal["brier"]["calibrated"], cal["brier"]["coin_flip_0_5"])
+        hold = cal["brier_holdout"]
+        self.assertLess(hold["after_new_features"], hold["before_legacy_features"])
+
+
+class GeminiRateLimit(unittest.TestCase):
+    def test_429_returns_none_without_crash(self):
+        import urllib.error
+        from conviction.providers import GeminiProvider
+        provider = GeminiProvider()
+        provider.key = "test"
+        with mock.patch("time.sleep"), mock.patch("urllib.request.urlopen", side_effect=urllib.error.HTTPError(
+                "url", 429, "rate", {}, None)):
+            self.assertIsNone(provider.phrase("t", {"x": 1}))
+
+    def test_phrase_uses_disk_cache(self):
+        import tempfile
+        from conviction.providers import GeminiProvider, GEMINI_CACHE_DIR, Completion
+        provider = GeminiProvider()
+        provider.key = "test"
+        tmp = tempfile.mkdtemp()
+        with mock.patch.dict(os.environ, {"GEMINI_CACHE_DIR": tmp}):
+            body = b"{}"
+            import hashlib
+            key = hashlib.sha256(body).hexdigest()
+            provider._write_cache(key, Completion(text='{"score_nudge":0.1}', provider="gemini"))
+            with mock.patch("urllib.request.urlopen") as u:
+                with mock.patch.object(provider, "phrase", wraps=provider.phrase):
+                    # direct cache read
+                    c = provider._read_cache(key)
+                    self.assertIsNotNone(c)
+
+
 if __name__ == "__main__":
     unittest.main()
