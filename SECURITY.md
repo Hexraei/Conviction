@@ -45,8 +45,11 @@ what it may treat as evidence.
 - Malformed JSON, or JSON that is not an object: `400`.
 - Rejections never echo the payload back, so an error message cannot be used to
   reflect content.
-- Dataset paths containing `..`, or pointing at a directory that does not exist:
-  refused at startup with a message naming the path.
+- A dataset path that is not a bundle: refused at validation with a message naming what
+  it looked for. The dataset path is an operator argument (command line or
+  `CONVICTION_DATASET`) and no request can reach it, so it is checked rather than
+  sanitised: a wrong path fails loudly instead of being rewritten into something that
+  happens to load.
 
 ## Headers on every response
 

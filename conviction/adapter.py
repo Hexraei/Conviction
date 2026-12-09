@@ -135,19 +135,18 @@ def _resolve_base(root: str) -> str:
 
 
 def _safe_root(root: str) -> str:
-    """Refuse a dataset path that climbs out of the directory it was given.
+    """Resolve a dataset path and refuse one that is not a directory.
 
-    The dataset path is an operator argument, not something a visitor sends, but a
-    path that escapes its own directory is a mistake worth refusing loudly instead
-    of quietly reading files the desk was never pointed at.
+    No request can influence this path: it comes from the command line or from
+    `CONVICTION_DATASET`. So the job here is not to sanitise a stranger's string but
+    to fail loudly on a wrong one. A path that is not a bundle fails at `validate()`
+    with a message naming what it looked for, which is the useful error.
     """
     if not root or not root.strip():
         raise DatasetError("dataset path is empty")
-    if any(part == ".." for part in pathlib.PurePath(root).parts):
-        raise DatasetError(f"dataset path {root!r} climbs out of its directory: '..' is not allowed")
     resolved = os.path.abspath(root)
     if not os.path.isdir(resolved):
-        raise DatasetError(f"dataset path {resolved} is not a directory")
+        raise DatasetError(f"dataset directory not found: {resolved}")
     return resolved
 
 

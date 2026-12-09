@@ -188,14 +188,15 @@ class Escaping(unittest.TestCase):
 class FileAccess(unittest.TestCase):
     """No path is built from anything a visitor sends, and a climbing path is refused."""
 
-    def test_dataset_path_cannot_climb(self):
-        for bad in ("../../etc", "data/../../etc", "..", ""):
+    def test_hostile_dataset_name_fails_loudly(self):
+        """A path that is not a bundle is refused with a reason, never read silently."""
+        for bad in ("", "data/does-not-exist", "../../etc", "/etc", "/etc/passwd"):
             with self.assertRaises(DatasetError):
-                JsonDatasetAdapter(bad)
+                JsonDatasetAdapter(bad).validate()
 
-    def test_missing_dataset_directory_is_refused(self):
+    def test_dataset_path_that_is_a_file_is_refused(self):
         with self.assertRaises(DatasetError):
-            JsonDatasetAdapter("data/does-not-exist")
+            JsonDatasetAdapter("data/stub/prices.csv")
 
     def test_feed_path_is_never_taken_from_the_request(self):
         page = (ROOT / "conviction" / "server.py").read_text(encoding="utf-8")
