@@ -65,6 +65,11 @@
   tbody tr.sel > :first-child { box-shadow:inset 2px 0 0 var(--accent); }
   #fc thead th { position:sticky; top:56px; z-index:2; }
   td.wrapok, td.wrapok *, .wraptable td { white-space:normal; overflow:visible; }
+  #pf { table-layout:auto; }
+  #pf td, #pf tbody th { overflow:visible; text-overflow:clip; }
+  @media (min-width: 641px) { .w200 { width:200px; } .w160 { width:160px; } }
+  .wraptable tbody th { white-space:normal; overflow:visible; text-overflow:clip; }
+  #ct tbody th { font-weight:400; }
   .wraptable td, .wraptable tbody th { height:auto; padding-top:8px; padding-bottom:8px; vertical-align:top; }
   .sortbtn { all:unset; cursor:pointer; display:inline-flex; gap:4px; align-items:center; color:inherit; }
   .sortbtn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
@@ -170,10 +175,11 @@
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
   summary:focus-visible, .scroll:focus-visible, #drawer:focus-visible, #sec-reasoning:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
   @media (max-width: 1100px) {
-    #fc .c-sector, #fc .c-ev { display:none; }
+    #fc .c-sector, #fc col.c-sector { display:none; }
     .twocol { grid-template-columns:1fr; }
     .method { grid-template-columns:1fr; gap:16px; }
   }
+  @media (max-width: 900px) { #fc .c-ev { display:none; } }
   @media (max-width: 760px) { .debate { grid-template-columns:1fr; } .side { border-right:0; border-bottom:1px solid var(--line); } }
   @media (max-width: 640px) {
     .wrap { padding:0 16px; }
@@ -235,7 +241,7 @@
     <h2>Forecast: chance each name beats the index over the horizon</h2>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
-      <colgroup><col style="width:48px"><col style="width:144px"><col style="width:132px"><col style="width:96px"><col style="width:88px"><col style="width:64px"><col style="width:64px"><col style="width:112px"><col></colgroup>
+      <colgroup><col style="width:48px"><col style="width:144px"><col class="c-sector" style="width:132px"><col style="width:96px"><col style="width:88px"><col style="width:64px"><col style="width:64px"><col style="width:128px"><col class="c-ev"></colgroup>
       <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cal"></p>
     <p class="note">P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.</p>
@@ -313,7 +319,7 @@
   <section id="sec-manipulation" data-tab="evidence">
     <h2>Manipulation screen</h2>
     <div class="scroll" tabindex="0" role="region" aria-label="Manipulation screen, scrollable">
-    <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" style="width:160px">Finding</th><th scope="col" style="width:200px">Documents</th><th scope="col" style="width:200px">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
+    <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" class="w160">Finding</th><th scope="col" class="w200">Documents</th><th scope="col" class="w200">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cit"></p>
   </section>
@@ -330,7 +336,7 @@
     <div class="ctl"><div><label for="pick-citation">Company</label><select id="pick-citation"></select></div></div>
     <p class="note" id="cit-pick"></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Verified citations, scrollable">
-    <table id="ct" class="wraptable" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col" style="width:200px">Passage</th><th scope="col" style="width:200px">Source</th></tr></thead><tbody></tbody></table>
+    <table id="ct" class="wraptable" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col" class="w200">Passage</th><th scope="col" class="w200">Source</th></tr></thead><tbody></tbody></table>
     </div>
     <p><button class="ghost" type="button" id="cit-all" hidden>Show all</button></p>
     <p class="note" id="cit-summary"></p>
