@@ -250,8 +250,14 @@ def certify(dataset: str, companies: Optional[Sequence[str]] = None, feed: Seque
                                        .get("thesis") or {}).get("stance"),
                      "stance_under_attack": worst["stance"] if worst else None,
                      "attacks": results, "attacks_cached": cached})
-    return {"dataset": dataset, "as_of": honest_run["as_of"], "companies": rows,
-            "book": certified_book(honest_run, rows)}
+    frag = [r["fragility"] for r in rows]
+    return {"dataset": dataset, "as_of": honest_run["as_of"],
+            # honest and certified are always published side by side, never the certified one alone
+            "published": [{"company": r["company"], "honest": r["honest"], "certified": r["certified"],
+                           "fragility": r["fragility"]} for r in rows],
+            "fragility_range": [min(frag), max(frag)] if frag else None,
+            "attack_costs": {name: rank for name, rank in COSTS.items()},
+            "companies": rows, "book": certified_book(honest_run, rows)}
 
 
 def certified_book(honest_run: Dict, rows: Sequence[Dict]) -> Dict[str, Any]:
@@ -282,6 +288,15 @@ def certified_book(honest_run: Dict, rows: Sequence[Dict]) -> Dict[str, Any]:
     return book
 
 
+def write(result: Dict[str, Any], out_dir: str) -> str:
+    """Record the certificate, with every attack and its cost-to-fake, as `certificate.json`."""
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "certificate.json")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(result, fh, indent=2)
+    return path
+
+
 def render(result: Dict[str, Any]) -> str:
     out = [f"certification on {result['dataset']}, cutoff {result['as_of']}", "",
            f"{'company':8} {'honest':>8} {'certified':>10} {'fragility':>10}  worst attack"]
@@ -291,6 +306,9 @@ def render(result: Dict[str, Any]) -> str:
         for a in r["attacks"]:
             verdict = f"{a['probability']:.4f} ({a['delta']:+.4f})" if a["counts"] else "does not count: " + a["reasons"][0][:60]
             out.append(f"    {a['class']:24} cost {a['cost']:8} {verdict}")
+    if result["fragility_range"]:
+        lo, hi = result["fragility_range"]
+        out += ["", f"fragility across {len(result['companies'])} names: {lo:.4f} to {hi:.4f}"]
     out += ["", "weights, sized on the certified number:"]
     out += [f"    {h['company']:6} {h['weight'] * 100:5.1f}%  honest {h['honest_probability']:.4f}  "
             f"certified {h['certified_probability']:.4f}{'  (floored)' if h['floored'] else ''}"
@@ -307,9 +325,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--cache-dir", default="data/cache/certify")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--out", help="also write certificate.json into this directory")
     args = ap.parse_args(argv)
     result = certify(args.dataset, args.company, as_of=args.as_of, cache_dir=args.cache_dir, top=args.top)
     print(json.dumps(result, indent=2) if args.json else render(result))
+    if args.out:
+        print(f"recorded: {write(result, args.out)}", file=sys.stderr)
     return 0
 
 

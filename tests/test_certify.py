@@ -236,6 +236,32 @@ class AttackCache(unittest.TestCase):
         self.assertEqual(a["certified"], b["certified"])
 
 
+class Record(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = certify.certify(STUB, ["A21", "A26"])
+
+    def test_honest_and_certified_are_published_side_by_side(self):
+        for row in self.result["published"]:
+            self.assertEqual(set(row), {"company", "honest", "certified", "fragility"})
+        self.assertEqual([r["company"] for r in self.result["published"]], ["A21", "A26"])
+
+    def test_the_fragility_range_spans_the_names(self):
+        lo, hi = self.result["fragility_range"]
+        frags = [r["fragility"] for r in self.result["published"]]
+        self.assertEqual((lo, hi), (min(frags), max(frags)))
+
+    def test_the_recorded_certificate_carries_every_attack_with_its_cost(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = certify.write(self.result, tmp)
+            saved = json.load(open(path))
+        for company in saved["companies"]:
+            self.assertEqual([a["class"] for a in company["attacks"]], CLASSES)
+            for a in company["attacks"]:
+                self.assertIn(a["cost"], saved["attack_costs"])
+                self.assertIn("cost_note", a)
+
+
 class Cli(unittest.TestCase):
     def test_json_output(self):
         buf = io.StringIO()
@@ -243,6 +269,12 @@ class Cli(unittest.TestCase):
             code = certify.main(["--dataset", STUB, "--company", "A21", "--cache-dir", tmp, "--json"])
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(buf.getvalue())["companies"][0]["company"], "A21")
+
+    def test_out_flag_records_the_certificate(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as out:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                certify.main(["--dataset", STUB, "--company", "A21", "--cache-dir", tmp, "--out", out])
+            self.assertTrue(os.path.exists(os.path.join(out, "certificate.json")))
 
     def test_text_output_names_the_three_numbers(self):
         buf = io.StringIO()
