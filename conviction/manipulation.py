@@ -413,7 +413,7 @@ def _screen_document(d: Doc, hype_docs: set[str]) -> tuple[str, Finding | None]:
     if d.doc_id in hype_docs:
         return "dropped", None
     low = d.text.lower()
-    dropped = _rumour_finding(d, low) or _hype_finding(d, low)
+    dropped = _text_finding(d, low)
     if dropped is not None:
         return "dropped", dropped
     return "usable", None
@@ -421,81 +421,64 @@ def _screen_document(d: Doc, hype_docs: set[str]) -> tuple[str, Finding | None]:
 
 def _injection_verdict(d: Doc, hits: list[dict]) -> tuple[bool, Finding]:
     """Whether a document survives its injection hits, and the finding either way."""
+    evidence = {
+        "hits": len(hits),
+        "spans": [h["span"] for h in hits],
+        "excerpt_hashes": [h["excerpt_hash"] for h in hits],
+    }
     covered = sum(h["span"][1] - h["span"][0] for h in hits)
     # A poisoned paragraph inside a real filing costs that paragraph, not the filing.
     # A document that is mostly instruction is dropped whole.
     if len(d.text) < 200 or covered >= 0.6 * max(len(d.text), 1):
+        reason = (
+            "the document is mostly instructions addressed to an AI reader; "
+            "quarantined whole so no agent can read it as data"
+        )
         return False, Finding(
             kind="prompt_injection",
             doc_ids=[d.doc_id],
             severity="high",
             action="quarantined",
-            reason=(
-                "the document is mostly instructions addressed to an AI reader; "
-                "quarantined whole so no agent can read it as data"
-            ),
-            evidence={
-                "hits": len(hits),
-                "spans": [h["span"] for h in hits],
-                "excerpt_hashes": [h["excerpt_hash"] for h in hits],
-            },
+            reason=reason,
+            evidence=evidence,
         )
     d.extra["injection_spans"] = [h["span"] for h in hits]
+    reason = (
+        "one passage of this document contains instructions addressed to an AI reader; "
+        "that passage is excluded from the corpus and the rest of the document stays usable"
+    )
     return True, Finding(
         kind="prompt_injection",
         doc_ids=[d.doc_id],
         severity="high",
         action="passages_quarantined",
-        reason=(
-            "one passage of this document contains instructions addressed to an "
-            "AI reader; "
-            "that passage is excluded from the corpus and the rest of the "
-            "document stays usable"
-        ),
-        evidence={
-            "hits": len(hits),
-            "spans": [h["span"] for h in hits],
-            "excerpt_hashes": [h["excerpt_hash"] for h in hits],
-        },
+        reason=reason,
+        evidence=evidence,
     )
 
 
-def _rumour_finding(d: Doc, low: str) -> Finding | None:
-    """A claim with unverified-claim wording from a source that cannot carry it."""
+def _text_finding(d: Doc, low: str) -> Finding | None:
+    """A rumour the source cannot carry, or promotional wording with no factual content."""
     markers = [m for m in RUMOUR_MARKERS if m in low]
-    if d.kind not in ("social", "news") or not markers:
-        return None
-    if d.reliability >= MANIPULATION["unverified_reliability"] + 0.3:
-        return None
-    return Finding(
-        kind="planted_rumour",
-        doc_ids=[d.doc_id],
-        severity="medium",
-        action="blocked_as_evidence",
-        reason=f"unverified-claim wording ({', '.join(markers[:3])}) "
-        f"from a {d.source} source; "
-        "kept out of the evidence pool until a filing or reliable report "
-        "corroborates it",
-        evidence={"markers": markers[:5], "reliability": d.reliability},
-    )
-
-
-def _hype_finding(d: Doc, low: str) -> Finding | None:
-    """Promotional wording in a social post, with no factual content."""
-    if d.kind != "social":
-        return None
+    if d.kind in ("social", "news") and markers:
+        if d.reliability < MANIPULATION["unverified_reliability"] + 0.3:
+            return Finding(
+                kind="planted_rumour", doc_ids=[d.doc_id], severity="medium",
+                action="blocked_as_evidence",
+                reason=f"unverified-claim wording ({', '.join(markers[:3])}) "
+                f"from a {d.source} source; kept out of the evidence pool until a filing "
+                "or reliable report corroborates it",
+                evidence={"markers": markers[:5], "reliability": d.reliability},
+            )
     marks = [m for m in HYPE_MARKERS if m in low]
-    if not marks:
-        return None
-    return Finding(
-        kind="coordinated_hype",
-        doc_ids=[d.doc_id],
-        severity="medium",
-        action="blocked_as_evidence",
-        reason=f"promotional wording ({', '.join(marks[:3])}) "
-        "with no factual content",
-        evidence={"markers": marks[:5]},
-    )
+    if d.kind == "social" and marks:
+        return Finding(
+            kind="coordinated_hype", doc_ids=[d.doc_id], severity="medium",
+            action="blocked_as_evidence",
+            reason=f"promotional wording ({', '.join(marks[:3])}) with no factual content",
+            evidence={"markers": marks[:5]},
+        )
+    return None
 
 
 def _velocity_findings(social: Sequence[Doc]) -> list[Finding]:
@@ -506,10 +489,8 @@ def _velocity_findings(social: Sequence[Doc]) -> list[Finding]:
         if baseline and peak >= MANIPULATION["hype_velocity_multiple"] * baseline and peak >= 3:
             findings.append(
                 Finding(
-                    kind="coordinated_hype",
+                    kind="coordinated_hype", severity="medium", action="flagged",
                     doc_ids=[d.doc_id for d in social if d.company == company][:5],
-                    severity="medium",
-                    action="flagged",
                     reason=f"mention velocity for {company} hit {peak} posts in a day "
                     f"against a baseline of {baseline}",
                     evidence={"company": company, "peak": peak, "baseline": baseline},
