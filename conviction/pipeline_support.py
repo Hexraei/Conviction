@@ -11,6 +11,7 @@ from .agents import (
     Argument,
     EvidencePack,
 )
+from .config import STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 
 
 def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]) -> dict:
@@ -61,7 +62,7 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
     reason = (
         f"{stance} at {probability:.1%}: bull {bull['strength']:.2f} against bear "
         f"{bear['strength']:.2f}, with the risk case discounted to {0.3 * risk_strength:.2f}. "
-        f"The stance band is 0.58 constructive, 0.42 cautious."
+        f"The stance band is {STANCE_CONSTRUCTIVE} constructive, {STANCE_CAUTIOUS} cautious."
     )
     # what would change the desk's mind, when the model did not supply a sentence:
     # name the topic whose evidence would have to move, never a number we do not have

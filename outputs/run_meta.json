@@ -32,9 +32,7 @@
     "declaration": {
       "default_provider": "deterministic-local-engine (no network, no model call)",
       "optional_providers": {
-        "openai": "gpt-4o-mini (phrasing only, requires OPENAI_API_KEY)",
-        "anthropic": "claude-sonnet (phrasing only, requires ANTHROPIC_API_KEY)",
-        "ollama": "local open-weight model via http://localhost:11434 (phrasing only)"
+        "groq": "openai/gpt-oss-120b, arguments only, needs CONVICTION_API_KEY (llm.py)"
       },
       "ai_coding_assistants": [
         "Claude Code (Anthropic) used by the team during the build",

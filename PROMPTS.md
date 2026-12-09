@@ -108,17 +108,12 @@ belong here.
 
 ## The optional model
 
-`conviction/providers.py` declares the model the run uses, and the run reports it in
+`conviction/providers.py` declares what the run may call, and the run reports it in
 `run_meta.json`. The default is `deterministic-local-engine`: no network, no model call,
-identical output on every re-run, which is what the committed outputs come from.
-
-If `CONVICTION_PROVIDER` is set to `openai`, `anthropic` or `ollama`, the adapter sends a
-single JSON body of the form `{"task": <name>, "payload": {...}}` at temperature 0.2 with
-a 900-token ceiling, and receives prose. The model is given only the evidence cards that
-already passed verification. Whatever it returns is re-checked by the citation verifier
-and dropped if it introduces a sentence that is not a verbatim substring of a cited
-passage. It is a phrasing layer, never a source.
-
-The adapters are declared and reachable but the shipped pipeline does not call them yet:
-arguments and the plain-language summary are rendered from templates. That is stated here
-rather than left for a reviewer to discover.
+identical output on every re-run. The optional model path is `conviction/llm.py`: with
+`CONVICTION_API_KEY` set (or the committed reply cache present) each side of the debate
+is argued by Groq `openai/gpt-oss-120b` at temperature 0.2 with a 900-token ceiling, from
+the evidence cards that already passed verification. The model returns claims as
+(card id, quote) pairs and every quote is re-checked as a verbatim substring of the card
+it names; a claim that fails is blocked and counted. The prose around the quotes is not
+verified. The prompts themselves are in `docs/PROMPTS.md`, generated from the code.

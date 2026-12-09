@@ -44,4 +44,7 @@ MANIPULATION: dict[str, Any] = {
     "unverified_reliability": 0.35,
 }
 
+# the judge's stance band on the calibrated probability: one definition for agents, report and page
+STANCE_CONSTRUCTIVE = 0.58
+STANCE_CAUTIOUS = 0.42
 SECTORS_FALLBACK = "Unclassified"

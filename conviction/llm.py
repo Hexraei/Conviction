@@ -35,11 +35,6 @@ from .llm_client import settings as settings
 if TYPE_CHECKING:
     from .agents import Argument
 
-DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_MODEL = "openai/gpt-oss-120b"
-DEFAULT_MAX_TOKENS = 900  # gpt-oss spends thinking inside this budget
-MAX_TOKENS_CEILING = 1800
-DEFAULT_TEMPERATURE = 0.2
 MAX_CARDS_IN_PROMPT = 6
 MAX_QUOTE_CHARS = 240
 

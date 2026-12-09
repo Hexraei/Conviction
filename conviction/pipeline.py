@@ -20,14 +20,14 @@ from .agents import (
     RiskAgent,
 )
 from .citations import Claim, verify_all
-from .config import BUDGET, FORECAST, LIMITS
+from .config import BUDGET, FORECAST, LIMITS, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
 from .manipulation import screen
 from .pipeline_support import _caught, _diff, _model_block, _reasoning, _thesis_markdown
 from .portfolio import build as build_book
 from .portfolio import stress
-from .providers import DECLARATION, TokenLedger, get_provider
+from .providers import DECLARATION, Provider, TokenLedger
 
 
 def load_feed(path: str | None) -> list[Doc]:
@@ -118,7 +118,7 @@ def run(
     caught = _caught(docs, screened_dict)
 
     ledger = TokenLedger(BUDGET["max_llm_tokens"])
-    provider = get_provider()
+    provider = Provider()
     research = ResearchAgent(corpus, adapter, ledger)
     bull, bear, risk, judge = BullAgent(), BearAgent(), RiskAgent(), JudgeAgent()
 
@@ -134,7 +134,6 @@ def run(
     debate = _debate(
         packs,
         {"bull": bull, "bear": bear, "risk": risk},
-        provider,
         prob_by_company,
         model,
         bool(use_model),
@@ -184,7 +183,7 @@ def run(
             "min_edge_to_act": FORECAST["min_edge_to_act"],
             "limits": LIMITS,
             "horizon_days": FORECAST["horizon_days"],
-            "stance_band": {"constructive": 0.58, "cautious": 0.42},
+            "stance_band": {"constructive": STANCE_CONSTRUCTIVE, "cautious": STANCE_CAUTIOUS},
         },
         "forecasts": forecasts,
         "calibration": calibration,
@@ -312,7 +311,6 @@ def _verify_packs(packs: dict[str, EvidencePack], corpus: Corpus):
 def _debate(
     packs: dict[str, EvidencePack],
     agents: dict,
-    provider,
     probabilities: dict[str, float],
     model,
     use_model: bool,
@@ -343,9 +341,7 @@ def _debate(
     for company, pack in packs.items():
         wanted = ready and (focus is None or company in focus) and not out["stop"]
         if not wanted:
-            out["arguments"][company] = [
-                agents[r].argue(pack, provider) for r in ("bull", "bear", "risk")
-            ]
+            out["arguments"][company] = [agents[r].argue(pack) for r in ("bull", "bear", "risk")]
             out["argued_by"][company] = "rules"
             continue
         result = llm.debate(pack, agents, model, probabilities.get(company, 0.5))

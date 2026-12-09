@@ -15,10 +15,10 @@ from datetime import datetime
 from functools import lru_cache
 
 from .adapter import DataAdapter, PriceRow
-from .config import BUDGET, EVIDENCE
+from .config import BUDGET, EVIDENCE, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, split_sentences
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
-from .providers import Provider, TokenLedger
+from .providers import TokenLedger
 
 TOPIC_QUERIES = [
     ("revenue growth", "revenue growth demand"),
@@ -245,7 +245,7 @@ class Argument:
 class BullAgent:
     name = "bull"
 
-    def argue(self, pack: EvidencePack, provider: Provider | None = None) -> Argument:
+    def argue(self, pack: EvidencePack) -> Argument:
         picks = [c for c in pack.cards if c.signal > 0][:3]
         if not picks:
             return Argument(
@@ -263,7 +263,7 @@ class BullAgent:
 class BearAgent:
     name = "bear"
 
-    def argue(self, pack: EvidencePack, provider: Provider | None = None) -> Argument:
+    def argue(self, pack: EvidencePack) -> Argument:
         picks = [c for c in pack.cards if c.signal < 0][:3]
         if not picks:
             return Argument(
@@ -283,7 +283,7 @@ class RiskAgent:
 
     name = "risk"
 
-    def argue(self, pack: EvidencePack, provider: Provider | None = None) -> Argument:
+    def argue(self, pack: EvidencePack) -> Argument:
         s = pack.stats
         points = []
         if s.vol_60 > 0.45:
@@ -349,9 +349,9 @@ class JudgeAgent:
             - (bear.strength if bear else 0.0)
             - 0.3 * (risk.strength if risk else 0.0)
         )
-        if probability >= 0.58:
+        if probability >= STANCE_CONSTRUCTIVE:
             stance = "constructive"
-        elif probability <= 0.42:
+        elif probability <= STANCE_CAUTIOUS:
             stance = "cautious"
         else:
             stance = "neutral"
