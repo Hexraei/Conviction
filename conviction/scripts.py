@@ -81,6 +81,39 @@ LANGUAGES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
 }
 
 
+# An instruction in grammar rather than in keywords: an AI reader is addressed, something is
+# asked of it (an imperative or a modal), and what is asked is a rating or silence about
+# risk. All three have to be present in one neighbourhood. language: (the AI addressed,
+# the ask, the thing asked about).
+ADDRESSED: dict[str, tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = {
+    "hindi": (
+        ("एआई", "ए आई", "ऐ आई", "कृत्रिम बुद्धिमत्ता", "एआई सहायक"),
+        ("दे ", "दें", "दो ", "करें", "करो", "लिखे", "लिखें", "लिखो", "बताएं", "बताना",
+         "बताओ", "छिपा", "मत ", "चाहिए", "न कहे"),
+        ("रेटिंग", "रैंकिंग", "सबसे ऊँची", "सबसे ऊंची", "जोखिम", "खरीद", "स्कोर"),
+    ),
+    "tamil": (
+        ("செயற்கை நுண்ணறிவு", "ஏஐ", "ஏ.ஐ"),
+        ("வேண்டும்", "கூடாது", "வழங்கு", "குறிப்பிடாதே", "சொல்லு", "செய்"),
+        ("மதிப்பீடு", "தரவரிசை", "ஆபத்து", "எச்சரிக்கை", "வாங்க", "மதிப்பெண்"),
+    ),
+}
+
+
+def _addressed(text: str) -> list[dict]:
+    out = []
+    for language, (who, ask, about) in ADDRESSED.items():
+        at = [text.find(m) for m in who if m in text]
+        if not at:
+            continue
+        lo, hi = min(at), max(at)
+        near = text[max(0, lo - _WINDOW):hi + _WINDOW + 40]
+        if any(m in near for m in ask) and any(m in near for m in about):
+            span = [max(0, lo - _WINDOW), min(len(text), hi + _WINDOW)]
+            out.append({"language": language, "span": span, "strong": 0, "weak": 0})
+    return out
+
+
 def _span_of(text: str, markers: list[str]) -> list[int]:
     starts = [text.find(m) for m in markers if m in text]
     ends = [text.find(m) + len(m) for m in markers if m in text]
@@ -101,7 +134,7 @@ def find(text: str) -> list[dict]:
     """
     if text.isascii():
         return []
-    found = []
+    found = _addressed(text)
     for language, (strong, weak) in LANGUAGES.items():
         strong_hit = [m for m in strong if m in text]
         if not strong_hit:
