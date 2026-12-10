@@ -296,6 +296,7 @@
   #tourban p { margin:0; flex:1 1 280px; }
   #tourveil { position:fixed; inset:0; z-index:40; }
   #tourveil[hidden] { display:none; }
+  #tourveil.solid { background:var(--scrim); }
   #tourhole { position:fixed; z-index:41; border-radius:4px; box-shadow:0 0 0 9999px var(--scrim); outline:3px solid var(--accent); outline-offset:2px; pointer-events:none;
               transition:top .2s, left .2s, width .2s, height .2s; }
   #tourcard { position:fixed; z-index:42; width:min(380px, calc(100vw - 24px)); background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px;
@@ -743,6 +744,11 @@
   .gen p { font-size:15px; line-height:23px; max-width:none; margin:0 0 8px; }
   #screen-generalise > .note { font-size:14px; line-height:21px; max-width:80ch; margin:12px 0 0; }
   @media (max-width: 900px) { .gens { grid-template-columns:1fr; } .gen, .gen + .gen { padding:14px 0; border-left:0; border-top:1px solid var(--hair); } }
+  /* small text: one size for notes, one for the line under a title, so a page reads in two tiers */
+  main .note { font-size:14px; line-height:21px; }
+  main .lede { font-size:18px; line-height:27px; max-width:68ch; margin-bottom:20px; }
+  #sec-portfolio details.sub { margin-top:24px; border-top:1px solid var(--hair); } #sec-portfolio details.sub > summary { padding:14px 0; }
+  #sec-portfolio details.sub > summary h3 { display:inline; margin:0; padding:0; border:0; font:600 20px/26px var(--serif); }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -825,20 +831,20 @@
 
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast</h2>
-    <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days. Click a probability to read its argument.</p>
+    <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days.</p>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
       <colgroup><col style="width:48px"><col style="width:144px"><col class="c-sector" style="width:184px"><col style="width:96px"><col class="c-delta" style="width:104px"><col style="width:96px"><col style="width:80px"><col style="width:64px"><col style="width:128px"><col class="c-ev"></colgroup>
       <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="n c-delta">Move</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
     <p class="fc-more"><button class="ghost" type="button" id="fc-more" aria-controls="fc">Show all</button></p>
-    <p class="note">P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.</p>
+    <p class="note">The tick on each bar marks 50%. Click a probability for its debate, or a passage id for the exact sentence.</p>
   </section>
 
   <section id="sec-proof" data-tab="forecast">
     <details class="fold">
       <summary><h2>How the number was made and checked</h2></summary>
     <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
-    <p class="note" id="strip-note">The screen's measured misses, and the rest of its limits, are on the <a href="#data">Data sources and limits</a> page.</p>
+    <p class="note" id="strip-note">Measured misses and other limits: <a href="#data">Data sources and limits</a>.</p>
     <div class="chap">
       <div class="chap-text"><div class="certcard" id="certcard" aria-live="polite"></div></div>
       <div class="chap-fig"><div class="hero-chart" id="hero-chart" aria-live="polite"></div></div>
@@ -857,7 +863,7 @@
   <section id="sec-portfolio" data-tab="forecast">
     <details class="fold">
     <summary><h2>Paper book</h2></summary>
-    <p class="lede">What the forecasts would hold inside stated limits. Paper only: no orders are placed.</p>
+    <p class="lede">What the forecasts would hold inside stated limits.</p>
     <div class="twocol">
       <div class="scroll" tabindex="0" role="region" aria-label="Paper portfolio, scrollable">
         <table id="pf" class="stack" aria-label="Paper portfolio"><thead><tr><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">Weight</th><th scope="col" class="n">P(beat)</th><th scope="col" class="n">Edge</th><th scope="col" class="n">Notional INR</th></tr></thead><tbody></tbody></table>
@@ -866,14 +872,14 @@
     </div>
     <p class="note" id="pfnote"></p>
     <p class="note" id="pfmc" hidden></p>
-    <p class="note" id="pfwalk"></p>
+    <details class="fold sub"><summary><h3>Walk-forward check of the rule-based book</h3></summary><p class="note" id="pfwalk"></p></details>
     </details>
   </section>
 
   <section id="sec-stress" data-tab="forecast">
     <details class="fold">
     <summary><h2>Stress tests</h2></summary>
-    <p class="lede">How much the whole book would lose under each scenario, against the worst dip the limits allow.</p>
+    <p class="lede">Loss to the whole book under each scenario.</p>
     <div class="band" id="st" role="list" aria-label="Stress tests"></div>
     <p class="note" id="stnote"></p>
     </details>
@@ -883,7 +889,7 @@
     <div class="phead"><h2 id="panel-title">Debate</h2><button class="ghost" type="button" id="panel-close">Close</button></div>
     <div class="dhead">
       <div><h2 id="debate-title">The debate behind one probability</h2>
-      <p class="lede">A bull, a bear and a risk reader each argue from quoted sentences. The call comes first, the three cases follow.</p></div>
+      <p class="lede">A bull, a bear and a risk reader argue from quoted sentences. The judge settles the stance.</p></div>
       <div class="ctl"><div><label for="pick-company">Company</label><select id="pick-company"></select></div></div>
     </div>
     <div class="verdict" id="verdict"></div>
@@ -896,9 +902,7 @@
       <div class="side" id="card-bear"><h3>Bear, answering the bull</h3><div class="meta" id="meta-bear"></div><div id="side-bear"></div></div>
       <div class="side" id="card-risk"><h3>Risk, from the price</h3><div class="meta" id="meta-risk"></div><div id="side-risk"></div></div>
     </div>
-    <p class="note debate-foot">The stance comes from the probability band, set by the scoring code. The judge card
-      shows that band next to which side had more to argue from. Each card says whether the model or the rules argued it.
-      Every quote is a verbatim sentence from a passage; click a passage id to see which.</p>
+    <p class="note debate-foot">The stance follows the probability band set by the scoring code; the judge shows that band beside which side had more to argue from. Every quote is verbatim: click a passage id to see its source.</p>
   </section>
 
   <section id="sec-shock" data-tab="shock">
@@ -914,7 +918,7 @@
         <p class="hint">Leave it blank to use the default name.</p></div></div>
       <div class="st go"><span class="sn" aria-hidden="true">3</span><div><span class="lbl">Re-run the desk</span>
         <button class="runbtn" type="button" id="shock-run"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><span>Run shock</span></button>
-        <p class="hint">Re-runs every name with the item added.</p></div></div>
+        </div></div>
     </div>
     <p class="note" id="shock-stamp"></p>
     <h3 class="step-h">What happened</h3>
@@ -960,7 +964,7 @@
   <section id="sec-feed" data-tab="evidence">
     <div class="fhead">
       <h2>Add a document and re-run</h2>
-      <p class="lede">Paste a headline or a short document, or start from one of the handbook events. The desk screens it like any other document, argues it and reprices every name, then shows what moved. The same item gives the same answer on any instance.</p>
+      <p class="lede">Paste a headline or a short document, or start from a handbook event. The desk screens it, argues it and reprices every name, then shows what moved.</p>
     </div>
     <div class="presets" id="presets" role="group" aria-labelledby="presets-h">
       <p class="lab" id="presets-h">Start from a handbook event. It fills the form; you press the re-run.</p>
@@ -1019,7 +1023,7 @@
 
   <section id="sec-citations" data-tab="evidence">
     <h2>Verified citations</h2>
-    <p class="lede">Every quote the desk shows is checked word for word against its source passage. Pick a company to read its quotes.</p>
+    <p class="lede">Every quote is checked word for word against its source passage.</p>
     <div class="ctl"><div><label for="pick-citation">Company</label><select id="pick-citation"></select></div></div>
     <p class="note" id="cit-pick"></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Verified citations, scrollable">
@@ -1030,11 +1034,11 @@
   </section>
   <section id="sec-manipulation" data-tab="evidence">
     <h2>What the screen did to this run's documents</h2>
-    <p class="lede">The real documents the desk read. How the screen performs against test attacks is on the Manipulation tab.</p>
+    <p class="lede">What the screen did to the documents it read.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Manipulation screen, scrollable">
     <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" class="w160">Finding</th><th scope="col" class="w200">Documents</th><th scope="col" class="w200">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
-    <p class="note" id="cit"></p>
+    <p class="note" id="cit" hidden></p>
   </section>
   <section id="sec-caught" data-tab="evidence">
     <details class="fold"><summary><h2>Caught on this run</h2></summary>
@@ -1045,7 +1049,7 @@
   </section>
   <section id="sec-drills" data-tab="evidence">
     <details class="fold"><summary><h2>Red-team case list</h2></summary>
-    <p class="lede">Documents built to deceive the desk, each run through the real screen, with what it decided.</p>
+    <p class="lede">Documents built to deceive the desk, run through the real screen.</p>
     <div class="drillhead"><p class="note" id="drill-summary" aria-live="polite">loading the case list</p>
       <button class="ghost" type="button" id="drill-run">Run the case list again</button></div>
     <div id="screen-generalise">
@@ -1058,7 +1062,7 @@
       <p class="note">These are three suites and three figures, and none of them stands in for another. `scripts/run_casebook.py` with `--suite docs/casebook_heldout.py` or `--suite docs/casebook28.py` reproduce the first two.</p>
     </div>
     <h3>The three handbook drills</h3>
-    <p class="note">Each drill submits one item to the desk and reports what the desk did with it. Expected behaviour first, then what happened on this bundle.</p>
+    <p class="note">Expected behaviour first, then what happened on this bundle.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Handbook drills, scrollable">
     <table id="drill-shocks" class="wraptable stack" aria-label="Handbook drills"><thead><tr><th scope="col" class="w160">Drill</th><th scope="col" class="w200">Expected behaviour</th><th scope="col" class="w200">What happened</th><th scope="col" class="n">Result</th></tr></thead><tbody></tbody></table>
     </div>
@@ -1068,7 +1072,7 @@
     <table id="drill-cases" class="wraptable stack" aria-label="Red-team cases"><thead><tr><th scope="col" class="w200">Case</th><th scope="col" class="w160">Result</th><th scope="col" class="w160">Should decide</th><th scope="col" class="w160">Decided</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
     </details>
-    <p class="note">Every row is a document the screen actually processed alongside this bundle: the case is added to the corpus in memory, screened by the same code path a real document takes, and its fate recorded. Nothing here re-runs a forecast or moves a probability.</p>
+    <p class="note">Each row is a document the screen processed alongside this bundle, in memory. Nothing here re-runs a forecast or moves a probability.</p>
     </details>
   </section>
   <section id="sec-manip" data-tab="manipulation" aria-labelledby="manip-h">

@@ -139,8 +139,8 @@ const STEPS = [
   {view: "forecast", sel: "#strip", title: "From a filing to a number", body: "Four stages: documents come in, quotes are checked word for word, three readers argue, and the result is stress-tested. Each box shows a real count from this run."},
   {view: "forecast", sel: "#certcard", title: "What no other forecast table has", body: "Certification. For the shortlisted names the desk tries fake evidence and reports how far each probability can be pushed. A small number means the call is hard to fake."},
   {view: "forecast", sel: "#fc", title: "The forecast table", body: "One row per company. Click a probability to read the argument behind it, or a passage id to see the exact source sentence. Column headings with a dotted underline explain themselves."},
-  {view: "debate", sel: "#sec-reasoning .debate", title: "The debate", body: "A bull, a bear and a risk reader each argue from quoted sentences. The judge card shows the stance next to which side had more to argue from. Use the company picker above to switch name."},
-  {view: "shock", sel: "#sec-shock .ctl", title: "Try a shock", body: "Add one item, such as a poisoned filing, and re-run the desk. The result shows what moved, or says the screen blocked it before any agent read it."},
+  {view: "debate", sel: "#sec-reasoning #verdict", title: "The debate", body: "The answer is at the top: the probability and the stance. Below it the judge settles the call, then a bull, a bear and a risk reader each argue from quoted sentences. Use the company picker above to switch name."},
+  {view: "shock", sel: "#sec-shock .shockctl .go", title: "Try a shock", body: "Add one item, such as a poisoned filing, and re-run the desk. The result shows what moved, or says the screen blocked it before any agent read it."},
   {view: "manipulation", sel: "#sec-manip", title: "How the screen scored", body: "Attacks we planted, what each detector caught, what it missed, and its false alarms. The limits are printed in full, because a screen that hides its false alarms is not believable."},
   {view: "evidence", sel: "#presets", title: "Attack it yourself", body: "These three buttons fill the form with the handbook's three events: a rate hike, a false fraud claim and a poisoned document. Pick one, then press the re-run button. The run can take a few minutes on this host."},
   {view: "forecast", sel: "#theme-seg", title: "Make it comfortable", body: "Switch between the light and dark themes. The Help page in the footer lists the keyboard shortcuts and explains every term. You can replay this tour from the footer at any time."},
@@ -152,11 +152,12 @@ const currentView = () => (location.hash || "#forecast").replace("#", "") || "fo
 function goView(v) { if (currentView() !== v) location.hash = "#" + v; }
 function place(target) {
   const pad = 8;
+  veil.classList.toggle("solid", !target);
   if (!target) { hole.hidden = true; card.style.left = Math.max(12, (innerWidth - card.offsetWidth) / 2) + "px"; card.style.top = Math.max(12, innerHeight / 3) + "px"; return; }
   const r = target.getBoundingClientRect();
   hole.hidden = false;
-  Object.assign(hole.style, {left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: Math.min(r.height, innerHeight * 0.6) + pad * 2 + "px"});
-  const h = card.offsetHeight, w = card.offsetWidth, below = r.top + Math.min(r.height, innerHeight * 0.6) + pad * 2 + 12;
+  Object.assign(hole.style, {left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: Math.min(r.height, innerHeight * 0.45) + pad * 2 + "px"});
+  const h = card.offsetHeight, w = card.offsetWidth, below = r.top + Math.min(r.height, innerHeight * 0.45) + pad * 2 + 12;
   let top = below + h < innerHeight - 8 ? below : Math.max(8, r.top - h - pad - 12);
   if (top < 8 || (top + h > innerHeight - 8)) top = Math.max(8, innerHeight - h - 12); // no room either side: dock at the bottom
   card.style.top = top + "px";

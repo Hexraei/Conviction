@@ -39,6 +39,8 @@ css.textContent = `
 #manip-root .verdict-caught { font-weight:600; }
 #manip-root .verdict-missed { font-weight:600; color:var(--down); }
 #manip-root details.fold { margin-top:40px; border-top:2px solid var(--ink); }
+#manip-root details.sub { margin-top:16px; border-top:1px solid var(--hair); }
+#manip-root details.sub > summary h3 { font:600 18px/24px var(--serif); }
 #manip-root details.fold > summary h3 { display:inline; margin:0; padding:0; border:0; }
 #manip-root details.fold > summary { padding:18px 0; }
 #manip-root details.fold > :not(summary) { margin-top:12px; }
@@ -166,7 +168,8 @@ function render(d, dc, ss) {
     `<div class="figs" role="group" aria-label="${esc(headline)}">` +
       fig(c.documents, "documents read") + fig(count("caught"), "blocked") + fig(count("cleaned"), "cleaned") + fig(count("flagged"), "flagged for a reader") +
       fig(count("clean"), "left untouched") + fig(sum("missed"), "missed", sum("missed") > 0) + fig(fa, fa === 1 ? "false alarm" : "false alarms", fa > 0) + `</div>` +
-    `<p class="note">${n(cs.length)} case rows were run. ${faLine} ${caseLine}A false alarm is a clean document a detector flagged.</p>` +
+    `<p class="note">${n(cs.length)} case rows were run. ${faLine}</p>` +
+    `<details class="fold sub"><summary><h3>How the rows are counted</h3></summary><p class="note">${caseLine}A false alarm is a clean document a detector flagged.</p></details>` +
     suitesBlock(d.suites) +
     `<h3>How each detector scored</h3>` +
     `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +

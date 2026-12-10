@@ -250,7 +250,7 @@ function tilesHtml(d, pf) {
   }).join("");
   return `<figure class="book"><ul class="tiles" aria-label="Every name, strongest first. Filled tiles are held in the paper book.">${li}</ul>` +
     `<div class="split" role="img" aria-label="${pct(pf.invested_weight)} invested, ${pct(pf.cash_weight)} cash"><i style="width:${(pf.invested_weight * 100).toFixed(1)}%"></i></div>` +
-    `<figcaption><span class="lg on"></span>held, ${pf.holdings.length}<span class="lg"></span>not held, ${fs.length - pf.holdings.length}<span class="sp"></span>${pct(pf.invested_weight)} invested, ${pct(pf.cash_weight)} cash. Click a name for its debate.</figcaption></figure>`;
+    `<figcaption><span class="lg on"></span>held, ${pf.holdings.length}<span class="lg"></span>not held, ${fs.length - pf.holdings.length}<span class="sp"></span>Click a name for its debate.</figcaption></figure>`;
 }
 // when the score says 60 to 80%, how often did the name actually beat the index? One row per probability bucket.
 function reliabilityHtml(c) {
@@ -460,8 +460,8 @@ function stampShock(kind) {
   if (!el) return;
   const at = new Date().toLocaleTimeString();
   el.textContent = kind === "live" ? `Run on this server at ${at}.`
-    : kind === "pressed" ? `Precomputed in the committed bundle (generated ${DATA.generated_at || "at an unknown time"}), shown again at ${at} when you pressed Run shock. It is the same stored result each time.`
-    : `A precomputed example from the committed bundle (generated ${DATA.generated_at || "at an unknown time"}). Nothing has been run yet: press Run shock.`;
+    : kind === "pressed" ? `Showing the stored result from the bundle (generated ${DATA.generated_at || "at an unknown time"}).`
+    : `A stored example from the bundle. Nothing has been run yet: press Run shock.`;
 }
 function renderShock(r, ids = SHOCK_IDS) {
   // the summary is written by the shock library in lower-case clauses; sentence case it for the page
@@ -651,14 +651,14 @@ function structurePlain(root) {
       out.append(box);
     } else if (/^The paper portfolio/i.test(title)) {
       const list = mk("div", "holds");
-      list.append(mk("h3", "", title));
+      list.append(mk("h3", "", title + ", share of the book"));
       let h = null, tail = null;
       sec.body.forEach(p => {
         const t = p.textContent, m = /^(.+?) \((.+?)\), about ([\d.]+)% of the paper book\./.exec(t);
         if (m) {
           h = mk("article", "hold");
           const n = mk("div", "hn"); n.append(mk("b", "", m[1]), mk("span", "", m[2]));
-          const w = mk("div", "hw", m[3] + "%"); w.append(mk("small", "", "of the book"));
+          const w = mk("div", "hw", m[3] + "%"); /* the section title says these are shares of the book */
           const body = mk("div", "hs");
           h.append(n, w, body);
           list.append(h);
@@ -843,7 +843,7 @@ function renderCitations(data) {
     const more = byCompany[code].length > 8;
     $("cit-all").hidden = !more;
     $("cit-all").textContent = SHOW_ALL ? "Show fewer" : "Show all";
-    $("cit-pick").textContent = `Showing ${rows.length} of ${byCompany[code].length} verified claims for ${code}. Each quote is a verbatim substring of its passage.`;
+    $("cit-pick").textContent = `Showing ${rows.length} of ${byCompany[code].length} verified claims.`;
     $("ct").querySelector("tbody").innerHTML = rows.map(c => {
       const link = safeUrl(c.source_url) ? `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener">open the source</a>`
         : `${esc(c.doc_id)} <span class="note">(in the submitted bundle)</span>`;
@@ -1039,7 +1039,7 @@ async function load() {
   else if (DATA && DATA.forecasts) PREV = Object.fromEntries(DATA.forecasts.map(f => [f.company, f.probability]));
   DATA = d;
   document.dispatchEvent(new CustomEvent("conviction:data", {detail: d})); // the tooltips, tour and pages read the run from here
-  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names runs in the background and takes ${rerunTime(d)} on this free host.`;
+  $("feed-wait").textContent = `Re-running ${(d.forecasts || []).length} names takes ${rerunTime(d)} on this host.`;
   if (window.__STATIC__) {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
