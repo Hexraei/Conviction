@@ -42,6 +42,7 @@
   new MutationObserver(() => live.forEach(l => l.draw())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   addEventListener("resize", () => live.forEach(l => l.chart.resize()));
   // a chart drawn inside a hidden tab has no width yet: measure again when a view is shown
+  document.addEventListener("toggle", () => requestAnimationFrame(() => live.forEach(l => l.chart.resize())), true); // a chart inside a folded section is measured when it opens
   document.addEventListener("conviction:view", () => requestAnimationFrame(() => live.forEach(l => l.chart.resize())));
 
   // 1. The gauge: the honest call on a 0-100% dial, with the band the cheap fakes push it to.

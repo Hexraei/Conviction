@@ -168,6 +168,8 @@ function show(i) {
   goView(s.view);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const target = document.querySelector(s.sel);
+    const fold = target && target.closest("details");
+    if (fold) fold.open = true; // a tour stop inside a folded section opens it first
     const visible = target && target.getClientRects().length;
     if (visible) target.scrollIntoView({block: "center", behavior: "auto"});
     $("tour-title").textContent = s.title;

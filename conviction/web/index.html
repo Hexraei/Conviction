@@ -88,8 +88,8 @@
   .vk .cap { display:block; color:var(--muted); font-size:12px; line-height:16px; }
   .vk .num { font-size:24px; display:block; }
   .vmain { flex-basis:100%; }
-  .vmain .num { display:inline; font-size:56px; }
-  .vmain .cap { display:inline; margin-left:10px; color:var(--ink); font:500 26px/1.2 var(--sans); }
+  .vmain .num { display:inline; font-size:44px; }
+  .vmain .cap { display:inline; margin-left:10px; color:var(--ink); font:500 22px/1.2 var(--sans); }
   .claim > .note { margin:0 0 4px; padding-left:8px; border-left:2px solid var(--ink); font-size:12px; line-height:16px; }
   .strip { list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border-top:2px solid var(--ink); border-bottom:1px solid var(--line); counter-reset:step; }
   .strip li { padding:14px 18px 14px 0; min-width:0; }
@@ -429,6 +429,19 @@
   @media (max-width: 1180px) { .runbar { flex-wrap:wrap; padding-top:12px; } nav { order:9; flex-basis:100%; margin-left:-14px; justify-content:flex-start; } nav a { padding:14px; } .chips { flex:1 1 auto; } }
   @media (max-width: 1400px) { header .wrap { padding-left:24px; padding-right:24px; } }
   @media (max-width: 640px) { header .wrap { padding-left:16px; padding-right:16px; } nav { justify-content:flex-start; } }
+  /* the forecast tab: the table first, the proof behind a click */
+  details.fold { border-top:2px solid var(--ink); }
+  details.fold > summary { list-style:none; cursor:pointer; padding:14px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--ink); }
+  details.fold > summary::-webkit-details-marker { display:none; }
+  details.fold > summary h2 { margin:0; }
+  details.fold > summary::after { content:"Show"; font:600 13px/18px var(--sans); color:var(--accent); }
+  details.fold[open] > summary::after { content:"Hide"; }
+  details.fold > summary:hover::after { text-decoration:underline; text-underline-offset:3px; }
+  details.fold[open] { padding-bottom:16px; }
+  #sec-proof, #sec-portfolio, #sec-stress { padding-bottom:12px; }
+  #fc.short tbody tr:nth-child(n+11) { display:none; }
+  .fc-more { margin:12px 0 4px; }
+  .vcard.compact { padding:16px 24px; }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -506,28 +519,37 @@
   </section>
 
   <section id="sec-verdict" data-tab="forecast" aria-label="Verdict">
-    <div class="vcard" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
-    <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
-    <p class="note" id="strip-note">The screen's measured misses, and the rest of its limits, are on the <a href="#data">Data sources and limits</a> page.</p>
-    <div class="certcard" id="certcard" aria-live="polite"></div>
-    <div class="hero-chart" id="hero-chart" aria-live="polite"></div>
-    <div class="cal-dots" id="cal-dots" aria-live="polite"></div>
+    <div class="vcard compact" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
   </section>
 
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast</h2>
     <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days. Click a probability to read its argument.</p>
-    <p class="correction" id="correction">An earlier version of this page carried a calibration that was inverted: it gave its highest probabilities to the names that resolved worst. We found it by scoring the desk against its own history and recalibrated it. That reduced the inversion and did not remove it, and the figure above is the recalibrated one. On 950 held-out calls the corrected score shows no measurable skill, and on this sample it scores slightly worse than a coin flip rather than slightly better.</p>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
       <colgroup><col style="width:48px"><col style="width:144px"><col class="c-sector" style="width:184px"><col style="width:96px"><col class="c-delta" style="width:104px"><col style="width:96px"><col style="width:80px"><col style="width:64px"><col style="width:128px"><col class="c-ev"></colgroup>
       <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="n c-delta">Move</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
-    <p class="note" id="cal"></p>
+    <p class="fc-more"><button class="ghost" type="button" id="fc-more" aria-controls="fc">Show all</button></p>
     <p class="note">P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.</p>
   </section>
 
+  <section id="sec-proof" data-tab="forecast">
+    <details class="fold">
+      <summary><h2>How the number was made and checked</h2></summary>
+    <p class="correction" id="correction">An earlier version of this page carried a calibration that was inverted: it gave its highest probabilities to the names that resolved worst. We found it by scoring the desk against its own history and recalibrated it. That reduced the inversion and did not remove it, and the figure shown on this page is the recalibrated one. On 950 held-out calls the corrected score shows no measurable skill, and on this sample it scores slightly worse than a coin flip rather than slightly better.</p>
+    <p class="note" id="cal"></p>
+    <div id="sec-proof-slot"></div>
+    <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
+    <p class="note" id="strip-note">The screen's measured misses, and the rest of its limits, are on the <a href="#data">Data sources and limits</a> page.</p>
+    <div class="certcard" id="certcard" aria-live="polite"></div>
+    <div class="hero-chart" id="hero-chart" aria-live="polite"></div>
+    <div class="cal-dots" id="cal-dots" aria-live="polite"></div>
+    </details>
+  </section>
+
   <section id="sec-portfolio" data-tab="forecast">
-    <h2>Paper book</h2>
+    <details class="fold">
+    <summary><h2>Paper book</h2></summary>
     <p class="lede">What the forecasts would hold inside stated limits. Paper only: no orders are placed.</p>
     <div class="twocol">
       <div class="scroll" tabindex="0" role="region" aria-label="Paper portfolio, scrollable">
@@ -538,13 +560,16 @@
     <p class="note" id="pfnote"></p>
     <p class="note" id="pfmc" hidden></p>
     <p class="note" id="pfwalk"></p>
+    </details>
   </section>
 
   <section id="sec-stress" data-tab="forecast">
-    <h2>Stress tests</h2>
+    <details class="fold">
+    <summary><h2>Stress tests</h2></summary>
     <p class="lede">How much the whole book would lose under each scenario, against the worst dip the limits allow.</p>
     <div class="band" id="st" role="list" aria-label="Stress tests"></div>
     <p class="note" id="stnote"></p>
+    </details>
   </section>
 
   <section id="sec-reasoning" data-tab="debate" aria-labelledby="debate-title">

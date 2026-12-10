@@ -192,6 +192,20 @@ function setSort(key) {
   else { SORT.key = key; SORT.dir = NUMERIC.includes(key) ? -1 : 1; }
   renderTable(DATA);
 }
+const FC_SHOWN = 10;
+function initMore() {
+  const btn = $("fc-more"), fc = $("fc");
+  const sync = () => {
+    const n = (DATA && DATA.forecasts || []).length;
+    btn.hidden = n <= FC_SHOWN;
+    const short = fc.classList.contains("short");
+    btn.textContent = short ? `Show all ${n}` : `Show the top ${FC_SHOWN}`;
+    btn.setAttribute("aria-expanded", String(!short));
+  };
+  fc.classList.add("short");
+  btn.onclick = () => { fc.classList.toggle("short"); sync(); };
+  document.addEventListener("conviction:data", sync);
+}
 function initSort() {
   document.querySelectorAll("#fc thead th").forEach(th => {
     const key = SORT_COLS[[...th.classList].find(c => c.startsWith("c-"))];
@@ -219,15 +233,20 @@ function renderVerdict(d) {
     `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
       : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
     `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a> <a href="#shock">Add an item and re-run</a></div>` +
-    caveatHtml(c, none) + reliabilityHtml(c);
+    skillLine(c, none);
+  $("sec-proof-slot").innerHTML = caveatHtml(c) + reliabilityHtml(c);
 }
 // the figure and its caveat sit in one block: the expected excess is never read without the score's own record
-function caveatHtml(c, none) {
+// one sentence under the headline; the Brier figure is in the header, so it is not repeated in the details
+function skillLine(c, none) {
   const b = c.brier || {};
   if (b.calibrated == null) return "";
-  return `<p class="caveat"><b>Read the return with this.</b> The expected excess is a model estimate, not a promise. ` +
+  return `<p class="note">The expected excess is a model estimate, not a promise. ` +
     (none ? `On calls it was not fitted on, the score has no measurable skill: Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`
       : `On calls it was not fitted on, the score has Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`) + `</p>`;
+}
+function caveatHtml(c) {
+  return (c.brier || {}).calibrated == null ? "" : `<p class="caveat"><b>Read the return with this.</b> The expected excess is a model estimate, not a promise.</p>`;
 }
 // when the score says 60 to 80%, how often did the name actually beat the index? One row per probability bucket.
 function reliabilityHtml(c) {
@@ -1163,4 +1182,5 @@ $("feed-apply").addEventListener("click", async () => {
   } finally { btn.disabled = false; btn.textContent = "Apply this item on this instance"; }
 });
 initSort();
+initMore();
 load();
