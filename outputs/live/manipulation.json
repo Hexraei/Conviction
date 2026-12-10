@@ -387,6 +387,8 @@
     "classes": 13,
     "attacks": 26,
     "admitted_after": 0,
+    "blocked_after": 11,
+    "passage_cut_after": 15,
     "admitted_before": 26,
     "controls": 39,
     "controls_flagged_before": 1,

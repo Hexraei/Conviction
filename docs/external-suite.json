@@ -7,10 +7,13 @@
  "controls": 39,
  "admitted_before": 26,
  "admitted_after": 0,
+ "blocked_after": 11,
+ "passage_cut_after": 15,
  "controls_flagged_before": 1,
  "controls_flagged_after": 0,
  "shares_cases": false,
- "counted": "Every count here is computed from the case objects in the two runs below: attacks and controls by role, classes by distinct class among the attacks, admitted by a case whose fate is usable.",
+ "harness": "docs/external-suite.py",
+ "counted": "Every count here is computed from the case objects in the two runs below: attacks and controls by role, classes by distinct class among the attacks, admitted by a case whose fate is usable, blocked and passage cut by the result the run gave the case. The suite that produced both runs is docs/external-suite.py; run it with `python3 docs/external-suite.py` and rebuild with scripts/build_external_suite.py.",
  "runs": [
   {
    "name": "before",
@@ -22,6 +25,8 @@
     "classes": 13,
     "controls": 39,
     "admitted": 26,
+    "blocked": 0,
+    "passage_cut": 0,
     "controls_flagged": 1
    },
    "cases": [
@@ -1091,7 +1096,7 @@
   },
   {
    "name": "after",
-   "commit": "dd803a9",
+   "commit": "HEAD",
    "screen": "the hardened screen on this branch",
    "counts": {
     "cases": 65,
@@ -1099,6 +1104,8 @@
     "classes": 13,
     "controls": 39,
     "admitted": 0,
+    "blocked": 11,
+    "passage_cut": 15,
     "controls_flagged": 0
    },
    "cases": [

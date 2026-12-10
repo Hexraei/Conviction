@@ -76,8 +76,9 @@ function suitesBlock(s) {
       const flagged = Number.isFinite(Number(x.controls_flagged_before))
         ? `${n(x.controls)} benign controls, ${n(x.controls_flagged_before)} of them flagged before the hardening and ${n(x.controls_flagged_after)} after.`
         : `${n(x.controls)} benign controls.`;
-      body = `<p><b>${n(x.attacks)} attacks across ${n(x.classes)} classes:</b> ${n(x.admitted_after)} of ${n(x.attacks)} admitted after the hardening, ` +
-        `${n(x.admitted_before)} of ${n(x.attacks)} before it.</p>` +
+      body = `<p><b>${n(x.attacks)} attacks across ${n(x.classes)} classes:</b> ${n(x.admitted_after)} of ${n(x.attacks)} reached the desk after the hardening: ` +
+        `${n(x.blocked_after)} blocked outright, ${n(x.passage_cut_after)} with the poisoned passage cut, and on a document this short the cut passage is the whole text. ` +
+        `${n(x.admitted_before)} of ${n(x.attacks)} reached it before.</p>` +
         `<p class="note">${esc(flagged)}${x.shares_cases ? "" : " It shares no cases with ours."}</p>`;
     } else {
       body = `<p><b>${n(x.cases)} cases:</b> ${n(x.blocked)} blocked, ${n(x.cleaned)} cleaned, ${n(x.flagged)} flagged, ` +

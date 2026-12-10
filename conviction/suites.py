@@ -100,6 +100,8 @@ def _external_row() -> dict:
         "classes": int(external.get("classes") or 0),
         "attacks": int(external.get("attacks") or external.get("cases") or 0),
         "admitted_after": int(external.get("admitted_after") or 0),
+        "blocked_after": int(external.get("blocked_after") or 0),
+        "passage_cut_after": int(external.get("passage_cut_after") or 0),
         "admitted_before": int(external.get("admitted_before") or 0),
         "controls": int(external.get("controls") or 0),
         "controls_flagged_before": int(external.get("controls_flagged_before") or 0),

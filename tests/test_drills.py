@@ -275,6 +275,18 @@ class ManipulationContract(unittest.TestCase):
         self.assertEqual(committed["classes"], after["counts"]["classes"])
         self.assertEqual(committed["controls"], after["counts"]["controls"])
         self.assertFalse(committed["shares_cases"], "the outside suite shares no case with ours")
+        # the row says what happened to every attack, not only the total that reached the desk
+        attacks = [r for r in after["cases"] if r["role"] == "attack"]
+        self.assertEqual(committed["blocked_after"],
+                         sum(1 for r in attacks if r["result"] == "blocked"))
+        self.assertEqual(committed["passage_cut_after"],
+                         sum(1 for r in attacks if r["result"] == "partial"))
+        self.assertEqual(committed["admitted_after"],
+                         sum(1 for r in attacks if r["result"] == "missed"))
+        self.assertEqual(committed["blocked_after"] + committed["passage_cut_after"]
+                         + committed["admitted_after"], len(attacks))
+        self.assertTrue(os.path.exists(os.path.join(suites.ROOT, committed["harness"])),
+                        "the suite that made both runs is in the tree beside the artifact")
 
         # the outside suite's attacks are never folded into our row
         self.assertEqual(api["suites"]["items"][0]["cases"], len(api["cases"]))

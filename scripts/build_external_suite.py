@@ -29,6 +29,7 @@ AUTHOR = (
     "unchanged against the hardened screen"
 )
 ARTIFACT = "docs/external-suite.json"
+HARNESS = "docs/external-suite.py"
 RUNS = (
     ("before", "704a8fc", "the screen as shipped, before the hardening"),
     ("after", None, "the hardened screen on this branch"),
@@ -47,12 +48,17 @@ def _tally(rows: list) -> dict:
     """The counts the row publishes, all read off the case objects."""
     attacks = [r for r in rows if r.get("role") == "attack"]
     controls = [r for r in rows if r.get("role") == "control"]
+    def fate(rows_: list, want: str) -> int:
+        return sum(1 for r in rows_ if r.get("result") == want)
+
     return {
         "cases": len(rows),
         "attacks": len(attacks),
         "classes": len({r.get("class") for r in attacks}),
         "controls": len(controls),
         "admitted": sum(1 for r in attacks if r.get("fate") == "usable"),
+        "blocked": fate(attacks, "blocked"),
+        "passage_cut": fate(attacks, "partial"),
         "controls_flagged": sum(1 for r in controls if r.get("fate") != "usable"),
     }
 
@@ -79,13 +85,18 @@ def build(before: list, after: list, after_commit: str) -> dict:
         "controls": a["controls"],
         "admitted_before": b["admitted"],
         "admitted_after": a["admitted"],
+        "blocked_after": a["blocked"],
+        "passage_cut_after": a["passage_cut"],
         "controls_flagged_before": b["controls_flagged"],
         "controls_flagged_after": a["controls_flagged"],
         "shares_cases": bool(ours & theirs),
+        "harness": HARNESS,
         "counted": (
             "Every count here is computed from the case objects in the two runs below: attacks "
             "and controls by role, classes by distinct class among the attacks, admitted by a "
-            "case whose fate is usable."
+            "case whose fate is usable, blocked and passage cut by the result the run gave the "
+            f"case. The suite that produced both runs is {HARNESS}; run it with "
+            "`python3 docs/external-suite.py` and rebuild with scripts/build_external_suite.py."
         ),
         "runs": runs,
     }
@@ -102,8 +113,9 @@ def main() -> None:
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
-    print(f"wrote {args.out}: {data['attacks']} attacks in {data['classes']} classes, "
-          f"{data['admitted_before']} admitted before, {data['admitted_after']} after, "
+    print(f"wrote {args.out} from {HARNESS}: {data['attacks']} attacks in {data['classes']} "
+          f"classes, {data['admitted_before']} admitted before, {data['admitted_after']} after "
+          f"({data['blocked_after']} blocked outright, {data['passage_cut_after']} passage cut), "
           f"{data['controls']} controls ({data['controls_flagged_before']} flagged before, "
           f"{data['controls_flagged_after']} after)")
 
