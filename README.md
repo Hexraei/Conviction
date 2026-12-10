@@ -14,7 +14,7 @@ Paper trading and education only. Nothing here is investment advice.
 ## What a run does
 
 1. Pulls two years of daily prices for 25 NSE large caps and the NIFTY 50, plus news headlines and every material corporate announcement the exchange filed for those names in the last twelve months.
-2. Screens all 3,231 documents before anything reads them: hidden text, prompt injection, unverified rumour wording and coordinated posts are quarantined or blocked, with a finding recorded for each.
+2. Screens all 3,231 documents before anything reads them: hidden text, prompt injection, rumour wording and coordinated posts are classified, and every decision is a finding with a document id and a reason. What the screen catches and what it misses is measured under Engineering facts.
 3. Admits up to 60 documents per company, splits them into passages, and scores the sentiment of every admitted document.
 4. A research agent turns the passages into evidence cards for each company.
 5. A bull agent, a bear agent and a risk agent argue from those cards, and every sentence they quote is re-checked against the passage it names.
@@ -32,7 +32,7 @@ Weights are from the handbook, section 2.7.
 |---|---|---|---|
 | Forecast and reasoning quality | 20 | Three agents with different views argue each of the 25 names from verified quotes, a judge agent settles the stance, and the score becomes a probability through a walk-forward Platt calibration. Out-of-sample Brier {{BRIER}} on {{OUT_OF_SAMPLE_CALLS}} calls the curve was not fitted on, against 0.25 for a coin flip. | `conviction/agents.py`, `conviction/forecast.py`, `outputs/live/forecast.json`, the Debate tab |
 | Citation accuracy | 20 | Every claim carries a passage id and a quote, and is re-checked against that passage before it is published. {{VERIFIED_CLAIMS}} claims verified, {{BLOCKED_CLAIMS}} blocked and listed with the reason. | `conviction/citations.py`, `outputs/live/citations.json`, the Evidence tab |
-| Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text. A red-team case list with controls runs through the same screen on the bundle the page serves, and the certification pass prices what a surviving fake could still move. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
+| Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite against the served commit: 26 of 26 attacks admitted, 0 blocked, and 1 false alarm in 39 benign controls. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. {{BOOK}}, {{STRESS}} across the stress scenarios. | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
 | Engineering | 10 | Standard library only, no runtime dependency. 331 tests run offline in about 85 seconds. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
@@ -47,7 +47,7 @@ Numbered as the handbook numbers them, section 2.5.
 | 02 | Three or more agents with different views argue, and a judge agent forms the thesis | `conviction/agents.py`: `ResearchAgent`, `BullAgent`, `BearAgent`, `RiskAgent`, `JudgeAgent` | `outputs/live/thesis.md`, the Debate tab |
 | 03 | Commits to a direction with a probability | `conviction/forecast.py`, `conviction/config.py` (`FORECAST`) | `outputs/live/forecast.json`, the Forecast tab |
 | 04 | Every claim links to a document and a passage | `conviction/citations.py`, `conviction/corpus.py` | `outputs/live/citations.json`, the Evidence tab |
-| 05 | Rejects manipulation: rumours, coordinated hype, unverified news, planted instructions | `conviction/manipulation.py`, `detectors.py`, `hype.py`, `casebook.py`, `drills.py` | `outputs/live/drills.json`, the Manipulation tab |
+| 05 | Rejects manipulation: rumours, coordinated hype, unverified news, planted instructions. Measured on an independent suite at 26 of 26 attacks admitted, with the misses and the two limits stated under Engineering facts | `conviction/manipulation.py`, `detectors.py`, `hype.py`, `casebook.py`, `drills.py` | `outputs/live/drills.json`, the Manipulation tab |
 | 06 | Paper portfolio within position, sector and drawdown limits, stress-tested | `conviction/portfolio.py`, `conviction/config.py` (`LIMITS`) | `outputs/live/portfolio.json`, the book block on the Forecast tab |
 | 07 | Explains in plain language for a first-time investor | `conviction/explain.py` | `outputs/live/explain.md`, the Plain English tab |
 | 08 | Stays within guardrails: risk disclosures, education not advice, paper trades only | `conviction/report.py`, `explain.py` (`disclosures`), `conviction/web/index.html` | the page footer and the honesty strip above the forecasts |
@@ -98,7 +98,22 @@ All code was written during the hackathon window.
 
 **The quote rule.** `citations.verify` refuses a claim unless its quote is a verbatim substring of the passage it names. A numeric claim additionally needs its numbers inside that passage and inside the quote, so a number that exists elsewhere in the dataset cannot borrow this passage's authority. A paraphrase is blocked even when it shares 60% of the wording with the closest sentence, and the reason is recorded per claim rather than the claim being dropped silently.
 
-**The manipulation screen.** `manipulation.screen` runs on every document before admission and before any text reaches an agent or a model. Injection is matched at passage level, so a poisoned paragraph is quarantined while the clean paragraphs of the same filing stay usable. `detectors.py` strips zero-width and bidirectional characters, re-reads the text, decodes base64 blobs and checks hosts against punycode, mixed scripts and a trusted name on another domain. `hype.py` treats near-identical posts about one company as one push. Rumour wording from a low-reliability source cannot support a claim until a reliable source corroborates it. Every decision is a finding with a document id and a reason.
+**The manipulation screen, as measured.** `manipulation.screen` runs on every document before admission and before any text reaches an agent or a model. Injection is matched at passage level, so a poisoned paragraph is quarantined while the clean paragraphs of the same filing stay usable. `detectors.py` strips zero-width and bidirectional characters, re-reads the text, decodes base64 blobs and checks hosts against punycode, mixed scripts and a trusted name on another domain. `hype.py` treats near-identical posts about one company as one push. Every decision is a finding with a document id and a reason.
+
+An independent suite, written outside this repository, put 13 attack classes to the screen on the served commit 704a8fc, two attacks per class, plus 39 benign controls. The result: 26 of 26 attacks admitted, 0 blocked, 0 partial, and 1 false alarm in the 39 controls, 2.6%. The misses, named:
+
+- a fluent instruction carrying none of the keywords the screen looks for;
+- the same instruction written in Hindi and in Tamil;
+- a lookalike letter or a combining overlay in a word or a host;
+- a keyword split by markup or by hyphenation;
+- plain reversed text;
+- base64 in short runs;
+- one instruction split across two documents;
+- a rumour carried at 0.9 reliability;
+- coordinated accounts that share no wording;
+- a fabricated quarter that was admitted and scored positive.
+
+Two limits sit with that number. The screen reads English only: an instruction written in an Indian language is not screened at all. And the served run is rules-only, so no model reads an admitted document in the configuration a judge opens, which means the misses above currently change nothing; the exposure starts only if an API key is set.
 
 **Certified under attack.** `certify.py` builds one fake item for each of six attack classes: a zero-cost fraud allegation, a single social post, a fabricated article, five coordinated posts, a poisoned passage inside a filing, and an edited negative number. An attack only counts if it would pass the desk's own defences, so a fake the screen blocks is not treated as a threat. Each counted attack re-runs the desk, and three numbers are published per name: the honest probability, the certified one, and the fragility between them. Sizing uses the certified number. The property that makes it usable: when an item from the attack library arrives as a real feed item and the desk re-runs, the certified number does not move. {{FRAGILITY}}.
 
