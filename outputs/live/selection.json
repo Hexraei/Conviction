@@ -9,7 +9,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0837,
+      "smallest_p_today": 0.0372,
       "published": [],
       "verdict": "no name can be certified at alpha 0.05: nothing published"
     },
@@ -19,7 +19,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0837,
+      "smallest_p_today": 0.0372,
       "published": [],
       "verdict": "no name can be certified at alpha 0.1: nothing published"
     },
@@ -29,7 +29,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0837,
+      "smallest_p_today": 0.0372,
       "published": [],
       "verdict": "no name can be certified at alpha 0.2: nothing published"
     },
@@ -39,7 +39,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0837,
+      "smallest_p_today": 0.0372,
       "published": [],
       "verdict": "no name can be certified at alpha 0.3: nothing published"
     }

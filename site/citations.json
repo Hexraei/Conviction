@@ -1,584 +1,2888 @@
 {
   "counts": {
-    "verified": 36,
+    "verified": 180,
     "blocked": 0
   },
   "verified": [
     {
-      "claim_id": "C-RELIANCE-NEWS-02#p0-00",
-      "text": "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com - NSE India",
-      "doc_id": "RELIANCE-NEWS-02",
-      "passage_id": "RELIANCE-NEWS-02#p0",
-      "quote": "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com - NSE India",
+      "claim_id": "C-RELIANCE-NSE-03#p8-00",
+      "text": "o JPL revenue increased by 11.3% Y-o-Y driven by continued subscriber additions, ARPU increase and healthy growth in digital services.",
+      "doc_id": "RELIANCE-NSE-03",
+      "passage_id": "RELIANCE-NSE-03#p8",
+      "quote": "o JPL revenue increased by 11.3% Y-o-Y driven by continued subscriber additions, ARPU increase and healthy growth in digital services.",
       "span": [
-        0,
-        116
-      ],
-      "kind": "statement",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE15aFBDQy1lOHpHNnVLU3dRM1lsWmNDMVRQNWJPcXBDSklxT1VIUnVxVDMwRHJsRTJtdmNLcEd3?oc=5",
-      "fetched_at": "2026-12-10T00:45:30+05:30"
-    },
-    {
-      "claim_id": "C-RELIANCE-NEWS-03#p0-01",
-      "text": "Reliance Industries Ltd Share/Stock Price Live Today | The HinduBusinessLine - BusinessLine",
-      "doc_id": "RELIANCE-NEWS-03",
-      "passage_id": "RELIANCE-NEWS-03#p0",
-      "quote": "Reliance Industries Ltd Share/Stock Price Live Today | The HinduBusinessLine - BusinessLine",
-      "span": [
-        0,
-        91
-      ],
-      "kind": "statement",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1oZ0hHNklYQ1lVRjZJbTFseGxZN1k0bWVteDZ3MDdFRTk3MVdsWHVlZEhrdHktWjN0R0Ywbko0WDNSTk9PMWZObnBTY3FCUEozM2FoQ2Exa28teG1fQWwzbVZBUFJTN3RqWUNMRml3enIwQTI5T1pj?oc=5",
-      "fetched_at": "2026-12-10T00:45:30+05:30"
-    },
-    {
-      "claim_id": "C-RELIANCE-NEWS-05#p0-02",
-      "text": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?",
-      "doc_id": "RELIANCE-NEWS-05",
-      "passage_id": "RELIANCE-NEWS-05#p0",
-      "quote": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?",
-      "span": [
-        0,
-        116
+        2289,
+        2423
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSDAyRVh3YnYwLXR2blU1X3NOSXlQT1VzQ01xTjQ1MzVkWHk1WlRFd2ZVbk9jY0FVWmZWZVg4a0dGc2s1ZUNsZVZCejYxUTYwdWI1TXdZRG9GTWZPZ2MzQ19MSVNzQVlhdXpmaU95SGJlY1lHSnhHZEM5eUhWeGQ0dExWNmdFTWc5WUlpVnZnUXNlVWpjMTNFOGt0cXAyZXZ1Y0xzYWppQ1gxWFoxUHEtZ09CbmRWbG43dU9QUk45c1FITWplSXBNa09nS1dPN0lhTk9sWlZUWmZZY0ZxQUhIR1dGWGZuVHBaNTliajlLMXJ2UzZtUGpVRzh1UWlYZHF5QkZWZ2s5NTBVRlFC0gGSAkFVX3lxTE1TSzhLN1dVUzZMOURjdHl2TS1vWDNTY3hqWmpBbG5kdS1LaDYyTkJXczFycVp1ZjFqZmNRNS03eW9kVDFyYW1NdVNXOEttVklUTzFMejRkbjh1N3Q1U3NsVE5IRUk2eTdNY3BjMFdxbmxtcEgxWkx3bXBHZUVNSjk5WHNEZXJ2VHV0N2dzUHZsZERrVFR1N3lKT0c0ay1Tb29uRHF3OEgtUWVxLXBqcG5Fd2N5clJiaWljQndRdkNONnRhX3Fub0xHNWJuYU9LNm9XSXNUeHBPSnJiVTgwRlVEVlFuM3Y1UUdzRHA5MUtLVVZ0NG1oalA4Wml3RnFkZVl0Y21jUFhqWVE4TVp0SWR0V1E?oc=5",
-      "fetched_at": "2026-12-10T00:45:30+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_30102026194315_SE_30102026_MR.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
     },
     {
-      "claim_id": "C-ONGC-NEWS-05#p0-01",
-      "text": "ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine",
-      "doc_id": "ONGC-NEWS-05",
-      "passage_id": "ONGC-NEWS-05#p0",
-      "quote": "ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine",
+      "claim_id": "C-RELIANCE-NSE-03#p8-01",
+      "text": "o RRVL revenue grew 6.4% Y-o-Y to ₹ 91,716 crore, with performance impacted by the festive calendar shift to Q3.",
+      "doc_id": "RELIANCE-NSE-03",
+      "passage_id": "RELIANCE-NSE-03#p8",
+      "quote": "o RRVL revenue grew 6.4% Y-o-Y to ₹ 91,716 crore, with performance impacted by the festive calendar shift to Q3.",
       "span": [
-        0,
-        71
+        2424,
+        2536
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_30102026194315_SE_30102026_MR.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-03#p8-03",
+      "text": "o JPL EBITDA increased by 16.6% Y-o-Y with strong revenue growth and margin expansion of 250 bps Y-o-Y.",
+      "doc_id": "RELIANCE-NSE-03",
+      "passage_id": "RELIANCE-NSE-03#p8",
+      "quote": "o JPL EBITDA increased by 16.6% Y-o-Y with strong revenue growth and margin expansion of 250 bps Y-o-Y.",
+      "span": [
+        3167,
+        3270
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_30102026194315_SE_30102026_MR.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-04#p1-08",
+      "text": "The Company has received an order dated November 30, 2026 (“Order”) from the Deputy Commissioner of State Tax, Jamnagar, levying on the Company a penalty of Rs.",
+      "doc_id": "RELIANCE-NSE-04",
+      "passage_id": "RELIANCE-NSE-04#p1",
+      "quote": "The Company has received an order dated November 30, 2026 (“Order”) from the Deputy Commissioner of State Tax, Jamnagar, levying on the Company a penalty of Rs.",
+      "span": [
+        234,
+        394
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Bparekh_01122026162251_RIL_SE_011226.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-03#p8-02",
+      "text": "o Oil to Chemicals (O2C) revenue increased by 44.2% Y-o-Y led by sharp increase in crude and product prices.",
+      "doc_id": "RELIANCE-NSE-03",
+      "passage_id": "RELIANCE-NSE-03#p8",
+      "quote": "o Oil to Chemicals (O2C) revenue increased by 44.2% Y-o-Y led by sharp increase in crude and product prices.",
+      "span": [
+        2537,
+        2645
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_30102026194315_SE_30102026_MR.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-03#p7-04",
+      "text": "Media Release Quarterly Performance (2Q FY27 vs 2Q FY26)  Gross Revenue increased by 27.8% Y-o-Y to ₹ 362,268 crore ($ 37.8 billion).",
+      "doc_id": "RELIANCE-NSE-03",
+      "passage_id": "RELIANCE-NSE-03#p7",
+      "quote": "Media Release Quarterly Performance (2Q FY27 vs 2Q FY26)  Gross Revenue increased by 27.8% Y-o-Y to ₹ 362,268 crore ($ 37.8 billion).",
+      "span": [
+        2153,
+        2287
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_30102026194315_SE_30102026_MR.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-06#p12-05",
+      "text": "The digital services segment contributed 15% to the consolidated gross revenue and 41% to the consolidated EBITDA, while the retail segment accounted for ~29% of the gross revenue and ~12% of the EBITDA in Q1 FY2027.",
+      "doc_id": "RELIANCE-NSE-06",
+      "passage_id": "RELIANCE-NSE-06#p12",
+      "quote": "The digital services segment contributed 15% to the consolidated gross revenue and 41% to the consolidated EBITDA, while the retail segment accounted for ~29% of the gross revenue and ~12% of the EBITDA in Q1 FY2027.",
+      "span": [
+        2409,
+        2625
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PVIVINMA_21102026204310_SE_ICRA.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-03#p8-06",
+      "text": "o RRVL EBITDA decreased 8.6% Y-o-Y to ₹ 6,228 crore, with margin at 7.8%, down 120 bps Y-o- Y, reflecting planned investment phase in Digital Commerce, input-cost inflation absorbed for customers, and the festive shift to Q3.",
+      "doc_id": "RELIANCE-NSE-03",
+      "passage_id": "RELIANCE-NSE-03#p8",
+      "quote": "o RRVL EBITDA decreased 8.6% Y-o-Y to ₹ 6,228 crore, with margin at 7.8%, down 120 bps Y-o- Y, reflecting planned investment phase in Digital Commerce, input-cost inflation absorbed for customers, and the festive shift to Q3.",
+      "span": [
+        3271,
+        3496
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_30102026194315_SE_30102026_MR.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-04#p5-07",
+      "text": "Intimation of the Order was received by the Company on November 30, 2026, by email, at",
+      "doc_id": "RELIANCE-NSE-04",
+      "passage_id": "RELIANCE-NSE-04#p5",
+      "quote": "Intimation of the Order was received by the Company on November 30, 2026, by email, at",
+      "span": [
+        906,
+        992
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Bparekh_01122026162251_RIL_SE_011226.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-RELIANCE-NSE-05#p2-09",
+      "text": "This is to inform that S&P Global Ratings, vide its press release dated November 3, 2026, has reaffirmed the credit rating of “A –” with a “Stable” outlook issued by it for the Senior Unsecured US$ Denominated Fixed Rate Notes of the Company.",
+      "doc_id": "RELIANCE-NSE-05",
+      "passage_id": "RELIANCE-NSE-05#p2",
+      "quote": "This is to inform that S&P Global Ratings, vide its press release dated November 3, 2026, has reaffirmed the credit rating of “A –” with a “Stable” outlook issued by it for the Senior Unsecured US$ Denominated Fixed Rate Notes of the Company.",
+      "span": [
+        312,
+        554
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PVIVINMA_04112026204646_SE_RIL_041126.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-ONGC-NSE-06#p7-01",
+      "text": "Together, the infrastructure strengthens gas connectivity across the region and advances the vision of developing the North-East as a key growth engine of India and a more integrated gas-based economy.",
+      "doc_id": "ONGC-NSE-06",
+      "passage_id": "ONGC-NSE-06#p7",
+      "quote": "Together, the infrastructure strengthens gas connectivity across the region and advances the vision of developing the North-East as a key growth engine of India and a more integrated gas-based economy.",
+      "span": [
+        1587,
+        1788
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNb2dYejVEQ25WOE0xalVMWlJUc3pjaksxQnVYUklVcDlMOFNmeXlTNk5OYWNPalkzMTZkS2NTZWdSUnI3U2M0akdrMjduUFNvZE9CelRIdDExWGJsaFRwNW94czRrYVJHY1hxMVUyQUV2eGpGUTBfU25aUUk5NUl1dkptYm1kUXBuRVVCVjJUU0xjdE9nN0tHQ2d6YTE3Zjl1RFpxQk80bWo3aG9kbzVQM2pTYTNNR25LbzRQWTFBMNIBxgFBVV95cUxOYmlBSVNTX3hPNjZIanM5NjNUXzBmLVdsVS1ZU3VrTklyR0t4WTZkMk42OWp4YkdGUFBtdE1yZm9TZFBxTGhNWjRCbnphNjdQQ2JEY240M2Nhek5mRjBwNXd2dFJMTnhMYVdha0FDN3pUN0I0LVRMTVRNa1hZRzBySTBXV25QMHg0cS1kZTA2RzlVNnNXMEswYzZDZWVFYllVNlFiVktJbDZOZkZpNDJFXzRjQnkxc3pkUEpBZER6YWlHRWEtX0E?oc=5",
-      "fetched_at": "2026-12-10T00:45:30+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_18082026171504_PressRelease18082026.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
     },
     {
-      "claim_id": "C-ONGC-NEWS-03#p0-00",
-      "text": "ONGC Share Price - Upstox",
-      "doc_id": "ONGC-NEWS-03",
-      "passage_id": "ONGC-NEWS-03#p0",
-      "quote": "ONGC Share Price - Upstox",
+      "claim_id": "C-ONGC-NSE-05#p6-06",
+      "text": "The well is flowing gas with encouraging flow and reservoir pressure for last three days.",
+      "doc_id": "ONGC-NSE-05",
+      "passage_id": "ONGC-NSE-05#p6",
+      "quote": "The well is flowing gas with encouraging flow and reservoir pressure for last three days.",
       "span": [
-        0,
-        25
+        1246,
+        1335
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BZndBbkF4cmU5QWRoemVsNXU2dlh6bW5yZXd6bTYyUkNFVUdTWUs1ZkV0ekhaUzl1dlpqRi1PZWlXY0VmNnV5eFUyVDlXWEFNSGNXR256NjVCZ3Zlakt5c2RVTzVBS2RfZE9Sa1Z5SC0?oc=5",
-      "fetched_at": "2026-12-10T00:45:30+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_21092026164112_PressReleaseONGCStrikesGasMahanadi21Sept2026.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
     },
     {
-      "claim_id": "C-TCS-NEWS-05#p0-01",
-      "text": "TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox",
-      "doc_id": "TCS-NEWS-05",
-      "passage_id": "TCS-NEWS-05#p0",
-      "quote": "TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox",
+      "claim_id": "C-ONGC-NSE-04#p5-00",
+      "text": "During H1 FY’27, revenue from new well gas stood at ₹ 7,050 crore and contributes more than 34% of total revenue from ONGC nomination gas portfolio in H1 F27.",
+      "doc_id": "ONGC-NSE-04",
+      "passage_id": "ONGC-NSE-04#p5",
+      "quote": "During H1 FY’27, revenue from new well gas stood at ₹ 7,050 crore and contributes more than 34% of total revenue from ONGC nomination gas portfolio in H1 F27.",
       "span": [
-        0,
-        104
+        1238,
+        1396
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_05112026180527_PR05112026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-ONGC-NSE-04#p2-02",
+      "text": "New Delhi, 5th November 2026 Major Highlights: • Standalone Gross Revenue ₹ 43,875 crore in Q2, up by 32.8% • Standalone Net profit ₹ 15,489 crore in Q2, up by 57.3% • Consolidated Net profit ₹ 18,535 crore in Q2, up by 46.9% • Highest ever interim dividend of ₹10,064 crore - ₹ 8 per share(160%) • Two major development projects worth ₹ 11,800 crore awarded in Western Offshore to unlock future production • Notified 2 new hydrocarbon discoveries during Q2",
+      "doc_id": "ONGC-NSE-04",
+      "passage_id": "ONGC-NSE-04#p2",
+      "quote": "New Delhi, 5th November 2026 Major Highlights: • Standalone Gross Revenue ₹ 43,875 crore in Q2, up by 32.8% • Standalone Net profit ₹ 15,489 crore in Q2, up by 57.3% • Consolidated Net profit ₹ 18,535 crore in Q2, up by 46.9% • Highest ever interim dividend of ₹10,064 crore - ₹ 8 per share(160%) • Two major development projects worth ₹ 11,800 crore awarded in Western Offshore to unlock future production • Notified 2 new hydrocarbon discoveries during Q2",
+      "span": [
+        602,
+        1059
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_05112026180527_PR05112026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-ONGC-NSE-04#p14-03",
+      "text": "(ii) ONGC also awarded the Pipeline Replacement Project-X (PRP-X), with an estimated project cost of over ₹4,300 crore, for the installation of new subsea pipelines and replacement of ageing pipeline infrastructure in the Western Offshore.",
+      "doc_id": "ONGC-NSE-04",
+      "passage_id": "ONGC-NSE-04#p14",
+      "quote": "(ii) ONGC also awarded the Pipeline Replacement Project-X (PRP-X), with an estimated project cost of over ₹4,300 crore, for the installation of new subsea pipelines and replacement of ageing pipeline infrastructure in the Western Offshore.",
+      "span": [
+        3322,
+        3561
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_05112026180527_PR05112026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-ONGC-NSE-04#p10-04",
+      "text": "The year on year moderation in quarterly production was primarily attributable to reservoir behaviour complexities in KG-98/2 Asset in Eastern Offshore Basin, coupled with monsoon related operational challenges and associated delays in PRP-8 and PRP-9 (Pipeline Replacement Projects).",
+      "doc_id": "ONGC-NSE-04",
+      "passage_id": "ONGC-NSE-04#p10",
+      "quote": "The year on year moderation in quarterly production was primarily attributable to reservoir behaviour complexities in KG-98/2 Asset in Eastern Offshore Basin, coupled with monsoon related operational challenges and associated delays in PRP-8 and PRP-9 (Pipeline Replacement Projects).",
+      "span": [
+        2031,
+        2315
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_05112026180527_PR05112026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-ONGC-NSE-02#p19-05",
+      "text": "This Statement, which is the responsibility of the Company's Management and approved by the Company’s Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in the Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 as amended, read with relevant rules issued thereunder and other accounting principles generally accepted in India and in compliance with Regulations 33 and 52of the Listing Regulations.",
+      "doc_id": "ONGC-NSE-02",
+      "passage_id": "ONGC-NSE-02#p19",
+      "quote": "This Statement, which is the responsibility of the Company's Management and approved by the Company’s Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in the Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 as amended, read with relevant rules issued thereunder and other accounting principles generally accepted in India and in compliance with Regulations 33 and 52of the Listing Regulations.",
+      "span": [
+        3212,
+        3748
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_05112026172811_FS30092026SD.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-03#p5-00",
+      "text": "Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power sector at 55.8 million tonnes (MT) in November FY 2026–27, compared to 49.9 MT supplied during the corresponding month last year.",
+      "doc_id": "COALINDIA-NSE-03",
+      "passage_id": "COALINDIA-NSE-03#p5",
+      "quote": "Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power sector at 55.8 million tonnes (MT) in November FY 2026–27, compared to 49.9 MT supplied during the corresponding month last year.",
+      "span": [
+        616,
+        834
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_01122026160515_Press_Release.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-03#p5-01",
+      "text": "CIL’s overall coal supplies also registered a healthy growth of 9% during the month, reaching 69.2 MT against 63.5 MT in November FY 2025–26.",
+      "doc_id": "COALINDIA-NSE-03",
+      "passage_id": "COALINDIA-NSE-03#p5",
+      "quote": "CIL’s overall coal supplies also registered a healthy growth of 9% during the month, reaching 69.2 MT against 63.5 MT in November FY 2025–26.",
+      "span": [
+        920,
+        1061
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_01122026160515_Press_Release.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-03#p5-02",
+      "text": "On a cumulative basis, the company’s total coal supplies during the first eight months of FY 2026–27 (April–November) stood at 523.9 MT, marking a growth of 9% over 479.7 MT supplied during the corresponding period of the previous fiscal.",
+      "doc_id": "COALINDIA-NSE-03",
+      "passage_id": "COALINDIA-NSE-03#p5",
+      "quote": "On a cumulative basis, the company’s total coal supplies during the first eight months of FY 2026–27 (April–November) stood at 523.9 MT, marking a growth of 9% over 479.7 MT supplied during the corresponding period of the previous fiscal.",
+      "span": [
+        1062,
+        1300
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_01122026160515_Press_Release.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-03#p5-03",
+      "text": "Supplies to the Non-Regulated Sector (NRS) also witnessed a significant 12% growth, reaching 108.2 MT against 96.5 MT during the corresponding period of FY 2025–26.",
+      "doc_id": "COALINDIA-NSE-03",
+      "passage_id": "COALINDIA-NSE-03#p5",
+      "quote": "Supplies to the Non-Regulated Sector (NRS) also witnessed a significant 12% growth, reaching 108.2 MT against 96.5 MT during the corresponding period of FY 2025–26.",
+      "span": [
+        1450,
+        1614
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_01122026160515_Press_Release.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-03#p5-04",
+      "text": "On the production front, CIL recorded around 5% growth in November, producing 71.2 MT of coal against 68 MT in the corresponding month last year.",
+      "doc_id": "COALINDIA-NSE-03",
+      "passage_id": "COALINDIA-NSE-03#p5",
+      "quote": "On the production front, CIL recorded around 5% growth in November, producing 71.2 MT of coal against 68 MT in the corresponding month last year.",
+      "span": [
+        1615,
+        1760
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_01122026160515_Press_Release.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-05#p4-05",
+      "text": "Coal India Logs 27% Growth in Capex During H1 FY’27; Achieves 109% of Planned Outlay",
+      "doc_id": "COALINDIA-NSE-05",
+      "passage_id": "COALINDIA-NSE-05#p4",
+      "quote": "Coal India Logs 27% Growth in Capex During H1 FY’27; Achieves 109% of Planned Outlay",
+      "span": [
+        697,
+        781
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_27102026124649_Press_Release_as_on_271026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-05#p1-06",
+      "text": "Sub: - Press Release on “Coal India Logs 27% Growth in Capex During H1 FY’27; Achieves 109% of Planned Outlay.”",
+      "doc_id": "COALINDIA-NSE-05",
+      "passage_id": "COALINDIA-NSE-05#p1",
+      "quote": "Sub: - Press Release on “Coal India Logs 27% Growth in Capex During H1 FY’27; Achieves 109% of Planned Outlay.”",
+      "span": [
+        322,
+        433
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_27102026124649_Press_Release_as_on_271026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-04#p7-07",
+      "text": "The latest achievement is also 19% higher than the 48 MT supplied in October FY 2025–26 demonstrating CIL’s enhanced capacity to respond to the requirements of thermal power plants.",
+      "doc_id": "COALINDIA-NSE-04",
+      "passage_id": "COALINDIA-NSE-04#p7",
+      "quote": "The latest achievement is also 19% higher than the 48 MT supplied in October FY 2025–26 demonstrating CIL’s enhanced capacity to respond to the requirements of thermal power plants.",
+      "span": [
+        2167,
+        2348
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_01112026160030_pressnov.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-COALINDIA-NSE-01#p12-08",
+      "text": "This Statement, which is the responsibility of the Parent's management and approved by the Parent's Board ot Directors, has been prepared in accordance with the recognition and measurement principles laid down in the lndian Accounting Standard 34 \"lnterim Financial Reporting\" (\"lnd AS 34\"), prescribed under Section 133 ot the Companies Act, 2013 as amended (\"the Acf'), read with relevant rules issued there under and other accounting principles generally accepted in lndia and in compliance with Listing Regulations.",
+      "doc_id": "COALINDIA-NSE-01",
+      "passage_id": "COALINDIA-NSE-01#p12",
+      "quote": "This Statement, which is the responsibility of the Parent's management and approved by the Parent's Board ot Directors, has been prepared in accordance with the recognition and measurement principles laid down in the lndian Accounting Standard 34 \"lnterim Financial Reporting\" (\"lnd AS 34\"), prescribed under Section 133 ot the Companies Act, 2013 as amended (\"the Acf'), read with relevant rules issued there under and other accounting principles generally accepted in lndia and in compliance with Listing Regulations.",
+      "span": [
+        2865,
+        3384
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_29102026181236_Result.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-TCS-NSE-03#p7-00",
+      "text": "• Q2 Revenue at ₹73,188 crore; Growth +1.3% QoQ, +11.2% YoY in INR, +0.5% QoQ in CC o International Revenue grows 1.2% QoQ in Constant Currency o BFSI (+2.5% QoQ CC), Manufacturing (+3.1% QoQ CC) and Technology & Services (+3.1% QoQ CC) led growth o Annualized AI Revenue at US$ 3.1 billion in Q2FY27, crosses 10% of Revenue • Q2 Total Contract Value (TCV): US$ 9.6 billion • Operating Margin at 24.0% • Net Profit at ₹13,884 crore | Net Margin at 19.0% • Net Cash from Operations at ₹14,190 crore i.e.",
+      "doc_id": "TCS-NSE-03",
+      "passage_id": "TCS-NSE-03#p7",
+      "quote": "• Q2 Revenue at ₹73,188 crore; Growth +1.3% QoQ, +11.2% YoY in INR, +0.5% QoQ in CC o International Revenue grows 1.2% QoQ in Constant Currency o BFSI (+2.5% QoQ CC), Manufacturing (+3.1% QoQ CC) and Technology & Services (+3.1% QoQ CC) led growth o Annualized AI Revenue at US$ 3.1 billion in Q2FY27, crosses 10% of Revenue • Q2 Total Contract Value (TCV): US$ 9.6 billion • Operating Margin at 24.0% • Net Profit at ₹13,884 crore | Net Margin at 19.0% • Net Cash from Operations at ₹14,190 crore i.e.",
+      "span": [
+        901,
+        1403
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_08102026154325_PressReleaseletter.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-TCS-NSE-03#p11-01",
+      "text": "Q-o-Q Y-o-Y Composition (%) CC CC Geography Growth Growth Americas Europe",
+      "doc_id": "TCS-NSE-03",
+      "passage_id": "TCS-NSE-03#p11",
+      "quote": "Q-o-Q Y-o-Y Composition (%) CC CC Geography Growth Growth Americas Europe",
+      "span": [
+        3563,
+        3636
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNdVhwZVVPTi0xU1dmTmRKOUtuckhCR3NJbmJMMWlfcm5Qejh1TUpUQ192cGRYRlZUZ1JVdERtelJwMnI2Rzk4TGhYb2VYN25iNjJuNFcyV0F5RFJlNE0wVjd0OVEtSmZ6NWZ5cHNXaUZUdE1fRzVGb3lpbUg2dmp5MkV5bWNudVpLXzRtNWZiMGRqWUwyZmoyZzlQU1FyY21tM3FReklIR1I0V3pPZ1RYNERNRWFNdmw2OXNNMzNLbS0zaGhiVThqZWRkUFFqUFQ1aVREVXI0cXlncl9iYVVUSDhGTkN3a0ZjSEE?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_08102026154325_PressReleaseletter.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
     },
     {
-      "claim_id": "C-TCS-NEWS-02#p0-00",
-      "text": "TCS Share Price - Upstox",
-      "doc_id": "TCS-NEWS-02",
-      "passage_id": "TCS-NEWS-02#p0",
-      "quote": "TCS Share Price - Upstox",
+      "claim_id": "C-TCS-NSE-03#p3-02",
+      "text": "International Growth and Strategic Wins Underpin TCS’ Q2",
+      "doc_id": "TCS-NSE-03",
+      "passage_id": "TCS-NSE-03#p3",
+      "quote": "International Growth and Strategic Wins Underpin TCS’ Q2",
       "span": [
-        0,
-        24
+        425,
+        481
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_08102026154325_PressReleaseletter.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-TCS-NSE-03#p10-03",
+      "text": "In addition, we maintained strong cash conversion and industry-leading profitability, along with our focus on creating sustainable long-term value for all stakeholders.” Sudeep Kunnumal, Chief HR Officer, said “We continue to build a future-ready workforce through upskilling our employees and hiring top talent.",
+      "doc_id": "TCS-NSE-03",
+      "passage_id": "TCS-NSE-03#p10",
+      "quote": "In addition, we maintained strong cash conversion and industry-leading profitability, along with our focus on creating sustainable long-term value for all stakeholders.” Sudeep Kunnumal, Chief HR Officer, said “We continue to build a future-ready workforce through upskilling our employees and hiring top talent.",
+      "span": [
+        2753,
+        3065
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xa3lkaFFielNzaEh0c3oxTzdzMzV1MDk5TzFMYnoweVkwWG02cVBRTHZSUmM2Q1JpYVpsN2l2VmZwMFpwUzI5cm5WOUFHSGE1c2ZsRjRTWWl3MmlNOGdQUmdkSlZLUUxqRUctcGVsdDA?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_08102026154325_PressReleaseletter.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
     },
     {
-      "claim_id": "C-INFY-NEWS-01#p0-00",
-      "text": "Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox",
-      "doc_id": "INFY-NEWS-01",
-      "passage_id": "INFY-NEWS-01#p0",
-      "quote": "Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox",
+      "claim_id": "C-TCS-NSE-01#p14-05",
+      "text": "The Holding Company’s Management and the Board of Directors are responsible for the preparation and presentation of these consolidated financial results that give a true and fair view of the consolidated net profit/ loss and other comprehensive income and other financial information of the Group in accordance with the recognition and measurement principles laid down in Indian Accounting Standard",
+      "doc_id": "TCS-NSE-01",
+      "passage_id": "TCS-NSE-01#p14",
+      "quote": "The Holding Company’s Management and the Board of Directors are responsible for the preparation and presentation of these consolidated financial results that give a true and fair view of the consolidated net profit/ loss and other comprehensive income and other financial information of the Group in accordance with the recognition and measurement principles laid down in Indian Accounting Standard",
       "span": [
-        0,
-        108
+        3663,
+        4061
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQNXlNeEVHUDU1cEVpeHJHR0N6X2lmODZuSmhOM0F4ejNnbDFkbG1TLVIwSlREWVk1eTM4cDBxTFJUOURuNlNsY3p6cGtlR2JScER4ZTdzTkFLS1pGUjNhb0F0UmswcVZJcG0ya1VHeGFna0ZHR0NKSmdIcVNSOW1EbVNWbnQzSkZ4eXRLS3BETlZoSlc0VkZzY0xkV3RUS2JGN3M4cHdPazFWN3ByV3RMTXFsM296VlVCZ3NBNzM5UlRKdlZVekhGNDMtWXpnQmdBVVhlOUVGY2dYT242Y2VkemZVTV9MTzRkV3ZKc3dPMXZIakxQSlpKbHlTYUotbFlrRFFhYXA1NGx3RU0?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_08102026153124_Post_BM_SE_Letter_fin.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
     },
     {
-      "claim_id": "C-INFY-NEWS-02#p0-01",
-      "text": "Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo",
-      "doc_id": "INFY-NEWS-02",
-      "passage_id": "INFY-NEWS-02#p0",
-      "quote": "Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo",
+      "claim_id": "C-TCS-NSE-04#p11-04",
+      "text": "With a highly skilled workforce operating across 56 countries and 194 service delivery centers worldwide, the company has been recognized as one of the best places to work across six continents.",
+      "doc_id": "TCS-NSE-04",
+      "passage_id": "TCS-NSE-04#p11",
+      "quote": "With a highly skilled workforce operating across 56 countries and 194 service delivery centers worldwide, the company has been recognized as one of the best places to work across six continents.",
       "span": [
-        0,
-        109
+        3751,
+        3945
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPR0FtRXBRSmlxSFctbm5VTV9KaUp2YWo0TExWTk83TWlQXzJrWThwbzlEMW1tSnhaODhUX0FnU0JHWUlLMzFKOU4zTkNZLU9tLS1fbEdNWXVKUjF0MUJ2cEhCazBIbng3cWRyY0gwY1RKOHdrRUNnTGx0QTlUVjhOM1ZpWUt0b25pVWg5eERVb2wxcEVVbndkM3Z4SEswQkdtbVNmS2plbGV6dkxYYXRUUEdjZU9tSHM?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_01102026214236_Signed_PRSEInt01102026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
     },
     {
-      "claim_id": "C-HCLTECH-NEWS-05#p0-01",
-      "text": "Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com",
-      "doc_id": "HCLTECH-NEWS-05",
-      "passage_id": "HCLTECH-NEWS-05#p0",
-      "quote": "Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com",
+      "claim_id": "C-TCS-NSE-02#p7-06",
+      "text": "Consideration - whether cash Cash consideration consideration or share swap or any other form and details of the same 8.",
+      "doc_id": "TCS-NSE-02",
+      "passage_id": "TCS-NSE-02#p7",
+      "quote": "Consideration - whether cash Cash consideration consideration or share swap or any other form and details of the same 8.",
       "span": [
-        0,
-        119
+        2538,
+        2658
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPVjVnUkxrQ3F6bzNQdnZHUTRHUndNOVBNQ2FabENUVHhubERiNW52MExQOFdlOW8tMURJZnJSNV9XNUxjMUhLR3lXYVdkYzVfc1VfenZjUDVrUTVtckVVeTZVLThNYkczcHFPcjJHdWxocUtyTktld0ozVV81dTlhOEY0N01ETVVjQkwxNEYyY1pKTm8ybnQ1LWhJTEpLS2lReUpEdGpjc29jOVlhal9lVmM1OUlUOGdOeGZSZWdsTlNXVHY5OGpEZmp1UFdZM2tiQWNTUXRzTUU3YjNfc08xUDJsMTZXU05vcDhOQ0I5SjFFUTTSAfgBQVVfeXFMTXk0VE1MeExLSkpvQWNfLWh1cW45VEFVTlJMN19KVlJ0ekFlZ1hkbzhDX3VzbDVoREI4SHBXRGxIdmo4X2w0Y0NCd2h3dTJyUEFmaDFTOUZaVW4wempjc1lkVGIyN082OU5sanB4UW51M0NPVVZHeWFFM0dFck95NXFnanJvN1VTVWNiYnlQZGNEUGdhTWNVeDA0VktPdGwzYlJVenJqaVptTW9Ha2tRNEtYMXFQQTlQTnpYNmlLVmw4S3gwYlhSV2ZaNFhoTm1sVmJQNGF2Q25hRnpwTGY4QmxaSXg4VVktNkJaZjdDZzlsNnJfb19GeVQ?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_01102026182634_Signed_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
     },
     {
-      "claim_id": "C-HCLTECH-NEWS-03#p0-00",
-      "text": "Xtranet Technologies Ltd (XTRANET) Share Price - Business Today",
-      "doc_id": "HCLTECH-NEWS-03",
-      "passage_id": "HCLTECH-NEWS-03#p0",
-      "quote": "Xtranet Technologies Ltd (XTRANET) Share Price - Business Today",
+      "claim_id": "C-INFY-NSE-01#p15-00",
+      "text": "Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%",
+      "doc_id": "INFY-NSE-01",
+      "passage_id": "INFY-NSE-01#p15",
+      "quote": "Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%",
       "span": [
-        0,
-        63
+        2752,
+        2835
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Infosys_23102026160704_BM_Outcome_Oct232026_1.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-INFY-NSE-01#p14-01",
+      "text": "1.5% YoY Operating EPS Increase Large Deal TCV Free Cash Flow AI as a % of CC Growth# Margin (₹ terms) (62% Net New) (FCF) Revenue",
+      "doc_id": "INFY-NSE-01",
+      "passage_id": "INFY-NSE-01#p14",
+      "quote": "1.5% YoY Operating EPS Increase Large Deal TCV Free Cash Flow AI as a % of CC Growth# Margin (₹ terms) (62% Net New) (FCF) Revenue",
+      "span": [
+        2620,
+        2750
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Infosys_23102026160704_BM_Outcome_Oct232026_1.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-INFY-NSE-01#p17-02",
+      "text": "Revenues by Client Geography (in %) Quarter ended YoY Growth",
+      "doc_id": "INFY-NSE-01",
+      "passage_id": "INFY-NSE-01#p17",
+      "quote": "Revenues by Client Geography (in %) Quarter ended YoY Growth",
+      "span": [
+        2963,
+        3023
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOd28wamhPTm9YVjNoTWpSUnZmbTJQUTBQc0E2MWo2ZDhpWDJ1SHZPd1drNUprUFppLWpkVDZwVWFvblp6TVFOX09KTzd2VUV4elVoSTl2V1gzc2ZYaGwxdGF2VndFZV8wZzQzM3pJNnkxQXo2SVRhRXFjemJhN3lWVlBLVWJ3Tm1ucFpUQm1PV1c?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/Infosys_23102026160704_BM_Outcome_Oct232026_1.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
     },
     {
-      "claim_id": "C-WIPRO-NEWS-01#p0-00",
-      "text": "Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...",
-      "doc_id": "WIPRO-NEWS-01",
-      "passage_id": "WIPRO-NEWS-01#p0",
-      "quote": "Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...",
+      "claim_id": "C-HCLTECH-NSE-03#p13-00",
+      "text": "The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.",
+      "doc_id": "HCLTECH-NSE-03",
+      "passage_id": "HCLTECH-NSE-03#p13",
+      "quote": "The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.",
       "span": [
-        0,
-        107
+        3495,
+        3574
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HCLTECH_28092026190026_StockExchangeIntimationSeptember282026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-HCLTECH-NSE-04#p13-01",
+      "text": "The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.",
+      "doc_id": "HCLTECH-NSE-04",
+      "passage_id": "HCLTECH-NSE-04#p13",
+      "quote": "The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.",
+      "span": [
+        3361,
+        3440
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HCLTECH_28092026184228_StockExchangeIntimationSeptember282026.pdf",
+      "fetched_at": "2026-12-10T08:32:35+05:30"
+    },
+    {
+      "claim_id": "C-HCLTECH-NSE-03#p17-02",
+      "text": "4 Objects and impact of acquisition HCLSoftware, a division of HCL Technologies Limited (‘HCLTech’), is seeing growing enterprise demand for AI systems that not only reason but execute work reliably across complex business environments.",
+      "doc_id": "HCLTECH-NSE-03",
+      "passage_id": "HCLTECH-NSE-03#p17",
+      "quote": "4 Objects and impact of acquisition HCLSoftware, a division of HCL Technologies Limited (‘HCLTech’), is seeing growing enterprise demand for AI systems that not only reason but execute work reliably across complex business environments.",
+      "span": [
+        3827,
+        4063
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HCLTECH_28092026190026_StockExchangeIntimationSeptember282026.pdf",
+      "fetched_at": "2026-12-10T08:32:34+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p3-04",
+      "text": "IT services segment revenue flat sequentially and increased 0.6% YoY CC Operating Margin at 16.5% expanded 0.5% QoQ EPS increased 4.2% YoY; Operating cash flow at 165.8% of Net income",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p3",
+      "quote": "IT services segment revenue flat sequentially and increased 0.6% YoY CC Operating Margin at 16.5% expanded 0.5% QoQ EPS increased 4.2% YoY; Operating cash flow at 165.8% of Net income",
+      "span": [
+        412,
+        595
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p13-05",
+      "text": "Aparna Iyer, Chief Financial Officer, said, “Our operating margin for the quarter was 16.5%, an expansion of 0.5% sequentially.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p13",
+      "quote": "Aparna Iyer, Chief Financial Officer, said, “Our operating margin for the quarter was 16.5%, an expansion of 0.5% sequentially.",
+      "span": [
+        2958,
+        3085
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-06#p5-12",
+      "text": "“Cyber risk is intensifying pressure on boardroom decision-making.",
+      "doc_id": "WIPRO-NSE-06",
+      "passage_id": "WIPRO-NSE-06#p5",
+      "quote": "“Cyber risk is intensifying pressure on boardroom decision-making.",
+      "span": [
+        1554,
+        1620
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQWHByS0V0QnZhLWxYT1pwUHVkRHItSmphNkt2X09rYVByeFRLdDRyYkc4RGRqbHJnY1ZvblVSUjlTeV81YnAxc0tWQ1ZfWDZzV09Ic2FRTWF6MlVlRE5pN0FQUDZKdlB1NzFTNEhBODBxZXU2ZzdZLVk3X2dZakVQMFdIOFBNWTNMR1JYcTRkSURTQy1pYTE0NlpnTlRtT213MHdQYWdtTEh0VXJVQmxoWFFsNzFtVFVLdzVFYUxrNS05WDNvZXVtNUVUcGpVblVZQjBmT0pUWXFiZUlVVjJiVm52OFBJUW5XQk9EN3Joa2dSU2hzMEtJWVNvRktzNzd5blktZl9zV0dlcmtCYXZiLWEyS24yaHPSAZwCQVVfeXFMT2FWcDc2YlljbmY4WnY1ZUhjQVJzdFJ4UnFHZDRXUTZlTThDNEp4YXBvZ1ZCMmNEc2I0XzMyTGdDaVFaSGQtdmVjbFl4LVFGWXFBZTVHS1huR1o5Z1YzYkhKMzMwbXlZbGdHcjRCZU14aWJqY3NlWjlpMzkxZkNCekY3c1hObFFhUFR0anRFUTZ2T3hPaThxSjA2YUc2Zm0yVUQ2WjhrRGZPZ1dJUFpOQXJkWkxzd1FuZ0V0aGVBdkVXZFNvQ3hNVkZaUjhkSTY3X05QNFV0anFrM05qZExtVzNneW5ncFg4aUhwY21VLXBRcGlFTlZiT3Z3NDB3cmczV1I0cnNwYlVhZmMwdnY1MW9TTkRuZUFvdDBycDI?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_09092026163920_PressRelease09092026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
     },
     {
-      "claim_id": "C-WIPRO-NEWS-01#p0-01",
-      "text": "- Moneycontrol.com",
-      "doc_id": "WIPRO-NEWS-01",
-      "passage_id": "WIPRO-NEWS-01#p0",
-      "quote": "- Moneycontrol.com",
+      "claim_id": "C-WIPRO-NSE-04#p7-00",
+      "text": "Gross revenue at ₹247.5 billion ($2,583.0 million1), an increase of 1.1% QoQ and 9.1% YoY.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p7",
+      "quote": "Gross revenue at ₹247.5 billion ($2,583.0 million1), an increase of 1.1% QoQ and 9.1% YoY.",
       "span": [
-        108,
-        126
+        933,
+        1023
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p7-01",
+      "text": "IT services segment revenue was at $2611.5 million, decrease of 0.1% QoQ and increase of 0.3% YoY.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p7",
+      "quote": "IT services segment revenue was at $2611.5 million, decrease of 0.1% QoQ and increase of 0.3% YoY.",
+      "span": [
+        1024,
+        1122
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p7-02",
+      "text": "Non-GAAP constant currency2 IT Services segment revenue was flat sequentially and increase of 0.6% YoY.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p7",
+      "quote": "Non-GAAP constant currency2 IT Services segment revenue was flat sequentially and increase of 0.6% YoY.",
+      "span": [
+        1123,
+        1226
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p10-03",
+      "text": "We expect revenue from our IT Services business segment to be in the range of $2,571 million to $2,625 million*.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p10",
+      "quote": "We expect revenue from our IT Services business segment to be in the range of $2,571 million to $2,625 million*.",
+      "span": [
+        1927,
+        2039
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p13-06",
+      "text": "Q2 is yet another quarter where our operating cash flow has been robust and stood at 166% of net income.”",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p13",
+      "quote": "Q2 is yet another quarter where our operating cash flow has been robust and stood at 166% of net income.”",
+      "span": [
+        3235,
+        3340
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p8-07",
+      "text": "IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p8",
+      "quote": "IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.",
+      "span": [
+        1395,
+        1485
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p8-08",
+      "text": "Operating cash flows of ₹53.0 billion ($553.6 million1), increase of 61.3% QoQ and at 165.8% of net income for the quarter.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p8",
+      "quote": "Operating cash flows of ₹53.0 billion ($553.6 million1), increase of 61.3% QoQ and at 165.8% of net income for the quarter.",
+      "span": [
+        1689,
+        1812
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p9-09",
+      "text": "Outlook for the Quarter ending December 31, 2026",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p9",
+      "quote": "Outlook for the Quarter ending December 31, 2026",
+      "span": [
+        1877,
+        1925
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p10-10",
+      "text": "This translates to sequential guidance of (-)1.5% to (+)0.5% in constant currency terms.",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p10",
+      "quote": "This translates to sequential guidance of (-)1.5% to (+)0.5% in constant currency terms.",
+      "span": [
+        2040,
+        2128
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-WIPRO-NSE-04#p11-11",
+      "text": "*Outlook for the Quarter ending December 31, 2026, is based on the following exchange rates: GBP/USD at 1.35, Euro/USD at 1.15 , AUD/USD at 0.71, USD/INR at 95.76 and CAD/USD at 0.72",
+      "doc_id": "WIPRO-NSE-04",
+      "passage_id": "WIPRO-NSE-04#p11",
+      "quote": "*Outlook for the Quarter ending December 31, 2026, is based on the following exchange rates: GBP/USD at 1.35, Euro/USD at 1.15 , AUD/USD at 0.71, USD/INR at 95.76 and CAD/USD at 0.72",
+      "span": [
+        2130,
+        2312
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-HDFCBANK-NSE-05#p15-01",
+      "text": "Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold and agri and other MSME business as well.",
+      "doc_id": "HDFCBANK-NSE-05",
+      "passage_id": "HDFCBANK-NSE-05#p15",
+      "quote": "Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold and agri and other MSME business as well.",
+      "span": [
+        3637,
+        3776
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQWHByS0V0QnZhLWxYT1pwUHVkRHItSmphNkt2X09rYVByeFRLdDRyYkc4RGRqbHJnY1ZvblVSUjlTeV81YnAxc0tWQ1ZfWDZzV09Ic2FRTWF6MlVlRE5pN0FQUDZKdlB1NzFTNEhBODBxZXU2ZzdZLVk3X2dZakVQMFdIOFBNWTNMR1JYcTRkSURTQy1pYTE0NlpnTlRtT213MHdQYWdtTEh0VXJVQmxoWFFsNzFtVFVLdzVFYUxrNS05WDNvZXVtNUVUcGpVblVZQjBmT0pUWXFiZUlVVjJiVm52OFBJUW5XQk9EN3Joa2dSU2hzMEtJWVNvRktzNzd5blktZl9zV0dlcmtCYXZiLWEyS24yaHPSAZwCQVVfeXFMT2FWcDc2YlljbmY4WnY1ZUhjQVJzdFJ4UnFHZDRXUTZlTThDNEp4YXBvZ1ZCMmNEc2I0XzMyTGdDaVFaSGQtdmVjbFl4LVFGWXFBZTVHS1huR1o5Z1YzYkhKMzMwbXlZbGdHcjRCZU14aWJqY3NlWjlpMzkxZkNCekY3c1hObFFhUFR0anRFUTZ2T3hPaThxSjA2YUc2Zm0yVUQ2WjhrRGZPZ1dJUFpOQXJkWkxzd1FuZ0V0aGVBdkVXZFNvQ3hNVkZaUjhkSTY3X05QNFV0anFrM05qZExtVzNneW5ncFg4aUhwY21VLXBRcGlFTlZiT3Z3NDB3cmczV1I0cnNwYlVhZmMwdnY1MW9TTkRuZUFvdDBycDI?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_23102026224657_SEintimationTranscriptofearningscall17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
     },
     {
-      "claim_id": "C-HDFCBANK-NEWS-03#p0-00",
-      "text": "HDFC Bank slips 1% as early gains fade - BusinessLine",
-      "doc_id": "HDFCBANK-NEWS-03",
-      "passage_id": "HDFCBANK-NEWS-03#p0",
-      "quote": "HDFC Bank slips 1% as early gains fade - BusinessLine",
+      "claim_id": "C-HDFCBANK-NSE-05#p15-02",
+      "text": "This is also reflected in the rising growth trend in EOP",
+      "doc_id": "HDFCBANK-NSE-05",
+      "passage_id": "HDFCBANK-NSE-05#p15",
+      "quote": "This is also reflected in the rising growth trend in EOP",
       "span": [
-        0,
-        53
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0JjNkFBNDBNaUVhVC1OQlR2N0hsUWxRcFVLbE9qTUhaNndkSDhIQmpPMWNtMjdaUHpFMDhCRlNfSFAwZzFhM0FGR0R0UG9ONFk2cFNXNWpCUnNVS3h4bUU5NXB2ajN6VldhemJNUFFkRzJRUEEwcmlZakV2aGFjZFh5VnRZNThnSzBGbEUxYThIb0xrSUtVSmVSMXlPVFFLTGJpNUJWeVRFTDBRNnh0ZXBWR3pqVWZHVUxtWGdR0gG-AUFVX3lxTE1PQmM2QUE0ME1pRWFULU5CVHY3SGxRbFFwVUtsT2pNSFo2d2RIOEhCak8xY20yN1pQekUwOEJGU19IUDBnMWEzQUZHRHRQb040WTZwU1c1akJSc1VLeHhtRTk1cHZqM3pWV2F6Yk1QUWRHMlFQQTByaVlqRXZoYWNkWHlWdFk1OGdLMEZsRTFhOEhvTGtJS1VKZVIxeU9UUUtMYmk1QlZ5VEVMMFE2eHRlcFZHempVZkdVTG1YZ1E?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
-    },
-    {
-      "claim_id": "C-HDFCBANK-NEWS-04#p0-01",
-      "text": "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo",
-      "doc_id": "HDFCBANK-NEWS-04",
-      "passage_id": "HDFCBANK-NEWS-04#p0",
-      "quote": "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo",
-      "span": [
-        0,
-        119
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOemZocGxCUkJLNFNJWlNlejNNQTViOTNtSkkxMU9zXzFFaW1zOUZSWG5zRl9sQUFReC1KR2w2d01iTG0zTmVyUmZGaDR1VmxnWEZKRndhS3YxN0NxT3hESWo2Y05wVlhlbG1CTGktb3Fob1F2TmRGTGxVWVI0SktrNXRvaTZPUzEzUlN4c3IzWWxrN1dYbVl2LUdhRkk4X2Q2T1pjUlhtdW02aDNVdGJ6VE9vNDFaUGpqVldkTGptV3JhQXJqRV9QaDBUWFNBVDZzcnY3R0p0WHdMaFhmcVE?oc=5",
-      "fetched_at": "2026-12-10T00:45:31+05:30"
-    },
-    {
-      "claim_id": "C-ICICIBANK-NEWS-02#p0-01",
-      "text": "ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
-      "doc_id": "ICICIBANK-NEWS-02",
-      "passage_id": "ICICIBANK-NEWS-02#p0",
-      "quote": "ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
-      "span": [
-        0,
-        74
+        3777,
+        3833
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONEYzUk9TSUNhTVVVRDBlZTdmWWJ3YkZHZVdrd2FCSlJKaEkzS3pRSm8yeFBoOGVOZ2dvUGFqQnB6ajVJNDNZTVpPQ1pDNW1ONWRQS1JVRFYyQmJDX2Y0b1c3VndfdkwtTEJDYnZTcTdwb1pRTkR6NWdfVHhsdEJ4ZWRrdDQ0RjM0SUY1VA?oc=5",
-      "fetched_at": "2026-12-10T00:45:32+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_23102026224657_SEintimationTranscriptofearningscall17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
     },
     {
-      "claim_id": "C-ICICIBANK-NEWS-01#p0-00",
-      "text": "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard",
-      "doc_id": "ICICIBANK-NEWS-01",
-      "passage_id": "ICICIBANK-NEWS-01#p0",
-      "quote": "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard",
+      "claim_id": "C-HDFCBANK-NSE-05#p9-03",
+      "text": "The GDP growth in Q2 FY27 has been better than anticipated and high performance indicators such as industrial production, strong e-way bill, cargo activity, credit growth reflects sustained momentum.",
+      "doc_id": "HDFCBANK-NSE-05",
+      "passage_id": "HDFCBANK-NSE-05#p9",
+      "quote": "The GDP growth in Q2 FY27 has been better than anticipated and high performance indicators such as industrial production, strong e-way bill, cargo activity, credit growth reflects sustained momentum.",
       "span": [
-        0,
-        94
+        1594,
+        1793
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZ0w4WmY1Qm5aZ1U2dnpVb2pMZmtvcGtUZXQ2U05YcmFFdmF4OGJCUTZnZmZsUDNKWU9CbFM4RkpzNGZGTDBPM0VTM1VkTXNMdHpGQzlZU3FIb0FyN1RWdks3R25INmljYURwT1JubmFDckZteVhvRlduZWdfQkY4ck9Yck9pUTM2SlN3UHlxQnVNQk9hQnJnREZTM25rbFNuRmF2OVU1OERPRFY2c0NBVVVoQnFtUS0xMzB4MllmTW9vYTBWVUlsdndTN1ZDSzYwalcxN9IB2gFBVV95cUxPMnNfa25pUHlNdlQ0OW9TR25Kd2tsSGo4bGZMZGdSOFYzai1SNG9MZUQxY2NZUl9XaGNoSHVFZk80WS1QTk9lVHBuOE1JbnE5SW0yYmxaVFRGTnlzR0tncWdlclFrS1F3bmNoeGRDOWdkVFczX3lyT2RHQmM2ZHdneFphZ3haUmt0Vm1vc3QweG50UkpaRU9iTEpNVXJmM0E0enFJUDYwRTkyOXZQT0c0WXM3SUJFbTdQeXN3dHlnRFBNdUxrcEtIWllpLW0wSmZkODdvZW81aWxNQQ?oc=5",
-      "fetched_at": "2026-12-10T00:45:32+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_23102026224657_SEintimationTranscriptofearningscall17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
     },
     {
-      "claim_id": "C-SBIN-NEWS-05#p0-01",
-      "text": "State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint",
-      "doc_id": "SBIN-NEWS-05",
-      "passage_id": "SBIN-NEWS-05#p0",
-      "quote": "State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint",
+      "claim_id": "C-HDFCBANK-NSE-05#p14-08",
+      "text": "Total AUM grew 15.3% year- on-year, including a 1.9% impact of FCNR (B) leverage, with SME and retail assets leading the charge.",
+      "doc_id": "HDFCBANK-NSE-05",
+      "passage_id": "HDFCBANK-NSE-05#p14",
+      "quote": "Total AUM grew 15.3% year- on-year, including a 1.9% impact of FCNR (B) leverage, with SME and retail assets leading the charge.",
       "span": [
-        0,
-        110
+        3362,
+        3490
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQc2ZEMFI2X2ZGVFFtZmNtbjM2Y1BvLVV1ZDBRTF95Nm5MRFdmTHY3Mm5SbFVERnl3cDR3d3M5V19wTkh1UnNwOVdCUDhLc3pnX3RrQkxGdGtURkNhWE45M3R3dTRlR1JDVTR5NjZaSEdJbVFkYlJvUmhhRjBwNHZMZ2hwdDAwWkJLa0Y1Mw?oc=5",
-      "fetched_at": "2026-12-10T00:45:32+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_23102026224657_SEintimationTranscriptofearningscall17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
     },
     {
-      "claim_id": "C-SBIN-NEWS-00#p0-00",
-      "text": "SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
-      "doc_id": "SBIN-NEWS-00",
-      "passage_id": "SBIN-NEWS-00#p0",
-      "quote": "SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
+      "claim_id": "C-HDFCBANK-NSE-01#p12-00",
+      "text": "1 Segment Revenue 2 Segment Rosultss 3 Segment Assets 4 Segment Llabllitiess ,",
+      "doc_id": "HDFCBANK-NSE-01",
+      "passage_id": "HDFCBANK-NSE-01#p12",
+      "quote": "1 Segment Revenue 2 Segment Rosultss 3 Segment Assets 4 Segment Llabllitiess ,",
       "span": [
-        0,
-        68
+        3281,
+        3359
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_17102026135520_OutcomeofBMResults_17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-HDFCBANK-NSE-01#p10-04",
+      "text": "Standalone Segment information in accordance with the RBI guidelines and Accounting Standard 17 - Segment Reporting of the operating segments of the Bank is as under:",
+      "doc_id": "HDFCBANK-NSE-01",
+      "passage_id": "HDFCBANK-NSE-01#p10",
+      "quote": "Standalone Segment information in accordance with the RBI guidelines and Accounting Standard 17 - Segment Reporting of the operating segments of the Bank is as under:",
+      "span": [
+        2988,
+        3154
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_17102026135520_OutcomeofBMResults_17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-HDFCBANK-NSE-02#p5-05",
+      "text": "Instrument Type Size of Issue Rating Outlook Rating Action Fixed Rate Senior Notes USD 1,750,000,000 Baa3 Stable Assigned",
+      "doc_id": "HDFCBANK-NSE-02",
+      "passage_id": "HDFCBANK-NSE-02#p5",
+      "quote": "Instrument Type Size of Issue Rating Outlook Rating Action Fixed Rate Senior Notes USD 1,750,000,000 Baa3 Stable Assigned",
+      "span": [
+        757,
+        878
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_20082026171343_Rating_20Aug2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-HDFCBANK-NSE-03#p5-06",
+      "text": "Instrument Type Maturity Date Size of Issue Rating/Outlook Rating Action (Billion) Certificate of 7-365 days INR 500 IND A1+ Assigned Deposit Certificate of 7-365 days INR 1500 IND A1+ Affirmed deposit",
+      "doc_id": "HDFCBANK-NSE-03",
+      "passage_id": "HDFCBANK-NSE-03#p5",
+      "quote": "Instrument Type Maturity Date Size of Issue Rating/Outlook Rating Action (Billion) Certificate of 7-365 days INR 500 IND A1+ Assigned Deposit Certificate of 7-365 days INR 1500 IND A1+ Affirmed deposit",
+      "span": [
+        766,
+        967
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_19082026231821_IndiaandCARErating_19Aug2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-HDFCBANK-NSE-05#p5-07",
+      "text": "Moderator: Ladies and gentlemen, good day, and welcome to HDFC Bank Limited Q2 FY27 Earnings Conference Call on the financial results presented by the management of HDFC Bank.",
+      "doc_id": "HDFCBANK-NSE-05",
+      "passage_id": "HDFCBANK-NSE-05#p5",
+      "quote": "Moderator: Ladies and gentlemen, good day, and welcome to HDFC Bank Limited Q2 FY27 Earnings Conference Call on the financial results presented by the management of HDFC Bank.",
+      "span": [
+        689,
+        864
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_23102026224657_SEintimationTranscriptofearningscall17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-HDFCBANK-NSE-01#p8-09",
+      "text": "UNAUDITED STANDALONE FINANCIAL RESULTS FOR THE QUARTER AND HALF YEAR ENDED SEPTEMBER 30, 2026 In crore Quarter ended Half year ended Year ended Unaudited Unaudited Unaudited Unaudited Unaudited Audited c) Interest on balances with Reserve Bank of India and other 1330.90 1365.28 554.79 2696,18 1224.96 2674,70 inter-bank funds contingencies) 9 Exceptional items - - - - - - 13 Extraordinary Items (net of tax expense) - - - - - 16 Reserves excluding revaluation reserves 556816.45 17 Analytical Ratios and other disclosures: (i) Percentage of shares held by Government of India Nil Nil Nil Nil Nil Nil (iii) Earnings per share (EPS) (t) (Face Value of I' 1/- each): (a) Basic EPS before & after extraordinary items (net of tax 12.66 12.38 12.14 25.04 24.00 48.62 expense) - not annualized (b) Diluted EPS before & after extraordinary items (net of tax 12.63 12.35 12.09 24.98 23.88 48.40 expense) - not annualized (iv) NPA Ratios: (c) % of Gross NPAs to Gross Advances 1.11% 1.17% 1.24% 1.11% 1.24% 1,15% (v) Return on assets (average) - not annualized 0.45% 0.46% 0.49% 0.91% 0.97% 1.94% (vii) Outstanding Redeemable Preference Shares - - - - - (viii) Capital Redemption Reserve - - - - - - * Debt represents borrowings with residual maturity of mono than one year.",
+      "doc_id": "HDFCBANK-NSE-01",
+      "passage_id": "HDFCBANK-NSE-01#p8",
+      "quote": "UNAUDITED STANDALONE FINANCIAL RESULTS FOR THE QUARTER AND HALF YEAR ENDED SEPTEMBER 30, 2026 In crore Quarter ended Half year ended Year ended Unaudited Unaudited Unaudited Unaudited Unaudited Audited c) Interest on balances with Reserve Bank of India and other 1330.90 1365.28 554.79 2696,18 1224.96 2674,70 inter-bank funds contingencies) 9 Exceptional items - - - - - - 13 Extraordinary Items (net of tax expense) - - - - - 16 Reserves excluding revaluation reserves 556816.45 17 Analytical Ratios and other disclosures: (i) Percentage of shares held by Government of India Nil Nil Nil Nil Nil Nil (iii) Earnings per share (EPS) (t) (Face Value of I' 1/- each): (a) Basic EPS before & after extraordinary items (net of tax 12.66 12.38 12.14 25.04 24.00 48.62 expense) - not annualized (b) Diluted EPS before & after extraordinary items (net of tax 12.63 12.35 12.09 24.98 23.88 48.40 expense) - not annualized (iv) NPA Ratios: (c) % of Gross NPAs to Gross Advances 1.11% 1.17% 1.24% 1.11% 1.24% 1,15% (v) Return on assets (average) - not annualized 0.45% 0.46% 0.49% 0.91% 0.97% 1.94% (vii) Outstanding Redeemable Preference Shares - - - - - (viii) Capital Redemption Reserve - - - - - - * Debt represents borrowings with residual maturity of mono than one year.",
+      "span": [
+        1586,
+        2852
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_17102026135520_OutcomeofBMResults_17oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-ICICIBANK-NSE-04#p16-00",
+      "text": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable.",
+      "doc_id": "ICICIBANK-NSE-04",
+      "passage_id": "ICICIBANK-NSE-04#p16",
+      "quote": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable.",
+      "span": [
+        3687,
+        3799
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaFRKcnQzaXlkc05EVzZSRWlFOUNVYW5nUWo5c1hMNmZQd0U3R1hDa2lqaUVlUHFMbDZzb3dLQlpkUXlLTUxEVEdHWHFoV1BQeTM3alZXWDRRVXloQ1ZET2NnaktKNk9xa0RSQm05ZktWbTRjXzZsREFYd3VYMV94TEp4QWNYMDhIYURVUnhOX3hhVjJyenNWOA?oc=5",
-      "fetched_at": "2026-12-10T00:45:32+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_19112026172914_NSEBSE19112026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-BAJFINANCE-NEWS-00#p0-00",
-      "text": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox",
-      "doc_id": "BAJFINANCE-NEWS-00",
-      "passage_id": "BAJFINANCE-NEWS-00#p0",
-      "quote": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox",
+      "claim_id": "C-ICICIBANK-NSE-05#p9-01",
+      "text": "The ICICI Group, comprising IBL and its subsidiaries/associates, has a presence across different verticals in the financial services sector, which has driven the growth of its granular assets and liabilities.",
+      "doc_id": "ICICIBANK-NSE-05",
+      "passage_id": "ICICIBANK-NSE-05#p9",
+      "quote": "The ICICI Group, comprising IBL and its subsidiaries/associates, has a presence across different verticals in the financial services sector, which has driven the growth of its granular assets and liabilities.",
       "span": [
-        0,
-        77
+        2348,
+        2556
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_24102026134600_NSEBSE24102026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-BAJFINANCE-NEWS-01#p0-01",
-      "text": "Bajaj Finance Ltd.",
-      "doc_id": "BAJFINANCE-NEWS-01",
-      "passage_id": "BAJFINANCE-NEWS-01#p0",
-      "quote": "Bajaj Finance Ltd.",
+      "claim_id": "C-ICICIBANK-NSE-05#p12-02",
+      "text": "Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion aga",
+      "doc_id": "ICICIBANK-NSE-05",
+      "passage_id": "ICICIBANK-NSE-05#p12",
+      "quote": "Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion aga",
       "span": [
-        0,
-        18
+        3768,
+        3979
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_24102026134600_NSEBSE24102026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-ICICIBANK-NSE-05#p11-04",
+      "text": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality.",
+      "doc_id": "ICICIBANK-NSE-05",
+      "passage_id": "ICICIBANK-NSE-05#p11",
+      "quote": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality.",
+      "span": [
+        3381,
+        3596
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_24102026134600_NSEBSE24102026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-BAJFINANCE-NEWS-01#p0-02",
-      "text": "Share Price Today - Bajaj Finance Ltd.",
-      "doc_id": "BAJFINANCE-NEWS-01",
-      "passage_id": "BAJFINANCE-NEWS-01#p0",
-      "quote": "Share Price Today - Bajaj Finance Ltd.",
+      "claim_id": "C-ICICIBANK-NSE-04#p17-03",
+      "text": "Lastly, profitability remained stable with a consolidated net profit of Rs 31,773 crore for half year ended September 30, 2026, as compared with Rs 26,915 crore for the correspon",
+      "doc_id": "ICICIBANK-NSE-04",
+      "passage_id": "ICICIBANK-NSE-04#p17",
+      "quote": "Lastly, profitability remained stable with a consolidated net profit of Rs 31,773 crore for half year ended September 30, 2026, as compared with Rs 26,915 crore for the correspon",
       "span": [
-        19,
-        57
+        3801,
+        3979
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_19112026172914_NSEBSE19112026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-ICICIBANK-NSE-04#p9-05",
+      "text": "Rating Action Regulator Of Instrument Ratings Instrument Rs.3360 Crore Tier I Bonds (Under Crisil AA+/Stable (Reaffirmed) SEBI Basel III) Rs.5500 Crore Infrastructure Bonds Crisil AAA/Stable (Reaffirmed) SEBI Infrastructure Bonds Aggregating Crisil AAA/Stable (Reaffirmed) SEBI Rs.20000 Crore Rs.40.4 Crore Bond& Withdrawn SEBI & Pertains to the erstwhile debt instruments of ICICI Ltd rated by CRISIL Ratings; these instruments were transferred to ICICI Bank following the merger of ICICI Ltd with ICICI Bank Note: None of the Directors on Crisil Ratings Limited’s Board are members of rating committee and thus do not participate in discussion or assignment of any ratings.",
+      "doc_id": "ICICIBANK-NSE-04",
+      "passage_id": "ICICIBANK-NSE-04#p9",
+      "quote": "Rating Action Regulator Of Instrument Ratings Instrument Rs.3360 Crore Tier I Bonds (Under Crisil AA+/Stable (Reaffirmed) SEBI Basel III) Rs.5500 Crore Infrastructure Bonds Crisil AAA/Stable (Reaffirmed) SEBI Infrastructure Bonds Aggregating Crisil AAA/Stable (Reaffirmed) SEBI Rs.20000 Crore Rs.40.4 Crore Bond& Withdrawn SEBI & Pertains to the erstwhile debt instruments of ICICI Ltd rated by CRISIL Ratings; these instruments were transferred to ICICI Bank following the merger of ICICI Ltd with ICICI Bank Note: None of the Directors on Crisil Ratings Limited’s Board are members of rating committee and thus do not participate in discussion or assignment of any ratings.",
+      "span": [
+        1035,
+        1710
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_19112026172914_NSEBSE19112026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p9-00",
+      "text": "Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and Retail Personal Advances growth of 14.54%.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p9",
+      "quote": "Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and Retail Personal Advances growth of 14.54%.",
+      "span": [
+        1547,
+        1672
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p9-01",
+      "text": "• Corporate Advances registered YoY growth of 16.12%.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p9",
+      "quote": "• Corporate Advances registered YoY growth of 16.12%.",
+      "span": [
+        1673,
+        1726
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p9-02",
+      "text": "Retail Term Deposits registered YoY growth of 16.74%.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p9",
+      "quote": "Retail Term Deposits registered YoY growth of 16.74%.",
+      "span": [
+        1822,
+        1875
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p8-03",
+      "text": "Balance Sheet • Whole Bank Advances growth at 17.84% YoY with Domestic Advances growth • Foreign Offices’ Advances grew by 22.86% YoY in Rupee terms and 13.84% in Dollar terms.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p8",
+      "quote": "Balance Sheet • Whole Bank Advances growth at 17.84% YoY with Domestic Advances growth • Foreign Offices’ Advances grew by 22.86% YoY in Rupee terms and 13.84% in Dollar terms.",
+      "span": [
+        1292,
+        1468
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p8-04",
+      "text": "• RAM Advances grew by 17.34% YoY, with double digit growth in all segments.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p8",
+      "quote": "• RAM Advances grew by 17.34% YoY, with double digit growth in all segments.",
+      "span": [
+        1469,
+        1545
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p6-06",
+      "text": "Profitability • Net Profit for Q2FY27 stands at ₹23,038 crores witnessing a growth of 14.28% YoY.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p6",
+      "quote": "Profitability • Net Profit for Q2FY27 stands at ₹23,038 crores witnessing a growth of 14.28% YoY.",
+      "span": [
+        753,
+        850
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p6-07",
+      "text": "• Operating Profit for Q2FY27 grew by 7.28% YoY to ₹34,226 crores.",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p6",
+      "quote": "• Operating Profit for Q2FY27 grew by 7.28% YoY to ₹34,226 crores.",
+      "span": [
+        851,
+        917
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-01#p12-05",
+      "text": "CORPORATE CENTRE, MUMBAI .4OO O2I UNAUDITED SEGMENTWSE REVENUE, RESULTS, ASSETS A LIABILITIES tu bankr to ewry L# Standalone Particulars lUnaudltedl lUnaudited) lUnaudited) lUnaudhed) lUnauditedl lAudltedl lUnaudited) lUnaudited) lUnauditedl (Unaudited) (Unaudlled) lAudited) ,l Seqmenl Kevenue 2 Segment Results",
+      "doc_id": "SBIN-NSE-01",
+      "passage_id": "SBIN-NSE-01#p12",
+      "quote": "CORPORATE CENTRE, MUMBAI .4OO O2I UNAUDITED SEGMENTWSE REVENUE, RESULTS, ASSETS A LIABILITIES tu bankr to ewry L# Standalone Particulars lUnaudltedl lUnaudited) lUnaudited) lUnaudhed) lUnauditedl lAudltedl lUnaudited) lUnaudited) lUnauditedl (Unaudited) (Unaudlled) lAudited) ,l Seqmenl Kevenue 2 Segment Results",
+      "span": [
+        1840,
+        2152
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026134649_FR_DSC.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-02#p11-08",
+      "text": "Capital Adequacy • Capital to Risk Weighted Assets Ratio (CRAR) as at the end of Q2FY27 stands",
+      "doc_id": "SBIN-NSE-02",
+      "passage_id": "SBIN-NSE-02#p11",
+      "quote": "Capital Adequacy • Capital to Risk Weighted Assets Ratio (CRAR) as at the end of Q2FY27 stands",
+      "span": [
+        2198,
+        2292
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026135813_PressRelease.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-SBIN-NSE-01#p5-09",
+      "text": "The Security Cover Certificate as on 30.09.2026 on non-convertible debt securities under Regulation 54 (3) of SEBI (LODR) Regulations, 2015 is enclosed.",
+      "doc_id": "SBIN-NSE-01",
+      "passage_id": "SBIN-NSE-01#p5",
+      "quote": "The Security Cover Certificate as on 30.09.2026 on non-convertible debt securities under Regulation 54 (3) of SEBI (LODR) Regulations, 2015 is enclosed.",
+      "span": [
+        841,
+        993
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_03112026134649_FR_DSC.pdf",
+      "fetched_at": "2026-12-10T08:32:36+05:30"
+    },
+    {
+      "claim_id": "C-AXISBANK-NSE-02#p6-00",
+      "text": "Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY and 9% QOQ; PAT up 38% YOY to ` 7,003 crores aided by strong NII growth at 12% YOY and improving asset quality",
+      "doc_id": "AXISBANK-NSE-02",
+      "passage_id": "AXISBANK-NSE-02#p6",
+      "quote": "Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY and 9% QOQ; PAT up 38% YOY to ` 7,003 crores aided by strong NII growth at 12% YOY and improving asset quality",
+      "span": [
+        880,
+        1062
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_17102026130712_PressRelease_IR_PPT_Q2FY27Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-AXISBANK-NSE-02#p8-01",
+      "text": "This quarter, Axis Bank continued to build its all-weather franchise through investments in digital trust, payments innovation, AI capabilities, network growth and talent.",
+      "doc_id": "AXISBANK-NSE-02",
+      "passage_id": "AXISBANK-NSE-02#p8",
+      "quote": "This quarter, Axis Bank continued to build its all-weather franchise through investments in digital trust, payments innovation, AI capabilities, network growth and talent.",
+      "span": [
+        2234,
+        2405
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_17102026130712_PressRelease_IR_PPT_Q2FY27Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
     },
     {
-      "claim_id": "C-BAJFINANCE-NEWS-01#p0-03",
-      "text": "Stock Price Live NSE/BSE - CNBC TV18",
-      "doc_id": "BAJFINANCE-NEWS-01",
-      "passage_id": "BAJFINANCE-NEWS-01#p0",
-      "quote": "Stock Price Live NSE/BSE - CNBC TV18",
+      "claim_id": "C-AXISBANK-NSE-06#p3-02",
+      "text": "Rahul Shukla will head Commercial and Bharat Banking, with responsibility to accelerate growth, deepen customer relationships and strengthen the Bank’s presence across these businesses.",
+      "doc_id": "AXISBANK-NSE-06",
+      "passage_id": "AXISBANK-NSE-06#p3",
+      "quote": "Rahul Shukla will head Commercial and Bharat Banking, with responsibility to accelerate growth, deepen customer relationships and strengthen the Bank’s presence across these businesses.",
       "span": [
-        58,
-        94
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
-    },
-    {
-      "claim_id": "C-BAJFINANCE-NEWS-02#p0-04",
-      "text": "Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com",
-      "doc_id": "BAJFINANCE-NEWS-02",
-      "passage_id": "BAJFINANCE-NEWS-02#p0",
-      "quote": "Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com",
-      "span": [
-        0,
-        76
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaFR2WkFGZk4tLVdud2MyT1BPUVdmT3oyVnVydjVTenk5S2VVRjNWeXRtYjVUSW50Ykp3Y3o4TlZVVEdLTjZhaFp6UEhmVWdkNDlITVV1R2pfZF8zNi1COXRlcEJjX0tBQm9KM2VZM1VDSE5NbnItbmxnYzB0MmdOdEJ0Zmh6MUFpZDNHU3FHZlBnZmtManYxMHROUkRUSU1JUWxtR1hYdzlnQmFTUHFSMzBSRFpveDlMSWpn?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
-    },
-    {
-      "claim_id": "C-ITC-NEWS-05#p0-02",
-      "text": "ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard",
-      "doc_id": "ITC-NEWS-05",
-      "passage_id": "ITC-NEWS-05#p0",
-      "quote": "ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard",
-      "span": [
-        0,
-        87
+        604,
+        789
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPU2dlSXN4eS1PcVpQOWVlSHdtbE9TN2x0RlFnZGQ2czJiWmw2WFR2MVY4V3h4THo1SXJPUEJKUEo1OGItbE4wSXczZEVUQ25JeWFJei1IUHV2RnpVOE1BUlBpdEF5N2p0aUxWOVRFSGVodWY2UjhQQzg1djBsQThpdGFDNDVNd0RYUm00UGVyRW5RNFhwNzRlcUxDOWVGX09OUXFrXzhtbGFaTzRodFJqQTJWNUxzbTNMTFkxdU5nWlhSZVlsQ3Jsczc4M0NpMVpBMFZmVlNRbXNCbFB1UmFiUUNyV1l6VkXSAewBQVVfeXFMTm5LbUprLXRjSXRBSUZNLVFCMWxfT3FwRl9EYkp1Y1BSOGMxQ09jMDNoV0U3dDdrN2VSdlZEWGFiY3VQbll5a3FPajhzZHVzcThyODEzU0dhYnpfb2FkTFZZc2M3RGtHYkFMLS1xM3lLSTZYWnVKZEV5dUhuTGNzV3NtU3NiQXdpYU15QU1YN3dBRHYtMDBiZ1NXWXVCUklhdVJRcGt0dk5Tb3VVN0xyc1Z3LUlFYVdaSXJWdG00aWJDMGpLbXYzRUhzTC14Qk1kZU1NaktIWHRGczhodmI4MnNZbjRQcHVxT0pRWjM?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_17102026142522_SEIntimation_SMPSigned.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
     },
     {
-      "claim_id": "C-ITC-NEWS-04#p0-01",
-      "text": "ITC HOTELS LIMITED Share Price - Live NSE: ITCHOTELS Stock Price & Chart - Upstox",
-      "doc_id": "ITC-NEWS-04",
-      "passage_id": "ITC-NEWS-04#p0",
-      "quote": "ITC HOTELS LIMITED Share Price - Live NSE: ITCHOTELS Stock Price & Chart - Upstox",
+      "claim_id": "C-AXISBANK-NSE-01#p13-03",
+      "text": "OPERATING PROFIT (3-6) (Profit before Provisions & Contingencies)",
+      "doc_id": "AXISBANK-NSE-01",
+      "passage_id": "AXISBANK-NSE-01#p13",
+      "quote": "OPERATING PROFIT (3-6) (Profit before Provisions & Contingencies)",
       "span": [
-        0,
-        81
+        2011,
+        2076
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_17102026125236_AxisBank_Q2FY27_results.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-AXISBANK-NSE-02#p7-04",
+      "text": "₹438 bn backed by advances from Bank’s international branches and ₹449 bn backed by standby letters of credit o Retail loans grew 16% YOY and 10% QOQ, of which SBB2 book grew 21% YOY and Retail disbursements grew 22% YOY o YOY | QOQ basis, SME loans up 25% | 9%, Corporate loans up 34% | 8% of which Mid-Corporate loans up 29% | 9% o Net Interest Income up 12% YOY and 5% QOQ; Core operating profit at ₹10,998 crores, up 11% YOY o Cost to assets at 2.14%, declined 6 bps QOQ and 24 bps YOY, delivered positive jaws on core operating revenue o CET-1 ratio at 14.61%, accreted 23 bps to CET-1 in H1FY27, capital adequacy ratio (CAR) stood at 16.27% o GNPA at 1.16% down 30 bps YOY, NNPA at 0.35% down 9 bps YOY, net slippage ratio at 0.75% down 30 bps YOY o Acquired ~1.09 mn cards in Q2FY27, with the market share of ~13.1%3 of cards in force o Continue to maintain market leading position in UPI Payer PSP, with a market share of ~38%4 and lowest technical declines amongst top 50 UPI Remitter Members5",
+      "doc_id": "AXISBANK-NSE-02",
+      "passage_id": "AXISBANK-NSE-02#p7",
+      "quote": "₹438 bn backed by advances from Bank’s international branches and ₹449 bn backed by standby letters of credit o Retail loans grew 16% YOY and 10% QOQ, of which SBB2 book grew 21% YOY and Retail disbursements grew 22% YOY o YOY | QOQ basis, SME loans up 25% | 9%, Corporate loans up 34% | 8% of which Mid-Corporate loans up 29% | 9% o Net Interest Income up 12% YOY and 5% QOQ; Core operating profit at ₹10,998 crores, up 11% YOY o Cost to assets at 2.14%, declined 6 bps QOQ and 24 bps YOY, delivered positive jaws on core operating revenue o CET-1 ratio at 14.61%, accreted 23 bps to CET-1 in H1FY27, capital adequacy ratio (CAR) stood at 16.27% o GNPA at 1.16% down 30 bps YOY, NNPA at 0.35% down 9 bps YOY, net slippage ratio at 0.75% down 30 bps YOY o Acquired ~1.09 mn cards in Q2FY27, with the market share of ~13.1%3 of cards in force o Continue to maintain market leading position in UPI Payer PSP, with a market share of ~38%4 and lowest technical declines amongst top 50 UPI Remitter Members5",
+      "span": [
+        1230,
+        2232
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_17102026130712_PressRelease_IR_PPT_Q2FY27Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-AXISBANK-NSE-05#p8-05",
+      "text": "At your request and based on the Pricing Supplement dated 17th August 2026, which we understand is in final form, Moody's Ratings (“Moody’s”) has assigned a Baa3 rating with a stable outlook to the above referenced obligation.",
+      "doc_id": "AXISBANK-NSE-05",
+      "passage_id": "AXISBANK-NSE-05#p8",
+      "quote": "At your request and based on the Pricing Supplement dated 17th August 2026, which we understand is in final form, Moody's Ratings (“Moody’s”) has assigned a Baa3 rating with a stable outlook to the above referenced obligation.",
+      "span": [
+        1300,
+        1526
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_18082026130449_SEIntimation_CreditRating18082026.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-AXISBANK-NSE-05#p1-06",
+      "text": "In furtherance to our letter bearing reference number AXIS/CO/CS/493/2025-26 dated December 26, 2025, we wish to inform you that in relation to the existing Global Medium Term Notes (“GMTN”) of Axis Bank Limited (the “Bank”), Moody's Investors Service has assigned ‘Baa3 rating with a stable outlook’ to the U.S.$300,000,000 5.179 per cent.",
+      "doc_id": "AXISBANK-NSE-05",
+      "passage_id": "AXISBANK-NSE-05#p1",
+      "quote": "In furtherance to our letter bearing reference number AXIS/CO/CS/493/2025-26 dated December 26, 2025, we wish to inform you that in relation to the existing Global Medium Term Notes (“GMTN”) of Axis Bank Limited (the “Bank”), Moody's Investors Service has assigned ‘Baa3 rating with a stable outlook’ to the U.S.$300,000,000 5.179 per cent.",
+      "span": [
+        176,
+        516
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK1_18082026130449_SEIntimation_CreditRating18082026.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-BAJFINANCE-NSE-01#p14-00",
+      "text": "The Statement, which is the responsibility of the Company's Management and approved by the Company's Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 (the \"Act\"), the circulars, guidelines and directions issued by the Reserve Bank of India (\"RBI\") from time to time (the \"RBI Guidelines\") and other accounting principles generally accepted in India.",
+      "doc_id": "BAJFINANCE-NSE-01",
+      "passage_id": "BAJFINANCE-NSE-01#p14",
+      "quote": "The Statement, which is the responsibility of the Company's Management and approved by the Company's Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 (the \"Act\"), the circulars, guidelines and directions issued by the Reserve Bank of India (\"RBI\") from time to time (the \"RBI Guidelines\") and other accounting principles generally accepted in India.",
+      "span": [
+        1982,
+        2526
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BAJFINANCE_19102026172017_BMOutcome_19102026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-ITC-NSE-01#p3-00",
+      "text": "(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;",
+      "doc_id": "ITC-NSE-01",
+      "passage_id": "ITC-NSE-01#p3",
+      "quote": "(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;",
+      "span": [
+        505,
+        730
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ITC_02112026181912_SE_Results_.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-ITC-NSE-02#p3-01",
+      "text": "(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;",
+      "doc_id": "ITC-NSE-02",
+      "passage_id": "ITC-NSE-02#p3",
+      "quote": "(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;",
+      "span": [
+        488,
+        713
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ITC_02112026181547_SE_Results_.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-ITC-NSE-01#p5-02",
+      "text": "(iii) Approved the Unaudited Statement of Cash Flows, both Standalone and Consolidated, for the half year ended 30th September, 2026; and",
+      "doc_id": "ITC-NSE-01",
+      "passage_id": "ITC-NSE-01#p5",
+      "quote": "(iii) Approved the Unaudited Statement of Cash Flows, both Standalone and Consolidated, for the half year ended 30th September, 2026; and",
+      "span": [
+        838,
+        975
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ITC_02112026181912_SE_Results_.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-ITC-NSE-02#p5-03",
+      "text": "(iii) Approved the Unaudited Statement of Cash Flows, both Standalone and Consolidated, for the half year ended 30th September, 2026; and",
+      "doc_id": "ITC-NSE-02",
+      "passage_id": "ITC-NSE-02#p5",
+      "quote": "(iii) Approved the Unaudited Statement of Cash Flows, both Standalone and Consolidated, for the half year ended 30th September, 2026; and",
+      "span": [
+        821,
+        958
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ITC_02112026181547_SE_Results_.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-HINDUNILVR-NSE-01#p12-00",
+      "text": "Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%",
+      "doc_id": "HINDUNILVR-NSE-01",
+      "passage_id": "HINDUNILVR-NSE-01#p12",
+      "quote": "Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%",
+      "span": [
+        1786,
+        1863
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_28102026093630_SEIntimationOutcomeofBM28102026signed.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-HINDUNILVR-NSE-01#p17-01",
+      "text": "Competitive, broad-based growth across formats Home Care delivered a strong performance with 22% USG driven by double-digit UVG.",
+      "doc_id": "HINDUNILVR-NSE-01",
+      "passage_id": "HINDUNILVR-NSE-01#p17",
+      "quote": "Competitive, broad-based growth across formats Home Care delivered a strong performance with 22% USG driven by double-digit UVG.",
+      "span": [
+        2763,
+        2891
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_28102026093630_SEIntimationOutcomeofBM28102026signed.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-HINDUNILVR-NSE-01#p17-02",
+      "text": "Both Fabric Wash and Household Care delivered double-digit, broad-based growth across brands and formats.",
+      "doc_id": "HINDUNILVR-NSE-01",
+      "passage_id": "HINDUNILVR-NSE-01#p17",
+      "quote": "Both Fabric Wash and Household Care delivered double-digit, broad-based growth across brands and formats.",
+      "span": [
+        2892,
+        2997
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE54ekEtS1BNTlF3VnN1bUg0YVpoTUVxdXc2THdfb19HMkw1czNrRDFaVHZpU2NraGVpYXlMZGJGamhhcTJsTjNLazJHMzltX3lxdlRySWVJM29Ob0Z1cmJpNHRfcDFfTzJj?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_28102026093630_SEIntimationOutcomeofBM28102026signed.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-ITC-NEWS-01#p0-00",
-      "text": "Eternal becomes 22nd largest firm by m-cap, surpassing ITC, Bajaj Auto; shares hit 52-week high | Buy, sell or hold?",
-      "doc_id": "ITC-NEWS-01",
-      "passage_id": "ITC-NEWS-01#p0",
-      "quote": "Eternal becomes 22nd largest firm by m-cap, surpassing ITC, Bajaj Auto; shares hit 52-week high | Buy, sell or hold?",
+      "claim_id": "C-HINDUNILVR-NSE-01#p17-03",
+      "text": "Liquids continued robust double-digit growth trajectory.",
+      "doc_id": "HINDUNILVR-NSE-01",
+      "passage_id": "HINDUNILVR-NSE-01#p17",
+      "quote": "Liquids continued robust double-digit growth trajectory.",
       "span": [
-        0,
-        116
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOVTVzNWROdDdoOEh1ZktyWEFQdnVUVm9PUTNGb0J0UnVzc0plYW56elRzdW1yUjlkNlZtTF8xZVZ3YmxwMWtuMHRZdFROc2Q4V0Q3R3pLbmdKaDVNQkZIWGx6aUM2TWlOLWdFZXk4LUc0TF9pQkgyTWpoWkw0NDJSbTVxYzhrWDdoMk9iSWk3SUJZYzAtbEJJWm9ZNmFnLUFFYkw0ZGJFS3VBOE0yM001TFpKT3Q5VmVDZW10R1czdzd1MzZzaDBZQ0JieHRwcUI5RE1jS0poUThzTlBjYm93ZDlHZHJ4TnBsb1l3QlpPSmJ5LXJGMGdQR09XQlcyRG5QSEtUdVY1ODVIdDjSAZACQVVfeXFMUGhQU3p6c2lrN3hVeERhbWYxb1NZWGRiNzNZU2JXMXBDMmV2RktRNzFlbGgwbnpldlQyMEttZDRyTmlBQTRPUGw1bHFmd0NkZC1BQnRwOGhBd0t1TmpkSFpyVGdWdzFpSko1YlpTajBKOGFZbFhINi1sNFJFRXVFN1AtTjNBMXZUSnFJVWtKRm1OcFBUaGVKRlVyOUV5LXZOQ0ZaN0cwZTk3Y1ZBcnR1cVJjdjh0Sk5IU2NMUlpobW1FUi0yUG4tQzUxZnFIZGpRTHhRdjdVLXZUTWJidzJsLXE4OVFyU0psQWtFNEZxc3pfV25Odm01YWtkcmRYVnB4akt5amRidU54eTU2c1lFeXg?oc=5",
-      "fetched_at": "2026-12-10T00:45:33+05:30"
-    },
-    {
-      "claim_id": "C-BHARTIARTL-NEWS-04#p0-00",
-      "text": "India's Most Valuable Brands 2026: Airtel Takes No.",
-      "doc_id": "BHARTIARTL-NEWS-04",
-      "passage_id": "BHARTIARTL-NEWS-04#p0",
-      "quote": "India's Most Valuable Brands 2026: Airtel Takes No.",
-      "span": [
-        0,
-        51
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeTNLcS1YTnd2bFFLWnVSSE1YVDBCcm9nRGFMWFZ2dm1JOHM1dHAxZzRuM21Ham9Dckpfa2ZuSDVVSVl3NzZFTVVHSFlzSWNjbUxvQWVnT0VsMW12Rko0N1VYdnhhRC1TUGpiY0c1VEdhTkdLRjUtVmJQc045MnZ6aWJzcjFfdWNmLUNOVGw4Mko?oc=5",
-      "fetched_at": "2026-12-10T00:45:34+05:30"
-    },
-    {
-      "claim_id": "C-BHARTIARTL-NEWS-04#p0-01",
-      "text": "1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo",
-      "doc_id": "BHARTIARTL-NEWS-04",
-      "passage_id": "BHARTIARTL-NEWS-04#p0",
-      "quote": "1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo",
-      "span": [
-        52,
-        119
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeTNLcS1YTnd2bFFLWnVSSE1YVDBCcm9nRGFMWFZ2dm1JOHM1dHAxZzRuM21Ham9Dckpfa2ZuSDVVSVl3NzZFTVVHSFlzSWNjbUxvQWVnT0VsMW12Rko0N1VYdnhhRC1TUGpiY0c1VEdhTkdLRjUtVmJQc045MnZ6aWJzcjFfdWNmLUNOVGw4Mko?oc=5",
-      "fetched_at": "2026-12-10T00:45:34+05:30"
-    },
-    {
-      "claim_id": "C-MARUTI-NEWS-04#p0-01",
-      "text": "Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine",
-      "doc_id": "MARUTI-NEWS-04",
-      "passage_id": "MARUTI-NEWS-04#p0",
-      "quote": "Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine",
-      "span": [
-        0,
-        132
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxPb1UzTUxxb0pKcVpuSk5CYWw0TXNLSWFKX2l3cHBCNUNzVVQ0NzhneWdORnBJTk5jdUkwRm5WdUl6ZmtaVkRqNlNfRmxIOW5ybGwzaFpBT1Vva0MybUhuYTJteGFwRVNOSDBPMXo2aFdzTWR1SzBabmNyVTJxNS1FZlRZdGR5Mk9nXzg2Q29acS12OVVjZHRzUG9ZZGlmblBJb0ZnTTNhZm5vaFFqVVFKZ0Jjb1FyVWF5QnVvV0o4RFpXeDNrNFFnaGxwS0c4aElMNW4xTnUyZk5lX2hyam02cUZpWDBlcWJaQTRGd3VtdHJ6SVJZM0t0bm8tRXpVWHNPVGhzMWs3VDlGemJ3UGNCeW5Fa3FXMXRWY0IxMlZTOHNLdVZHeDZYX2tnRWF5LU15dkJJMVNmSlVqX2daUHhxYWphWjV4TnlhUVY2djhEN0R3VkxOM1h3VDBwN3lzSzlL0gHnAkFVX3lxTE9iWFlKZjZUV19BbEIzaHJMc1VaN3pTd3pqN093NnU5SmhfZkxyRFFiZUU3V3dKUnBPbEFLc0M5WDlmOUxmeDJmNWk0Mk8tNGdJZ3RkN2JZNE1ncHYtdklUMThOVzE5SXBoMXRURFV6T1hZME9Xa20zM1NrYWU0Zl9tN3VyM0tfQzJyZTk2ck1qZEpiMjFhdk5Ld3l5QkJwMmtPTzUtQzJKYzM0UUJwLXdWX1VhdFA1alRSX2d0dU83ajRlQ2NZM3I2b05MU0Rwdm9XRW1KVE1xSGUwZl8zT1hfTDVGYXNDUnh1UXdPMzFzWXJ3WW5YLVNwUWlkNlgyUi1CV1NRX1hBMzZoZmZkSUE2R29CdUdDVlJrdVRTY00zenBIdThla1dfTzRXaml2MnNiMVhWbjI4eGN1R1o4eVQxRGYyWjdWS2lxQXp5OFJLMTJvRkJ2X0FkNmlVVDhZRzZ6SncxY19Z?oc=5",
-      "fetched_at": "2026-12-10T00:45:34+05:30"
-    },
-    {
-      "claim_id": "C-MARUTI-NEWS-02#p0-00",
-      "text": "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit",
-      "doc_id": "MARUTI-NEWS-02",
-      "passage_id": "MARUTI-NEWS-02#p0",
-      "quote": "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit",
-      "span": [
-        0,
-        92
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPazdyUkdHeG1iU1pFTlV3NXJtWkR3VFVhelhYZUNuMGpLeGJmc202M0hzdEJscWRDT1l3MFlrQnM0WUNQXzYxOFhPRFBoSEd3LVgyRkVvMWZiQ1JXaTFMazVzeWRsRDVMVlRPeEZid01YYzN5aTBtemZ1UHo5VXphUTFqLWU5aVlLWC1BY0JtNl9NMXZvaW01cHBxejMxcWVESU10T3AzbEtCM0plVkRFMk9JQzhkNWFmcXFZSHV2emF6X2duOWpPdXdEcTdJb1ZxV3d0VWdpRWNYYUpXVEkzQklGNTJiUWd4MWJPNVJLUHM0a0c0U0tsd0Mtajk4SWRxcGZ2S1NQOWZYMXM4QUs2VU8tWTl6UdIBngJBVV95cUxOdjIyZ3Y1VkJPT2ROSmdLbEVpcy02ZTBKQVNqMmpabjJjNVg3Y214Um5meENybHVqbUI5b2dhVkptbEJMbjljSUoyN3FkNUZjNG1EQkRnZ3lFQWw5cWVfLUZUSlJQWTNEZGlySU5YVFEzcE91czhGdkZHTXpJS2lDSDQ0dnBxbm5aSmlIQ2h1T1NwZjdJTVVSVlZCbnRONzJhVFBXcEVUYi1wMUF5dGFNd3pTSldxQmFQYmxtUDhZX2dXSzFLdU1KRE5wdE04WW9xRTJHT1lLcEdEamNHcmV6alVzbzQ1ZmdXT2ZsM2FzclMzU0RxY1luYnItVmhaZmIzZkN6SWZiNzh6RzEwU1NsN1RKVXp4YU1odDlFaGd3?oc=5",
-      "fetched_at": "2026-12-10T00:45:34+05:30"
-    },
-    {
-      "claim_id": "C-DRREDDY-NEWS-03#p0-00",
-      "text": "Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox",
-      "doc_id": "DRREDDY-NEWS-03",
-      "passage_id": "DRREDDY-NEWS-03#p0",
-      "quote": "Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox",
-      "span": [
-        4,
-        85
+        2998,
+        3054
       ],
       "kind": "statement",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0zSVhMclV3N2dOMVJfcHNVbWN1LUhfYWFxQ3gzMjMxamNNaGhDOEt2bEQ0NGhXU2paSVEwVWpseW1ZZzNRUm5XSkRiSm9TMEhBVkRmNzdGYTVkeC04QVZMY0NUYlhGX2Z3cm1iR2ZzSQ?oc=5",
-      "fetched_at": "2026-12-10T00:45:34+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_28102026093630_SEIntimationOutcomeofBM28102026signed.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-TATASTEEL-NEWS-00#p0-00",
-      "text": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo",
-      "doc_id": "TATASTEEL-NEWS-00",
-      "passage_id": "TATASTEEL-NEWS-00#p0",
-      "quote": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo",
+      "claim_id": "C-HINDUNILVR-NSE-05#p28-04",
+      "text": "demonstrate resilience with GDP growth of 7.8% in the first quarter.",
+      "doc_id": "HINDUNILVR-NSE-05",
+      "passage_id": "HINDUNILVR-NSE-05#p28",
+      "quote": "demonstrate resilience with GDP growth of 7.8% in the first quarter.",
       "span": [
-        0,
-        118
+        2479,
+        2547
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb0N1dFZXei1WV2VseEtqSlZuWDVtaUJyTE02ajFiWlIwSjV1RVFiU2lya2NaS001MUdwdGFHUGJob3dXTloySV9tbWVSX29xRl80eDRjcWhrbUVOcHg1b2h3UWhudjkyOElmMHN1VEl6UlNfWUlSTGlJZHgzRko4cWhmZU5yanFHTUpiQXlxMWZBTVc2M09UTHFvMVU4MVF2Q09FMGRacndzdmhZNHpjRjVwQjJBZ0dDcXdFUXo2RzN4cWpfMGtFMVU3aUxRaUZ3M2xFa0lYSWRnU0dCMlNtMlFn?oc=5",
-      "fetched_at": "2026-12-10T00:45:35+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_04112026193825_SEIntimationTranscriptofEarningsCallSigned.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
     },
     {
-      "claim_id": "C-JSWSTEEL-NEWS-00#p0-00",
-      "text": "8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express",
-      "doc_id": "JSWSTEEL-NEWS-00",
-      "passage_id": "JSWSTEEL-NEWS-00#p0",
-      "quote": "8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express",
+      "claim_id": "C-HINDUNILVR-NSE-01#p15-05",
+      "text": "EBITDA Margin at 22.6% was within the guided range.",
+      "doc_id": "HINDUNILVR-NSE-01",
+      "passage_id": "HINDUNILVR-NSE-01#p15",
+      "quote": "EBITDA Margin at 22.6% was within the guided range.",
       "span": [
-        0,
-        105
+        2092,
+        2143
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPNUU5dU9pOTJCTnNIaEx5MVRxUVNZd21aSXp4Z2pXa1ZLQl9PLVVPa2JnbC12TEZIeDdLRVhIdjN1dEViWFNaYlVCblV5ZDYzaGpxVnQ3czlRZmR1b3dkVzZ0OFNIcW5ZdnQ3d2o1RnE2aUZUTDZhc1BGVTNJWUw0UkNJMGN4dC12QThLTUhLVDk5N3RPSS1waDV4bEQxMk1xMWo4VVU2U3BmZnhyb2w4SFhqUWw1X0luX1JnaWVwNVVFMERacjBKUFJtczRBX0pYdEtKWklnMVJfZXhaVElfUXFjUDJ4a1preHhGajNBdElLUHUtM1lWY0lpZzRQYmZyemQ0bEVWZjNtSnZYRjRXN1M3NVAwcjFy0gGYAkFVX3lxTE81RTl1T2k5MkJOc0hoTHkxVHFRU1l3bVpJenhnaldrVktCX08tVU9rYmdsLXZMRkh4N0tFWEh2M3V0RWJYU1piVUJuVXlkNjNoanFWdDdzOVFmZHVvd2RXNnQ4U0hxbll2dDd3ajVGcTZpRlRMNmFzUEZVM0lZTDRSQ0kwY3h0LXZBOEtNSEtUOTk3dE9JLXBoNXhsRDEyTXExajhVVTZTcGZmeHJvbDhIWGpRbDVfSW5fUmdpZXA1VUUwRFpyMEpQUm1zNEFfSlh0S0paSWcxUl9leFpUSV9RcWNQMnhrWmt4eEZqM0F0SUtQdS0zWVZjSWlnNFBiZnJ6ZDRsRVZmM21KdlhGNFc3Uzc1UDByMXI?oc=5",
-      "fetched_at": "2026-12-10T00:45:35+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_28102026093630_SEIntimationOutcomeofBM28102026signed.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-ULTRACEMCO-NEWS-05#p0-00",
-      "text": "UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com",
-      "doc_id": "ULTRACEMCO-NEWS-05",
-      "passage_id": "ULTRACEMCO-NEWS-05#p0",
-      "quote": "UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com",
+      "claim_id": "C-HINDUNILVR-NSE-02#p1-06",
+      "text": "Management representatives will attend an Investor group Meeting on 9th December 2026 in physical mode.",
+      "doc_id": "HINDUNILVR-NSE-02",
+      "passage_id": "HINDUNILVR-NSE-02#p1",
+      "quote": "Management representatives will attend an Investor group Meeting on 9th December 2026 in physical mode.",
       "span": [
-        0,
-        111
+        316,
+        419
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZTJyWDdlNFJmbzVsTm4xNjZxdjJVZGhDVmpDX1ZFQ1N3c1h2OGJhMUJ4dC1DZU1KT2d5c19fYjFwdnIxTWRtREJ6ZWhBT2UzUE9za1RHRTZiSGpjblBRMkw0NG5hMXQ5NUl4QnRaVWo2NE5ucm9sWmxySWtTVk5OdDBBOFNxZGhtVm1zcHhfUzlsWVJ4X0pmS2t1ZUF4a1FsYlN3VGdraGFYYWxQVkh5VFNjWkw0U2JtV09PZllUQnoxYXVmZTE2Nm1JdTNobF9Bb2RaMlp3bUZSemQ5UnN1WVZKQ3dRQ01wbnJJ0gHwAUFVX3lxTFBCSmhsZC1QS2JVVFdrVlBxdksxbW9aZm1KeXlmLV9vamR0YUdxdV9TNEI1SnhzQm9SbTZITHlpNERMRzdkM20xVmtCOXlUTEE4WGNkclE0eU01eXhSanU1Q0xaZEFaOXFoTUZ1NDlYY0xWUDNYZWRNMkhxc0JvVUY2Nnk1bEN0ZUIzUndMNG9lbUlaTlNoaWwyTGlJS2RHMWIyOE9mMnpRWEk3NS1aODlERDg0N0NLVFBqMjcwVWtHRmNha284Rnc1VTdNRkt2bnJKX2RSVU5IMHF5ZTI4WEl4TV9sNEl5UTlic2V0cjhqeg?oc=5",
-      "fetched_at": "2026-12-10T00:45:35+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_04122026170552_SEIntimationScheduleofAnalystMeet09122026signed.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
     },
     {
-      "claim_id": "C-POWERGRID-NEWS-04#p0-00",
-      "text": "Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox",
-      "doc_id": "POWERGRID-NEWS-04",
-      "passage_id": "POWERGRID-NEWS-04#p0",
-      "quote": "Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox",
+      "claim_id": "C-LT-NSE-01#p19-00",
+      "text": "For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a y-o-y growth of 11%.",
+      "doc_id": "LT-NSE-01",
+      "passage_id": "LT-NSE-01#p19",
+      "quote": "For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a y-o-y growth of 11%.",
       "span": [
-        0,
-        124
+        3055,
+        3172
       ],
       "kind": "number",
       "verified": true,
       "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOTDgwNlRMdk8zeVB2V2JIWGtGS2ZLd1Y2QXljdFozQVJzUGRrUHpCMk9HOU16WHR2WnpWQk40U1ZBWHJsT0VDSjRjU2xaNmhoLTIyeVhRcVA3bTVvRFlXcnhLY09XbkRDN29qaDJTVmFYckFzdUFibkcybkg2Sm12Qnd2UkpsLXU0WE84WnEyOW1hWm5NdGUzcnctR21HaU1ib1QweUxJeHduNGJ6WHRNU1lwek5xNGRkbVJ5WWdNVGdUdWJNMGFOMG5zWmdaTzhoblBqMXVrWHV6WEtidGhidjA2MDY2T1NiRVhyX0ZNT0pXSjEwc0Z1Qm1Vdk1Mdw?oc=5",
-      "fetched_at": "2026-12-10T00:45:35+05:30"
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_27102026171156_LTSep2026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-01#p21-01",
+      "text": "Similarly, for the half-year ended September 30, 2026, Consolidated PAT at ₹ 9,325 crore, registering a y-o-y growth of 24%.",
+      "doc_id": "LT-NSE-01",
+      "passage_id": "LT-NSE-01#p21",
+      "quote": "Similarly, for the half-year ended September 30, 2026, Consolidated PAT at ₹ 9,325 crore, registering a y-o-y growth of 24%.",
+      "span": [
+        3427,
+        3551
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_27102026171156_LTSep2026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-01#p20-02",
+      "text": "The Company, for the quarter ended September 30, 2026, posted a Consolidated Profit After Tax (PAT) of ₹ 5,202 crore, registering an y-o-y growth of 33%.",
+      "doc_id": "LT-NSE-01",
+      "passage_id": "LT-NSE-01#p20",
+      "quote": "The Company, for the quarter ended September 30, 2026, posted a Consolidated Profit After Tax (PAT) of ₹ 5,202 crore, registering an y-o-y growth of 33%.",
+      "span": [
+        3272,
+        3425
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_27102026171156_LTSep2026.pdf",
+      "fetched_at": "2026-12-10T08:32:37+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-05#p9-06",
+      "text": "L&T Wins (Major*) Order for Bengaluru Airport Expansion of L&T has secured a major order for Phase-II of Terminal 2 at the Kempegowda International Airport in Bengaluru.",
+      "doc_id": "LT-NSE-05",
+      "passage_id": "LT-NSE-05#p9",
+      "quote": "L&T Wins (Major*) Order for Bengaluru Airport Expansion of L&T has secured a major order for Phase-II of Terminal 2 at the Kempegowda International Airport in Bengaluru.",
+      "span": [
+        1095,
+        1264
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_02122026112330_PressRelease02122026-1.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-05#p9-07",
+      "text": "The brownfield expansion project seeks to enhance Terminal 2's passenger handling capacity to 45 million passengers per annum (MPPA).",
+      "doc_id": "LT-NSE-05",
+      "passage_id": "LT-NSE-05#p9",
+      "quote": "The brownfield expansion project seeks to enhance Terminal 2's passenger handling capacity to 45 million passengers per annum (MPPA).",
+      "span": [
+        1387,
+        1520
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_02122026112330_PressRelease02122026-1.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-05#p3-08",
+      "text": "Re : L&T Wins (Major*) Order for Bengaluru Airport Expansion",
+      "doc_id": "LT-NSE-05",
+      "passage_id": "LT-NSE-05#p3",
+      "quote": "Re : L&T Wins (Major*) Order for Bengaluru Airport Expansion",
+      "span": [
+        562,
+        622
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_02122026112330_PressRelease02122026-1.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-03#p11-03",
+      "text": "Larsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, Products and Services, operating across diverse domains and multiple geographies.",
+      "doc_id": "LT-NSE-03",
+      "passage_id": "LT-NSE-03#p11",
+      "quote": "Larsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, Products and Services, operating across diverse domains and multiple geographies.",
+      "span": [
+        2338,
+        2524
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_09092026131822_PressRelease090920261.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-04#p14-04",
+      "text": "About Larsen & Toubro: Larsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, Products and Services, operating across diverse domains and multiple geographies.",
+      "doc_id": "LT-NSE-04",
+      "passage_id": "LT-NSE-04#p14",
+      "quote": "About Larsen & Toubro: Larsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, Products and Services, operating across diverse domains and multiple geographies.",
+      "span": [
+        2991,
+        3200
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/AB_08122026094112_SE_PressRelease_08122026.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-06#p14-05",
+      "text": "About Larsen & Toubro: Larsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, Products and Services, operating across diverse domains and multiple geographies.",
+      "doc_id": "LT-NSE-06",
+      "passage_id": "LT-NSE-06#p14",
+      "quote": "About Larsen & Toubro: Larsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, Products and Services, operating across diverse domains and multiple geographies.",
+      "span": [
+        3717,
+        3926
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_01122026104052_PressRelease01122026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-LT-NSE-06#p10-09",
+      "text": "GRSE and L&T will leverage their respective strengths in warship design, modular construction, Shipbuilding 4.0 and digital shipbuilding methodologies to foster cross-learning and enhance operational efficiencies in delivering complex naval programmes.",
+      "doc_id": "LT-NSE-06",
+      "passage_id": "LT-NSE-06#p10",
+      "quote": "GRSE and L&T will leverage their respective strengths in warship design, modular construction, Shipbuilding 4.0 and digital shipbuilding methodologies to foster cross-learning and enhance operational efficiencies in delivering complex naval programmes.",
+      "span": [
+        1925,
+        2177
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/PAM_01122026104052_PressRelease01122026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-BHARTIARTL-NSE-02#p4-00",
+      "text": "• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore, driven by strong momentum in both India and Africa • India business revenues came in at Rs 42,308 crore, increasing 9.4% YoY and 2.7% QoQ, underpinned by our portfolio premiumization strategy in Mobile alongside strong momentum in Homes & Airtel Business • India mobile revenue increased by 10.1% YoY, led by higher ARPU and strong growth in smartphone data customers additions • Homes segment continued on its strong growth trajectory with revenue growth of 25.3% YoY, driven by focus on quality customers and convergence agenda • Airtel Business revenue grew by 11.4% YoY with broad-based growth across core business and digital services portfolio • Digital TV revenues up 2.4% YoY led by IPTV adoption • Passive Infrastructure Services revenue rose 4.0% YoY, driven by ongoing site rollouts and expanded colocation footprints • Consolidated EBITDA reached Rs 35,240 crore; EBITDA margin at 57.9% o India EBITDA at Rs 25,729 crore with EBITDA margin at 60.8% • Consolidated EBITDAaL came in at Rs 31,488 crore, maintaining a strong margin of 51.7% o India EBITDAaL at Rs 23,778 crore with margin at 56.2% • Consolidated EBIT stood at Rs 20,556 crore with margin at 33.8% o India EBIT reached Rs 14,087 crore; margin at 33.3% • Consolidated Net income (before Exceptional items) at Rs 9,015 crore compared t",
+      "doc_id": "BHARTIARTL-NSE-02",
+      "passage_id": "BHARTIARTL-NSE-02#p4",
+      "quote": "• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore, driven by strong momentum in both India and Africa • India business revenues came in at Rs 42,308 crore, increasing 9.4% YoY and 2.7% QoQ, underpinned by our portfolio premiumization strategy in Mobile alongside strong momentum in Homes & Airtel Business • India mobile revenue increased by 10.1% YoY, led by higher ARPU and strong growth in smartphone data customers additions • Homes segment continued on its strong growth trajectory with revenue growth of 25.3% YoY, driven by focus on quality customers and convergence agenda • Airtel Business revenue grew by 11.4% YoY with broad-based growth across core business and digital services portfolio • Digital TV revenues up 2.4% YoY led by IPTV adoption • Passive Infrastructure Services revenue rose 4.0% YoY, driven by ongoing site rollouts and expanded colocation footprints • Consolidated EBITDA reached Rs 35,240 crore; EBITDA margin at 57.9% o India EBITDA at Rs 25,729 crore with EBITDA margin at 60.8% • Consolidated EBITDAaL came in at Rs 31,488 crore, maintaining a strong margin of 51.7% o India EBITDAaL at Rs 23,778 crore with margin at 56.2% • Consolidated EBIT stood at Rs 20,556 crore with margin at 33.8% o India EBIT reached Rs 14,087 crore; margin at 33.3% • Consolidated Net income (before Exceptional items) at Rs 9,015 crore compared t",
+      "span": [
+        640,
+        2040
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_05112026162337_PR.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-BHARTIARTL-NSE-02#p13-01",
+      "text": "India Mobile revenue up 10.1% YoY, driven by strong customer additions and improved realization with Average Revenue Per User (ARPU) expanding to Rs 271 in Q2’27 from Rs 256 in Q2’26.",
+      "doc_id": "BHARTIARTL-NSE-02",
+      "passage_id": "BHARTIARTL-NSE-02#p13",
+      "quote": "India Mobile revenue up 10.1% YoY, driven by strong customer additions and improved realization with Average Revenue Per User (ARPU) expanding to Rs 271 in Q2’27 from Rs 256 in Q2’26.",
+      "span": [
+        3752,
+        3935
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_05112026162337_PR.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-BHARTIARTL-NSE-02#p12-02",
+      "text": "India revenues for Q2’27 reached Rs 42,308 crore, registering a strong growth of 9.4% YoY and 2.7% QoQ.",
+      "doc_id": "BHARTIARTL-NSE-02",
+      "passage_id": "BHARTIARTL-NSE-02#p12",
+      "quote": "India revenues for Q2’27 reached Rs 42,308 crore, registering a strong growth of 9.4% YoY and 2.7% QoQ.",
+      "span": [
+        3647,
+        3750
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_05112026162337_PR.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-BHARTIARTL-NSE-02#p5-04",
+      "text": "o Rs 6,792 crore in Q2’26 • Consolidated Net debt-to-EBITDA ratio (annualised) improved to 1.18 from 1.63 as of September 30, 2025 • Consolidated Net Debt (excluding lease obligations) to EBITDAaL ratio (annualised) stands at 0.70 • Consolidated capex stood at Rs 12,467 crore, including India capex of Rs 9,908 crore.",
+      "doc_id": "BHARTIARTL-NSE-02",
+      "passage_id": "BHARTIARTL-NSE-02#p5",
+      "quote": "o Rs 6,792 crore in Q2’26 • Consolidated Net debt-to-EBITDA ratio (annualised) improved to 1.18 from 1.63 as of September 30, 2025 • Consolidated Net Debt (excluding lease obligations) to EBITDAaL ratio (annualised) stands at 0.70 • Consolidated capex stood at Rs 12,467 crore, including India capex of Rs 9,908 crore.",
+      "span": [
+        2040,
+        2358
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_05112026162337_PR.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-BHARTIARTL-NSE-02#p11-03",
+      "text": "Consolidated EBITDA for the quarter stood at Rs 35,240 crore with EBITDA margin of 57.9%.",
+      "doc_id": "BHARTIARTL-NSE-02",
+      "passage_id": "BHARTIARTL-NSE-02#p11",
+      "quote": "Consolidated EBITDA for the quarter stood at Rs 35,240 crore with EBITDA margin of 57.9%.",
+      "span": [
+        3556,
+        3645
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_05112026162337_PR.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-BHARTIARTL-NSE-01#p15-05",
+      "text": "Assets Non-current assets Property, plant and equipment 1,635,379 1,570,659 Capital work-In-progress 136,074 126,131 Right-of-use assets 733,822 673,244 Other intangible assets 1,201,637 1,252,604 Intangible assets under development 6,705 3,250 Investment in joint ventures and associates 40,748 40,622 Anandal assets - Trade receivables 2,644 2,544 - other financial assets 36,899 35,700 Income tax assets (net) 22,695 20,181 Deferred tax assets (net) 185,337 191,413 other non-current assets 130 262 124 no current assets Inventories 6,464 6,009 financial assets - Derivative instruments 1,437 5,040 - Trade receivables 92,258 79,n6 - Cash and cash equivalents 74,462 137,222 - other bank balances 212,593 166,546 - other financial assets 262,143 244,264 Other current il5!lets 121,110 125,718 Assets lle{d for sale 827 573",
+      "doc_id": "BHARTIARTL-NSE-01",
+      "passage_id": "BHARTIARTL-NSE-01#p15",
+      "quote": "Assets Non-current assets Property, plant and equipment 1,635,379 1,570,659 Capital work-In-progress 136,074 126,131 Right-of-use assets 733,822 673,244 Other intangible assets 1,201,637 1,252,604 Intangible assets under development 6,705 3,250 Investment in joint ventures and associates 40,748 40,622 Anandal assets - Trade receivables 2,644 2,544 - other financial assets 36,899 35,700 Income tax assets (net) 22,695 20,181 Deferred tax assets (net) 185,337 191,413 other non-current assets 130 262 124 no current assets Inventories 6,464 6,009 financial assets - Derivative instruments 1,437 5,040 - Trade receivables 92,258 79,n6 - Cash and cash equivalents 74,462 137,222 - other bank balances 212,593 166,546 - other financial assets 262,143 244,264 Other current il5!lets 121,110 125,718 Assets lle{d for sale 827 573",
+      "span": [
+        2787,
+        3612
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_05112026162023_FR.pdf",
+      "fetched_at": "2026-12-10T08:32:38+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p4-00",
+      "text": "Highlights: Q2 (July-September), FY 2026-27 The Company achieved its highest-ever quarterly total sales volume of 696,654 units, registering a growth of 26.5% over the same period previous year.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p4",
+      "quote": "Highlights: Q2 (July-September), FY 2026-27 The Company achieved its highest-ever quarterly total sales volume of 696,654 units, registering a growth of 26.5% over the same period previous year.",
+      "span": [
+        605,
+        799
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p4-01",
+      "text": "The Company’s growth in the domestic passenger vehicle market was broad-based, with small car sales increasing by 35.9% and SUV sales by 68.2%.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p4",
+      "quote": "The Company’s growth in the domestic passenger vehicle market was broad-based, with small car sales increasing by 35.9% and SUV sales by 68.2%.",
+      "span": [
+        800,
+        943
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p4-02",
+      "text": "The Company’s recently introduced SUVs received a strong market response and contributed to this robust growth.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p4",
+      "quote": "The Company’s recently introduced SUVs received a strong market response and contributed to this robust growth.",
+      "span": [
+        944,
+        1055
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p4-03",
+      "text": "Recent capacity additions have enabled the Company to serve the strong demand.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p4",
+      "quote": "Recent capacity additions have enabled the Company to serve the strong demand.",
+      "span": [
+        1137,
+        1215
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p7-05",
+      "text": "Sequentially this translated to a growth of",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p7",
+      "quote": "Sequentially this translated to a growth of",
+      "span": [
+        1934,
+        1977
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p10-06",
+      "text": "Highlights: H1 (April-September), FY 2026-27 During this period, the Company achieved its highest-ever half-yearly sales volume of 1,379,378 units, registering a growth of 27.9% year-on-year.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p10",
+      "quote": "Highlights: H1 (April-September), FY 2026-27 During this period, the Company achieved its highest-ever half-yearly sales volume of 1,379,378 units, registering a growth of 27.9% year-on-year.",
+      "span": [
+        2218,
+        2409
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-04#p10-08",
+      "text": "The facility recently expanded to an annual production capacity of 1 million vehicles, becoming the first Suzuki manufacturing facility globally to reach this capacity at a single location.",
+      "doc_id": "MARUTI-NSE-04",
+      "passage_id": "MARUTI-NSE-04#p10",
+      "quote": "The facility recently expanded to an annual production capacity of 1 million vehicles, becoming the first Suzuki manufacturing facility globally to reach this capacity at a single location.",
+      "span": [
+        2721,
+        2910
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_29102026104658_StxIntimation_EVExports.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p4-04",
+      "text": "Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p4",
+      "quote": "Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.",
+      "span": [
+        1216,
+        1415
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-05#p7-07",
+      "text": "The Operating Profit (EBIT) in the quarter stood at INR 28,037 million as compared to INR 33,820 million in Q2 FY25-26 owing to West-Asia conflict linked commodity increases.",
+      "doc_id": "MARUTI-NSE-05",
+      "passage_id": "MARUTI-NSE-05#p7",
+      "quote": "The Operating Profit (EBIT) in the quarter stood at INR 28,037 million as compared to INR 33,820 million in Q2 FY25-26 owing to West-Asia conflict linked commodity increases.",
+      "span": [
+        1759,
+        1933
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026153704_STxIntimation_PR_27Oct2026.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-MARUTI-NSE-01#p15-09",
+      "text": "Current assets Inventories 128.02t tt3.l47 Financial assets Investments 43,390 t54.244 Trade receivables 67.314 53,3 60 Cash and cash cquivalcnts 8.81 7 633 Othcr bank balanccs 5.1 40 l5.l3l Other financial assets 1,627 3,318 Other current assets 9) <') ) 48.83ti II Total current assets 337.264 389.1 l2",
+      "doc_id": "MARUTI-NSE-01",
+      "passage_id": "MARUTI-NSE-01#p15",
+      "quote": "Current assets Inventories 128.02t tt3.l47 Financial assets Investments 43,390 t54.244 Trade receivables 67.314 53,3 60 Cash and cash cquivalcnts 8.81 7 633 Othcr bank balanccs 5.1 40 l5.l3l Other financial assets 1,627 3,318 Other current assets 9) <') ) 48.83ti II Total current assets 337.264 389.1 l2",
+      "span": [
+        2523,
+        2827
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/MARUTI_27102026152412_QuickResults_27Oct2026_signed.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-TMPV-NSE-01#p11-00",
+      "text": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps)",
+      "doc_id": "TMPV-NSE-01",
+      "passage_id": "TMPV-NSE-01#p11",
+      "quote": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps)",
+      "span": [
+        1893,
+        2186
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13112026161123_NSEBSEOutcome.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-TMPV-NSE-02#p11-01",
+      "text": "Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps)",
+      "doc_id": "TMPV-NSE-02",
+      "passage_id": "TMPV-NSE-02#p11",
+      "quote": "Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps)",
+      "span": [
+        1824,
+        2120
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13082026155435_NSEBSERESULT.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-TMPV-NSE-02#p16-02",
+      "text": "The business will focus on revenue growth whilst remaining prudent with increased focus on cost reductions and calibrated price actions.",
+      "doc_id": "TMPV-NSE-02",
+      "passage_id": "TMPV-NSE-02#p16",
+      "quote": "The business will focus on revenue growth whilst remaining prudent with increased focus on cost reductions and calibrated price actions.",
+      "span": [
+        3581,
+        3717
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13082026155435_NSEBSERESULT.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-TMPV-NSE-02#p14-03",
+      "text": "Performance: Consolidated: In Q1 FY27, TMPVL delivered revenues of ₹95.8K Cr (+9.3%), EBITDA margin of 7.4% (-130 bps YoY) and EBIT margin of 2.4% (-90 bps YoY).",
+      "doc_id": "TMPV-NSE-02",
+      "passage_id": "TMPV-NSE-02#p14",
+      "quote": "Performance: Consolidated: In Q1 FY27, TMPVL delivered revenues of ₹95.8K Cr (+9.3%), EBITDA margin of 7.4% (-130 bps YoY) and EBIT margin of 2.4% (-90 bps YoY).",
+      "span": [
+        2345,
+        2506
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13082026155435_NSEBSERESULT.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-TMPV-NSE-02#p15-04",
+      "text": "The Consolidated FCF was ₹(11.8)K Cr primarily on account of seasonal working capital impact, resulting in Net Debt of ₹42.2K Cr.",
+      "doc_id": "TMPV-NSE-02",
+      "passage_id": "TMPV-NSE-02#p15",
+      "quote": "The Consolidated FCF was ₹(11.8)K Cr primarily on account of seasonal working capital impact, resulting in Net Debt of ₹42.2K Cr.",
+      "span": [
+        3056,
+        3185
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13082026155435_NSEBSERESULT.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-TMPV-NSE-01#p15-05",
+      "text": "The Consolidated FCF was ₹(6.3)K Cr for Q2, resulting in Net Debt of ₹50.8K",
+      "doc_id": "TMPV-NSE-01",
+      "passage_id": "TMPV-NSE-01#p15",
+      "quote": "The Consolidated FCF was ₹(6.3)K Cr for Q2, resulting in Net Debt of ₹50.8K",
+      "span": [
+        3071,
+        3146
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13112026161123_NSEBSEOutcome.pdf",
+      "fetched_at": "2026-12-10T08:32:39+05:30"
+    },
+    {
+      "claim_id": "C-SUNPHARMA-NSE-02#p8-00",
+      "text": "Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions made by him during his tenure as an Independent Director of the Company.",
+      "doc_id": "SUNPHARMA-NSE-02",
+      "passage_id": "SUNPHARMA-NSE-02#p8",
+      "quote": "Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions made by him during his tenure as an Independent Director of the Company.",
+      "span": [
+        1566,
+        1741
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SUNSEC_12102026195625_BMOutcome12October2026.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-DRREDDY-NSE-01#p21-00",
+      "text": "Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve the overall health of our business, delivering double-digit base business growth and EBITDA margins of over 20% during the quarter.",
+      "doc_id": "DRREDDY-NSE-01",
+      "passage_id": "DRREDDY-NSE-01#p21",
+      "quote": "Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve the overall health of our business, delivering double-digit base business growth and EBITDA margins of over 20% during the quarter.",
+      "span": [
+        3212,
+        3430
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/DRREDDY_23102026184026_SE_Intimation_Outcome_23102026_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-DRREDDY-NSE-01#p21-01",
+      "text": "We remain focused on strengthening our core businesses, enhancing productivity, and investing in strategic growth platforms to deliver consistent performance, while creating long-term value drivers.\"",
+      "doc_id": "DRREDDY-NSE-01",
+      "passage_id": "DRREDDY-NSE-01#p21",
+      "quote": "We remain focused on strengthening our core businesses, enhancing productivity, and investing in strategic growth platforms to deliver consistent performance, while creating long-term value drivers.\"",
+      "span": [
+        3431,
+        3630
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/DRREDDY_23102026184026_SE_Intimation_Outcome_23102026_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-DRREDDY-NSE-01#p9-02",
+      "text": "Akhil Ravi as Head API and Services and Senior Management Personnel of the Company, and his induction as a Member of the Management Council of the Company, effective November 13, 2026.",
+      "doc_id": "DRREDDY-NSE-01",
+      "passage_id": "DRREDDY-NSE-01#p9",
+      "quote": "Akhil Ravi as Head API and Services and Senior Management Personnel of the Company, and his induction as a Member of the Management Council of the Company, effective November 13, 2026.",
+      "span": [
+        1493,
+        1677
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/DRREDDY_23102026184026_SE_Intimation_Outcome_23102026_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-DRREDDY-NSE-05#p9-03",
+      "text": "In the study, toripalimab in combination with paclitaxel and cisplatin reduced the risk of disease or death by 42% compared with chemotherapy alone.7 At the final overall-survival analysis, median overall survival was 17.7 months with toripalimab plus chemotherapy compared with 12.9 months with chemotherapy alone.",
+      "doc_id": "DRREDDY-NSE-05",
+      "passage_id": "DRREDDY-NSE-05#p9",
+      "quote": "In the study, toripalimab in combination with paclitaxel and cisplatin reduced the risk of disease or death by 42% compared with chemotherapy alone.7 At the final overall-survival analysis, median overall survival was 17.7 months with toripalimab plus chemotherapy compared with 12.9 months with chemotherapy alone.",
+      "span": [
+        2520,
+        2835
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/DRREDDY_21102026094355_DRL_SE_intimation_Press_release_21102026_signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-06#p11-01",
+      "text": "Steel tubes, structural hollow sections, and colour coated products are expected to be key beneficiaries of this growth, supported by the increasing adoption of steel-intensive construction, rapid expansion of pre- engineered buildings and warehousing, and sustained investment in housing and public infrastructure.",
+      "doc_id": "TATASTEEL-NSE-06",
+      "passage_id": "TATASTEEL-NSE-06#p11",
+      "quote": "Steel tubes, structural hollow sections, and colour coated products are expected to be key beneficiaries of this growth, supported by the increasing adoption of steel-intensive construction, rapid expansion of pre- engineered buildings and warehousing, and sustained investment in housing and public infrastructure.",
+      "span": [
+        3422,
+        3737
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026175045_BSENSE_Combined_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-06#p12-02",
+      "text": "Value capture in these products will be driven by application-specific features, distribution reach and brand strength resulting in stronger margins, greater earnings resilience, and attractive long-term growth prospects.",
+      "doc_id": "TATASTEEL-NSE-06",
+      "passage_id": "TATASTEEL-NSE-06#p12",
+      "quote": "Value capture in these products will be driven by application-specific features, distribution reach and brand strength resulting in stronger margins, greater earnings resilience, and attractive long-term growth prospects.",
+      "span": [
+        3739,
+        3960
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026175045_BSENSE_Combined_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-06#p5-03",
+      "text": "(APL Apollo), the leading Indian steel tubes company with 5 MTPA existing capacity and significant ongoing expansion projects.",
+      "doc_id": "TATASTEEL-NSE-06",
+      "passage_id": "TATASTEEL-NSE-06#p5",
+      "quote": "(APL Apollo), the leading Indian steel tubes company with 5 MTPA existing capacity and significant ongoing expansion projects.",
+      "span": [
+        892,
+        1018
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026175045_BSENSE_Combined_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-06#p5-04",
+      "text": "Tata Steel’s industrial strategy to build downstream capacity in tubes and colour coated steel will continue unaltered and the proposed transaction, subject to all applicable regulatory approvals, will lead to creating a very strong value-added downstream platform in India that complements Tata Steel’s upstream capacity expansion plans.",
+      "doc_id": "TATASTEEL-NSE-06",
+      "passage_id": "TATASTEEL-NSE-06#p5",
+      "quote": "Tata Steel’s industrial strategy to build downstream capacity in tubes and colour coated steel will continue unaltered and the proposed transaction, subject to all applicable regulatory approvals, will lead to creating a very strong value-added downstream platform in India that complements Tata Steel’s upstream capacity expansion plans.",
+      "span": [
+        1019,
+        1357
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026175045_BSENSE_Combined_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-06#p9-06",
+      "text": "7) The industrial strategy remains unaltered, and Tata Steel remains committed to grow the combined tubes and colour coated steel capacity to 15.5 MTPA in the next few years as announced on November 23, 2026.",
+      "doc_id": "TATASTEEL-NSE-06",
+      "passage_id": "TATASTEEL-NSE-06#p9",
+      "quote": "7) The industrial strategy remains unaltered, and Tata Steel remains committed to grow the combined tubes and colour coated steel capacity to 15.5 MTPA in the next few years as announced on November 23, 2026.",
+      "span": [
+        2870,
+        3078
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026175045_BSENSE_Combined_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-04#p19-10",
+      "text": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,",
+      "doc_id": "TATASTEEL-NSE-04",
+      "passage_id": "TATASTEEL-NSE-04#p19",
+      "quote": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,",
+      "span": [
+        2550,
+        3524
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_07112026134722_Outcome_of_BM.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-05#p19-11",
+      "text": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,",
+      "doc_id": "TATASTEEL-NSE-05",
+      "passage_id": "TATASTEEL-NSE-05#p19",
+      "quote": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,",
+      "span": [
+        2510,
+        3484
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_07112026130531_BOARDOUTCOME-NOV7.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-01#p6-12",
+      "text": "entering into a share purchase agreement dated November 23, 2026 (‘SPA’), with S Gupta Holding Private Limited (‘Seller’), a member of the promoter/ promoter group of APL Apollo, for acquiring up to 7,38,60,062 fully paid-up equity shares of face value ₹2/- each (‘Equity Shares’) of the Target Company [representing 26.38% of the Expanded Voting Share Capital (as defined in the said intimation)] for a cash consideration aggregating up to approximately ₹15510,61,30,200; and",
+      "doc_id": "TATASTEEL-NSE-01",
+      "passage_id": "TATASTEEL-NSE-01#p6",
+      "quote": "entering into a share purchase agreement dated November 23, 2026 (‘SPA’), with S Gupta Holding Private Limited (‘Seller’), a member of the promoter/ promoter group of APL Apollo, for acquiring up to 7,38,60,062 fully paid-up equity shares of face value ₹2/- each (‘Equity Shares’) of the Target Company [representing 26.38% of the Expanded Voting Share Capital (as defined in the said intimation)] for a cash consideration aggregating up to approximately ₹15510,61,30,200; and",
+      "span": [
+        972,
+        1448
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026173409_OUTCOME_OF_BM_SIGNED.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-03#p17-00",
+      "text": "SN Particulars Details a) Amount and percentage of the turnover The Tubes Business of Tata Steel or revenue or income and net worth Limited (‘Company’) has the following contributed by such unit or division or financial metrics: undertaking or subsidiary or associate company of the listed entity during the Turnover of Tubes Business during last financial year; FY2026:",
+      "doc_id": "TATASTEEL-NSE-03",
+      "passage_id": "TATASTEEL-NSE-03#p17",
+      "quote": "SN Particulars Details a) Amount and percentage of the turnover The Tubes Business of Tata Steel or revenue or income and net worth Limited (‘Company’) has the following contributed by such unit or division or financial metrics: undertaking or subsidiary or associate company of the listed entity during the Turnover of Tubes Business during last financial year; FY2026:",
+      "span": [
+        3559,
+        3929
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_22112026185630_Board_Outcome_signed.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-06#p12-05",
+      "text": "Tata Steel presently has 1.7 MTPA of steel tubes capacity and 0.8 MTPA of colour coated capacity in its portfolio.",
+      "doc_id": "TATASTEEL-NSE-06",
+      "passage_id": "TATASTEEL-NSE-06#p12",
+      "quote": "Tata Steel presently has 1.7 MTPA of steel tubes capacity and 0.8 MTPA of colour coated capacity in its portfolio.",
+      "span": [
+        3961,
+        4075
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026175045_BSENSE_Combined_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-04#p10-07",
+      "text": "Tata has been associated with the Company since March 2022 and during his tenure, he has provided valuable guidance and strategic direction to the Company.",
+      "doc_id": "TATASTEEL-NSE-04",
+      "passage_id": "TATASTEEL-NSE-04#p10",
+      "quote": "Tata has been associated with the Company since March 2022 and during his tenure, he has provided valuable guidance and strategic direction to the Company.",
+      "span": [
+        1391,
+        1546
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_07112026134722_Outcome_of_BM.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-05#p10-08",
+      "text": "Tata has been associated with the Company since March 2022 and during his tenure, he has provided valuable guidance and strategic direction to the Company.",
+      "doc_id": "TATASTEEL-NSE-05",
+      "passage_id": "TATASTEEL-NSE-05#p10",
+      "quote": "Tata has been associated with the Company since March 2022 and during his tenure, he has provided valuable guidance and strategic direction to the Company.",
+      "span": [
+        1351,
+        1506
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_07112026130531_BOARDOUTCOME-NOV7.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-TATASTEEL-NSE-01#p10-09",
+      "text": "As informed, the Board of Directors of the Company (‘Board’) met today, i.e., December 1, 2026, to consider the feedback received from stakeholders, management proposals addressing the feedback and to decide on appropriate measures to be taken by the Company.",
+      "doc_id": "TATASTEEL-NSE-01",
+      "passage_id": "TATASTEEL-NSE-01#p10",
+      "quote": "As informed, the Board of Directors of the Company (‘Board’) met today, i.e., December 1, 2026, to consider the feedback received from stakeholders, management proposals addressing the feedback and to decide on appropriate measures to be taken by the Company.",
+      "span": [
+        2787,
+        3046
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_01122026173409_OUTCOME_OF_BM_SIGNED.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-JSWSTEEL-NSE-01#p3-00",
+      "text": "Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors of the Company at its meeting held today, have approved a 5 MTPA expansion project and upgradation of existing plant facilities at Sambalpur by JJSL.",
+      "doc_id": "JSWSTEEL-NSE-01",
+      "passage_id": "JSWSTEEL-NSE-01#p3",
+      "quote": "Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors of the Company at its meeting held today, have approved a 5 MTPA expansion project and upgradation of existing plant facilities at Sambalpur by JJSL.",
+      "span": [
+        688,
+        947
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/jessydenny_23102026145448_Outcome_of_Board_Meeting.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-JSWSTEEL-NSE-04#p5-02",
+      "text": "JSW Steel reported consolidated Crude Steel production for the month of October 2026 at 25.73 Lakh tonnes registering growth of 19% YoY.",
+      "doc_id": "JSWSTEEL-NSE-04",
+      "passage_id": "JSWSTEEL-NSE-04#p5",
+      "quote": "JSW Steel reported consolidated Crude Steel production for the month of October 2026 at 25.73 Lakh tonnes registering growth of 19% YoY.",
+      "span": [
+        630,
+        766
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/jessydenny_11112026085151_press_release_oct_2026.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-JSWSTEEL-NSE-03#p9-01",
+      "text": "▪ In FY26, it reported revenue from operations of ₹1,85,470 crore and saleable steel sales of 29.6 million tonnes.",
+      "doc_id": "JSWSTEEL-NSE-03",
+      "passage_id": "JSWSTEEL-NSE-03#p9",
+      "quote": "▪ In FY26, it reported revenue from operations of ₹1,85,470 crore and saleable steel sales of 29.6 million tonnes.",
+      "span": [
+        2664,
+        2778
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/jessydenny_08122026124202_covering__1_.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-JSWSTEEL-NSE-01#p19-03",
+      "text": "6 Nature of consideration - The Company would subscribe to the ordinary whether cash consideration shares of the proposed entity for an aggregate cash or share swap and details of consideration of AED 100,000 (AED One Hundred the same Thousand Only).",
+      "doc_id": "JSWSTEEL-NSE-01",
+      "passage_id": "JSWSTEEL-NSE-01#p19",
+      "quote": "6 Nature of consideration - The Company would subscribe to the ordinary whether cash consideration shares of the proposed entity for an aggregate cash or share swap and details of consideration of AED 100,000 (AED One Hundred the same Thousand Only).",
+      "span": [
+        2999,
+        3249
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/jessydenny_23102026145448_Outcome_of_Board_Meeting.pdf",
+      "fetched_at": "2026-12-10T08:32:40+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p9-00",
+      "text": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p9",
+      "quote": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India.",
+      "span": [
+        1934,
+        2167
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p9-01",
+      "text": "UltraTech's growth should be supported by its brand reputation and cost advantages, along with capex for capacity addition.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p9",
+      "quote": "UltraTech's growth should be supported by its brand reputation and cost advantages, along with capex for capacity addition.",
+      "span": [
+        2168,
+        2291
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p13-03",
+      "text": "UltraTech is well-diversified geographically in India, which has strong long-term growth prospects for cement.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p13",
+      "quote": "UltraTech is well-diversified geographically in India, which has strong long-term growth prospects for cement.",
+      "span": [
+        3333,
+        3443
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-02#p15-04",
+      "text": "I am confident that UltraTech will continue its growth trajectory and create enduring value for its stakeholders and set new benchmarks for excellence in the years ahead and look forward to the Company achieving new heights of success.",
+      "doc_id": "ULTRACEMCO-NSE-02",
+      "passage_id": "ULTRACEMCO-NSE-02#p15",
+      "quote": "I am confident that UltraTech will continue its growth trajectory and create enduring value for its stakeholders and set new benchmarks for excellence in the years ahead and look forward to the Company achieving new heights of success.",
+      "span": [
+        2237,
+        2472
+      ],
+      "kind": "statement",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_19102026135143_SE_Intimation_Change_in_board_composition.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p8-07",
+      "text": "Leading Market Position, Low Costs: UltraTech has the largest share of cement-making capacity in India, around 30%, and we expect it to increase the share over next three years with rapid capacity growth.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p8",
+      "quote": "Leading Market Position, Low Costs: UltraTech has the largest share of cement-making capacity in India, around 30%, and we expect it to increase the share over next three years with rapid capacity growth.",
+      "span": [
+        1381,
+        1585
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p13-02",
+      "text": "Focus on Grey Cement, India: UltraTech derived around 85% of its consolidated revenue from sales of grey cement and around 95% from India.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p13",
+      "quote": "Focus on Grey Cement, India: UltraTech derived around 85% of its consolidated revenue from sales of grey cement and around 95% from India.",
+      "span": [
+        3006,
+        3144
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p10-05",
+      "text": "Healthy EBITDA Margin: We expect the Fitch-adjusted unit EBITDA per tonne (t) to be sustained above INR1,000 over FY27 to FY29 (FY26: INR1,078/t) and EBITDA margins https://www.fitchratings.com/research/corporate-finance/fitch-affirms-ultratech-ratings-at-bbb-outlook-stable-17-11-2026 1/11",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p10",
+      "quote": "Healthy EBITDA Margin: We expect the Fitch-adjusted unit EBITDA per tonne (t) to be sustained above INR1,000 over FY27 to FY29 (FY26: INR1,078/t) and EBITDA margins https://www.fitchratings.com/research/corporate-finance/fitch-affirms-ultratech-ratings-at-bbb-outlook-stable-17-11-2026 1/11",
+      "span": [
+        2500,
+        2790
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-02#p18-06",
+      "text": "SEBI order or order of any such NSE/CML/2018/24 dated authority.",
+      "doc_id": "ULTRACEMCO-NSE-02",
+      "passage_id": "ULTRACEMCO-NSE-02#p18",
+      "quote": "SEBI order or order of any such NSE/CML/2018/24 dated authority.",
+      "span": [
+        3871,
+        3935
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_19102026135143_SE_Intimation_Change_in_board_composition.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p14-08",
+      "text": "The increase in leverage will be driven by a sustained increase in capex and the impact of a special dividend of INR70 billion paid in FY27, as it crossed a capacity milestone of 200 million t per annum (mtpa).",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p14",
+      "quote": "The increase in leverage will be driven by a sustained increase in capex and the impact of a special dividend of INR70 billion paid in FY27, as it crossed a capacity milestone of 200 million t per annum (mtpa).",
+      "span": [
+        3765,
+        3975
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p4-09",
+      "text": "11/17/26, 7:03 PM Fitch Affirms UltraTech's Ratings at 'BBB-‌'‌; Outlook Stable",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p4",
+      "quote": "11/17/26, 7:03 PM Fitch Affirms UltraTech's Ratings at 'BBB-‌'‌; Outlook Stable",
+      "span": [
+        654,
+        733
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p14-10",
+      "text": "Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p14",
+      "quote": "Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.",
+      "span": [
+        3549,
+        3764
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-ULTRACEMCO-NSE-06#p7-11",
+      "text": "The ratings also incorporate Fitch's expectation of a modest leverage profile, with EBITDA net leverage sustained around 1.5x.",
+      "doc_id": "ULTRACEMCO-NSE-06",
+      "passage_id": "ULTRACEMCO-NSE-06#p7",
+      "quote": "The ratings also incorporate Fitch's expectation of a modest leverage profile, with EBITDA net leverage sustained around 1.5x.",
+      "span": [
+        1253,
+        1379
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-06#p11-02",
+      "text": "The power demand has seen a substantial growth during FY27.",
+      "doc_id": "NTPC-NSE-06",
+      "passage_id": "NTPC-NSE-06#p11",
+      "quote": "The power demand has seen a substantial growth during FY27.",
+      "span": [
+        2290,
+        2349
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_06112026150753_6__Disclosure_for_Transcript_of_Earnings_Conference_Call_Q2_FY27_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-06#p11-03",
+      "text": "The country recorded year-on- year growth of about 11% in power generation and about 15% in power demand during the first half of the current fiscal year.",
+      "doc_id": "NTPC-NSE-06",
+      "passage_id": "NTPC-NSE-06#p11",
+      "quote": "The country recorded year-on- year growth of about 11% in power generation and about 15% in power demand during the first half of the current fiscal year.",
+      "span": [
+        2350,
+        2504
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_06112026150753_6__Disclosure_for_Transcript_of_Earnings_Conference_Call_Q2_FY27_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-06#p13-04",
+      "text": "Based on average monthly data for H1, peak demand grew by about 14.5% and non-peak demand by about 9.5%.",
+      "doc_id": "NTPC-NSE-06",
+      "passage_id": "NTPC-NSE-06#p13",
+      "quote": "Based on average monthly data for H1, peak demand grew by about 14.5% and non-peak demand by about 9.5%.",
+      "span": [
+        2777,
+        2881
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_06112026150753_6__Disclosure_for_Transcript_of_Earnings_Conference_Call_Q2_FY27_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-06#p14-00",
+      "text": "The maximum demand met during the period was 271 gigawatts for peak demand and 253 gigawatts for non-peak demand.",
+      "doc_id": "NTPC-NSE-06",
+      "passage_id": "NTPC-NSE-06#p14",
+      "quote": "The maximum demand met during the period was 271 gigawatts for peak demand and 253 gigawatts for non-peak demand.",
+      "span": [
+        2883,
+        2996
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_06112026150753_6__Disclosure_for_Transcript_of_Earnings_Conference_Call_Q2_FY27_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-06#p14-01",
+      "text": "The highest increase occurred in July month when peak demand increased by about 50 gigawatt and non-peak demand by about 34 gigawatt.",
+      "doc_id": "NTPC-NSE-06",
+      "passage_id": "NTPC-NSE-06#p14",
+      "quote": "The highest increase occurred in July month when peak demand increased by about 50 gigawatt and non-peak demand by about 34 gigawatt.",
+      "span": [
+        2997,
+        3130
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_06112026150753_6__Disclosure_for_Transcript_of_Earnings_Conference_Call_Q2_FY27_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-02#p6-05",
+      "text": "With more than 91 GW of installed capacity and ﬁve decades of experience in power generation and utility management, NTPC continues to expand its international footprint by oﬀering consultancy, technical services, capacity building, and project management solutions across global markets.",
+      "doc_id": "NTPC-NSE-02",
+      "passage_id": "NTPC-NSE-02#p6",
+      "quote": "With more than 91 GW of installed capacity and ﬁve decades of experience in power generation and utility management, NTPC continues to expand its international footprint by oﬀering consultancy, technical services, capacity building, and project management solutions across global markets.",
+      "span": [
+        1614,
+        1902
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NTPC_02122026214025_02122026_Press_Release__1_.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-05#p2-06",
+      "text": "Pursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations 2015 (Listing Regulations) and in continuation of letter dated 19th October 2026, we wish to inform that in terms of the order No.",
+      "doc_id": "NTPC-NSE-05",
+      "passage_id": "NTPC-NSE-05#p2",
+      "quote": "Pursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations 2015 (Listing Regulations) and in continuation of letter dated 19th October 2026, we wish to inform that in terms of the order No.",
+      "span": [
+        353,
+        583
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NTPC_23102026172037_20261023_APPOINTMENTOFGOIDIRECTOR.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-03#p5-07",
+      "text": "Africa50 will complement these capabilities by leveraging its proprietary continental-scale pipeline and unparalleled access to governments and regulators through its 34 African country shareholders to identify priority power projects, structure them for investment and support their progress across the project life cycles.",
+      "doc_id": "NTPC-NSE-03",
+      "passage_id": "NTPC-NSE-03#p5",
+      "quote": "Africa50 will complement these capabilities by leveraging its proprietary continental-scale pipeline and unparalleled access to governments and regulators through its 34 African country shareholders to identify priority power projects, structure them for investment and support their progress across the project life cycles.",
+      "span": [
+        1372,
+        1696
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/NTPC_15102026182116_20261015_Pressrelease_STEX.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-06#p7-08",
+      "text": "On behalf of Nuvama Wealth Management, welcoming you all to the Q2 FY27 Earnings Call of NTPC Limited.",
+      "doc_id": "NTPC-NSE-06",
+      "passage_id": "NTPC-NSE-06#p7",
+      "quote": "On behalf of Nuvama Wealth Management, welcoming you all to the Q2 FY27 Earnings Call of NTPC Limited.",
+      "span": [
+        1102,
+        1204
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_06112026150753_6__Disclosure_for_Transcript_of_Earnings_Conference_Call_Q2_FY27_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-01#p16-09",
+      "text": "19 Debt service coverage ratio [(Profit for the period+Finance 2 .26 1.28 2 .81 1.64",
+      "doc_id": "NTPC-NSE-01",
+      "passage_id": "NTPC-NSE-01#p16",
+      "quote": "19 Debt service coverage ratio [(Profit for the period+Finance 2 .26 1.28 2 .81 1.64",
+      "span": [
+        3936,
+        4020
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_31102026144738_QFRQ2FY27_Final.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-NTPC-NSE-01#p15-10",
+      "text": "18 Debi equily ratio (Paid-up debt capital / Sharoholde(s Equity) 1.04 1.06 1.",
+      "doc_id": "NTPC-NSE-01",
+      "passage_id": "NTPC-NSE-01#p15",
+      "quote": "18 Debi equily ratio (Paid-up debt capital / Sharoholde(s Equity) 1.04 1.06 1.",
+      "span": [
+        3856,
+        3934
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/9425178051_31102026144738_QFRQ2FY27_Final.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-POWERGRID-NSE-03#p4-00",
+      "text": "25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri Akhilesh Pathak (DIN: 10830950), to the post of Director (Projects), Power Grid Corporation of India Limited (“POWERGRID” / “the Company”) for a period w.e.f.",
+      "doc_id": "POWERGRID-NSE-03",
+      "passage_id": "POWERGRID-NSE-03#p4",
+      "quote": "25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri Akhilesh Pathak (DIN: 10830950), to the post of Director (Projects), Power Grid Corporation of India Limited (“POWERGRID” / “the Company”) for a period w.e.f.",
+      "span": [
+        611,
+        866
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/POWERGRID1_30092026195726_BSENSEReg30dt30092026_Final.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-POWERGRID-NSE-06#p17-01",
+      "text": "Date of Appointment and 18th August, 2026 Term of Appointment As per Ministry of Power (MoP) order, term of Appointment will be for a period of 05 (five) years w.e.f.",
+      "doc_id": "POWERGRID-NSE-06",
+      "passage_id": "POWERGRID-NSE-06#p17",
+      "quote": "Date of Appointment and 18th August, 2026 Term of Appointment As per Ministry of Power (MoP) order, term of Appointment will be for a period of 05 (five) years w.e.f.",
+      "span": [
+        2997,
+        3163
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/POWERGRID1_20082026133050_BSENSEReg30dt20082026Outcome.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-POWERGRID-NSE-01#p13-02",
+      "text": "appointment); 10155802) holds a Bachelor's degree in Electrical Engineering (Gold Medalist) from Motilal Nehru National Institute of Technology (MNNIT), Allahabad, and a Post Graduate Diploma in Business Management from Management Development Institute (MDI), Gurugram.",
+      "doc_id": "POWERGRID-NSE-01",
+      "passage_id": "POWERGRID-NSE-01#p13",
+      "quote": "appointment); 10155802) holds a Bachelor's degree in Electrical Engineering (Gold Medalist) from Motilal Nehru National Institute of Technology (MNNIT), Allahabad, and a Post Graduate Diploma in Business Management from Management Development Institute (MDI), Gurugram.",
+      "span": [
+        2295,
+        2564
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/POWERGRID1_30112026204617_Signed.pdf",
+      "fetched_at": "2026-12-10T08:32:41+05:30"
+    },
+    {
+      "claim_id": "C-POWERGRID-NSE-03#p12-03",
+      "text": "Shri Akhilesh Pathak is a power sector professional with over 32 years of experience in transmission system planning, project execution, project management, business development, and strategic infrastructure development.",
+      "doc_id": "POWERGRID-NSE-03",
+      "passage_id": "POWERGRID-NSE-03#p12",
+      "quote": "Shri Akhilesh Pathak is a power sector professional with over 32 years of experience in transmission system planning, project execution, project management, business development, and strategic infrastructure development.",
+      "span": [
+        2951,
+        3171
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/POWERGRID1_30092026195726_BSENSEReg30dt30092026_Final.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-POWERGRID-NSE-06#p19-04",
+      "text": "Prior to his appointment as Director (Finance), POWERGRID, Shri Taori served as Executive Director (In- charge) International Trade at Hindustan Petroleum Corporation Limited (HPCL), where he managed crude procurement of approximately 700 kbd, product imports and exports, chartering/shipping arrangements, and oil price risk management.",
+      "doc_id": "POWERGRID-NSE-06",
+      "passage_id": "POWERGRID-NSE-06#p19",
+      "quote": "Prior to his appointment as Director (Finance), POWERGRID, Shri Taori served as Executive Director (In- charge) International Trade at Hindustan Petroleum Corporation Limited (HPCL), where he managed crude procurement of approximately 700 kbd, product imports and exports, chartering/shipping arrangements, and oil price risk management.",
+      "span": [
+        3508,
+        3845
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/POWERGRID1_20082026133050_BSENSEReg30dt20082026Outcome.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
+    },
+    {
+      "claim_id": "C-POWERGRID-NSE-02#p14-05",
+      "text": "of India Enterprise) q1ai!Fcils CIN : L40101DL1989GOl038121 POWERGRm B-9, Qutab Institutional Area, Katwaria Sarai, New Delhi-110016 Statement of Standalone Assets and Liabilities (\"in Crore) As at (Unaudited) (Audited) 1 Non-current assets Capita l work-in-progress 6,760.35 8,354.24 In vestment Property 1.87 1.87 Intangibl e assets under development 6.24 37.04 Financial assets Other non-,urrent financia l assets 6,293.51 4,714.11 Other non-current assets 5,672.77 5,788.73 2 Current assets Financial ·assets Cash and cash equiva lents 2,393.45 5,162.11 Bank balances other than Cash and cash equiva lents 2,538.56 2,539.07 Other current financ ial assets 6,537.11 6,139.54 Other current assets 867.66 370.64 Assets Classifi ed as Held for Sa le (refer Note 3 & 4) 214.5 1 214.51 3 ~egulatory Deferral Account Balances 6,499.28 6,518.36 1 Equity Equity Share capita l 9,300.60 9,300.60 2 Liabilities (i) Non-current liabilities Financial Liabilities Lease Liabilities 33.52 34.09 Other non-current financial liabiliti es 4,028.7",
+      "doc_id": "POWERGRID-NSE-02",
+      "passage_id": "POWERGRID-NSE-02#p14",
+      "quote": "of India Enterprise) q1ai!Fcils CIN : L40101DL1989GOl038121 POWERGRm B-9, Qutab Institutional Area, Katwaria Sarai, New Delhi-110016 Statement of Standalone Assets and Liabilities (\"in Crore) As at (Unaudited) (Audited) 1 Non-current assets Capita l work-in-progress 6,760.35 8,354.24 In vestment Property 1.87 1.87 Intangibl e assets under development 6.24 37.04 Financial assets Other non-,urrent financia l assets 6,293.51 4,714.11 Other non-current assets 5,672.77 5,788.73 2 Current assets Financial ·assets Cash and cash equiva lents 2,393.45 5,162.11 Bank balances other than Cash and cash equiva lents 2,538.56 2,539.07 Other current financ ial assets 6,537.11 6,139.54 Other current assets 867.66 370.64 Assets Classifi ed as Held for Sa le (refer Note 3 & 4) 214.5 1 214.51 3 ~egulatory Deferral Account Balances 6,499.28 6,518.36 1 Equity Equity Share capita l 9,300.60 9,300.60 2 Liabilities (i) Non-current liabilities Financial Liabilities Lease Liabilities 33.52 34.09 Other non-current financial liabiliti es 4,028.7",
+      "span": [
+        3063,
+        4095
+      ],
+      "kind": "number",
+      "verified": true,
+      "check": "verbatim span + numbers grounded",
+      "source_url": "https://nsearchives.nseindia.in/corporate/POWERGRID1_01112026200821_BSENSEReg30FileFinal.pdf",
+      "fetched_at": "2026-12-10T08:32:42+05:30"
     }
   ],
   "blocked": []

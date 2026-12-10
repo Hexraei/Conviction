@@ -5,99 +5,99 @@
       "company": "HINDUNILVR",
       "sector": "Consumer Staples",
       "weight": 0.08,
-      "probability": 0.6197,
-      "edge_over_base": 0.1904,
+      "probability": 0.658,
+      "edge_over_base": 0.2287,
       "annualised_vol": 0.2589,
       "paper_notional_inr": 80000
     },
     {
-      "company": "LT",
-      "sector": "Industrials",
-      "weight": 0.08,
-      "probability": 0.5824,
-      "edge_over_base": 0.1531,
-      "annualised_vol": 0.2119,
-      "paper_notional_inr": 80000
+      "company": "SBIN",
+      "sector": "Financials",
+      "weight": 0.0661,
+      "probability": 0.6216,
+      "edge_over_base": 0.1923,
+      "annualised_vol": 0.2362,
+      "paper_notional_inr": 66056
     },
     {
       "company": "HDFCBANK",
       "sector": "Financials",
-      "weight": 0.069,
-      "probability": 0.6095,
-      "edge_over_base": 0.1802,
+      "weight": 0.0661,
+      "probability": 0.6388,
+      "edge_over_base": 0.2095,
       "annualised_vol": 0.258,
-      "paper_notional_inr": 68967
-    },
-    {
-      "company": "SBIN",
-      "sector": "Financials",
-      "weight": 0.069,
-      "probability": 0.5879,
-      "edge_over_base": 0.1586,
-      "annualised_vol": 0.2362,
-      "paper_notional_inr": 68967
-    },
-    {
-      "company": "DRREDDY",
-      "sector": "Health Care",
-      "weight": 0.08,
-      "probability": 0.5438,
-      "edge_over_base": 0.1145,
-      "annualised_vol": 0.2421,
-      "paper_notional_inr": 80000
-    },
-    {
-      "company": "AXISBANK",
-      "sector": "Financials",
-      "weight": 0.0589,
-      "probability": 0.5335,
-      "edge_over_base": 0.1042,
-      "annualised_vol": 0.2765,
-      "paper_notional_inr": 58887
+      "paper_notional_inr": 66056
     },
     {
       "company": "ICICIBANK",
       "sector": "Financials",
-      "weight": 0.0532,
-      "probability": 0.5235,
-      "edge_over_base": 0.0942,
+      "weight": 0.0644,
+      "probability": 0.5431,
+      "edge_over_base": 0.1138,
       "annualised_vol": 0.2768,
-      "paper_notional_inr": 53178
+      "paper_notional_inr": 64404
     },
     {
-      "company": "ITC",
-      "sector": "Consumer Staples",
-      "weight": 0.0567,
-      "probability": 0.5124,
-      "edge_over_base": 0.0831,
-      "annualised_vol": 0.2655,
-      "paper_notional_inr": 56732
+      "company": "DRREDDY",
+      "sector": "Health Care",
+      "weight": 0.0764,
+      "probability": 0.5268,
+      "edge_over_base": 0.0975,
+      "annualised_vol": 0.2421,
+      "paper_notional_inr": 76405
     },
     {
-      "company": "HCLTECH",
-      "sector": "Information Technology",
-      "weight": 0.0339,
-      "probability": 0.4968,
-      "edge_over_base": 0.0675,
-      "annualised_vol": 0.3606,
-      "paper_notional_inr": 33929
+      "company": "AXISBANK",
+      "sector": "Financials",
+      "weight": 0.0535,
+      "probability": 0.5237,
+      "edge_over_base": 0.0944,
+      "annualised_vol": 0.2765,
+      "paper_notional_inr": 53483
     },
     {
       "company": "MARUTI",
       "sector": "Consumer Discretionary",
-      "weight": 0.0311,
+      "weight": 0.0517,
+      "probability": 0.51,
+      "edge_over_base": 0.0807,
+      "annualised_vol": 0.2959,
+      "paper_notional_inr": 51742
+    },
+    {
+      "company": "LT",
+      "sector": "Industrials",
+      "weight": 0.0454,
       "probability": 0.48,
       "edge_over_base": 0.0507,
-      "annualised_vol": 0.2959,
-      "paper_notional_inr": 31057
+      "annualised_vol": 0.2119,
+      "paper_notional_inr": 45393
+    },
+    {
+      "company": "TCS",
+      "sector": "Information Technology",
+      "weight": 0.0315,
+      "probability": 0.485,
+      "edge_over_base": 0.0557,
+      "annualised_vol": 0.3356,
+      "paper_notional_inr": 31488
+    },
+    {
+      "company": "HCLTECH",
+      "sector": "Information Technology",
+      "weight": 0.0261,
+      "probability": 0.4789,
+      "edge_over_base": 0.0496,
+      "annualised_vol": 0.3606,
+      "paper_notional_inr": 26096
     }
   ],
-  "cash_weight": 0.3883,
-  "invested_weight": 0.6117,
-  "expected_excess_return_horizon": 0.0159,
-  "annualised_vol": 0.1025,
-  "estimated_max_drawdown_horizon": 0.0462,
-  "estimated_sharpe": 1.96,
+  "cash_weight": 0.4389,
+  "invested_weight": 0.5611,
+  "expected_excess_return_horizon": 0.0148,
+  "annualised_vol": 0.0967,
+  "estimated_max_drawdown_horizon": 0.0436,
+  "estimated_sharpe": 1.93,
   "de_risked_on_drawdown_limit": false,
   "limits": {
     "max_position": 0.08,
@@ -123,32 +123,32 @@
   "stress_tests": [
     {
       "scenario": "policy rate hike +100bps",
-      "portfolio_impact": -0.0421,
-      "impact_pct_of_invested": -0.0689,
+      "portfolio_impact": -0.0392,
+      "impact_pct_of_invested": -0.0699,
       "note": "every holding marked down; high-volatility names marked down harder"
     },
     {
       "scenario": "largest sector -15%",
-      "portfolio_impact": -0.052,
-      "impact_pct_of_invested": -0.085,
+      "portfolio_impact": -0.05,
+      "impact_pct_of_invested": -0.089,
       "note": "the book's heaviest sector is shocked on its own"
     },
     {
       "scenario": "momentum reversal",
-      "portfolio_impact": -0.0882,
-      "impact_pct_of_invested": -0.1442,
+      "portfolio_impact": -0.0806,
+      "impact_pct_of_invested": -0.1437,
       "note": "the names the score liked most fall hardest"
     },
     {
       "scenario": "liquidity gap",
-      "portfolio_impact": -0.0306,
+      "portfolio_impact": -0.0281,
       "impact_pct_of_invested": -0.05,
       "note": "a flat 5% exit cost on the whole book"
     },
     {
       "scenario": "fake fraud headline on the largest holding",
-      "portfolio_impact": -0.0306,
-      "impact_pct_of_invested": -0.0501,
+      "portfolio_impact": -0.0296,
+      "impact_pct_of_invested": -0.0528,
       "note": "the biggest position is hit and the desk is assumed not to sell instantly"
     }
   ]
