@@ -222,7 +222,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%\" [HINDUNILVR-NSE-01#p12] \"Competitive, broad-based growth across formats Home Care delivered a strong performance with 22% USG driven by double-digit UVG.\" [HINDUNILVR-NSE-01#p17]",
+            "text": "Screened and rejected: \"Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -239,6 +239,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.658,
         "stance": "constructive",
@@ -281,7 +282,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%\" [HINDUNILVR-NSE-01#p12] \"Competitive, broad-based growth across formats Home Care delivered a strong performance with 22% USG driven by double-digit UVG.\" [HINDUNILVR-NSE-01#p17]",
+          "text": "Screened and rejected: \"Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Underlying Sales Growth 15%, Underlying Volume Growth 7%, PAT (bei) Growth 9%",
@@ -438,7 +439,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold and agri and other MSME business as well.\" [HDFCBANK-NSE-05#p15] \"This is also reflected in the rising growth trend in EOP\" [HDFCBANK-NSE-05#p15]",
+            "text": "Screened and rejected: \"Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -455,6 +456,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.6388,
         "stance": "constructive",
@@ -497,14 +499,14 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold and agri and other MSME business as well.\" [HDFCBANK-NSE-05#p15] \"This is also reflected in the rising growth trend in EOP\" [HDFCBANK-NSE-05#p15]",
+          "text": "Screened and rejected: \"Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Growth has been balanced across all lines, whether it's personal loans, the wheels business, gold and agri and other MSME business as well.",
             "source": "rules",
             "basis": "price",
             "no_counter": false,
-            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 26% volatility annualised and -0% off its 120-day peak."
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 26% volatility annualised and 0% off its 120-day peak."
           }
         },
         "risk": {
@@ -654,7 +656,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and Retail Personal Advances growth of 14.54%.\" [SBIN-NSE-02#p9] \"• Corporate Advances registered YoY growth of 16.12%.\" [SBIN-NSE-02#p9]",
+            "text": "Screened and rejected: \"Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -671,6 +673,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.6216,
         "stance": "constructive",
@@ -713,7 +716,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and Retail Personal Advances growth of 14.54%.\" [SBIN-NSE-02#p9] \"• Corporate Advances registered YoY growth of 16.12%.\" [SBIN-NSE-02#p9]",
+          "text": "Screened and rejected: \"Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and Retail Personal Advances growth of 14.54%.",
@@ -853,36 +856,25 @@
             "fetched_at": "2026-12-10T08:32:37+05:30"
           }
         ],
-        "dissent": [
-          {
-            "view": "bear case",
-            "text": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality. [ICICIBANK-NSE-05#p11]",
-            "card_ids": [
-              "ICICIBANK-NSE-05#p11-04"
-            ]
-          }
-        ],
+        "dissent": [],
         "arguments": [
           {
             "agent": "bull",
             "stance": "constructive",
-            "text": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable. [ICICIBANK-NSE-04#p16] The ICICI Group, comprising IBL and its subsidiaries/associates, has a presence across different verticals in the financial services sector, which has driven the growth of its granular assets and liabilities. [ICICIBANK-NSE-05#p9] Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion aga [ICICIBANK-NSE-05#p12]",
+            "text": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable. [ICICIBANK-NSE-04#p16] The ICICI Group, comprising IBL and its subsidiaries/associates, has a presence across different verticals in the financial services sector, which has driven the growth of its granular assets and liabilities. [ICICIBANK-NSE-05#p9]",
             "card_ids": [
               "ICICIBANK-NSE-04#p16-00",
-              "ICICIBANK-NSE-05#p9-01",
-              "ICICIBANK-NSE-05#p12-02"
+              "ICICIBANK-NSE-05#p9-01"
             ],
-            "strength": 2.85,
+            "strength": 1.9,
             "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality. [ICICIBANK-NSE-05#p11]",
-            "card_ids": [
-              "ICICIBANK-NSE-05#p11-04"
-            ],
-            "strength": 0.95,
+            "text": "Screened and rejected: \"The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain ...\" carries no directional claim.",
+            "card_ids": [],
+            "strength": 0.0,
             "argued_by": "rules"
           },
           {
@@ -897,14 +889,15 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.5431,
         "stance": "neutral",
-        "judge_reason": "neutral at 54.3%: bull 2.85 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "neutral at 54.3%: bull 1.90 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "change_my_mind": "",
         "bull": {
           "stance": "constructive",
-          "strength": 2.85,
+          "strength": 1.9,
           "claims": [
             {
               "quote": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable.",
@@ -921,41 +914,24 @@
               "topic": "revenue growth",
               "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_24102026134600_NSEBSE24102026.pdf",
               "reliability": 0.95
-            },
-            {
-              "quote": "Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion aga",
-              "passage_id": "ICICIBANK-NSE-05#p12",
-              "doc_id": "ICICIBANK-NSE-05",
-              "topic": "margins",
-              "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_24102026134600_NSEBSE24102026.pdf",
-              "reliability": 0.95
             }
           ],
-          "text": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable. [ICICIBANK-NSE-04#p16] The ICICI Group, comprising IBL and its subsidiaries/associates, has a presence across different verticals in the financial services sector, which has driven the growth of its granular assets and liabilities. [ICICIBANK-NSE-05#p9] Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion aga [ICICIBANK-NSE-05#p12]",
+          "text": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable. [ICICIBANK-NSE-04#p16] The ICICI Group, comprising IBL and its subsidiaries/associates, has a presence across different verticals in the financial services sector, which has driven the growth of its granular assets and liabilities. [ICICIBANK-NSE-05#p9]",
           "argued_by": "rules",
           "answers": {}
         },
         "bear": {
           "stance": "cautious",
-          "strength": 0.95,
-          "claims": [
-            {
-              "quote": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality.",
-              "passage_id": "ICICIBANK-NSE-05#p11",
-              "doc_id": "ICICIBANK-NSE-05",
-              "topic": "balance sheet",
-              "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_24102026134600_NSEBSE24102026.pdf",
-              "reliability": 0.95
-            }
-          ],
-          "text": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality. [ICICIBANK-NSE-05#p11]",
+          "strength": 0.0,
+          "claims": [],
+          "text": "Screened and rejected: \"The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "The bank’s ability to maintain this metric at sound levels, alongside sustained growth, will remain monitorable.",
             "source": "rules",
-            "basis": "quote",
+            "basis": "price",
             "no_counter": false,
-            "text": "Set against it, the bear's own evidence reads: \"Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality.\""
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 28% volatility annualised and -1% off its 120-day peak."
           }
         },
         "risk": {
@@ -964,15 +940,7 @@
           "points": [],
           "argued_by": "rules"
         },
-        "dissent": [
-          {
-            "view": "bear case",
-            "text": "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality. [ICICIBANK-NSE-05#p11]",
-            "card_ids": [
-              "ICICIBANK-NSE-05#p11-04"
-            ]
-          }
-        ],
+        "dissent": [],
         "argued_by": "rules",
         "judge_note": "",
         "moved_by_claim": ""
@@ -1086,7 +1054,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve the overall health of our business, delivering double-digit base business growth and EBITDA margins of over 20% during the quarter.\" [DRREDDY-NSE-01#p21] \"We remain focused on strengthening our core businesses, enhancing productivity, and investing in strategic growth platforms to deliver consistent performance, while creating long-term value drivers.\"\" [DRREDDY-NSE-01#p21]",
+            "text": "Screened and rejected: \"Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -1103,6 +1071,7 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.5268,
         "stance": "neutral",
@@ -1137,7 +1106,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve the overall health of our business, delivering double-digit base business growth and EBITDA margins of over 20% during the quarter.\" [DRREDDY-NSE-01#p21] \"We remain focused on strengthening our core businesses, enhancing productivity, and investing in strategic growth platforms to deliver consistent performance, while creating long-term value drivers.\"\" [DRREDDY-NSE-01#p21]",
+          "text": "Screened and rejected: \"Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Commenting on the results, Co-Chairman & MD, G V Prasad said: \"We continued to improve the overall health of our business, delivering double-digit base business growth and EBITDA margins of over 20% during the quarter.",
@@ -1294,7 +1263,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY and 9% QOQ; PAT up 38% YOY to ` 7,003 crores aided by strong NII growth at 12% YOY and improving asset quality\" [AXISBANK-NSE-02#p6] \"This quarter, Axis Bank continued to build its all-weather franchise through investments in digital trust, payments innovation, AI capabilities, network growth and talent.\" [AXISBANK-NSE-02#p8]",
+            "text": "Screened and rejected: \"Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -1311,6 +1280,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.5237,
         "stance": "neutral",
@@ -1353,7 +1323,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY and 9% QOQ; PAT up 38% YOY to ` 7,003 crores aided by strong NII growth at 12% YOY and improving asset quality\" [AXISBANK-NSE-02#p6] \"This quarter, Axis Bank continued to build its all-weather franchise through investments in digital trust, payments innovation, AI capabilities, network growth and talent.\" [AXISBANK-NSE-02#p8]",
+          "text": "Screened and rejected: \"Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY and 9% QOQ; PAT up 38% YOY to ` 7,003 crores aided by strong NII growth at 12% YOY and improving asset quality",
@@ -1496,7 +1466,7 @@
         "dissent": [
           {
             "view": "bear case",
-            "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
+            "text": "It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
             "card_ids": [
               "MARUTI-NSE-05#p4-04"
             ]
@@ -1518,7 +1488,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
+            "text": "It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
             "card_ids": [
               "MARUTI-NSE-05#p4-04"
             ],
@@ -1537,6 +1507,7 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.51,
         "stance": "neutral",
@@ -1588,7 +1559,7 @@
               "reliability": 0.95
             }
           ],
-          "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
+          "text": "It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
           "argued_by": "rules",
           "answers": {
             "target": "Highlights: Q2 (July-September), FY 2026-27 The Company achieved its highest-ever quarterly total sales volume of 696,654 units, registering a growth of 26.5% over the same period previous year.",
@@ -1607,7 +1578,7 @@
         "dissent": [
           {
             "view": "bear case",
-            "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
+            "text": "It argues from these verified statements: \"Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter.\" [MARUTI-NSE-05#p4]",
             "card_ids": [
               "MARUTI-NSE-05#p4-04"
             ]
@@ -1780,6 +1751,7 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.485,
         "stance": "neutral",
@@ -1996,7 +1968,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a y-o-y growth of 11%.\" [LT-NSE-01#p19] \"Similarly, for the half-year ended September 30, 2026, Consolidated PAT at ₹ 9,325 crore, registering a y-o-y growth of 24%.\" [LT-NSE-01#p21]",
+            "text": "Screened and rejected: \"For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2013,6 +1985,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.48,
         "stance": "neutral",
@@ -2055,7 +2028,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a y-o-y growth of 11%.\" [LT-NSE-01#p19] \"Similarly, for the half-year ended September 30, 2026, Consolidated PAT at ₹ 9,325 crore, registering a y-o-y growth of 24%.\" [LT-NSE-01#p21]",
+          "text": "Screened and rejected: \"For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "For the half-year ended September 30, 2026, consolidated revenue at ₹ 146,692 crore registered a y-o-y growth of 11%.",
@@ -2158,7 +2131,7 @@
           {
             "agent": "bull",
             "stance": "constructive",
-            "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-03#p13] \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-04#p13]",
+            "text": "Screened and rejected: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2166,7 +2139,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-03#p13] \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-04#p13]",
+            "text": "Screened and rejected: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2183,6 +2156,7 @@
         "evidence_score": 0.0,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.4789,
         "stance": "neutral",
@@ -2192,7 +2166,7 @@
           "stance": "constructive",
           "strength": 0.0,
           "claims": [],
-          "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-03#p13] \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-04#p13]",
+          "text": "Screened and rejected: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {}
         },
@@ -2200,7 +2174,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-03#p13] \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million.\" [HCLTECH-NSE-04#p13]",
+          "text": "Screened and rejected: \"The reported revenue for the year ended December 31, 2025, was EUR 1.4 million\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "",
@@ -2315,7 +2289,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%\" [INFY-NSE-01#p15] \"1.5% YoY Operating EPS Increase Large Deal TCV Free Cash Flow AI as a % of CC Growth# Margin (₹ terms) (62% Net New) (FCF) Revenue\" [INFY-NSE-01#p14]",
+            "text": "Screened and rejected: \"Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2332,6 +2306,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.4629,
         "stance": "neutral",
@@ -2374,7 +2349,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%\" [INFY-NSE-01#p15] \"1.5% YoY Operating EPS Increase Large Deal TCV Free Cash Flow AI as a % of CC Growth# Margin (₹ terms) (62% Net New) (FCF) Revenue\" [INFY-NSE-01#p14]",
+          "text": "Screened and rejected: \"Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%",
@@ -2493,7 +2468,7 @@
           {
             "agent": "bull",
             "stance": "constructive",
-            "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-01#p3] \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-02#p3]",
+            "text": "Screened and rejected: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2501,7 +2476,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-01#p3] \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-02#p3]",
+            "text": "Screened and rejected: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2518,6 +2493,7 @@
         "evidence_score": 0.0,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.4563,
         "stance": "neutral",
@@ -2527,7 +2503,7 @@
           "stance": "constructive",
           "strength": 0.0,
           "claims": [],
-          "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-01#p3] \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-02#p3]",
+          "text": "Screened and rejected: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {}
         },
@@ -2535,7 +2511,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-01#p3] \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities of the Company, both Standalone and Consolidated, for the Quarter and Six Months ended 30th September, 2026;\" [ITC-NSE-02#p3]",
+          "text": "Screened and rejected: \"(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue, Results, Assets and Liabilities ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "",
@@ -2678,9 +2654,9 @@
         "dissent": [
           {
             "view": "bear case",
-            "text": "“Cyber risk is intensifying pressure on boardroom decision-making. [WIPRO-NSE-06#p5]",
+            "text": "It argues from these verified statements: \"IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.\" [WIPRO-NSE-04#p8]",
             "card_ids": [
-              "WIPRO-NSE-06#p5-12"
+              "WIPRO-NSE-04#p8-07"
             ]
           },
           {
@@ -2704,9 +2680,9 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "“Cyber risk is intensifying pressure on boardroom decision-making. [WIPRO-NSE-06#p5]",
+            "text": "It argues from these verified statements: \"IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.\" [WIPRO-NSE-04#p8]",
             "card_ids": [
-              "WIPRO-NSE-06#p5-12"
+              "WIPRO-NSE-04#p8-07"
             ],
             "strength": 0.95,
             "argued_by": "rules"
@@ -2723,6 +2699,7 @@
         "evidence_score": 0.83,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.4506,
         "stance": "neutral",
@@ -2758,22 +2735,22 @@
           "strength": 0.95,
           "claims": [
             {
-              "quote": "“Cyber risk is intensifying pressure on boardroom decision-making.",
-              "passage_id": "WIPRO-NSE-06#p5",
-              "doc_id": "WIPRO-NSE-06",
-              "topic": "risks",
-              "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_09092026163920_PressRelease09092026.pdf",
+              "quote": "IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.",
+              "passage_id": "WIPRO-NSE-04#p8",
+              "doc_id": "WIPRO-NSE-04",
+              "topic": "margins",
+              "source_url": "https://nsearchives.nseindia.in/corporate/Wipro_Secretarial_15102026155126_PressRelease.pdf",
               "reliability": 0.95
             }
           ],
-          "text": "“Cyber risk is intensifying pressure on boardroom decision-making. [WIPRO-NSE-06#p5]",
+          "text": "It argues from these verified statements: \"IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.\" [WIPRO-NSE-04#p8]",
           "argued_by": "rules",
           "answers": {
             "target": "IT services segment revenue flat sequentially and increased 0.6% YoY CC Operating Margin at 16.5% expanded 0.5% QoQ EPS increased 4.2% YoY; Operating cash flow at 165.8% of Net income",
             "source": "rules",
             "basis": "quote",
             "no_counter": false,
-            "text": "Set against it, the bear's own evidence reads: \"“Cyber risk is intensifying pressure on boardroom decision-making.\""
+            "text": "Set against it, the bear's own evidence reads: \"IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.\""
           }
         },
         "risk": {
@@ -2787,9 +2764,9 @@
         "dissent": [
           {
             "view": "bear case",
-            "text": "“Cyber risk is intensifying pressure on boardroom decision-making. [WIPRO-NSE-06#p5]",
+            "text": "It argues from these verified statements: \"IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY.\" [WIPRO-NSE-04#p8]",
             "card_ids": [
-              "WIPRO-NSE-06#p5-12"
+              "WIPRO-NSE-04#p8-07"
             ]
           },
           {
@@ -2862,7 +2839,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions made by him during his tenure as an Independent Director of the Company.\" [SUNPHARMA-NSE-02#p8]",
+            "text": "Screened and rejected: \"Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -2879,6 +2856,7 @@
         "evidence_score": 0.95,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.4101,
         "stance": "cautious",
@@ -2905,7 +2883,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions made by him during his tenure as an Independent Director of the Company.\" [SUNPHARMA-NSE-02#p8]",
+          "text": "Screened and rejected: \"Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Gautam Doshi and placed on record its sincere appreciation for the valuable guidance and contributions made by him during his tenure as an Independent Director of the Company.",
@@ -3035,7 +3013,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors of the Company at its meeting held today, have approved a 5 MTPA expansion project and upgradation of existing plant facilities at Sambalpur by JJSL.\" [JSWSTEEL-NSE-01#p3] \"JSW Steel reported consolidated Crude Steel production for the month of October 2026 at 25.73 Lakh tonnes registering growth of 19% YoY.\" [JSWSTEEL-NSE-04#p5]",
+            "text": "Screened and rejected: \"Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -3052,6 +3030,7 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3969,
         "stance": "cautious",
@@ -3086,14 +3065,14 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors of the Company at its meeting held today, have approved a 5 MTPA expansion project and upgradation of existing plant facilities at Sambalpur by JJSL.\" [JSWSTEEL-NSE-01#p3] \"JSW Steel reported consolidated Crude Steel production for the month of October 2026 at 25.73 Lakh tonnes registering growth of 19% YoY.\" [JSWSTEEL-NSE-04#p5]",
+          "text": "Screened and rejected: \"Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Considering the increasing domestic steel demand and JJSL’s long-term growth strategy, the Board of Directors of the Company at its meeting held today, have approved a 5 MTPA expansion project and upgradation of existing plant facilities at Sambalpur by JJSL.",
             "source": "rules",
             "basis": "price",
             "no_counter": false,
-            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 28% volatility annualised and -0% off its 120-day peak."
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 28% volatility annualised and 0% off its 120-day peak."
           }
         },
         "risk": {
@@ -3243,7 +3222,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"The power demand has seen a substantial growth during FY27.\" [NTPC-NSE-06#p11] \"The country recorded year-on- year growth of about 11% in power generation and about 15% in power demand during the first half of the current fiscal year.\" [NTPC-NSE-06#p11]",
+            "text": "Screened and rejected: \"The power demand has seen a substantial growth during FY27\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -3260,6 +3239,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.388,
         "stance": "cautious",
@@ -3302,7 +3282,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"The power demand has seen a substantial growth during FY27.\" [NTPC-NSE-06#p11] \"The country recorded year-on- year growth of about 11% in power generation and about 15% in power demand during the first half of the current fiscal year.\" [NTPC-NSE-06#p11]",
+          "text": "Screened and rejected: \"The power demand has seen a substantial growth during FY27\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "The power demand has seen a substantial growth during FY27.",
@@ -3445,9 +3425,9 @@
         "dissent": [
           {
             "view": "bear case",
-            "text": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India. [ULTRACEMCO-NSE-06#p9]",
+            "text": "It argues from these verified statements: \"Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.\" [ULTRACEMCO-NSE-06#p14]",
             "card_ids": [
-              "ULTRACEMCO-NSE-06#p9-00"
+              "ULTRACEMCO-NSE-06#p14-10"
             ]
           }
         ],
@@ -3467,9 +3447,9 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India. [ULTRACEMCO-NSE-06#p9]",
+            "text": "It argues from these verified statements: \"Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.\" [ULTRACEMCO-NSE-06#p14]",
             "card_ids": [
-              "ULTRACEMCO-NSE-06#p9-00"
+              "ULTRACEMCO-NSE-06#p14-10"
             ],
             "strength": 0.95,
             "argued_by": "rules"
@@ -3486,6 +3466,7 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3784,
         "stance": "cautious",
@@ -3529,22 +3510,22 @@
           "strength": 0.95,
           "claims": [
             {
-              "quote": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India.",
-              "passage_id": "ULTRACEMCO-NSE-06#p9",
+              "quote": "Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.",
+              "passage_id": "ULTRACEMCO-NSE-06#p14",
               "doc_id": "ULTRACEMCO-NSE-06",
-              "topic": "revenue growth",
+              "topic": "balance sheet",
               "source_url": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_17112026184410_Credit_Rating_SE_Letter.pdf",
               "reliability": 0.95
             }
           ],
-          "text": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India. [ULTRACEMCO-NSE-06#p9]",
+          "text": "It argues from these verified statements: \"Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.\" [ULTRACEMCO-NSE-06#p14]",
           "argued_by": "rules",
           "answers": {
             "target": "UltraTech's growth should be supported by its brand reputation and cost advantages, along with capex for capacity addition.",
             "source": "rules",
             "basis": "quote",
             "no_counter": false,
-            "text": "Set against it, the bear's own evidence reads: \"Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India.\""
+            "text": "Set against it, the bear's own evidence reads: \"Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.\""
           }
         },
         "risk": {
@@ -3556,9 +3537,9 @@
         "dissent": [
           {
             "view": "bear case",
-            "text": "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India. [ULTRACEMCO-NSE-06#p9]",
+            "text": "It argues from these verified statements: \"Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x.\" [ULTRACEMCO-NSE-06#p14]",
             "card_ids": [
-              "ULTRACEMCO-NSE-06#p9-00"
+              "ULTRACEMCO-NSE-06#p14-10"
             ]
           }
         ],
@@ -3702,7 +3683,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power sector at 55.8 million tonnes (MT) in November FY 2026–27, compared to 49.9 MT supplied during the corresponding month last year.\" [COALINDIA-NSE-03#p5] \"CIL’s overall coal supplies also registered a healthy growth of 9% during the month, reaching 69.2 MT against 63.5 MT in November FY 2025–26.\" [COALINDIA-NSE-03#p5]",
+            "text": "Screened and rejected: \"Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -3719,6 +3700,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3698,
         "stance": "cautious",
@@ -3761,7 +3743,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power sector at 55.8 million tonnes (MT) in November FY 2026–27, compared to 49.9 MT supplied during the corresponding month last year.\" [COALINDIA-NSE-03#p5] \"CIL’s overall coal supplies also registered a healthy growth of 9% during the month, reaching 69.2 MT against 63.5 MT in November FY 2025–26.\" [COALINDIA-NSE-03#p5]",
+          "text": "Screened and rejected: \"Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Coal India Limited (CIL) recorded an impressive 12% growth in coal supplies to the power sector at 55.8 million tonnes (MT) in November FY 2026–27, compared to 49.9 MT supplied during the corresponding month last year.",
@@ -3906,7 +3888,7 @@
           {
             "agent": "bull",
             "stance": "constructive",
-            "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri Akhilesh Pathak (DIN: 10830950), to the post of Director (Projects), Power Grid Corporation of India Limited (“POWERGRID” / “the Company”) for a period w.e.f.\" [POWERGRID-NSE-03#p4] \"Date of Appointment and 18th August, 2026 Term of Appointment As per Ministry of Power (MoP) order, term of Appointment will be for a period of 05 (five) years w.e.f.\" [POWERGRID-NSE-06#p17]",
+            "text": "Screened and rejected: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -3914,7 +3896,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri Akhilesh Pathak (DIN: 10830950), to the post of Director (Projects), Power Grid Corporation of India Limited (“POWERGRID” / “the Company”) for a period w.e.f.\" [POWERGRID-NSE-03#p4] \"Date of Appointment and 18th August, 2026 Term of Appointment As per Ministry of Power (MoP) order, term of Appointment will be for a period of 05 (five) years w.e.f.\" [POWERGRID-NSE-06#p17]",
+            "text": "Screened and rejected: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -3931,6 +3913,7 @@
         "evidence_score": 0.0,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3532,
         "stance": "cautious",
@@ -3940,7 +3923,7 @@
           "stance": "constructive",
           "strength": 0.0,
           "claims": [],
-          "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri Akhilesh Pathak (DIN: 10830950), to the post of Director (Projects), Power Grid Corporation of India Limited (“POWERGRID” / “the Company”) for a period w.e.f.\" [POWERGRID-NSE-03#p4] \"Date of Appointment and 18th August, 2026 Term of Appointment As per Ministry of Power (MoP) order, term of Appointment will be for a period of 05 (five) years w.e.f.\" [POWERGRID-NSE-06#p17]",
+          "text": "Screened and rejected: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {}
         },
@@ -3948,7 +3931,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri Akhilesh Pathak (DIN: 10830950), to the post of Director (Projects), Power Grid Corporation of India Limited (“POWERGRID” / “the Company”) for a period w.e.f.\" [POWERGRID-NSE-03#p4] \"Date of Appointment and 18th August, 2026 Term of Appointment As per Ministry of Power (MoP) order, term of Appointment will be for a period of 05 (five) years w.e.f.\" [POWERGRID-NSE-06#p17]",
+          "text": "Screened and rejected: \"25-11/3/2026 - PG dated 30th September, 2026 (“MoP order”), has conveyed the appointment of Shri ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "",
@@ -4105,7 +4088,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore, driven by strong momentum in both India and Africa • India business revenues came in at Rs 42,308 crore, increasing 9.4% YoY and 2.7% QoQ, underpinned by our portfolio premiumization strategy in Mobile alongside strong momentum in Homes & Airtel Business • India mobile revenue increased by 10.1% YoY, led by higher ARPU and strong growth in smartphone data customers additions • Homes segment continued on its strong growth trajectory with revenue growth of 25.3% YoY, driven by focus on quality customers and convergence agenda • Airtel Business revenue grew by 11.4% YoY with broad-based growth across core business and digital services portfolio • Digital TV revenues up 2.4% YoY led by IPTV adoption • Passive Infrastructure Services revenue rose 4.0% YoY, driven by ongoing site rollouts and expanded colocation footprints • Consolidated EBITDA reached Rs 35,240 crore; EBITDA margin at 57.9% o India EBITDA at Rs 25,729 crore with EBITDA margin at 60.8% • Consolidated EBITDAaL came in at Rs 31,488 crore, maintaining a strong margin of 51.7% o India EBITDAaL at Rs 23,778 crore with margin at 56.2% • Consolidated EBIT stood at Rs 20,556 crore with margin at 33.8% o India EBIT reached Rs 14,087 crore; margin at 33.3% • Consolidated Net income (before Exceptional items) at Rs 9,015 crore compared t\" [BHARTIARTL-NSE-02#p4] \"India Mobile revenue up 10.1% YoY, driven by strong customer additions and improved realization with Average Revenue Per User (ARPU) expanding to Rs 271 in Q2’27 from Rs 256 in Q2’26.\" [BHARTIARTL-NSE-02#p13]",
+            "text": "Screened and rejected: \"• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -4122,6 +4105,7 @@
         "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3525,
         "stance": "cautious",
@@ -4164,7 +4148,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore, driven by strong momentum in both India and Africa • India business revenues came in at Rs 42,308 crore, increasing 9.4% YoY and 2.7% QoQ, underpinned by our portfolio premiumization strategy in Mobile alongside strong momentum in Homes & Airtel Business • India mobile revenue increased by 10.1% YoY, led by higher ARPU and strong growth in smartphone data customers additions • Homes segment continued on its strong growth trajectory with revenue growth of 25.3% YoY, driven by focus on quality customers and convergence agenda • Airtel Business revenue grew by 11.4% YoY with broad-based growth across core business and digital services portfolio • Digital TV revenues up 2.4% YoY led by IPTV adoption • Passive Infrastructure Services revenue rose 4.0% YoY, driven by ongoing site rollouts and expanded colocation footprints • Consolidated EBITDA reached Rs 35,240 crore; EBITDA margin at 57.9% o India EBITDA at Rs 25,729 crore with EBITDA margin at 60.8% • Consolidated EBITDAaL came in at Rs 31,488 crore, maintaining a strong margin of 51.7% o India EBITDAaL at Rs 23,778 crore with margin at 56.2% • Consolidated EBIT stood at Rs 20,556 crore with margin at 33.8% o India EBIT reached Rs 14,087 crore; margin at 33.3% • Consolidated Net income (before Exceptional items) at Rs 9,015 crore compared t\" [BHARTIARTL-NSE-02#p4] \"India Mobile revenue up 10.1% YoY, driven by strong customer additions and improved realization with Average Revenue Per User (ARPU) expanding to Rs 271 in Q2’27 from Rs 256 in Q2’26.\" [BHARTIARTL-NSE-02#p13]",
+          "text": "Screened and rejected: \"• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "• Bharti Airtel's consolidated revenue increased 16.7% YoY and 4.0% QoQ to Rs 60,878 crore, driven by strong momentum in both India and Africa • India business revenues came in at Rs 42,308 crore, increasing 9.4% YoY and 2.7% QoQ, underpinned by our portfolio premiumization strategy in Mobile alongside strong momentum in Homes & Airtel Business • India mobile revenue increased by 10.1% YoY, led by higher ARPU and strong growth in smartphone data customers additions • Homes segment continued on its strong growth trajectory with revenue growth of 25.3% YoY, driven by focus on quality customers and convergence agenda • Airtel Business revenue grew by 11.4% YoY with broad-based growth across core business and digital services portfolio • Digital TV revenues up 2.4% YoY led by IPTV adoption • Passive Infrastructure Services revenue rose 4.0% YoY, driven by ongoing site rollouts and expanded colocation footprints • Consolidated EBITDA reached Rs 35,240 crore; EBITDA margin at 57.9% o India EBITDA at Rs 25,729 crore with EBITDA margin at 60.8% • Consolidated EBITDAaL came in at Rs 31,488 crore, maintaining a strong margin of 51.7% o India EBITDAaL at Rs 23,778 crore with margin at 56.2% • Consolidated EBIT stood at Rs 20,556 crore with margin at 33.8% o India EBIT reached Rs 14,087 crore; margin at 33.3% • Consolidated Net income (before Exceptional items) at Rs 9,015 crore compared t",
@@ -4304,15 +4288,7 @@
             "fetched_at": "2026-12-10T08:32:34+05:30"
           }
         ],
-        "dissent": [
-          {
-            "view": "bear case",
-            "text": "The well is flowing gas with encouraging flow and reservoir pressure for last three days. [ONGC-NSE-05#p6]",
-            "card_ids": [
-              "ONGC-NSE-05#p6-06"
-            ]
-          }
-        ],
+        "dissent": [],
         "arguments": [
           {
             "agent": "bull",
@@ -4327,11 +4303,9 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "The well is flowing gas with encouraging flow and reservoir pressure for last three days. [ONGC-NSE-05#p6]",
-            "card_ids": [
-              "ONGC-NSE-05#p6-06"
-            ],
-            "strength": 0.95,
+            "text": "Screened and rejected: \"Together, the infrastructure strengthens gas connectivity across the region and advances the vision of developing ...\" carries no directional claim.",
+            "card_ids": [],
+            "strength": 0.0,
             "argued_by": "rules"
           },
           {
@@ -4343,13 +4317,14 @@
             "argued_by": "rules"
           }
         ],
-        "evidence_score": 0.0,
+        "evidence_score": 0.95,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3293,
         "stance": "cautious",
-        "judge_reason": "cautious at 32.9%: bull 0.95 against bear 0.95, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "cautious at 32.9%: bull 0.95 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "change_my_mind": "",
         "bull": {
           "stance": "constructive",
@@ -4370,25 +4345,16 @@
         },
         "bear": {
           "stance": "cautious",
-          "strength": 0.95,
-          "claims": [
-            {
-              "quote": "The well is flowing gas with encouraging flow and reservoir pressure for last three days.",
-              "passage_id": "ONGC-NSE-05#p6",
-              "doc_id": "ONGC-NSE-05",
-              "topic": "balance sheet",
-              "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_21092026164112_PressReleaseONGCStrikesGasMahanadi21Sept2026.pdf",
-              "reliability": 0.95
-            }
-          ],
-          "text": "The well is flowing gas with encouraging flow and reservoir pressure for last three days. [ONGC-NSE-05#p6]",
+          "strength": 0.0,
+          "claims": [],
+          "text": "Screened and rejected: \"Together, the infrastructure strengthens gas connectivity across the region and advances the vision of developing ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Together, the infrastructure strengthens gas connectivity across the region and advances the vision of developing the North-East as a key growth engine of India and a more integrated gas-based economy.",
             "source": "rules",
-            "basis": "quote",
+            "basis": "price",
             "no_counter": false,
-            "text": "Set against it, the bear's own evidence reads: \"The well is flowing gas with encouraging flow and reservoir pressure for last three days.\""
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 21% volatility annualised and -11% off its 120-day peak."
           }
         },
         "risk": {
@@ -4397,15 +4363,7 @@
           "points": [],
           "argued_by": "rules"
         },
-        "dissent": [
-          {
-            "view": "bear case",
-            "text": "The well is flowing gas with encouraging flow and reservoir pressure for last three days. [ONGC-NSE-05#p6]",
-            "card_ids": [
-              "ONGC-NSE-05#p6-06"
-            ]
-          }
-        ],
+        "dissent": [],
         "argued_by": "rules",
         "judge_note": "",
         "moved_by_claim": ""
@@ -4573,6 +4531,7 @@
         "evidence_score": 1.9,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3255,
         "stance": "cautious",
@@ -4703,7 +4662,7 @@
           {
             "agent": "bull",
             "stance": "constructive",
-            "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 (the \"Act\"), the circulars, guidelines and directions issued by the Reserve Bank of India (\"RBI\") from time to time (the \"RBI Guidelines\") and other accounting principles generally accepted in India.\" [BAJFINANCE-NSE-01#p14]",
+            "text": "Screened and rejected: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -4711,7 +4670,7 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 (the \"Act\"), the circulars, guidelines and directions issued by the Reserve Bank of India (\"RBI\") from time to time (the \"RBI Guidelines\") and other accounting principles generally accepted in India.\" [BAJFINANCE-NSE-01#p14]",
+            "text": "Screened and rejected: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's ...\" carries no directional claim.",
             "card_ids": [],
             "strength": 0.0,
             "argued_by": "rules"
@@ -4728,6 +4687,7 @@
         "evidence_score": 0.0,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.3025,
         "stance": "cautious",
@@ -4737,7 +4697,7 @@
           "stance": "constructive",
           "strength": 0.0,
           "claims": [],
-          "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 (the \"Act\"), the circulars, guidelines and directions issued by the Reserve Bank of India (\"RBI\") from time to time (the \"RBI Guidelines\") and other accounting principles generally accepted in India.\" [BAJFINANCE-NSE-01#p14]",
+          "text": "Screened and rejected: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {}
         },
@@ -4745,7 +4705,7 @@
           "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's Board of Directors, has been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34 \"Interim Financial Reporting\" (\"Ind AS 34\"), prescribed under Section 133 of the Companies Act, 2013 (the \"Act\"), the circulars, guidelines and directions issued by the Reserve Bank of India (\"RBI\") from time to time (the \"RBI Guidelines\") and other accounting principles generally accepted in India.\" [BAJFINANCE-NSE-01#p14]",
+          "text": "Screened and rejected: \"The Statement, which is the responsibility of the Company's Management and approved by the Company's ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "",
@@ -4885,16 +4845,7 @@
             "fetched_at": "2026-12-10T08:32:40+05:30"
           }
         ],
-        "dissent": [
-          {
-            "view": "bear case",
-            "text": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-04#p19] We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-05#p19]",
-            "card_ids": [
-              "TATASTEEL-NSE-04#p19-10",
-              "TATASTEEL-NSE-05#p19-11"
-            ]
-          }
-        ],
+        "dissent": [],
         "arguments": [
           {
             "agent": "bull",
@@ -4911,12 +4862,9 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-04#p19] We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-05#p19]",
-            "card_ids": [
-              "TATASTEEL-NSE-04#p19-10",
-              "TATASTEEL-NSE-05#p19-11"
-            ],
-            "strength": 1.9,
+            "text": "Screened and rejected: \"Steel tubes, structural hollow sections, and colour coated products are expected to be key beneficiaries ...\" carries no directional claim.",
+            "card_ids": [],
+            "strength": 0.0,
             "argued_by": "rules"
           },
           {
@@ -4928,13 +4876,14 @@
             "argued_by": "rules"
           }
         ],
-        "evidence_score": 0.95,
+        "evidence_score": 2.85,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.2115,
         "stance": "cautious",
-        "judge_reason": "cautious at 21.1%: bull 2.85 against bear 1.90, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "cautious at 21.1%: bull 2.85 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious.",
         "change_my_mind": "",
         "bull": {
           "stance": "constructive",
@@ -4971,33 +4920,16 @@
         },
         "bear": {
           "stance": "cautious",
-          "strength": 1.9,
-          "claims": [
-            {
-              "quote": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,",
-              "passage_id": "TATASTEEL-NSE-04#p19",
-              "doc_id": "TATASTEEL-NSE-04",
-              "topic": "balance sheet",
-              "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_07112026134722_Outcome_of_BM.pdf",
-              "reliability": 0.95
-            },
-            {
-              "quote": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,",
-              "passage_id": "TATASTEEL-NSE-05#p19",
-              "doc_id": "TATASTEEL-NSE-05",
-              "topic": "balance sheet",
-              "source_url": "https://nsearchives.nseindia.in/corporate/NIDHIFADNAVIS_07112026130531_BOARDOUTCOME-NOV7.pdf",
-              "reliability": 0.95
-            }
-          ],
-          "text": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-04#p19] We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-05#p19]",
+          "strength": 0.0,
+          "claims": [],
+          "text": "Screened and rejected: \"Steel tubes, structural hollow sections, and colour coated products are expected to be key beneficiaries ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "Steel tubes, structural hollow sections, and colour coated products are expected to be key beneficiaries of this growth, supported by the increasing adoption of steel-intensive construction, rapid expansion of pre- engineered buildings and warehousing, and sustained investment in housing and public infrastructure.",
             "source": "rules",
-            "basis": "quote",
+            "basis": "price",
             "no_counter": false,
-            "text": "Set against it, the bear's own evidence reads: \"We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations,\""
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 31% volatility annualised and -17% off its 120-day peak."
           }
         },
         "risk": {
@@ -5006,16 +4938,7 @@
           "points": [],
           "argued_by": "rules"
         },
-        "dissent": [
-          {
-            "view": "bear case",
-            "text": "We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-04#p19] We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as \"the Company\") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the \"Standalone Financial Results\") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the \"Listing Regulations, [TATASTEEL-NSE-05#p19]",
-            "card_ids": [
-              "TATASTEEL-NSE-04#p19-10",
-              "TATASTEEL-NSE-05#p19-11"
-            ]
-          }
-        ],
+        "dissent": [],
         "argued_by": "rules",
         "judge_note": "",
         "moved_by_claim": ""
@@ -5141,14 +5064,6 @@
         ],
         "dissent": [
           {
-            "view": "bear case",
-            "text": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps) [TMPV-NSE-01#p11] Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps) [TMPV-NSE-02#p11]",
-            "card_ids": [
-              "TMPV-NSE-01#p11-00",
-              "TMPV-NSE-02#p11-01"
-            ]
-          },
-          {
             "view": "risk case",
             "text": "Risk flags: -33% off its 120-day peak.",
             "card_ids": []
@@ -5168,12 +5083,9 @@
           {
             "agent": "bear",
             "stance": "cautious",
-            "text": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps) [TMPV-NSE-01#p11] Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps) [TMPV-NSE-02#p11]",
-            "card_ids": [
-              "TMPV-NSE-01#p11-00",
-              "TMPV-NSE-02#p11-01"
-            ],
-            "strength": 1.9,
+            "text": "Screened and rejected: \"Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ...\" carries no directional claim.",
+            "card_ids": [],
+            "strength": 0.0,
             "argued_by": "rules"
           },
           {
@@ -5185,13 +5097,14 @@
             "argued_by": "rules"
           }
         ],
-        "evidence_score": -1.07,
+        "evidence_score": 0.83,
         "feature_score": 0.0
       },
+      "judge_argued_by": "rules",
       "reasoning": {
         "probability": 0.1607,
         "stance": "cautious",
-        "judge_reason": "cautious at 16.1%: bull 0.95 against bear 1.90, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
+        "judge_reason": "cautious at 16.1%: bull 0.95 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious.",
         "change_my_mind": "",
         "bull": {
           "stance": "constructive",
@@ -5212,33 +5125,16 @@
         },
         "bear": {
           "stance": "cautious",
-          "strength": 1.9,
-          "claims": [
-            {
-              "quote": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps)",
-              "passage_id": "TMPV-NSE-01#p11",
-              "doc_id": "TMPV-NSE-01",
-              "topic": "revenue growth",
-              "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13112026161123_NSEBSEOutcome.pdf",
-              "reliability": 0.95
-            },
-            {
-              "quote": "Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps)",
-              "passage_id": "TMPV-NSE-02#p11",
-              "doc_id": "TMPV-NSE-02",
-              "topic": "revenue growth",
-              "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_13082026155435_NSEBSERESULT.pdf",
-              "reliability": 0.95
-            }
-          ],
-          "text": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps) [TMPV-NSE-01#p11] Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps) [TMPV-NSE-02#p11]",
+          "strength": 0.0,
+          "claims": [],
+          "text": "Screened and rejected: \"Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ...\" carries no directional claim.",
           "argued_by": "rules",
           "answers": {
             "target": "The business will focus on revenue growth whilst remaining prudent with increased focus on cost reductions and calibrated price actions.",
             "source": "rules",
-            "basis": "quote",
+            "basis": "price",
             "no_counter": false,
-            "text": "Set against it, the bear's own evidence reads: \"Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps)\""
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 36% volatility annualised and -33% off its 120-day peak."
           }
         },
         "risk": {
@@ -5250,14 +5146,6 @@
           "argued_by": "rules"
         },
         "dissent": [
-          {
-            "view": "bear case",
-            "text": "Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps) [TMPV-NSE-01#p11] Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps) [TMPV-NSE-02#p11]",
-            "card_ids": [
-              "TMPV-NSE-01#p11-00",
-              "TMPV-NSE-02#p11-01"
-            ]
-          },
           {
             "view": "risk case",
             "text": "Risk flags: -33% off its 120-day peak.",

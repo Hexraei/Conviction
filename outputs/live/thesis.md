@@ -46,9 +46,6 @@ Drivers, each quoted from the dataset:
 - "Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality." [ICICIBANK-NSE-05#p11] (signal -1.00)
 - "Lastly, profitability remained stable with a consolidated net profit of Rs 31,773 crore for half year ended September 30, 2026, as compared with Rs 26,915 crore for the correspon" [ICICIBANK-NSE-04#p17] (signal +0.00)
 
-Where the desk disagrees with itself:
-- bear case: Prolonged geopolitical disruptions with increasing inflationary pressure and supply chain constraints could adversely affect borrower cash flows and debt-servicing ability, thereby posing risks to the asset quality. [ICICIBANK-NSE-05#p11]
-
 ## DRREDDY (Health Care), 53%
 
 Stance: neutral. Score +2.00 (cross-sectional).
@@ -82,7 +79,7 @@ Drivers, each quoted from the dataset:
 - "Sequentially this translated to a growth of" [MARUTI-NSE-05#p7] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: No negative evidence survived screening for this name. It argues from these verified statements: "Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter." [MARUTI-NSE-05#p4]
+- bear case: It argues from these verified statements: "Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter." [MARUTI-NSE-05#p4]
 
 ## TCS (Information Technology), 48%
 
@@ -149,7 +146,7 @@ Drivers, each quoted from the dataset:
 - "IT services segment revenue was at $2611.5 million, decrease of 0.1% QoQ and increase of 0.3% YoY." [WIPRO-NSE-04#p7] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: “Cyber risk is intensifying pressure on boardroom decision-making. [WIPRO-NSE-06#p5]
+- bear case: It argues from these verified statements: "IT services operating margin5 for Q2’27 was at 16.5%, up by 0.5% QoQ and down by 0.2% YoY." [WIPRO-NSE-04#p8]
 - risk case: Risk flags: traded volume down 34% against its 60-day average.
 
 ## SUNPHARMA (Health Care), 41%
@@ -192,7 +189,7 @@ Drivers, each quoted from the dataset:
 - "Leading Market Position, Low Costs: UltraTech has the largest share of cement-making capacity in India, around 30%, and we expect it to increase the share over next three years with rapid capacity growth." [ULTRACEMCO-NSE-06#p8] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India. [ULTRACEMCO-NSE-06#p9]
+- bear case: It argues from these verified statements: "Significant Leverage Headroom: We estimate Fitch-adjusted EBITDA net leverage will increase to 1.7x in FY28 from 1.2x in FY26 (FY27 estimate: 1.5x), though it will remain well below the negative sensitivity of 2.5x." [ULTRACEMCO-NSE-06#p14]
 
 ## COALINDIA (Energy), 37%
 
@@ -238,9 +235,6 @@ Drivers, each quoted from the dataset:
 - "New Delhi, 5th November 2026 Major Highlights: • Standalone Gross Revenue ₹ 43,875 crore in Q2, up by 32.8% • Standalone Net profit ₹ 15,489 crore in Q2, up by 57.3% • Consolidated Net profit ₹ 18,535 crore in Q2, up by 46.9% • Highest ever interim dividend of ₹10,064 crore - ₹ 8 per share(160%) • Two major development projects worth ₹ 11,800 crore awarded in Western Offshore to unlock future production • Notified 2 new hydrocarbon discoveries during Q2" [ONGC-NSE-04#p2] (signal +0.00)
 - "(ii) ONGC also awarded the Pipeline Replacement Project-X (PRP-X), with an estimated project cost of over ₹4,300 crore, for the installation of new subsea pipelines and replacement of ageing pipeline infrastructure in the Western Offshore." [ONGC-NSE-04#p14] (signal +0.00)
 
-Where the desk disagrees with itself:
-- bear case: The well is flowing gas with encouraging flow and reservoir pressure for last three days. [ONGC-NSE-05#p6]
-
 ## RELIANCE (Energy), 33%
 
 Stance: cautious. Score -2.18 (cross-sectional).
@@ -273,9 +267,6 @@ Drivers, each quoted from the dataset:
 - "Tata Steel’s industrial strategy to build downstream capacity in tubes and colour coated steel will continue unaltered and the proposed transaction, subject to all applicable regulatory approvals, will lead to creating a very strong value-added downstream platform in India that complements Tata Steel’s upstream capacity expansion plans." [TATASTEEL-NSE-06#p5] (signal +1.00)
 - "7) The industrial strategy remains unaltered, and Tata Steel remains committed to grow the combined tubes and colour coated steel capacity to 15.5 MTPA in the next few years as announced on November 23, 2026." [TATASTEEL-NSE-06#p9] (signal +1.00)
 
-Where the desk disagrees with itself:
-- bear case: We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as "the Company") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the "Standalone Financial Results") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the "Listing Regulations, [TATASTEEL-NSE-04#p19] We have audited the accompanying standalone quarterly financial results of Tata Steel Limited (hereinafter referred to as "the Company") for the quarter ended September 3o, 2o26 and the year to date results for the period from April 1, 2o26 to September 30, 2026, attached herewith, the Statement of Assets and Liabilities as on that date and the Statement of Cash Flows for the half-year ended on that date (the "Standalone Financial Results") which are included in the accompanying 'Standalone Statement of Profit and Loss for the quarter/six months ended on 3oth September 2o26, Standalone Balance Sheet as at 3oth September 2o26 and Standalone Statement of Cash Flows for the six months ended on 3oth September 2o26' (the Statement), being submitted by the Company pursuant to the requirement of Regulation 33 and Regulation 52 read with Regulation 63 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (the "Listing Regulations, [TATASTEEL-NSE-05#p19]
-
 ## TMPV (Consumer Discretionary), 16%
 
 Stance: cautious. Score -6.80 (cross-sectional).
@@ -288,5 +279,4 @@ Drivers, each quoted from the dataset:
 - "The Consolidated FCF was ₹(11.8)K Cr primarily on account of seasonal working capital impact, resulting in Net Debt of ₹42.2K Cr." [TMPV-NSE-02#p15] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: Consolidated Revenue ₹96.9K Cr (+34%), EBITDA ₹6.0K Cr, PBT (bei) ₹0.4K Cr (+5.9K Cr), FCF ₹(6.3)K Cr (vs PY) • JLR Revenue £5.9bn (+20.3%), EBITDA Margin 6.6% (+820 bps), EBIT Margin 1.1% (+970 bps) • Tata PV Revenue ₹20.4K Cr (+51%), EBITDA Margin 4.0% (-180 bps), EBIT Margin -0.3% (-50bps) [TMPV-NSE-01#p11] Consolidated Revenue ₹95.8K Cr (+9.3%), EBITDA ₹7.1K Cr, PBT (bei) ₹1.6K Cr (-2.3K Cr), FCF ₹(11.8)K Cr (vs PY) • JLR Revenue £6.0bn (-9.6%), EBITDA Margin 8.1% (-120 bps), EBIT Margin 2.8% (-120 bps) • Tata PV Revenue ₹17.9K Cr (+64.8%), EBITDA Margin 4.3% (+30 bps), EBIT Margin -0.5% (+230bps) [TMPV-NSE-02#p11]
 - risk case: Risk flags: -33% off its 120-day peak.
