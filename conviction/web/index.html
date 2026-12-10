@@ -180,7 +180,10 @@
     .method { grid-template-columns:1fr; gap:16px; }
   }
   @media (max-width: 900px) { #fc .c-ev { display:none; } }
-  @media (max-width: 760px) { .debate { grid-template-columns:1fr; } .side { border-right:0; border-bottom:1px solid var(--line); } }
+  @media (max-width: 760px) { .debate { grid-template-columns:1fr; } .side { border-right:0; border-bottom:1px solid var(--line); }
+    /* below 641px the column widths stop applying, and a squeezed source column wraps one
+       letter per line. Give the wide tables a floor and let their scroll region scroll. */
+    #ct { min-width:560px; } #man { min-width:520px; } #shock-cos, #feed-cos { min-width:600px; } }
   @media (max-width: 640px) {
     .wrap { padding:0 16px; }
     main#main { padding:24px 16px 32px; }
