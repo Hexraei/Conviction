@@ -49,6 +49,8 @@
   /* run status and score: soft grey pills; the live one carries a green dot */
   .runbar .chip { display:inline-flex; align-items:baseline; gap:8px; border:0; border-radius:999px; background:var(--hair); padding:6px 16px; font:600 18px/26px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
   .runbar .chip .rl { font:500 13px/18px var(--sans); color:var(--muted); }
+  .runbar .brand { margin-left:40px; }
+  @media (max-width: 640px) { .runbar .brand { margin-left:0; } }
   .runbar .chip .sep { align-self:center; width:1px; height:18px; margin:0 6px; background:var(--line); }
   .runbar #tour-btn { border:0; background:none; color:var(--muted); padding:0 8px; min-height:44px; }
   .runbar #tour-btn:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
@@ -243,7 +245,7 @@
       background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:0 36px 40px;
       transform:translateX(100%); transition:transform 260ms var(--ease); }
   #sec-reasoning.panel.in { transform:none; }
-  #sec-reasoning.panel .dhead, #sec-reasoning.panel .cases-h, #sec-reasoning.panel > p.note:last-child { display:none; }
+  #sec-reasoning.panel .dhead, #sec-reasoning.panel .cases-h, #sec-reasoning.panel .debate-foot { display:none; }
   #sec-reasoning.panel .debate { order:4; display:block; border:0; border-radius:0; background:none; overflow:visible; margin-top:8px; }
   #sec-reasoning.panel .side { padding:0 0 28px; border:0; }
   #sec-reasoning.panel .side h3 { display:flex; align-items:center; gap:10px; margin:0 0 10px; font:600 18px/24px var(--serif); }
@@ -581,8 +583,26 @@
   .side .claim { margin-top:16px; padding-top:14px; border-top:1px solid var(--hair); }
   .side .claim .note, .side .claim .flag { font-size:15px; line-height:23px; max-width:none; }
   .side .claim .lab { font-size:14px; }
-  #sec-reasoning > p.note:last-child { margin-top:40px; max-width:80ch; }
+  #sec-reasoning .debate-foot { margin:64px 0 0; padding-top:20px; border-top:1px solid var(--hair); max-width:none; font-size:14px; line-height:21px; }
   @media (max-width: 900px) { #judge-line { grid-template-columns:1fr; row-gap:16px; } .debate { grid-template-columns:1fr; row-gap:32px; } .vst { margin-left:0; } }
+  /* picker: a button that opens a searchable list, in place of the browser's own select */
+  .combo { position:relative; }
+  .combo-btn { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:14px; min-width:280px; height:48px; padding:0 14px; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-bottom:2px solid var(--ink); }
+  .combo-btn:hover { background:var(--hair); }
+  .combo-btn:focus-visible, .combo-q:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .combo-btn .cn { font:600 17px/24px var(--sans); flex:1; }
+  .combo-btn .cv { color:var(--muted); font:500 15px/24px var(--sans); font-variant-numeric:tabular-nums; }
+  .combo-btn svg { flex:none; color:var(--muted); }
+  .combo-btn[aria-expanded="true"] svg { transform:rotate(180deg); }
+  .combo-pop { position:absolute; right:0; top:calc(100% + 4px); width:max(100%,340px); z-index:8; background:var(--panel); border:1px solid var(--ink); box-shadow:0 8px 24px rgba(20,24,31,.12); }
+  .combo-q { display:block; width:100%; box-sizing:border-box; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:0 14px; height:44px; font:400 16px var(--sans); background:var(--panel); }
+  .combo-pop ul { list-style:none; margin:0; padding:4px 0; max-height:360px; overflow:auto; }
+  .combo-pop li { position:relative; display:flex; align-items:center; gap:14px; height:44px; padding:0 14px 0 34px; cursor:pointer; overflow:hidden; }
+  .combo-pop li .cn { flex:1; font:600 15px/20px var(--sans); position:relative; }
+  .combo-pop li .cv { color:var(--muted); font:500 14px/20px var(--sans); font-variant-numeric:tabular-nums; position:relative; }
+  .combo-pop li.on { background:var(--hair); }
+  .combo-pop li[aria-selected="true"]::before { content:""; position:absolute; left:14px; top:17px; width:10px; height:10px; background:var(--accent); }
+  @media (max-width: 900px) { .combo-btn { min-width:0; width:100%; } .combo-pop { left:0; right:auto; width:100%; } .dhead .ctl, .dhead .ctl > div { width:100%; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -736,7 +756,7 @@
       <div class="side" id="card-bear"><h3>Bear, answering the bull</h3><div class="meta" id="meta-bear"></div><div id="side-bear"></div></div>
       <div class="side" id="card-risk"><h3>Risk, from the price</h3><div class="meta" id="meta-risk"></div><div id="side-risk"></div></div>
     </div>
-    <p class="note">The stance comes from the probability band, set by the scoring code. The judge card
+    <p class="note debate-foot">The stance comes from the probability band, set by the scoring code. The judge card
       shows that band next to which side had more to argue from. Each card says whether the model or the rules argued it.
       Every quote is a verbatim sentence from a passage; click a passage id to see which.</p>
   </section>

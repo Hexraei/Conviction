@@ -285,3 +285,85 @@ document.querySelectorAll("table.stack").forEach(t => {
   labelStacked(t);
   new MutationObserver(() => labelStacked(t)).observe(t.tBodies[0], {childList: true});
 });
+
+// Pickers: a styled, searchable listbox in front of each native <select>. The select stays in the page (hidden) as the
+// source of truth, so the existing code that fills it and listens to its change keeps working.
+const CHEV = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+function combo(sel) {
+  if (!sel) return;
+  const label = document.querySelector(`label[for="${sel.id}"]`);
+  const box = document.createElement("div");
+  box.className = "combo";
+  box.innerHTML = `<button type="button" class="combo-btn" aria-haspopup="listbox" aria-expanded="false"><span class="cn"></span><span class="cv"></span>${CHEV}</button>` +
+    `<div class="combo-pop" hidden><input type="text" class="combo-q" role="combobox" aria-expanded="true" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search"><ul role="listbox"></ul></div>`;
+  sel.after(box);
+  sel.hidden = true;
+  const btn = box.querySelector(".combo-btn"), pop = box.querySelector(".combo-pop"), q = box.querySelector("input"), list = box.querySelector("ul");
+  list.id = sel.id + "-list";
+  q.setAttribute("aria-controls", list.id);
+  q.setAttribute("aria-label", label ? label.textContent : "Search");
+  if (label) { label.id = label.id || sel.id + "-label"; btn.setAttribute("aria-labelledby", label.id); label.addEventListener("click", () => btn.focus()); }
+  let active = -1;
+  const rows = () => [...list.children].filter(li => !li.hidden);
+  const split = t => { const i = t.indexOf(" — "); return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)]; };
+  const sync = () => {
+    const o = sel.options[sel.selectedIndex];
+    const [n, v] = o ? split(o.textContent) : ["", ""];
+    btn.querySelector(".cn").textContent = n;
+    btn.querySelector(".cv").textContent = v;
+    [...list.children].forEach(li => li.setAttribute("aria-selected", String(li.dataset.v === sel.value)));
+  };
+  const build = () => {
+    list.innerHTML = [...sel.options].map((o, i) => {
+      const [n, v] = split(o.textContent);
+      return `<li role="option" id="${sel.id}-o${i}" data-v="${o.value.replace(/"/g, "&quot;")}"><span class="cn">${n}</span><span class="cv">${v}</span></li>`;
+    }).join("");
+    sync();
+  };
+  const mark = i => {
+    const r = rows();
+    if (!r.length) { active = -1; q.removeAttribute("aria-activedescendant"); return; }
+    active = (i + r.length) % r.length;
+    list.querySelectorAll(".on").forEach(x => x.classList.remove("on"));
+    r[active].classList.add("on");
+    q.setAttribute("aria-activedescendant", r[active].id);
+    r[active].scrollIntoView({block: "nearest"});
+  };
+  const open = () => {
+    pop.hidden = false; btn.setAttribute("aria-expanded", "true");
+    q.value = ""; [...list.children].forEach(li => { li.hidden = false; });
+    mark([...list.children].findIndex(li => li.dataset.v === sel.value));
+    q.focus();
+  };
+  const close = back => { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); };
+  const choose = li => {
+    if (!li) return;
+    sel.value = li.dataset.v;
+    sel.dispatchEvent(new Event("change", {bubbles: true}));
+    close(true);
+  };
+  btn.addEventListener("click", () => (pop.hidden ? open() : close(true)));
+  btn.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
+  q.addEventListener("input", () => {
+    const t = q.value.trim().toLowerCase();
+    [...list.children].forEach(li => { li.hidden = !!t && !li.querySelector(".cn").textContent.toLowerCase().includes(t); });
+    mark(0);
+  });
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); choose(rows()[active]); }
+    else if (e.key === "Escape") { e.preventDefault(); close(true); }
+    else if (e.key === "Tab") close(false);
+  });
+  list.addEventListener("click", e => choose(e.target.closest("li")));
+  list.addEventListener("mousemove", e => { const li = e.target.closest("li"); if (li) mark(rows().indexOf(li)); });
+  document.addEventListener("click", e => { if (!pop.hidden && !box.contains(e.target)) close(false); });
+  // the page sets the value from code (a tile or a table link): keep the button in step
+  const d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", {configurable: true, get() { return d.get.call(sel); }, set(v) { d.set.call(sel, v); sync(); }});
+  new MutationObserver(build).observe(sel, {childList: true});
+  build();
+}
+combo($("pick-company"));
+combo($("pick-citation"));
