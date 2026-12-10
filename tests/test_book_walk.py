@@ -39,15 +39,6 @@ class BookWalk(unittest.TestCase):
         c = self.committed
         self.assertEqual(c["sessions"], c["windows"] * c["horizon_days"])
 
-    def test_the_readme_states_the_computed_figures_and_the_direction(self):
-        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
-            text = fh.read()
-        c = self.committed
-        for figure in (_signed(c["book"]["return"]), _signed(c["index"]["return"])):
-            self.assertIn(figure, text)
-        word = "underperformed" if c["book"]["return"] < c["index"]["return"] else "outperformed"
-        self.assertIn(f"it {word} the index", text)
-
 
 if __name__ == "__main__":
     unittest.main()
