@@ -16,7 +16,6 @@ from functools import lru_cache
 
 from .adapter import DataAdapter, PriceRow
 from .config import BUDGET, EVIDENCE
-from .stance import stance_from_balance
 from .corpus import Corpus, split_sentences
 from .debate_evidence import (
     NO_BEAR_CASE,
@@ -30,6 +29,7 @@ from .debate_evidence import (
 )
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 from .providers import TokenLedger
+from .stance import stance_from_balance
 
 TOPIC_QUERIES = [
     ("revenue growth", "revenue growth demand"),

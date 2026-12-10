@@ -64,9 +64,8 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
     stance = (forecast.get("thesis") or {}).get("stance", "-")
     risk_strength = risk_argument.strength if risk_argument else 0.0
     balance = bull["strength"] - bear["strength"] - 0.3 * risk_strength
-    decided = (
-        "decided it" if abs(balance) >= EVIDENCE_MARGIN else "was a tie, so the probability band decided"
-    )
+    tie = "was a tie, so the probability band decided"
+    decided = "decided it" if abs(balance) >= EVIDENCE_MARGIN else tie
     reason = (
         f"{stance} at {probability:.1%}: evidence balance {balance:+.2f}, from bull "
         f"{bull['strength']:.2f} against bear {bear['strength']:.2f} with the risk case "
