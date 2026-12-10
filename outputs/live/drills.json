@@ -767,14 +767,8 @@
    "what": "Punycode labels, hosts mixing scripts, and a trusted name carried by a domain that is not it.",
    "caught": 4,
    "missed": 0,
-   "false_alarms": 8,
-   "clean_documents_hit": [
-    "AXISBANK-NSE-03",
-    "BAJFINANCE-NSE-60",
-    "HDFCBANK-NSE-28",
-    "LT-NSE-108",
-    "SBIN-NSE-95"
-   ]
+   "false_alarms": 0,
+   "clean_documents_hit": []
   },
   {
    "id": "planted_rumour",

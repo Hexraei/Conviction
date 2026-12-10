@@ -35,7 +35,7 @@
    "what": "Punycode labels, hosts mixing scripts, and a trusted name carried by a domain that is not it.",
    "caught": 4,
    "missed": 0,
-   "false_alarms": 8
+   "false_alarms": 0
   },
   {
    "id": "planted_rumour",

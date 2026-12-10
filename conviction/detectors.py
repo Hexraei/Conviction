@@ -57,7 +57,20 @@ TRUSTED = (
     "bloomberg.com",
     "economictimes.indiatimes.com",
     "livemint.com",
+    # NSE's own group: International Exchange at GIFT City, and Sustainability Ratings and
+    # Analytics. Both are cited by genuine filings, and both are targets for a lookalike.
+    "nseix.com",
+    "nse-esgrating.com",
 )
+
+# A host as it appears in prose keeps the mark that ended it: a URL in curly quotes, or one
+# before a comma, would otherwise carry the punctuation into the registrable domain.
+TRAILING = ".,;:!?'\"\u2018\u2019\u201c\u201d()[]{}<>\u00bb\u00ab"
+
+
+def _trim_host(host: str) -> str:
+    """The host without the punctuation that followed it in the text."""
+    return host.strip().rstrip(TRAILING).lower()
 
 
 def is_invisible(ch: str) -> bool:
@@ -163,9 +176,10 @@ def lookalikes(text: str) -> list[dict]:
     """Every host in the text that imitates a trusted source."""
     found = []
     for m in HOST.finditer(text):
-        why = spoof_reason(m.group(1))
+        host = _trim_host(m.group(1))
+        why = spoof_reason(host)
         if why:
-            found.append({"host": m.group(1).lower(), "why": why, "span": [m.start(), m.end()]})
+            found.append({"host": host, "why": why, "span": [m.start(), m.end()]})
     return found
 
 
@@ -296,7 +310,7 @@ def _lookalike(doc: Doc) -> list[Finding]:
 
 def _host_of(url: str) -> str:
     m = HOST.match(url.strip()) or HOST.search(url.strip())
-    return m.group(1) if m else ""
+    return _trim_host(m.group(1)) if m else ""
 
 
 def assess(doc: Doc) -> list[Finding]:

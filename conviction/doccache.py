@@ -45,17 +45,12 @@ def signature() -> str:
     """A hash of the code whose answers this file holds: change any of it and the file is out."""
     from . import agents, corpus, detectors
 
+    # the whole detector module, not just its entry points: a trusted host added to a table
+    # changes what a cached finding should be, and this file must not outlive that change
     parts = [
-        inspect.getsource(f)
-        for f in (
-            agents._polarity,
-            corpus.split_sentences,
-            detectors.assess,
-            detectors._hidden,
-            detectors._encoded,
-            detectors._lookalike,
-            detectors.strip_invisible,
-        )
+        inspect.getsource(detectors),
+        inspect.getsource(agents._polarity),
+        inspect.getsource(corpus.split_sentences),
     ]
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
