@@ -400,7 +400,7 @@
       </div>
       <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"><p class="err" id="e-title" role="alert"></p></div>
       <div style="margin-top:12px"><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea><p class="err" id="e-text" role="alert"></p></div>
-      <p><button class="act" type="submit" id="feed-go">Re-run the desk with this item</button></p>
+      <p><button class="act" type="submit" id="feed-go">Re-run the desk with this item</button> <span class="note" id="feed-wait"></span></p>
     </form>
     <div id="feed-result" hidden>
       <p id="feed-what" class="note"></p>
@@ -630,8 +630,14 @@ function renderStrip(d) {
   const argued = fs.filter(f => f.reasoning && ((f.reasoning.bull.claims || []).length || (f.reasoning.bear.claims || []).length)).length;
   const fr = cert.fragility_range, n = (cert.companies || []).length;
   const step = (h, t) => `<li><b>${h}</b><span>${t}</span></li>`;
+  // pulled, admitted after the per-company cap, dropped over it: the run counts all three
+  const bud = d.budget || {};
+  const admitted = bud.documents_admitted, dropped = bud.documents_dropped_over_cap, cap = bud.max_docs_per_company;
+  const intake = admitted == null || dropped == null || cap == null
+    ? `${N(ds.documents)} documents on ${esc(names)} companies`
+    : `${N(ds.documents)} documents pulled on ${esc(names)} companies, ${N(admitted)} admitted after a cap of ${N(cap)} per company, ${N(dropped)} dropped over it`;
   $("strip").innerHTML =
-    step("1. Documents in", `${N(ds.documents)} documents on ${esc(names)} companies${(scr.quarantined_docs || []).length ? `, ${N(scr.quarantined_docs.length)} held back` : ""}`) +
+    step("1. Documents in", `${intake}${(scr.quarantined_docs || []).length ? `, ${N(scr.quarantined_docs.length)} held back` : ""}`) +
     step("2. Claims verified", `${N(verified)} quotes checked word for word, ${N(blocked)} blocked`) +
     step("3. The debate", `bull, bear and risk argued ${N(fs.length)} names; ${N(argued)} carry a quoted argument`) +
     step("4. The certificate", n && fr ? `${N(n)} names re-run against fakes: fragility ${(fr[0] * 100).toFixed(2)} to ${(fr[1] * 100).toFixed(2)} pt` : "no certificate on file");
@@ -712,7 +718,7 @@ function renderReasoning(data) {
     const stripIds = t => String(t || "").replace(/\s*\[[^\]]*#p\d+\]/g, "").trim();
     const silent = !((r.bull && r.bull.claims) || []).length && !((r.bear && r.bear.claims) || []).length;
     const own3 = (f.drivers || []).length > 0;
-    // one card per agent: stance and strength, the case, the evidence weighed as passage ids, the quotes behind them
+    // one card per agent: stance, the case, the evidence weighed as passage ids, the quotes behind them
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
       $("meta-" + key).innerHTML = (claims.length
@@ -744,7 +750,7 @@ function renderReasoning(data) {
       : `<p class="note">No rebuttal round ran for this company.</p>`;
     const risk = r.risk || {};
     $("meta-risk").innerHTML = (risk.strength != null
-      ? `<span class="kv"><span><b>stance</b>${esc(risk.stance || "")}</span><span><b>strength</b>${esc(f2(risk.strength))}</span></span>` : "") +
+      ? `<span class="kv"><span><b>stance</b>${esc(risk.stance || "")}</span></span>` : "") +
       by(risk);
     $("side-risk").innerHTML = (risk.points && risk.points.length)
       ? `<ul>${risk.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` +
@@ -1213,6 +1219,7 @@ async function load() {
   catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
   DATA = d;
+  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names takes two to three minutes on this free host, in the background.`;
   if (window.__STATIC__) {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
@@ -1249,8 +1256,7 @@ function rememberItems(items) {
 function renderDebate(d) {
   const box = $("feed-debate"), r = d && d.reasoning;
   if (!r) { box.innerHTML = ""; return; }
-  const head = s => `<p class="kv"><span><b>stance</b>${esc((s && s.stance) || "")}</span>` +
-    `<span><b>strength</b>${esc(f2(s && s.strength))}</span></p>`;
+  const head = s => `<p class="kv"><span><b>stance</b>${esc((s && s.stance) || "")}</span></p>`;
   const side = (title, s, empty) => {
     s = s || {};
     const claims = (s.claims || []).map(claimHtml).join("");
@@ -1302,22 +1308,50 @@ async function submitFeed(e) {
   if (!item.company) delete item.company;
   if (!item.title.trim()) delete item.title;
   const go = $("feed-go");
-  go.disabled = true; go.textContent = "Running\u2026";
+  go.disabled = true; go.textContent = "Re-running the desk\u2026"; $("feed-go").setAttribute("aria-busy", "true");
   $("feed-result").hidden = false;
-  $("feed-summary").textContent = "The desk is screening your item, reading it and re-running. It answers in about a second; the first request after a quiet spell can take longer while the server starts.";
+  const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
+  $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names reads every document again. On this free host that takes two to three minutes, longer if the host has gone cold. It runs in the background and this page checks on it every two seconds.`;
+  const wait = (state) => { $("feed-wait").textContent = `${state || "Working"} \u00b7 running for ${Math.floor((Date.now() - started) / 1000)} s`; };
+  wait("Starting");
+  const tick = setInterval(() => wait(), 1000); // the clock is real elapsed time; the job reports a status, not per-name progress
+  const fail = msg => { $("feed-summary").textContent = msg; };
   try {
-    const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
-    const body = await r.json().catch(() => null);
-    if (!r.ok || !body || body.error) {
-      $("feed-summary").textContent = "The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r.status}).`);
-      return;
+    const r = await fetch("/api/rerun", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+    let body = await r.json().catch(() => null);
+    if (r.status === 404 || r.status === 405) {  // a host without the background route answers in one request
+      const r2 = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+      body = await r2.json().catch(() => null);
+      if (!r2.ok || !body || body.error) { fail("The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r2.status}).`)); return; }
+    } else if (!r.ok || !body || body.error || !body.job_id) {
+      fail("The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r.status}).`)); return;
+    } else {
+      body = await pollRerun(body.job_id, wait, started);
+      if (!body) return;
+      if (body.failed) { fail(`The re-run failed: ${body.failed} Press the button to run it again; your item is still in the form.`); return; }
     }
     rememberItems(body.items || []);
     showFeed(body, Date.now() - started, false);
   } catch (err) {
-    $("feed-summary").textContent = "The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.";
-  } finally { go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+    fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
+  } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+}
+// poll a background re-run every two seconds: the finished result, or {failed: "reason"}, or null when the page gave up
+async function pollRerun(id, wait, started) {
+  const WORDS = {queued: "Waiting for the desk", running: "Still working"};
+  let bad = 0;
+  while (Date.now() - started < 15 * 60 * 1000) {
+    await new Promise(r => setTimeout(r, 2000));
+    let j = null;
+    try { const r = await fetch("/api/rerun/" + encodeURIComponent(id)); j = r.ok ? await r.json() : null; } catch (e) { j = null; }
+    if (!j) { if (++bad >= 5) return {failed: "The page lost touch with the desk."}; continue; }
+    bad = 0;
+    if (j.status === "done" && j.result) return j.result;
+    if (j.status === "failed") return {failed: String(j.error || "the desk gave no reason.")};
+    wait(WORDS[j.status] || "Still working");
+  }
+  return {failed: "It ran longer than fifteen minutes, so the page stopped waiting."};
 }
 async function restoreFeed() {
   if (window.__STATIC__ || FEED_SHOWN) return;

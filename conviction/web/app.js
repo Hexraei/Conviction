@@ -188,8 +188,14 @@ function renderStrip(d) {
   const argued = fs.filter(f => f.reasoning && ((f.reasoning.bull.claims || []).length || (f.reasoning.bear.claims || []).length)).length;
   const fr = cert.fragility_range, n = (cert.companies || []).length;
   const step = (h, t) => `<li><b>${h}</b><span>${t}</span></li>`;
+  // pulled, admitted after the per-company cap, dropped over it: the run counts all three
+  const bud = d.budget || {};
+  const admitted = bud.documents_admitted, dropped = bud.documents_dropped_over_cap, cap = bud.max_docs_per_company;
+  const intake = admitted == null || dropped == null || cap == null
+    ? `${N(ds.documents)} documents on ${esc(names)} companies`
+    : `${N(ds.documents)} documents pulled on ${esc(names)} companies, ${N(admitted)} admitted after a cap of ${N(cap)} per company, ${N(dropped)} dropped over it`;
   $("strip").innerHTML =
-    step("1. Documents in", `${N(ds.documents)} documents on ${esc(names)} companies${(scr.quarantined_docs || []).length ? `, ${N(scr.quarantined_docs.length)} held back` : ""}`) +
+    step("1. Documents in", `${intake}${(scr.quarantined_docs || []).length ? `, ${N(scr.quarantined_docs.length)} held back` : ""}`) +
     step("2. Claims verified", `${N(verified)} quotes checked word for word, ${N(blocked)} blocked`) +
     step("3. The debate", `bull, bear and risk argued ${N(fs.length)} names; ${N(argued)} carry a quoted argument`) +
     step("4. The certificate", n && fr ? `${N(n)} names re-run against fakes: fragility ${(fr[0] * 100).toFixed(2)} to ${(fr[1] * 100).toFixed(2)} pt` : "no certificate on file");
