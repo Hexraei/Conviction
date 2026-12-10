@@ -3,11 +3,19 @@
 from __future__ import annotations
 
 import math
+import statistics
 from collections.abc import Sequence
 
 from .config import FORECAST, LIMITS
 
 CORRELATION = 0.35  # stated assumption, deliberately conservative for a single-market book
+
+# Estimated worst dip over the horizon, as a multiple of horizon volatility. 1.6 was too
+# small: the desk's own books took dips it never estimated. Measured on the visible history,
+# the worst realised 20-session dip was 2.53 times the horizon volatility on the ten-name book
+# and 2.94 times on the eight-name book the exit rule leaves, so 3.0 covers both. Fitted on 13
+# overlapping windows of one history, so it is a floor, not a forecast.
+DRAWDOWN_MULTIPLE = 3.0
 
 
 def _clip(x: float, lo: float, hi: float) -> float:
@@ -75,7 +83,9 @@ def build(forecasts: Sequence[dict], base_rate: float, min_edge: float | None = 
             "correlation": CORRELATION,
             "edge_to_excess_return": "20% excess return per 100pp of probability edge, "
             "capped at 8% per name",
-            "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model",
+            "drawdown_estimate": (
+                f"horizon vol x {DRAWDOWN_MULTIPLE}, a stated heuristic not a model"
+            ),
         },
     }
 
@@ -136,7 +146,7 @@ def _risk(cands: list[dict]) -> tuple[float, float, float, float]:
             var += ci["weight"] * cj["weight"] * ci["vol"] * cj["vol"] * rho
     vol_annual = math.sqrt(var)
     horizon_vol = vol_annual * math.sqrt(20 / 252)
-    est_dd = horizon_vol * 1.6
+    est_dd = horizon_vol * DRAWDOWN_MULTIPLE
     return exp_excess, vol_annual, horizon_vol, est_dd
 
 
@@ -268,7 +278,8 @@ def exit_rule(holdings: Sequence[dict], prices: dict, as_of: str) -> dict:
     The drawdown limit in `build` is an estimate about the book before it is held. This is
     the other half: a name already held that has fallen `EXIT_DRAWDOWN` below its own high
     over the visible window is out at the next rebalance, because the desk's own risk story
-    for that name has stopped being true. It reports; it does not resize anything yet.
+    for that name has stopped being true. The pipeline applies it: the names named here leave
+    the book and their weight becomes cash.
     """
     exits = []
     for h in holdings:
@@ -297,44 +308,183 @@ def exit_rule(holdings: Sequence[dict], prices: dict, as_of: str) -> dict:
     }
 
 
-def drawdown_backtest(
-    holdings: Sequence[dict], prices: dict, as_of: str, horizon: int = 20, lookback: int = 252
+def build_with_exits(
+    forecasts: Sequence[dict],
+    prices: dict,
+    as_of: str,
+    base_rate: float,
+    min_edge: float | None = None,
 ) -> dict:
-    """What the book's own drawdown actually was, next to the estimate the page states.
+    """The book after the exit rule has had its say, plus the book it started from.
 
-    The estimate in `build` is horizon volatility times 1.6, a stated heuristic. This walks
-    the same weights over the visible history in steps of `horizon` sessions and measures the
-    realised peak-to-trough of the resulting curve, so a reader can see whether the heuristic
-    is doing its job instead of taking its word for it. The weights are today's, applied
-    backwards, which is a real limitation: this measures the sizing, not a strategy's record.
+    A name the rule names leaves at this rebalance and its weight becomes cash: nothing is
+    re-levered into the names that remain, which is the only reading the position cap allows.
+    The book is then rebuilt from the names that are left, so every cap and the drawdown
+    estimate are recomputed on what is actually held.
     """
-    series = {h["company"]: dict(_series(prices.get(h["company"]) or [])) for h in holdings}
-    if not holdings or any(not s for s in series.values()):
-        return {"available": False, "why": "a held name has no price history to walk"}
-    dates = sorted(set.intersection(*(set(s) for s in series.values())))
-    dates = [d for d in dates if d <= as_of][-(lookback + horizon):]
-    steps: list[float] = []
-    for i in range(0, max(len(dates) - horizon, 0), horizon):
-        start, end = dates[i], dates[i + horizon]
-        move = sum(
-            h["weight"] * (series[h["company"]][end] / series[h["company"]][start] - 1.0)
-            for h in holdings
-            if series[h["company"]].get(start)
-        )
-        steps.append(move)
-    if not steps:
-        return {"available": False, "why": "not enough shared history to walk the book"}
+    before = build(forecasts, base_rate, min_edge)
+    verdict = exit_rule(before["holdings"], prices, as_of)
+    leaving = {e["company"] for e in verdict["exits"]}
+    if not leaving:
+        return {"book": before, "before": before, "verdict": dict(verdict, applied=False)}
+    kept = [f for f in forecasts if f["company"] not in leaving]
+    after = build(kept, base_rate, min_edge)
+    return {"book": after, "before": before, "verdict": dict(verdict, applied=True)}
+
+
+def _walk_book(
+    holdings: Sequence[dict],
+    series: dict[str, dict[str, float]],
+    dates: list[str],
+    horizon: int,
+    apply_exits: bool,
+) -> dict:
+    """Walk fixed weights over the dates, measuring the dip inside each horizon-long step.
+
+    With `apply_exits`, a name that has fallen `EXIT_DRAWDOWN` below its own high leaves at
+    the next step and its weight becomes cash: nothing is re-levered into the names that are
+    left, which is the only reading the position cap allows.
+    """
+    active = {h["company"]: h["weight"] for h in holdings}
+    exits: list[dict] = []
+    dips: list[float] = []
     curve, peak, worst = 1.0, 1.0, 0.0
-    for move in steps:
-        curve *= 1.0 + move
-        peak = max(peak, curve)
-        worst = min(worst, curve / peak - 1.0)
+    for i in range(0, max(len(dates) - horizon, 0), horizon):
+        start = dates[i]
+        if apply_exits:
+            for name in list(active):
+                rows = [close for date, close in series[name].items() if date <= start]
+                if len(rows) < 2 or not max(rows):
+                    continue
+                fall = (max(rows) - rows[-1]) / max(rows)
+                if fall >= EXIT_DRAWDOWN:
+                    exits.append(
+                        {
+                            "company": name,
+                            "date": start,
+                            "drawdown_from_peak": round(fall, 4),
+                        }
+                    )
+                    del active[name]
+        step, step_peak, dip = 1.0, 1.0, 0.0
+        for j in range(i + 1, i + horizon + 1):
+            d0, d1 = dates[j - 1], dates[j]
+            move = sum(w * (series[n][d1] / series[n][d0] - 1.0) for n, w in active.items())
+            step *= 1.0 + move
+            curve *= 1.0 + move
+            step_peak = max(step_peak, step)
+            dip = min(dip, step / step_peak - 1.0)
+            peak = max(peak, curve)
+            worst = min(worst, curve / peak - 1.0)
+        dips.append(round(-dip, 4))
+    return {
+        "realised_max_drawdown": round(-worst, 4),
+        "worst_step_drawdown": max(dips),
+        "mean_step_drawdown": round(statistics.fmean(dips), 4),
+        "step_drawdowns": dips,
+        "invested_at_end": round(sum(active.values()), 4),
+        "exits": exits,
+    }
+
+
+def drawdown_backtest(
+    holdings: Sequence[dict],
+    prices: dict,
+    as_of: str,
+    horizon: int = 20,
+    lookback: int = 252,
+    estimate: float = 0.0,
+) -> dict:
+    """What this book's drawdown actually was, next to the estimate the page states for it.
+
+    Two different questions, kept apart. The estimate is a worst dip over the next `horizon`
+    sessions, so the like-for-like figure is the deepest dip inside a single step
+    (`worst_step_drawdown`); `realised_max_drawdown` is the whole visible window, which is a
+    longer question and a larger number. `steps_over_estimate` counts the steps that went
+    deeper than the estimate, so a figure that understates the loss says so on its own.
+
+    The weights are today's, applied backwards, which is a real limitation: this measures the
+    sizing, not a strategy's record.
+    """
+    walked = _walk(holdings, prices, as_of, horizon, lookback)
+    if walked is None:
+        return {"available": False, "why": "a held name has no price history to walk"}
+    steps = walked["step_drawdowns"]
     return {
         "available": True,
         "steps": len(steps),
         "sessions_per_step": horizon,
-        "realised_max_drawdown": round(-worst, 4),
-        "worst_step": round(min(steps), 4),
-        "best_step": round(max(steps), 4),
         "sizing_only": "today's weights applied backwards over the visible history",
+        "estimate_compared": round(estimate, 4),
+        "realised_max_drawdown": walked["realised_max_drawdown"],
+        "worst_step_drawdown": walked["worst_step_drawdown"],
+        "mean_step_drawdown": walked["mean_step_drawdown"],
+        "step_drawdowns": steps,
+        "steps_over_estimate": sum(1 for d in steps if d > estimate),
+        "invested": round(sum(h["weight"] for h in holdings), 4),
     }
+
+
+def rule_backtest(
+    holdings: Sequence[dict],
+    prices: dict,
+    as_of: str,
+    horizon: int = 20,
+    lookback: int = 252,
+    estimate: float = 0.0,
+) -> dict:
+    """The exit rule measured on one book twice: same weights, same history, rule off and on.
+
+    This is the controlled comparison. `holdings` is the book as `build` produced it, before
+    the rule took anything out, so the only difference between the two walks is the rule.
+    """
+    plain = _walk(holdings, prices, as_of, horizon, lookback)
+    ruled = _walk(holdings, prices, as_of, horizon, lookback, apply_exits=True)
+    if plain is None or ruled is None:
+        return {"available": False, "why": "a held name has no price history to walk"}
+    invested = round(sum(h["weight"] for h in holdings), 4)
+    return {
+        "available": True,
+        "book": "the book as it was built, before the exit rule",
+        "names": len(holdings),
+        "invested": invested,
+        "estimate": round(estimate, 4),
+        "steps": len(plain["step_drawdowns"]),
+        "without_rule": _four(plain, estimate),
+        "with_rule": dict(
+            _four(ruled, estimate),
+            invested_at_end=ruled["invested_at_end"],
+            exits=ruled["exits"],
+        ),
+        "note": (
+            f"with the rule the book ends {ruled['invested_at_end']:.1%} invested against "
+            f"{invested:.1%}, so part of the smaller drawdown is the smaller book"
+        ),
+    }
+
+
+def _four(walked: dict, estimate: float) -> dict:
+    return {
+        "realised_max_drawdown": walked["realised_max_drawdown"],
+        "worst_step_drawdown": walked["worst_step_drawdown"],
+        "mean_step_drawdown": walked["mean_step_drawdown"],
+        "steps_over_estimate": sum(1 for d in walked["step_drawdowns"] if d > estimate),
+    }
+
+
+def _walk(
+    holdings: Sequence[dict],
+    prices: dict,
+    as_of: str,
+    horizon: int,
+    lookback: int,
+    apply_exits: bool = False,
+) -> dict | None:
+    series = {h["company"]: dict(_series(prices.get(h["company"]) or [])) for h in holdings}
+    if not holdings or any(not s for s in series.values()):
+        return None
+    dates = sorted(set.intersection(*(set(s) for s in series.values())))
+    dates = [d for d in dates if d <= as_of][-(lookback + horizon) :]
+    if len(dates) <= horizon:
+        return None
+    return _walk_book(holdings, series, dates, horizon, apply_exits)

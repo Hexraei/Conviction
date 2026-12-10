@@ -26,8 +26,7 @@ from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
 from .manipulation import screen
 from .pipeline_support import _caught, _diff, _model_block, _reasoning, _thesis_markdown
-from .portfolio import build as build_book
-from .portfolio import drawdown_backtest, exit_rule, stress
+from .portfolio import build_with_exits, drawdown_backtest, rule_backtest, stress
 from .providers import DECLARATION, Provider, TokenLedger
 
 
@@ -137,14 +136,24 @@ def run(
         adapter, corpus, forecasts, as_of, FORECAST["horizon_days"]
     )
 
-    book = build_book(forecasts, calibration["base_rate"])
+    # The exit rule is applied, not reported: a held name that has fallen EXIT_DRAWDOWN below
+    # its own high leaves the book at this rebalance, and the book is rebuilt from the names
+    # that are left, so the freed weight goes to the next names in rank and to cash. The rule
+    # test walks the book as it was built, so its before-and-after is the same history twice.
+    priced = {f["company"]: adapter.prices(f["company"]) for f in forecasts}
+    applied = build_with_exits(forecasts, priced, as_of, calibration["base_rate"])
+    book = applied["book"]
     book["stress_tests"] = stress(book)
-    # Reported, not applied: the exit rule and the realised drawdown sit beside the estimate
-    # until the desk decides they change a weight, because every number downstream of the
-    # book is quoted on the page, in the README and in the video.
-    held = {h["company"]: adapter.prices(h["company"]) for h in book["holdings"]}
-    book["drawdown_backtest"] = drawdown_backtest(book["holdings"], held, as_of)
-    book["exit_rule"] = exit_rule(book["holdings"], held, as_of)
+    book["exit_rule"] = dict(applied["verdict"], held=len(book["holdings"]))
+    book["drawdown_backtest"] = drawdown_backtest(
+        book["holdings"], priced, as_of, estimate=book["estimated_max_drawdown_horizon"]
+    )
+    book["drawdown_rule_test"] = rule_backtest(
+        applied["before"]["holdings"],
+        priced,
+        as_of,
+        estimate=applied["before"]["estimated_max_drawdown_horizon"],
+    )
 
     outputs = _record(
         {

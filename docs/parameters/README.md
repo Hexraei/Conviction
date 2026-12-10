@@ -35,7 +35,7 @@ Each file gives the value, where it acts, and why. The value in each file is che
 | `correlation` | `0.35` | [correlation.md](correlation.md) |
 | `min_position_weight` | `0.005` | [min_position_weight.md](min_position_weight.md) |
 | `risk_parity_scale` | `0.3` | [risk_parity_scale.md](risk_parity_scale.md) |
-| `drawdown_multiple` | `1.6` | [drawdown_multiple.md](drawdown_multiple.md) |
+| `drawdown_multiple` | `3.0` | [drawdown_multiple.md](drawdown_multiple.md) |
 | `stance_band` | `constructive above 0.58, cautious below 0.42` | [stance_band.md](stance_band.md) |
 
 See also [`../PARAMETERS.md`](../PARAMETERS.md) for the same settings grouped by area, and [`../LIMITS.md`](../LIMITS.md) for the caps.
