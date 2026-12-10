@@ -850,7 +850,7 @@ function showFeed(rep, ms, restored) {
   $("feed-what").innerHTML = `You added <b>${esc(label)}</b>` +
     (it.company ? ` on <b>${esc(it.company)}</b>` : " (macro: no company)") +
     ` \u00b7 ${esc(it.kind || "news")}${it.reliability == null || it.reliability === "" ? "" : ` \u00b7 reliability ${esc(it.reliability)}`}${took}` +
-    (restored ? ` \u00b7 <span class="pill">restored from your last add, replayed on this instance</span>` : "");
+    (restored ? ` \u00b7 <span class="pill">your last run, kept in this browser</span>` : "");
   renderShock(rep, FEED_IDS);
   const cos = rep.companies || [], moved = cos.filter(c => c.changed);
   const top = moved.slice().sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))[0];
@@ -930,7 +930,9 @@ async function submitFeed(e) {
       if (body.failed) { fail(`The re-run failed: ${body.failed} Press the button to run it again; your item is still in the form.`); return; }
     }
     rememberItems(body.items || []);
-    showFeed(body, body._elapsed_s == null ? null : body._elapsed_s * 1000, false);
+    const ms = body._elapsed_s == null ? null : body._elapsed_s * 1000;
+    rememberRun(body, ms);
+    showFeed(body, ms, false);
   } catch (err) {
     fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
   } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
@@ -951,15 +953,20 @@ async function pollRerun(id, wait, started) {
   }
   return {failed: "It ran longer than fifteen minutes, so the page stopped waiting."};
 }
-async function restoreFeed() {
+// the last finished run is kept in this browser, so a reload shows it again without re-running anything
+const LASTRUN_KEY = "conviction.lastrun.v1";
+function rememberRun(rep, ms) {
+  try { localStorage.setItem(LASTRUN_KEY, JSON.stringify({rep, ms})); } catch (e) { /* private mode or too large: the run is simply not kept */ }
+}
+function restoreFeed() {
   if (window.__STATIC__ || FEED_SHOWN) return;
-  const items = storedItems();
-  if (!items.length) return;
-  try {
-    const r = await fetch("/api/feed/replay", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({items}) });
-    const body = await r.json().catch(() => null);
-    if (r.ok && body && body.item) showFeed(body, null, true);
-  } catch (e) { /* a restore that fails leaves the committed run on screen, which is honest */ }
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(LASTRUN_KEY) || "null"); } catch (e) { kept = null; }
+  if (!kept || !kept.rep || !kept.rep.item) return;
+  const it = kept.rep.item, set = (id, v) => { if ($(id) && v != null) $(id).value = v; };
+  set("f-kind", it.kind); set("f-company", it.company || ""); set("f-source", it.source); set("f-reliability", it.reliability);
+  set("f-title", it.title || ""); set("f-text", it.text || "");
+  showFeed(kept.rep, kept.ms, true);
 }
 $("feed").addEventListener("submit", submitFeed);
 $("feed-apply").addEventListener("click", async () => {
