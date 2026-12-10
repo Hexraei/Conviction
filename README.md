@@ -14,7 +14,7 @@
 
 [**Live page, add a document and re-run**](https://conviction-okgk.onrender.com) · [Backup deployment](https://conviction-tau.vercel.app/) · [Handbook compliance](#handbook-compliance-one-to-one) · [Architecture](#architecture) · [**Take the tour**](https://conviction-okgk.onrender.com)
 
-<a href="https://conviction-okgk.onrender.com"><img src="docs/screenshots/readme/home.png" alt="The Conviction home page: the wordmark, the tagline and the six scoring criteria, each with a figure read from the run" width="900"></a>
+<a href="https://conviction-okgk.onrender.com"><img src="docs/screenshots/readme/manipulation.png" alt="The Manipulation tab: 3,231 documents read, with the case rows blocked, cleaned, flagged and missed, and 8 false alarms" width="900"></a>
 
 </div>
 
