@@ -178,8 +178,38 @@ function renderVerdict(d) {
       : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
     `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>`;
 }
+// the four steps between a filing and a number, each with a count read from the run itself
+function renderStrip(d) {
+  const ds = d.dataset || {}, cit = d.citations || {}, scr = d.screening || {}, cert = d.certificate || {};
+  const N = k => Number(k).toLocaleString("en-IN");
+  const names = Array.isArray(ds.companies) ? ds.companies.length : ds.companies;
+  const verified = (cit.verified || []).length, blocked = (cit.blocked || []).length;
+  const fs = d.forecasts || [];
+  const argued = fs.filter(f => f.reasoning && ((f.reasoning.bull.claims || []).length || (f.reasoning.bear.claims || []).length)).length;
+  const fr = cert.fragility_range, n = (cert.companies || []).length;
+  const step = (h, t) => `<li><b>${h}</b><span>${t}</span></li>`;
+  $("strip").innerHTML =
+    step("1. Documents in", `${N(ds.documents)} documents on ${esc(names)} companies${(scr.quarantined_docs || []).length ? `, ${N(scr.quarantined_docs.length)} held back` : ""}`) +
+    step("2. Claims verified", `${N(verified)} quotes checked word for word, ${N(blocked)} blocked`) +
+    step("3. The debate", `bull, bear and risk argued ${N(fs.length)} names; ${N(argued)} carry a quoted argument`) +
+    step("4. The certificate", n && fr ? `${N(n)} names re-run against fakes: fragility ${(fr[0] * 100).toFixed(2)} to ${(fr[1] * 100).toFixed(2)} pt` : "no certificate on file");
+}
+// the certificate, read from the certificate itself and shown without a click
+function renderCertCard(d) {
+  const c = d.certificate || {};
+  if (!c.companies || !c.companies.length) { $("certcard").innerHTML = '<h2>Certified under attack</h2><p class="note">No certificate on file for this run.</p>'; return; }
+  const fr = c.fragility_range || [];
+  $("certcard").innerHTML = `<h2>Certified under attack</h2>` +
+    `<p>${c.companies.length} names were re-run against the cheap fakes that get past the screen. The certified probability is the lowest any of them could force; ` +
+    `fragility is the gap from the honest one: <b>${(fr[0] * 100).toFixed(2)} to ${(fr[1] * 100).toFixed(2)} percentage points</b>. The book is sized on the certified number.</p>` +
+    `<table aria-label="Certified names"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Fragility</th></tr></thead><tbody>` +
+    c.companies.map(x => `<tr><td><b>${esc(x.company)}</b></td><td class="n num">${pct(x.honest)}</td><td class="n num">${pct(x.certified)}</td><td class="n num">${(x.fragility * 100).toFixed(2)} pt</td></tr>`).join("") +
+    `</tbody></table><p class="note"><a href="#certify">The full certificate and each attack are on the Certify tab.</a></p>`;
+}
 function renderForecast(d) {
   renderVerdict(d);
+  renderStrip(d);
+  renderCertCard(d);
   renderTable(d);
   const b = d.calibration.brier;
   $("cal").textContent =
@@ -244,7 +274,7 @@ function renderReasoning(data) {
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
       $("meta-" + key).innerHTML = (claims.length
-        ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>strength</b>${esc(f2(side.strength))}</span></span>`
+        ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>evidence</b>${claims.length} quote${claims.length === 1 ? "" : "s"}</span></span>`
         : `<span class="kv"><span><b>stance</b>no case</span></span>`) + by(side);
       if (!claims.length) {
         const rejected = /^Screened and rejected/.test(side && side.text || "") ? `<p class="note">${esc(side.text)}</p>` : "";
@@ -284,15 +314,15 @@ function renderReasoning(data) {
     // the judge card: the stance is the probability band's; the balance shows which side had more to argue from
     const moved = r.moved_by_claim ? `<p class="note">Moved by: ${esc(r.moved_by_claim)}</p>` : "";
     const flip = r.change_my_mind ? `<p class="note">What would change its mind: ${esc(r.change_my_mind)}</p>` : "";
-    const bu = (r.bull && r.bull.claims || []).length ? Number((r.bull || {}).strength) || 0 : 0;
-    const be = (r.bear && r.bear.claims || []).length ? Number((r.bear || {}).strength) || 0 : 0;
-    const lean = Math.abs(bu - be) < 0.05 ? "even" : bu > be ? "bull" : "bear";
+    const bu = ((r.bull || {}).claims || []).length, be = ((r.bear || {}).claims || []).length;
+    const lean = bu === be ? "even" : bu > be ? "bull" : "bear";
     const against = (r.stance === "constructive" && lean === "bear") || (r.stance === "cautious" && lean === "bull");
-    const balance = `Case balance: bull ${f2(bu)}, bear ${f2(be)}. ` + (lean === "even"
+    const q = k => `${k} quote${k === 1 ? "" : "s"}`;
+    const balance = `Case balance: bull ${q(bu)}, bear ${q(be)}. ` + (lean === "even"
       ? "Neither side had more to argue from." : `The ${lean} had more to argue from.`) +
       (against ? ` That points the other way from the stance: the band follows the probability, not the cases, so the stance stays ${esc(r.stance)}.` : "");
     $("judge-line").innerHTML = `<p><span class="jstance">${esc(r.stance || "")}</span> ${f.probability == null ? "" : "at " + pct(f.probability)}</p>` +
-      `<p>${esc(r.judge_reason || "")}</p><p>${balance}</p>` +
+      `<p>${esc(String(r.judge_reason || "").split(/(?<=\.)\s+/).filter(t => /band/i.test(t)).join(" ") || r.judge_reason || "")}</p><p>${balance}</p>` +
       (r.judge_note ? `<p class="note">Judge's note (${r.argued_by === "model" ? "model" : "rules"}): ${esc(r.judge_note)}</p>` : "") + `${moved}${flip}`;
     const box = $("debate-empty");
     box.hidden = !silent;

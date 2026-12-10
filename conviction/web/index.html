@@ -48,6 +48,15 @@
   .vmain .num { font-size:44px; line-height:1.2; display:block; }
   .vmain .cap, .vk .cap { display:block; color:var(--muted); font-size:12px; line-height:16px; }
   .vk .num { font-size:24px; display:block; }
+  .strip { list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border:1px solid var(--line); border-radius:8px; }
+  .strip li { padding:12px 16px; border-right:1px solid var(--line); min-width:0; }
+  .strip li:last-child { border-right:0; }
+  .strip b { display:block; font:600 14px/20px var(--sans); }
+  .strip span { display:block; color:var(--muted); font-size:13px; line-height:18px; }
+  .certcard { margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 24px; }
+  .certcard h2 { margin:0 0 4px; }
+  .certcard p { margin:0 0 8px; max-width:72ch; }
+  .certcard table { width:100%; max-width:640px; table-layout:auto; }
   .vfoot { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:16px; }
   .vfoot p { margin:0; }
   .sk { display:inline-block; background:var(--line); border-radius:4px; vertical-align:middle; }
@@ -201,6 +210,8 @@
     #sub { flex-basis:100%; white-space:normal; order:3; }
     .chips { flex-wrap:wrap; }
     .vcard { padding:16px; } .vrow { gap:16px; }
+    .strip { grid-template-columns:1fr; } .strip li { border-right:0; border-bottom:1px solid var(--line); } .strip li:last-child { border-bottom:0; }
+    .certcard { padding:16px; }
     .vmain { flex-basis:100%; }
     .sortsel { display:block; margin-bottom:12px; }
     #fc thead { display:none; }
@@ -247,7 +258,9 @@
 <!--NOSCRIPT-->
 <main id="main">
   <section id="sec-verdict" data-tab="forecast" aria-label="Verdict">
+    <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
     <div class="vcard" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
+    <div class="certcard" id="certcard" aria-live="polite"></div>
   </section>
 
   <section id="sec-forecasts" data-tab="forecast">
