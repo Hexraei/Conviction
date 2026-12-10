@@ -16,7 +16,7 @@ from functools import lru_cache
 
 from .adapter import DataAdapter, PriceRow
 from .config import BUDGET, EVIDENCE, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
-from .corpus import Corpus, split_sentences
+from .corpus import Corpus, reads_as_prose, split_sentences
 from .debate_evidence import (
     NO_BEAR_CASE,
     NO_BULL_CASE,
@@ -165,6 +165,17 @@ def _parse_day(text: str) -> datetime | None:
         return datetime.strptime(text[:10], "%Y-%m-%d")
     except ValueError:
         return None
+
+
+def driver_cards(cards: Sequence[EvidenceCard], limit: int) -> list[EvidenceCard]:
+    """The cards that can be quoted as drivers, in their existing order.
+
+    A card whose quote is a table row or a form field cannot be read out loud, so it is not
+    offered as a reason. When no card for a name reads as prose, the whole list comes back:
+    a name with an awkward source still says what the desk found, rather than saying nothing.
+    """
+    readable = [c for c in cards if reads_as_prose(c.quote)]
+    return (readable or list(cards))[:limit]
 
 
 def _recency_weight(date: str, as_of: str, half_life: float) -> float:
@@ -450,7 +461,7 @@ class JudgeAgent:
         else:
             stance = "neutral"
         drivers = []
-        for card in pack.cards[:6]:
+        for card in driver_cards(pack.cards, 6):
             if card.signal == 0 and not re.search(r"\d", card.quote):
                 continue
             drivers.append(

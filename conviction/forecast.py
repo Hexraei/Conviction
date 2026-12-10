@@ -15,7 +15,7 @@ from collections.abc import Sequence
 
 from . import doccache
 from .adapter import DataAdapter
-from .agents import EvidencePack, _recency_weight, price_stats
+from .agents import EvidencePack, _recency_weight, driver_cards, price_stats
 from .config import FORECAST
 from .corpus import Corpus, split_sentences
 
@@ -437,7 +437,7 @@ def build_forecast(
                         "passage_id": c.passage_id,
                         "signal": round(c.signal, 2),
                     }
-                    for c in pack.cards[:5]
+                    for c in driver_cards(pack.cards, 5)
                 ],
                 "price_context": pack.stats.to_dict(),
             }
