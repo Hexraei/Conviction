@@ -68,10 +68,30 @@ def model_configured() -> bool:
 
 
 def item_report(
-    dataset: str, item: dict, prior: Sequence[dict], certificate: dict | None = None
+    dataset: str,
+    item: dict,
+    prior: Sequence[dict],
+    certificate: dict | None = None,
+    keep_run: bool = False,
 ) -> dict:
-    """What one item did to the desk, in the shape the shock view already renders."""
-    return export.run_item(dataset, item, prior, certificate=certificate)
+    """What one item did to the desk, in the shape the shock view already renders.
+
+    `keep_run` hands back the runs behind the answer, so a caller that needs the same run for
+    its own block does not run the desk a third time. The item's company is focused the way
+    the answered run focuses it, so the run handed back is the run that would have been made;
+    a configured model is left out of it, and `answered_run` then runs its own.
+    """
+    code = focus(item)
+    return export.run_item(
+        dataset,
+        item,
+        prior,
+        certificate=certificate,
+        answer={
+            "keep_run": keep_run,
+            "model_focus": None if (code and model_configured()) else code,
+        },
+    )
 
 
 def run_desk(
@@ -133,6 +153,31 @@ def debate(run: dict, code: list[str] | None) -> dict | None:
     }
 
 
+def answered_run(
+    dataset: str,
+    items: Sequence[dict],
+    item: dict,
+    out_dir: str,
+    body: dict,
+    publish: Publish | None = None,
+) -> dict:
+    """The run the answer's debate block is read from.
+
+    `item_report` has already run the desk with the item in the feed, and that is the run the
+    answer needs, so it is reused instead of run a third time. A configured model makes the
+    answered run focus on the item's company, which the shock's run does not do, so that case
+    still makes its own run rather than answer from a run the page would not have made.
+    """
+    runs = body.pop("_runs", None) or {}
+    after = runs.get("after")
+    code = focus(item)
+    if after is not None and not (code and model_configured()):
+        if publish:
+            publish(after)
+        return after
+    return run_desk(dataset, items, item, out_dir, publish)
+
+
 def add(
     dataset: str,
     payload: object,
@@ -153,10 +198,10 @@ def add(
         fh.write(json.dumps(item, ensure_ascii=False) + "\n")
     doccache.reset()
     try:
-        body = item_report(dataset, item, prior, certificate)
+        body = item_report(dataset, item, prior, certificate, keep_run=True)
     except ShockError as exc:
         return "400 Bad Request", {"error": str(exc)}
-    run = run_desk(dataset, prior + [item], item, out_dir, publish)
+    run = answered_run(dataset, prior + [item], item, out_dir, body, publish)
     body.update(
         {
             "item": item,
@@ -202,12 +247,12 @@ def replay(
     apply_here = bool(body.get("apply"))
     doccache.reset()
     try:
-        result = item_report(dataset, clean[-1], clean[:-1], certificate)
+        result = item_report(dataset, clean[-1], clean[:-1], certificate, keep_run=True)
     except ShockError as exc:
         return "400 Bad Request", {"error": str(exc)}
     if apply_here:
         write_feed(feed_path, clean)
-    run = run_desk(dataset, clean, clean[-1], out_dir, publish if apply_here else None)
+    run = answered_run(dataset, clean, clean[-1], out_dir, result, publish if apply_here else None)
     result.update(
         {
             "item": clean[-1],

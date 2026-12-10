@@ -70,6 +70,7 @@ def run_item(
     item: dict,
     base_feed: Sequence[dict] = (),
     certificate: dict | None = None,
+    answer: dict | None = None,
 ) -> dict:
     """One judge-typed feed item through the shock machinery.
 
@@ -84,7 +85,13 @@ def run_item(
     """
     from . import shock
 
-    return shock.apply_shock(dataset, [item], base_feed=base_feed, certificate=certificate)
+    return shock.apply_shock(
+        dataset,
+        [item],
+        base_feed=base_feed,
+        certificate=certificate,
+        answer=answer,
+    )
 
 
 def hosted_extras(out_dir: str) -> dict:

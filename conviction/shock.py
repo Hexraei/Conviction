@@ -210,6 +210,7 @@ def baseline(
     base_feed: Sequence[dict[str, Any]] = (),
     as_of: str | None = None,
     refresh: bool = False,
+    model_focus: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """One clean desk run, with `base_feed` already in the feed. Pass it to `apply_shock`
     as `baseline` to avoid re-running the clean desk for every shock."""
@@ -220,7 +221,12 @@ def baseline(
             _write_feed(feed, base_feed)
         with rules_only():
             return pipeline.run(
-                dataset, os.path.join(tmp, "out"), feed_path=feed, as_of=as_of, refresh=refresh
+                dataset,
+                os.path.join(tmp, "out"),
+                feed_path=feed,
+                as_of=as_of,
+                refresh=refresh,
+                model_focus=list(model_focus) if model_focus else None,
             )
 
 
@@ -232,6 +238,7 @@ def apply_shock(
     base_feed: Sequence[dict[str, Any]] = (),
     baseline_run: dict[str, Any] | None = None,
     certificate: dict[str, Any] | None = None,
+    answer: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run the desk clean and shocked on one dataset and return what the shock changed.
 
@@ -261,7 +268,7 @@ def apply_shock(
         raise ShockError("a shock needs at least one feed item")
     clean = _accepted(items)
     before, after, all_feed_docs, feed_docs = _run_shocked(
-        dataset, base_feed, clean, as_of, refresh, baseline_run
+        dataset, base_feed, clean, as_of, refresh, baseline_run, (answer or {}).get("model_focus")
     )
 
     owners = _company_of_docs(load_dataset(dataset, refresh=refresh), all_feed_docs)
@@ -290,6 +297,9 @@ def apply_shock(
     )
     moved = [c for c in companies if c["changed"]]
     result["summary"] = _summary(result, moved)
+    if (answer or {}).get("keep_run"):
+        # the runs behind the answer, for a caller that would otherwise run the desk again
+        result["_runs"] = {"before": before, "after": after}
     return result
 
 
@@ -304,17 +314,26 @@ def _accepted(items: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     return clean
 
 
-def _run_shocked(dataset, base_feed, clean, as_of, refresh, baseline_run):
+def _run_shocked(
+    dataset, base_feed, clean, as_of, refresh, baseline_run, model_focus=None
+):
     """The clean run, the shocked run, and the feed documents each saw."""
     base = list(base_feed)
     with tempfile.TemporaryDirectory(prefix="conviction-shock-") as tmp:
         feed = os.path.join(tmp, "shock.jsonl")
         _write_feed(feed, base + clean)  # base items first, so their doc ids are stable
-        before = baseline_run or baseline(dataset, base, as_of=as_of, refresh=refresh)
+        before = baseline_run or baseline(
+            dataset, base, as_of=as_of, refresh=refresh, model_focus=model_focus
+        )
         # separate output dir: pipeline.run diffs against the last run in its out dir
         with rules_only():
             after = pipeline.run(
-                dataset, os.path.join(tmp, "after"), feed_path=feed, as_of=as_of, refresh=refresh
+                dataset,
+                os.path.join(tmp, "after"),
+                feed_path=feed,
+                as_of=as_of,
+                refresh=refresh,
+                model_focus=list(model_focus) if model_focus else None,
             )
         all_feed_docs = pipeline.load_feed(feed)
     return before, after, all_feed_docs, all_feed_docs[len(base) :]
