@@ -126,21 +126,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -156,6 +159,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -163,6 +167,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -176,7 +181,8 @@
           "strength": 0.4,
           "points": [
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -266,7 +272,8 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"HDFC Bank slips 1% as early gains fade - BusinessLine\" [HDFCBANK-NEWS-03#p0] \"HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo\" [HDFCBANK-NEWS-04#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
@@ -276,14 +283,16 @@
               "HDFCBANK-NEWS-04#p0-01",
               "HDFCBANK-NEWS-03#p0-00"
             ],
-            "strength": 1.6
+            "strength": 1.6,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -1.6,
@@ -299,6 +308,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"HDFC Bank slips 1% as early gains fade - BusinessLine\" [HDFCBANK-NEWS-03#p0] \"HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo\" [HDFCBANK-NEWS-04#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -323,6 +333,7 @@
             }
           ],
           "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo\" [HDFCBANK-NEWS-04#p0] \"HDFC Bank slips 1% as early gains fade - BusinessLine\" [HDFCBANK-NEWS-03#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -334,7 +345,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -408,21 +420,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint\" [SBIN-NEWS-05#p0] \"SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" [SBIN-NEWS-00#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint\" [SBIN-NEWS-05#p0] \"SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" [SBIN-NEWS-00#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.0,
@@ -438,6 +453,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint\" [SBIN-NEWS-05#p0] \"SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" [SBIN-NEWS-00#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -445,6 +461,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint\" [SBIN-NEWS-05#p0] \"SBI Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" [SBIN-NEWS-00#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -456,7 +473,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -503,21 +521,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -533,6 +554,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -540,6 +562,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -553,7 +576,8 @@
           "strength": 0.4,
           "points": [
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -607,21 +631,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox\" [DRREDDY-NEWS-03#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox\" [DRREDDY-NEWS-03#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.0,
@@ -637,6 +664,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox\" [DRREDDY-NEWS-03#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -644,6 +672,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox\" [DRREDDY-NEWS-03#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -655,7 +684,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -702,21 +732,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -732,6 +765,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -739,6 +773,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -752,7 +787,8 @@
           "strength": 0.4,
           "points": [
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -825,21 +861,24 @@
             "card_ids": [
               "ICICIBANK-NEWS-01#p0-00"
             ],
-            "strength": 0.9
+            "strength": 0.9,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" [ICICIBANK-NEWS-02#p0] \"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard\" [ICICIBANK-NEWS-01#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.9,
@@ -864,6 +903,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard\" [ICICIBANK-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -871,6 +911,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" [ICICIBANK-NEWS-02#p0] \"Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard\" [ICICIBANK-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard",
             "source": "rules",
@@ -882,7 +923,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -956,21 +998,24 @@
               "ITC-NEWS-05#p0-02",
               "ITC-NEWS-01#p0-00"
             ],
-            "strength": 1.8
+            "strength": 1.8,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard\" [ITC-NEWS-05#p0] \"ITC HOTELS LIMITED Share Price - Live NSE: ITCHOTELS Stock Price & Chart - Upstox\" [ITC-NEWS-04#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 1.8,
@@ -1003,6 +1048,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard\" [ITC-NEWS-05#p0] \"Eternal becomes 22nd largest firm by m-cap, surpassing ITC, Bajaj Auto; shares hit 52-week high | Buy, sell or hold?\" [ITC-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1010,6 +1056,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard\" [ITC-NEWS-05#p0] \"ITC HOTELS LIMITED Share Price - Live NSE: ITCHOTELS Stock Price & Chart - Upstox\" [ITC-NEWS-04#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard",
             "source": "rules",
@@ -1021,7 +1068,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1088,21 +1136,24 @@
             "card_ids": [
               "HCLTECH-NEWS-05#p0-01"
             ],
-            "strength": 0.9
+            "strength": 0.9,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com\" [HCLTECH-NEWS-05#p0] \"Xtranet Technologies Ltd (XTRANET) Share Price - Business Today\" [HCLTECH-NEWS-03#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.9,
@@ -1127,6 +1178,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com\" [HCLTECH-NEWS-05#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1134,6 +1186,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com\" [HCLTECH-NEWS-05#p0] \"Xtranet Technologies Ltd (XTRANET) Share Price - Business Today\" [HCLTECH-NEWS-03#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com",
             "source": "rules",
@@ -1145,7 +1198,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1222,21 +1276,24 @@
             "card_ids": [
               "MARUTI-NEWS-02#p0-00"
             ],
-            "strength": 0.7
+            "strength": 0.7,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine\" [MARUTI-NEWS-04#p0] \"Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit\" [MARUTI-NEWS-02#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.7,
@@ -1261,6 +1318,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit\" [MARUTI-NEWS-02#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1268,6 +1326,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine\" [MARUTI-NEWS-04#p0] \"Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit\" [MARUTI-NEWS-02#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "Maruti Suzuki November Sales: Domestic Volumes Rise 11%, But Exports Crash 23% - NDTV Profit",
             "source": "rules",
@@ -1279,7 +1338,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1335,21 +1395,24 @@
             "card_ids": [
               "TCS-NEWS-05#p0-01"
             ],
-            "strength": 0.7
+            "strength": 0.7,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox\" [TCS-NEWS-05#p0] \"TCS Share Price - Upstox\" [TCS-NEWS-02#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.7,
@@ -1374,6 +1437,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox\" [TCS-NEWS-05#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1381,6 +1445,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox\" [TCS-NEWS-05#p0] \"TCS Share Price - Upstox\" [TCS-NEWS-02#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox",
             "source": "rules",
@@ -1392,7 +1457,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1439,21 +1505,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -1469,6 +1538,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1476,6 +1546,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -1489,7 +1560,8 @@
           "strength": 0.4,
           "points": [
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -1555,21 +1627,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...\" [WIPRO-NEWS-01#p0] \"- Moneycontrol.com\" [WIPRO-NEWS-01#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...\" [WIPRO-NEWS-01#p0] \"- Moneycontrol.com\" [WIPRO-NEWS-01#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: traded volume down 34% against its 60-day average.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -1585,6 +1660,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...\" [WIPRO-NEWS-01#p0] \"- Moneycontrol.com\" [WIPRO-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1592,6 +1668,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,...\" [WIPRO-NEWS-01#p0] \"- Moneycontrol.com\" [WIPRO-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -1605,7 +1682,8 @@
           "strength": 0.4,
           "points": [
             "traded volume down 34% against its 60-day average"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -1679,21 +1757,24 @@
               "INFY-NEWS-02#p0-01",
               "INFY-NEWS-01#p0-00"
             ],
-            "strength": 1.4
+            "strength": 1.4,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox\" [INFY-NEWS-01#p0] \"Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo\" [INFY-NEWS-02#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 1.4,
@@ -1726,6 +1807,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo\" [INFY-NEWS-02#p0] \"Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox\" [INFY-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1733,6 +1815,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox\" [INFY-NEWS-01#p0] \"Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo\" [INFY-NEWS-02#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "Infosys Share Price Gains Nearly 7% in Three Sessions as IT Stocks Rally Ahead of US Fed Decision - Kotak Neo",
             "source": "rules",
@@ -1744,7 +1827,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1805,21 +1889,24 @@
             "card_ids": [
               "ULTRACEMCO-NEWS-05#p0-00"
             ],
-            "strength": 0.9
+            "strength": 0.9,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com\" [ULTRACEMCO-NEWS-05#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.9,
@@ -1844,6 +1931,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com\" [ULTRACEMCO-NEWS-05#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1851,6 +1939,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com\" [ULTRACEMCO-NEWS-05#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com",
             "source": "rules",
@@ -1862,7 +1951,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1921,21 +2011,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express\" [JSWSTEEL-NEWS-00#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express\" [JSWSTEEL-NEWS-00#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.0,
@@ -1951,6 +2044,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express\" [JSWSTEEL-NEWS-00#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -1958,6 +2052,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express\" [JSWSTEEL-NEWS-00#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -1969,7 +2064,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -2030,21 +2126,24 @@
             "card_ids": [
               "POWERGRID-NEWS-04#p0-00"
             ],
-            "strength": 0.7
+            "strength": 0.7,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox\" [POWERGRID-NEWS-04#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.7,
@@ -2069,6 +2168,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox\" [POWERGRID-NEWS-04#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2076,6 +2176,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox\" [POWERGRID-NEWS-04#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox",
             "source": "rules",
@@ -2087,7 +2188,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -2134,21 +2236,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -2164,6 +2269,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2171,6 +2277,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -2184,7 +2291,8 @@
           "strength": 0.4,
           "points": [
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -2269,7 +2377,8 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com - NSE India\" [RELIANCE-NEWS-02#p0] \"Reliance Industries Ltd Share/Stock Price Live Today | The HinduBusinessLine - BusinessLine\" [RELIANCE-NEWS-03#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
@@ -2278,14 +2387,16 @@
             "card_ids": [
               "RELIANCE-NEWS-05#p0-02"
             ],
-            "strength": 0.9
+            "strength": 0.9,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.9,
@@ -2301,6 +2412,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com - NSE India\" [RELIANCE-NEWS-02#p0] \"Reliance Industries Ltd Share/Stock Price Live Today | The HinduBusinessLine - BusinessLine\" [RELIANCE-NEWS-03#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2317,6 +2429,7 @@
             }
           ],
           "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?\" [RELIANCE-NEWS-05#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -2328,7 +2441,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -2411,21 +2525,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"India's Most Valuable Brands 2026: Airtel Takes No.\" [BHARTIARTL-NEWS-04#p0] \"1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo\" [BHARTIARTL-NEWS-04#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"India's Most Valuable Brands 2026: Airtel Takes No.\" [BHARTIARTL-NEWS-04#p0] \"1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo\" [BHARTIARTL-NEWS-04#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.0,
@@ -2441,6 +2558,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"India's Most Valuable Brands 2026: Airtel Takes No.\" [BHARTIARTL-NEWS-04#p0] \"1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo\" [BHARTIARTL-NEWS-04#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2448,6 +2566,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"India's Most Valuable Brands 2026: Airtel Takes No.\" [BHARTIARTL-NEWS-04#p0] \"1 Position With 210% Increase in Brand Value Since 2020 - Kotak Neo\" [BHARTIARTL-NEWS-04#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -2459,7 +2578,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -2521,7 +2641,8 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine\" [ONGC-NEWS-05#p0] \"ONGC Share Price - Upstox\" [ONGC-NEWS-03#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
@@ -2530,14 +2651,16 @@
             "card_ids": [
               "ONGC-NEWS-05#p0-01"
             ],
-            "strength": 0.9
+            "strength": 0.9,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.9,
@@ -2553,6 +2676,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine\" [ONGC-NEWS-05#p0] \"ONGC Share Price - Upstox\" [ONGC-NEWS-03#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2569,6 +2693,7 @@
             }
           ],
           "text": "No negative evidence survived screening for this name. It argues from these verified statements: \"ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine\" [ONGC-NEWS-05#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -2580,7 +2705,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -2635,21 +2761,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.4
+            "strength": 0.4,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.12,
@@ -2665,6 +2794,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2672,6 +2802,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -2685,7 +2816,8 @@
           "strength": 0.4,
           "points": [
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -2786,21 +2918,24 @@
             "card_ids": [
               "BAJFINANCE-NEWS-02#p0-04"
             ],
-            "strength": 0.9
+            "strength": 0.9,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox\" [BAJFINANCE-NEWS-00#p0] \"Bajaj Finance Ltd.\" [BAJFINANCE-NEWS-01#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.9,
@@ -2825,6 +2960,7 @@
             }
           ],
           "text": "No positive evidence survived screening for this name. It argues from these verified statements: \"Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com\" [BAJFINANCE-NEWS-02#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2832,6 +2968,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox\" [BAJFINANCE-NEWS-00#p0] \"Bajaj Finance Ltd.\" [BAJFINANCE-NEWS-01#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com",
             "source": "rules",
@@ -2843,7 +2980,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -2902,21 +3040,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo\" [TATASTEEL-NEWS-00#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo\" [TATASTEEL-NEWS-00#p0]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 0.0,
@@ -2932,6 +3073,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name. It screened these verified statements and none reads for it: \"Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo\" [TATASTEEL-NEWS-00#p0]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2939,6 +3081,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo\" [TATASTEEL-NEWS-00#p0]",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -2950,7 +3093,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -2997,21 +3141,24 @@
             "stance": "constructive",
             "text": "No positive evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: -33% off its 120-day peak; no usable filing evidence at all.",
             "card_ids": [],
-            "strength": 0.8
+            "strength": 0.8,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.24,
@@ -3027,6 +3174,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No positive evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -3034,6 +3182,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name.",
+          "argued_by": "rules",
           "answers": {
             "target": "",
             "source": "rules",
@@ -3048,7 +3197,8 @@
           "points": [
             "-33% off its 120-day peak",
             "no usable filing evidence at all"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {

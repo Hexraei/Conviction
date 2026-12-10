@@ -100,6 +100,9 @@ class ModelPath(unittest.TestCase):
         forecast = next(f for f in out["forecasts"] if f["company"] == "A03")
         reasoning = forecast["reasoning"]
         self.assertEqual(reasoning["argued_by"], "model")
+        # and every side says for itself who argued it, not just the company line
+        for side in ("bull", "bear", "risk"):
+            self.assertEqual(reasoning[side]["argued_by"], "model")
         self.assertEqual(reasoning["bull"]["claims"][0]["quote"], self.card.quote)
         self.assertTrue(reasoning["change_my_mind"])
         self.assertEqual(reasoning["moved_by_claim"], self.negative.quote)
@@ -114,6 +117,8 @@ class ModelPath(unittest.TestCase):
         forecast = next(f for f in out["forecasts"] if f["company"] == "A03")
         # the side still appears: the rules argued it instead of leaving a blank column
         self.assertTrue(forecast["reasoning"]["bull"]["claims"])
+        self.assertEqual(forecast["reasoning"]["bull"]["argued_by"], "rules")
+        self.assertEqual(forecast["reasoning"]["bear"]["argued_by"], "model")
 
     def test_no_key_means_rules_only_and_says_so(self):
         with mock.patch.dict(os.environ, {"CONVICTION_API_KEY": "", "CONVICTION_API_KEY_2": ""}):

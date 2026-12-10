@@ -212,7 +212,8 @@
               "A21-FIL-Q2#p2-03",
               "A21-FIL-Q3#p1-02"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -222,14 +223,16 @@
               "A21-FIL-Q1#p2-04",
               "A21-FIL-Q3#p2-05"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "The stock closed at 1224.27 with a 20‑day momentum of 0.1401 and a 60‑day momentum of 0.41, indicating a modest upward bias despite a slight negative volume trend. The evidence cards focus on revenue and margin trends but do not address this measured price performance, leaving a gap in the narrative about actual market reaction.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 0.0,
@@ -262,6 +265,7 @@
             }
           ],
           "text": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix, indicating improving profitability. Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment, underscoring robust top‑line momentum.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -286,6 +290,7 @@
             }
           ],
           "text": "Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation. [A21-FIL-Q1#p2] Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation. [A21-FIL-Q3#p2]",
+          "argued_by": "rules",
           "answers": {
             "target": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix.",
             "source": "rules",
@@ -297,7 +302,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -443,21 +449,24 @@
               "A26-FIL-Q2#p1-01",
               "A26-FIL-Q3#p1-02"
             ],
-            "strength": 2.85
+            "strength": 2.85,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.\" [A26-FIL-Q1#p1] \"Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.\" [A26-FIL-Q2#p1]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 2.85,
@@ -498,6 +507,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment. [A26-FIL-Q1#p1] Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment. [A26-FIL-Q2#p1] Revenue from operations for the quarter grew 32.7% year on year to 6959 crore, driven by volume growth in the core segment. [A26-FIL-Q3#p1]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -505,6 +515,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.\" [A26-FIL-Q1#p1] \"Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.\" [A26-FIL-Q2#p1]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -516,7 +527,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -653,21 +665,24 @@
               "A23-FIL-Q1#p1-01",
               "A23-FIL-Q3#p1-02"
             ],
-            "strength": 2.85
+            "strength": 2.85,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.\" [A23-FIL-Q2#p1] \"Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.\" [A23-FIL-Q1#p1]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 2.85,
@@ -708,6 +723,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment. [A23-FIL-Q2#p1] Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment. [A23-FIL-Q1#p1] Revenue from operations for the quarter grew 13.6% year on year to 6371 crore, driven by volume growth in the core segment. [A23-FIL-Q3#p1]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -715,6 +731,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.\" [A23-FIL-Q2#p1] \"Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.\" [A23-FIL-Q1#p1]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -726,7 +743,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -871,7 +889,8 @@
               "A11-FIL-Q1#p1-00",
               "A11-FIL-Q2#p2-04"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -882,6 +901,7 @@
               "A11-FIL-Q3#p2-05"
             ],
             "strength": -1.9,
+            "argued_by": "model",
             "answers": {
               "target": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
               "text": "We can counter it, as the most recent quarter shows margin expanding only 43 bps to 10.4%.",
@@ -893,7 +913,8 @@
             "stance": "contained",
             "text": "The stock closed at 210.29 and shows a positive 20‑day momentum of 0.0813, indicating upward price pressure. None of the provided filings comment on the share‑price performance, so the evidence does not support any price‑based conclusion.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 3.8,
@@ -926,6 +947,7 @@
             }
           ],
           "text": "The company has demonstrated robust top‑line momentum, with revenue from operations growing over 20% YoY in the latest quarter. More importantly, operating margin has expanded significantly, rising 99 basis points to 22.0% thanks to softer input costs and a better mix, underscoring improving profitability.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -950,6 +972,7 @@
             }
           ],
           "text": "Revenue growth has slowed, with the latest quarter showing an 18.6% year‑on‑year increase to 4542 crore. Operating margin is also weaker, expanding only 43 basis points to 10.4%.",
+          "argued_by": "model",
           "answers": {
             "target": "Operating margin expanded 99 bps to 22.0%, helped by softer input costs and better mix.",
             "text": "We can counter it, as the most recent quarter shows margin expanding only 43 bps to 10.4%.",
@@ -960,7 +983,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -1115,7 +1139,8 @@
               "A07-FIL-Q3#p1-02",
               "A07-FIL-Q3#p2-04"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -1127,6 +1152,7 @@
               "A07-FIL-Q3#p1-02"
             ],
             "strength": -0.95,
+            "argued_by": "model",
             "answers": {
               "target": "operating margin is expanding, reaching 18.8% as input costs soften",
               "text": "We can counter it by noting that operating margin previously contracted to 16.8%, indicating volatility.",
@@ -1138,7 +1164,8 @@
             "stance": "contained",
             "text": "The price has shown modest positive momentum over the past 20 days (0.0621) and 60 days (0.0469) with a slight upward volume trend (0.0309), indicating a measured price appreciation. However, the provided evidence cards only discuss revenue growth and operating margin changes and do not address any price movement or valuation metrics.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 2.85,
@@ -1171,6 +1198,7 @@
             }
           ],
           "text": "The company is delivering strong top‑line momentum, with revenue growing over 20% year‑on‑year in the latest quarter. Moreover, operating margin is expanding, reaching 18.8% as input costs soften, underscoring robust profitability.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -1203,6 +1231,7 @@
             }
           ],
           "text": "Operating margin has shown volatility, contracting in Q1 to 16.8% before modestly expanding to 18.8% in Q3. Revenue growth relies on volume expansion, which may not be sustainable if demand softens.",
+          "argued_by": "model",
           "answers": {
             "target": "operating margin is expanding, reaching 18.8% as input costs soften",
             "text": "We can counter it by noting that operating margin previously contracted to 16.8%, indicating volatility.",
@@ -1213,7 +1242,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -1369,7 +1399,8 @@
               "A14-FIL-Q1#p1-00",
               "A14-FIL-Q2#p2-04"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -1381,6 +1412,7 @@
               "A14-FIL-Q3#p2-03"
             ],
             "strength": -2.85,
+            "argued_by": "model",
             "answers": {
               "target": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
               "text": "We can counter it by noting that the operating margin is only 10.2% in Q3, indicating limited profitability.",
@@ -1392,7 +1424,8 @@
             "stance": "contained",
             "text": "The stock closed at 189.9, with a 20‑day momentum of +9.9% indicating recent buying pressure, while the 60‑day momentum is –5.72% and a 12‑month drawdown of –10.9% showing a weakening trend over a longer horizon. The filing excerpts speak only to revenue growth and margin expansion and do not address this price trajectory, leaving the market‑based performance unsubstantiated by the evidence.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 4.75,
@@ -1425,6 +1458,7 @@
             }
           ],
           "text": "The company is delivering consistent top‑line growth, with revenue increasing double‑digit percentages year on year. The operating margin expansion of 166 bps to 19.1% in the latest quarter demonstrates a strong and improving profitability trajectory.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -1457,6 +1491,7 @@
             }
           ],
           "text": "Revenue growth, while still double‑digit, fell from 14.8% in Q1 to 11.3% in Q2, indicating a slowdown. Moreover, operating margins remain modest, at just 10.2% in Q3 despite occasional expansions, raising concerns about profitability.",
+          "argued_by": "model",
           "answers": {
             "target": "Operating margin expanded 166 bps to 19.1%, helped by softer input costs and better mix.",
             "text": "We can counter it by noting that the operating margin is only 10.2% in Q3, indicating limited profitability.",
@@ -1467,7 +1502,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -1613,21 +1649,24 @@
               "A17-FIL-Q1#p1-00",
               "A17-FIL-Q3#p2-05"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
             "stance": "cautious",
             "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.\" [A17-FIL-Q1#p1] \"Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.\" [A17-FIL-Q2#p1]",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "The stock’s recent price action shows modest 20‑day momentum of 0.0187 and a 60‑day momentum of 0.1293, yet the recent filings only discuss revenue and margin growth without mentioning market price behavior. Consequently, the evidence does not address the modest price appreciation or the negative volume trend of –0.0436, leaving a gap between financial performance and share‑price dynamics.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 1.9,
@@ -1660,6 +1699,7 @@
             }
           ],
           "text": "The company has demonstrated robust top‑line growth, with revenue from operations for the quarter growing 25.3% year on year to 2249 crore, driven by volume growth in the core segment. Moreover, operating margin expanded 120 bps to 20.1%, helped by softer input costs and better mix, underscoring strong profitability momentum.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -1667,6 +1707,7 @@
           "strength": 0.0,
           "claims": [],
           "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.\" [A17-FIL-Q1#p1] \"Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.\" [A17-FIL-Q2#p1]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -1678,7 +1719,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [],
         "argued_by": "rules",
@@ -1823,7 +1865,8 @@
               "A03-FIL-Q1#p1-00",
               "A03-FIL-Q1#p2-03"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -1834,6 +1877,7 @@
               "A03-FIL-Q3#p2-04"
             ],
             "strength": 0.0,
+            "argued_by": "model",
             "answers": {
               "target": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
               "text": "I cannot counter it.",
@@ -1845,7 +1889,8 @@
             "stance": "contained",
             "text": "The stock's 20‑day momentum is slightly negative at -0.0088 and its 120‑day drawdown is -0.083, indicating recent price weakness despite a modest 60‑day momentum of 0.0093. The provided evidence only discusses revenue growth and operating margin changes and does not explain or address this price performance.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 1.9,
@@ -1878,6 +1923,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment. Operating margin expanded 134 bps to 16.9%, helped by softer input costs and better mix.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -1902,6 +1948,7 @@
             }
           ],
           "text": "Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation. Even when it later expanded, the margin only rose 85 bps to 15.2%, indicating limited profitability improvement.",
+          "argued_by": "model",
           "answers": {
             "target": "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.",
             "text": "I cannot counter it.",
@@ -1912,7 +1959,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -2065,7 +2113,8 @@
               "A04-FIL-Q1#p1-00",
               "A04-FIL-Q1#p2-04"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -2074,14 +2123,16 @@
             "card_ids": [
               "A04-FIL-Q3#p2-05"
             ],
-            "strength": 0.95
+            "strength": 0.95,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "The stock closed at 711.42 with a 20‑day momentum of –4.44%, indicating recent weakness, while the 60‑day momentum is flat at +0.11%, showing limited recovery. The filings highlight revenue growth and margin changes but provide no information on the recent price decline, so they do not explain the current downside.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 0.95,
@@ -2114,6 +2165,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment. Operating margin expanded 84 bps to 17.7%, helped by softer input costs and better mix.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -2130,6 +2182,7 @@
             }
           ],
           "text": "Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation. [A04-FIL-Q3#p2]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -2141,7 +2194,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -2294,7 +2348,8 @@
               "A28-FIL-Q1#p1-01",
               "A28-FIL-Q2#p1-02"
             ],
-            "strength": 2.85
+            "strength": 2.85,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
@@ -2303,14 +2358,16 @@
             "card_ids": [
               "A28-FIL-Q3#p2-05"
             ],
-            "strength": 0.95
+            "strength": 0.95,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "No risk flag crossed its threshold.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": 1.9,
@@ -2351,6 +2408,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment. [A28-FIL-Q3#p1] Revenue from operations for the quarter grew 9.0% year on year to 2521 crore, driven by volume growth in the core segment. [A28-FIL-Q1#p1] Revenue from operations for the quarter grew 9.1% year on year to 8772 crore, driven by volume growth in the core segment. [A28-FIL-Q2#p1]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2367,6 +2425,7 @@
             }
           ],
           "text": "Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation. [A28-FIL-Q3#p2]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -2378,7 +2437,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "rules"
         },
         "dissent": [
           {
@@ -2530,7 +2590,8 @@
               "A09-FIL-Q2#p1-01",
               "A09-FIL-Q2#p2-03"
             ],
-            "strength": 1.9
+            "strength": 1.9,
+            "argued_by": "model"
           },
           {
             "agent": "bear",
@@ -2539,14 +2600,16 @@
             "card_ids": [
               "A09-FIL-Q1#p2-05"
             ],
-            "strength": 0.95
+            "strength": 0.95,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "contained",
             "text": "The stock has been under pressure, with 20‑day momentum at -0.06 and 60‑day momentum at -0.0772, indicating a downtrend. Despite the reported revenue and margin improvements, the price action shows no upside and the evidence does not address this weakness.",
             "card_ids": [],
-            "strength": 0.0
+            "strength": 0.0,
+            "argued_by": "model"
           }
         ],
         "evidence_score": 0.95,
@@ -2579,6 +2642,7 @@
             }
           ],
           "text": "The company continues to deliver top‑line growth, with revenue up 4.8% YoY to 8,920 crore in the latest quarter, driven by volume gains in its core segment. Most compelling is the operating margin expansion of 122 bps to 15.8%, underscoring improved profitability from softer input costs and a better mix.",
+          "argued_by": "model",
           "answers": {}
         },
         "bear": {
@@ -2595,6 +2659,7 @@
             }
           ],
           "text": "Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation. [A09-FIL-Q1#p2]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -2606,7 +2671,8 @@
         "risk": {
           "stance": "contained",
           "strength": 0.0,
-          "points": []
+          "points": [],
+          "argued_by": "model"
         },
         "dissent": [
           {
@@ -2766,7 +2832,8 @@
               "A31-FIL-Q2#p1-01",
               "A31-FIL-Q3#p2-03"
             ],
-            "strength": 2.85
+            "strength": 2.85,
+            "argued_by": "rules"
           },
           {
             "agent": "bear",
@@ -2777,14 +2844,16 @@
               "A31-FIL-Q2#p2-04",
               "A31-FIL-Q1#p2-05"
             ],
-            "strength": 2.85
+            "strength": 2.85,
+            "argued_by": "rules"
           },
           {
             "agent": "risk",
             "stance": "cautious",
             "text": "Risk flags: -21% off its 120-day peak; thin turnover, so a paper exit would not be a real exit.",
             "card_ids": [],
-            "strength": 0.8
+            "strength": 0.8,
+            "argued_by": "rules"
           }
         ],
         "evidence_score": -0.24,
@@ -2825,6 +2894,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment. [A31-FIL-Q1#p1] Revenue from operations for the quarter grew 1.2% year on year to 2881 crore, driven by volume growth in the core segment. [A31-FIL-Q2#p1] Operating margin expanded 47 bps to 11.5%, helped by softer input costs and better mix. [A31-FIL-Q3#p2]",
+          "argued_by": "rules",
           "answers": {}
         },
         "bear": {
@@ -2857,6 +2927,7 @@
             }
           ],
           "text": "Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment. [A31-FIL-Q3#p1] Operating margin contracted 50 bps to 17.1%, pressured by input cost inflation. [A31-FIL-Q2#p2] Operating margin contracted 10 bps to 15.3%, pressured by input cost inflation. [A31-FIL-Q1#p2]",
+          "argued_by": "rules",
           "answers": {
             "target": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
             "source": "rules",
@@ -2871,7 +2942,8 @@
           "points": [
             "-21% off its 120-day peak",
             "thin turnover, so a paper exit would not be a real exit"
-          ]
+          ],
+          "argued_by": "rules"
         },
         "dissent": [
           {

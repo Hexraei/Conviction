@@ -261,6 +261,7 @@ def model_argument(
                 parsed["argument"] or base.text,
                 [c["card_id"] for c in accepted],
                 base.strength,
+                argued_by="model" if parsed["argument"] else base.argued_by,
             ),
             record,
             blocked,
@@ -281,6 +282,7 @@ def model_argument(
         [c["card_id"] for c in accepted],
         _strength(accepted, sign),
         _clean_answers(parsed["answers"]),
+        argued_by="model",
     )
     record.ok = True
     record.note = f"{len(accepted)} verified claim(s)"

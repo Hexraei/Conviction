@@ -283,6 +283,10 @@ class Argument:
     # the verified sentences a side with no case screened, shown to a reader but kept out
     # of `text` so the model prompt and its cache key do not move
     cited: str = ""
+    # who produced this side's argument: "model" when the reply verified, "rules" when the
+    # deterministic agent argued it. Set where the text is written, so the page can label
+    # each side on its own instead of carrying one label for the whole debate.
+    argued_by: str = "rules"
 
     @property
     def shown(self) -> str:
@@ -297,6 +301,7 @@ class Argument:
             "text": shown,
             "card_ids": self.card_ids,
             "strength": round(self.strength, 3),
+            "argued_by": self.argued_by,
         }
         if self.answers:
             out["answers"] = self.answers

@@ -46,6 +46,7 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
             "strength": round(argument.strength, 3),
             "claims": claims,
             "text": argument.shown,
+            "argued_by": argument.argued_by,
             "answers": getattr(argument, "answers", None) or {},
         }
 
@@ -84,6 +85,7 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
             "stance": risk_argument.stance if risk_argument else "none",
             "strength": round(risk_strength, 3),
             "points": points,
+            "argued_by": risk_argument.argued_by if risk_argument else "rules",
         },
         "dissent": (forecast.get("thesis") or {}).get("dissent", []),
     }

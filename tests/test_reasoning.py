@@ -32,12 +32,20 @@ class ReasoningContent(unittest.TestCase):
         cls.verified_quotes = {c["quote"] for c in cls.citations["verified"]}
 
     def test_every_company_carries_a_reasoning_block(self):
+        model_sides = {"bull": 0, "bear": 0, "risk": 0}
         for forecast in self.result["forecasts"]:
             reasoning = forecast.get("reasoning")
             self.assertIsNotNone(reasoning, f"{forecast['company']} has no reasoning")
             for side in ("bull", "bear", "risk"):
                 self.assertIn(side, reasoning)
+                # each side says who argued it, so the page never needs one label for the
+                # whole debate
+                self.assertIn(reasoning[side]["argued_by"], ("model", "rules"))
+                if reasoning[side]["argued_by"] == "model":
+                    model_sides[side] += 1
             self.assertTrue(reasoning["judge_reason"])
+        # this run has no key and no cache, so no side may claim the model wrote it
+        self.assertEqual(model_sides, {"bull": 0, "bear": 0, "risk": 0})
 
     def test_every_quoted_claim_was_verified(self):
         checked = 0
