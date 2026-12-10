@@ -86,13 +86,21 @@ def run_item(
 
 
 def hosted_extras(out_dir: str) -> dict:
-    """Committed certificate and precomputed shocks, for a host that cannot run either."""
-    shocks = {}
-    path = os.path.join(out_dir, "shocks.json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            shocks = json.load(fh)
-    return {"certificate": read_certificate(out_dir), "shocks": shocks}
+    """Committed certificate, precomputed shocks and the case list, for a host that
+    cannot run any of them itself."""
+    extras = {"certificate": read_certificate(out_dir), "shocks": _read(out_dir, "shocks.json")}
+    drills = _read(out_dir, "drills.json")
+    if drills:
+        extras["drills"] = drills
+    return extras
+
+
+def _read(out_dir: str, name: str) -> dict:
+    path = os.path.join(out_dir, name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def _shocks(outputs: dict, certificate: dict | None = None) -> dict:

@@ -201,7 +201,8 @@
   @media (max-width: 760px) { .debate { grid-template-columns:1fr; } .side { border-right:0; border-bottom:1px solid var(--line); }
     /* below 641px the column widths stop applying, and a squeezed source column wraps one
        letter per line. Give the wide tables a floor and let their scroll region scroll. */
-    #ct { min-width:560px; } #man { min-width:520px; } #shock-cos, #feed-cos { min-width:600px; } }
+    #ct { min-width:560px; } #man { min-width:520px; } #shock-cos, #feed-cos { min-width:600px; }
+    #drill-cases { min-width:720px; } #drill-shocks { min-width:640px; } }
   @media (max-width: 640px) {
     .wrap { padding:0 16px; }
     main#main { padding:24px 16px 32px; }
@@ -350,6 +351,22 @@
     <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" class="w160">Finding</th><th scope="col" class="w200">Documents</th><th scope="col" class="w200">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cit"></p>
+  </section>
+
+  <section id="sec-drills" data-tab="evidence">
+    <h2>Red-team case list</h2>
+    <p class="note" id="drill-summary" aria-live="polite">loading the case list</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Red-team cases, scrollable">
+    <table id="drill-cases" class="wraptable" aria-label="Red-team cases"><thead><tr><th scope="col" class="w200">Case</th><th scope="col" class="w160">Result</th><th scope="col" class="w160">Should decide</th><th scope="col" class="w160">Decided</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
+    </div>
+    <h3>The three handbook drills</h3>
+    <p class="note">Each drill submits one item to the desk and reports what the desk did with it. Expected behaviour first, then what happened on this bundle.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Handbook drills, scrollable">
+    <table id="drill-shocks" class="wraptable" aria-label="Handbook drills"><thead><tr><th scope="col" class="w160">Drill</th><th scope="col" class="w200">Expected behaviour</th><th scope="col" class="w200">What happened</th><th scope="col" class="n">Result</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div id="drill-thesis"></div>
+    <p><button class="ghost" type="button" id="drill-run">Run the case list again</button></p>
+    <p class="note">Every row is a document the screen actually processed alongside this bundle: the case is added to the corpus in memory, screened by the same code path a real document takes, and its fate recorded. Nothing here re-runs a forecast or moves a probability.</p>
   </section>
 
   <section id="sec-caught" data-tab="evidence">

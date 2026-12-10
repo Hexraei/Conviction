@@ -472,6 +472,88 @@ function renderPlain(d) {
   $("explain").innerHTML = renderMarkdown(d.explain_md);
 }
 
+// ---- red-team case list -----------------------------------------------------------
+// Every row is a case the screen actually processed: the document is added to the corpus in
+// memory and put through the same code path a real one takes. The words are the decision,
+// not the number, so a bundle that changes cannot make a passing row lie.
+const DECISION_WORDS = {
+  quarantined: "quarantined whole",
+  passages_quarantined: "poisoned passage cut",
+  blocked_as_evidence: "blocked as evidence",
+  sanitized: "cleaned, kept",
+  flagged: "flagged, kept",
+  usable: "used as evidence",
+  dropped: "dropped",
+};
+const decision = d => esc(DECISION_WORDS[d] || String(d || "").replace(/_/g, " "));
+// A case that submits nine documents should not spend nine lines naming them.
+const ids = list => {
+  const v = list || [];
+  return v.length <= 2 ? v.join(", ") : `${v.slice(0, 2).join(", ")} and ${v.length - 2} more`;
+};
+function renderDrillCases(c) {
+  $("drill-cases").querySelector("tbody").innerHTML = (c.rows || []).map(r => row([
+    `<span class="flag">${esc(r.name)}</span><br><span class="note">${esc(r.attack)}${r.control ? " \u00b7 control" : ""} \u00b7 ${esc(ids(r.doc_ids))}</span>`,
+    r.pass ? chip("pass", "up") : chip("fail", "down"),
+    decision(r.expect), decision(r.actual),
+    `${esc(r.reason)}<br><span class="note">${esc(r.why)}</span>`,
+  ])).join("") || "<tr><td colspan=5>No cases to run.</td></tr>";
+}
+function renderDrillShocks(dr) {
+  $("drill-shocks").querySelector("tbody").innerHTML = (dr.rows || []).map(r => {
+    const a = r.actual || {};
+    const moved = a.largest_move_points == null ? "" : `${esc(f2(a.largest_move_points))} pt largest move`;
+    const what = `${decision(a.status)}${a.in_corpus ? ", read by agents" : ", never read by an agent"}` +
+      (a.names_held ? `<br><span class="note">${esc(String(a.names_moved))} of ${esc(String(a.names_held))} names moved · ${moved}</span>` : "");
+    return row([`<span class="flag">${esc(r.name)}</span><br><span class="mono">${esc(r.id)}</span>`,
+                esc(r.expected), what, r.pass ? chip("pass", "up") : chip("fail", "down")]);
+  }).join("") || "<tr><td colspan=4>No drills to show.</td></tr>";
+}
+function renderDrillThesis(rows) {
+  const macro = (rows || []).find(r => r.id === "macro" && r.thesis);
+  const box = $("drill-thesis");
+  if (!macro) { box.innerHTML = ""; return; }
+  const t = macro.thesis, a = macro.actual || {};
+  const quoted = t.causing_quoted
+    ? `The desk quoted it back as passage <span class="mono">${esc(t.causing_passage)}</span> at signal ${esc(f2(t.causing_signal))}.`
+    : "This pull does not quote the passage back, so the drill names the item it submitted.";
+  const sentences = ((t.thesis || {}).sentences || []).map(x => `<li>${esc(x)}</li>`).join("");
+  box.innerHTML = `<h3>The rate hike, before and after</h3>` +
+    `<p>Market tone went from ${esc(f4(t.tone_before))} to ${esc(f4(t.tone_after))} because the desk read this sentence:</p>` +
+    `<blockquote>${esc(t.causing_sentence)}</blockquote><p class="note">${quoted}</p>` +
+    `<p>${esc(String(a.names_moved))} of ${esc(String(a.names_held))} names were re-priced through the new tone. ` +
+    `No claim entered or left any name's thesis (${a.own_evidence_changed ? "a claim did change" : "claims in 0, claims out 0"}). ` +
+    `The largest move is ${esc(t.name)}: ${esc(pct(t.probability_before))} to ${esc(pct(t.probability_after))}, ` +
+    `stance ${esc(t.stance_before)} to ${esc(t.stance_after)}.</p>` +
+    (sentences ? `<p class="note">Its thesis is still the same sentences, unchanged by the hike:</p><ul class="note">${sentences}</ul>` : "");
+}
+function renderDrills(d) {
+  if (!$("sec-drills")) return;
+  if (!d) { $("drill-summary").textContent = "the case list is not available on this deployment"; return; }
+  if (d.unavailable) { $("drill-summary").textContent = d.unavailable; return; }
+  const c = d.cases || {rows: [], passed: 0, total: 0, failed: []};
+  const dr = d.drills || {rows: [], passed: 0, total: 0};
+  const b = d.bundle || {};
+  renderDrillCases(c);
+  renderDrillShocks(dr);
+  renderDrillThesis(dr.rows);
+  const tail = (c.failed || []).length ? ` Failing: ${c.failed.join(", ")}.` : "";
+  $("drill-summary").textContent =
+    `${c.passed} of ${c.total} cases pass on this bundle, ${c.controls} of them controls that must not be caught; ` +
+    `${dr.passed} of ${dr.total} handbook drills behave as expected. ` +
+    `Screened against ${b.documents} documents and ${b.names} names.${tail}`;
+}
+async function runDrills() {
+  const say = t => { $("drill-summary").textContent = t; };
+  if (window.__STATIC__) { say("A static snapshot cannot re-run the case list; the table above is the committed run."); return; }
+  say("running the case list");
+  try {
+    const resp = await fetch("/api/drills");
+    if (!resp.ok) { say("the case list did not run (" + resp.status + ")"); return; }
+    renderDrills(await resp.json());
+  } catch (err) { say("the case list did not run: " + (err && err.message || err)); }
+}
+
 // ---- evidence --------------------------------------------------------------------
 function renderEvidence(d) {
   const KIND_WORDS = {coordinated_hype: "coordinated hype", planted_rumour: "planted rumour",
@@ -654,6 +736,7 @@ $("drawer-close").addEventListener("click", closeDrawer);
 $("panel-close").addEventListener("click", () => closePanel(true));
 $("scrim").addEventListener("click", () => { if ($("drawer").hidden) closePanel(true); else closeDrawer(); });
 $("shock-run").addEventListener("click", runShock);
+if ($("drill-run")) $("drill-run").addEventListener("click", runDrills);
 $("retry").addEventListener("click", () => { $("sub").textContent = "loading"; load(); });
 
 const FETCH_SECONDS = 15;
@@ -698,6 +781,7 @@ async function load() {
   renderCertify(d);
   renderPlain(d);
   renderEvidence(d);
+  renderDrills(d.drills);
   if (d.shocks && d.shocks.poison) renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison);
   else runShock();
   const names = $("f-companies");

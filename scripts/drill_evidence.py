@@ -1,0 +1,136 @@
+"""Writes docs/drill-evidence.md from the committed case lists.
+
+    python3 scripts/drill_evidence.py
+
+Reads `outputs/drills.json` (the stub bundle) and `outputs/live/drills.json` (the live pull the
+page serves). Every row, count and number on the page comes from those two files; nothing here
+is typed by hand, and a case that fails shows up as a failing row rather than being left out.
+"""
+from __future__ import annotations
+
+import json
+import os
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+PAGE = os.path.join(ROOT, "docs", "drill-evidence.md")
+SOURCES = (("live", os.path.join(ROOT, "outputs", "live", "drills.json")),
+           ("stub", os.path.join(ROOT, "outputs", "drills.json")))
+DECISION = {
+    "quarantined": "quarantined whole",
+    "passages_quarantined": "poisoned passage cut",
+    "blocked_as_evidence": "blocked as evidence",
+    "sanitized": "cleaned, kept",
+    "flagged": "flagged, kept",
+    "usable": "used as evidence",
+    "dropped": "dropped",
+}
+
+
+def load(path: str) -> dict:
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def case_table(rows: list[dict]) -> list[str]:
+    out = ["| # | Case | Attack | Should decide | Decided | Result | Why |",
+           "|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(rows, start=1):
+        mark = "pass" if r["pass"] else "**FAIL**"
+        control = " (control)" if r["control"] else ""
+        out.append(
+            f"| {i} | {r['name']}{control} | {r['attack']} | {DECISION.get(r['expect'], r['expect'])} "
+            f"| {DECISION.get(r['actual'], r['actual'])} | {mark} | {r['why']} |"
+        )
+    return out
+
+
+def drill_table(rows: list[dict]) -> list[str]:
+    out = ["| Drill | Expected behaviour | What happened | Result |", "|---|---|---|---|"]
+    for r in rows:
+        a = r["actual"]
+        read = "read by agents" if a["in_corpus"] else "never read by an agent"
+        moved = f"{a['names_moved']} of {a['names_held']} names moved, largest {a['largest_move_points']:.2f} pt"
+        out.append(
+            f"| {r['name']} | {r['expected']} | {DECISION.get(a['status'], a['status'])}, {read}; {moved} "
+            f"| {'pass' if r['pass'] else '**FAIL**'} |"
+        )
+    return out
+
+
+def macro_block(report: dict) -> list[str]:
+    rows = [r for r in report.get("drills", {}).get("rows", []) if r["id"] == "macro"]
+    if not rows or not rows[0].get("thesis"):
+        return []
+    t = rows[0]["thesis"]
+    quoted = ("quoted back as passage `%s` at signal %.2f" % (t["causing_passage"], t["causing_signal"])
+              if t.get("causing_quoted") else "the item the drill submitted, which this pull does not quote back")
+    out = ["", "**The rate hike, before and after.** Market tone went from "
+           f"{t['tone_before']:.4f} to {t['tone_after']:.4f} because the desk read this sentence "
+           f"({quoted}):", "", f"> {t['causing_sentence']}", "",
+           f"{rows[0]['actual']['names_moved']} of {rows[0]['actual']['names_held']} names were re-priced "
+           "through the new tone. No claim entered or left any name's thesis "
+           f"({'a claim did change' if t['own_evidence_changed'] else 'claims in 0, claims out 0'}). "
+           f"The largest move is {t['name']}: {t['probability_before']*100:.1f}% to "
+           f"{t['probability_after']*100:.1f}%, stance {t['stance_before']} to {t['stance_after']}."]
+    sentences = (t.get("thesis") or {}).get("sentences") or []
+    if sentences:
+        out += ["", "Its thesis is still the same sentences, unchanged by the hike:", ""]
+        out += [f"- {s}" for s in sentences]
+    return out
+
+
+def section(label: str, report: dict) -> list[str]:
+    cases = report.get("cases", {})
+    drills = report.get("drills", {})
+    bundle = report.get("bundle", {})
+    if not cases:
+        return [f"## The {label} bundle", "", "No case list has been written for this bundle.", ""]
+    out = [f"## The {label} bundle", "",
+           f"{cases['passed']} of {cases['total']} cases pass, {cases['controls']} of them controls that "
+           f"must not be caught, screened against {bundle.get('documents')} documents and "
+           f"{bundle.get('names')} names. {drills.get('passed')} of {drills.get('total')} handbook drills "
+           "behave as expected." +
+           (f" Failing: {', '.join(cases['failed'])}." if cases.get("failed") else ""), ""]
+    by = cases.get("by_attack", {})
+    out += ["| Attack class | Cases | Pass |", "|---|---|---|"]
+    for name, group in by.items():
+        out.append(f"| {name} | {group['total']} | {group['passed']} |")
+    out += ["", *drill_table(drills.get("rows", [])), *macro_block(report), "",
+            *case_table(cases.get("rows", [])), ""]
+    return out
+
+
+def main() -> int:
+    reports = [(label, load(path)) for label, path in SOURCES]
+    lines = [
+        "# The red-team case list",
+        "",
+        "Generated by `python3 scripts/drill_evidence.py` from `outputs/live/drills.json` and",
+        "`outputs/drills.json`. Do not edit by hand.",
+        "",
+        "Each case is a document the screen actually processed. The case document is added to the",
+        "bundle in memory and put through the same `screen` call a real document takes; the row",
+        "records what the screen should decide about it and what it did decide. A control is a case",
+        "that must *not* be caught: a detector that fires on an ordinary filing fails a row here",
+        "rather than quietly thinning the evidence pool.",
+        "",
+        "The expectations are decisions (quarantined, blocked, cleaned, kept), never a probability",
+        "or a bound, so the list survives the bundle being rebuilt underneath it. Running the list",
+        "changes nothing: it screens documents and writes no forecast.",
+        "",
+        "Commands: `python3 -m conviction.drills --dataset data/live --out outputs/live --write",
+        "outputs/live/drills.json`, then this script.",
+        "",
+    ]
+    for label, report in reports:
+        lines += section(label, report)
+    with open(PAGE, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines).rstrip() + "\n")
+    print(f"wrote {PAGE}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

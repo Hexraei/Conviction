@@ -22,7 +22,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from conviction import export, inputs, judge, pipeline, report, serving
+from conviction import drills, export, inputs, judge, pipeline, report, serving
 from conviction.live import DIR_ENV
 from conviction.shock import ShockError
 
@@ -72,6 +72,7 @@ EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and sho
 _STATE: dict = {}
 _PATHS: dict[str, str] = {}
 _SHOCKS: dict = {}
+_DRILLS: dict = {}
 _CFG: dict = {"as_of": None}
 _LOCK = threading.Lock()  # one run at a time: runs share the feed file, _STATE and os.environ
 MAX_SHOCK_CACHE = 32
@@ -416,6 +417,16 @@ def _replay(payload: object, start_response):
     return _json(start_response, status, body)
 
 
+def _drill_table() -> dict:
+    """The red-team case list, screened against the bundle this app serves, once per process."""
+    if not _DRILLS:
+        try:
+            _DRILLS.update(drills.build(DATASET, REPO_OUTPUTS))
+        except Exception:  # a case list that cannot run must not take the page with it
+            return {"unavailable": "the case list could not be run on this deployment"}
+    return _DRILLS
+
+
 def _served_name() -> str:
     """The manifest name of the bundle this app serves, or "" when it cannot be read."""
     return serving.served_name(DATASET)
@@ -462,6 +473,8 @@ def _dispatch(environ: dict, start_response):
         body = _read_asset(MANIP_JSON)  # a small file, read per request so a fresh run shows without a restart
         if not body:
             return _json(start_response, "404 Not Found", {"error": "no manipulation results published"})
+    if method == "GET" and path == "/api/drills":
+        body = json.dumps(_drill_table(), ensure_ascii=False).encode()
         return _cached(start_response, environ, body, JSON)
     if method == "GET" and path == "/api/health":
         return _json(start_response, "200 OK", _health())
