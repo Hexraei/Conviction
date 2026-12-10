@@ -116,6 +116,12 @@ function probBar(p) {
   const fill = side ? `<i style="${v > 50 ? `left:50%;width:${v - 50}%` : `left:${v}%;width:${50 - v}%`}"></i>` : "";
   return `<span class="bar ${side}" role="img" aria-label="${v.toFixed(1)} percent against the 50 percent line">${fill}<b></b></span>`;
 }
+// the signed move in percentage points since the previous run this page held; empty on first load
+let PREV = null;
+let RUN_BEFORE = null; // the re-run's own before figures, so a move is what the item caused
+const moveOf = (company, p) => PREV && p != null && PREV[company] != null ? (p - PREV[company]) * 100 : 0;
+const moveClass = (company, p) => { const m = moveOf(company, p); return Math.abs(m) < 0.005 ? "" : m > 0 ? "up" : "down"; };
+const moveText = (company, p) => { const m = moveOf(company, p); return Math.abs(m) < 0.005 ? "" : `${m > 0 ? "+" : "\u2212"}${Math.abs(m).toFixed(2)} pt`; };
 function renderTable(d) {
   const holdings = (d.portfolio || {}).holdings || [];
   const rows = d.forecasts.map((f, i) => ({f, rank: i + 1,
@@ -134,6 +140,7 @@ function renderTable(d) {
       [`<th scope="row" class="c-name" title="${esc(f.company)}">`, esc(f.company)],
       [`<td class="c-sector" title="${esc(f.sector)}">`, f.sector ? esc(f.sector) : DASH],
       [`<td class="n c-prob">`, f.probability == null ? DASH : `<button type="button" class="lnk num" data-company="${esc(f.company)}">${(f.probability * 100).toFixed(1)}%</button>`],
+      [`<td class="n c-delta ${moveClass(f.company, f.probability)}">`, moveText(f.company, f.probability)],
       [`<td class="c-bar">`, probBar(f.probability)],
       [`<td class="n c-score num">`, f.score == null ? DASH : esc(f2(f.score))],
       [`<td class="n c-weight num">`, r.weight == null ? DASH : pct(r.weight)],
@@ -391,9 +398,16 @@ function renderShock(r, ids = SHOCK_IDS) {
   const toneMoved = f4(t.before) !== f4(t.after) || (t.entered || []).length > 0;
   $(ids.tone).textContent = (toneMoved ? `Market tone ${f4(t.before)} → ${f4(t.after)}. ` : "") +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}${s.reliability == null || s.reliability === "" ? "" : `, reliability ${s.reliability}`})`).join(" ");
-  $(ids.docs).innerHTML = (r.documents || []).map(x => {
+  // an item the desk admitted but could not check: its own wording, the weight of a blocked reason
+  const UNVERIFIED = "Admitted, not verified. No filing or reliable report corroborates this claim, so the desk carries it as an unverified claim and does not treat it as fact.";
+  const unverified = x => x.verification === "unverified" || (x.findings || []).some(g => g.kind === "unverified_claim");
+  const docs = r.documents || [];
+  const nBlocked = docs.filter(x => x.status !== "usable").length, nUnv = docs.filter(x => x.status === "usable" && unverified(x)).length;
+  const counts = docs.length ? `<p class="note">${docs.length - nBlocked} admitted (${nUnv} of them unverified), ${nBlocked} blocked or quarantined.</p>` : "";
+  $(ids.docs).innerHTML = counts + docs.map(x => {
     const kept = x.status !== "usable";
-    const why = (x.findings || []).map(g => esc(g.reason)).join(" ") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`;
+    const why = unverified(x) && !kept ? esc(UNVERIFIED)
+      : (x.findings || []).map(g => esc(g.reason)).join(" ") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`;
     const stopped = (x.findings || []).map(g => g.excerpt).filter(Boolean)[0];
     return `<article class="qcard"><div class="hd"><b>${esc(x.title || x.doc_id)}</b> <span class="note">${esc(x.kind)}</span> ` +
       chip(String(x.status).replace(/_/g, " "), kept ? "amber" : "") + `</div><p>${why}</p>` +
@@ -792,7 +806,7 @@ async function fetchData() {
 }
 function showFailure(msg) {
   $("sub").textContent = msg;
-  $("fc").querySelector("tbody").innerHTML = `<tr><td colspan="9" style="white-space:normal"><b>The desk is not answering.</b> ${esc(msg)} Use Retry above.</td></tr>`;
+  $("fc").querySelector("tbody").innerHTML = `<tr><td colspan="10" style="white-space:normal"><b>The desk is not answering.</b> ${esc(msg)} Use Retry above.</td></tr>`;
   $("vcard").innerHTML = '<p class="note">No verdict yet: the run did not load.</p>';
   $("retry").hidden = false;
 }
@@ -800,7 +814,7 @@ function showFailure(msg) {
 function skeleton() {
   const cell = (w, cls = "") => `<td class="${cls}"><span class="sk" style="width:${w}px;height:12px"></span></td>`;
   $("fc").querySelector("tbody").innerHTML = Array.from({length: 12}, () =>
-    "<tr>" + cell(16, "c-rank") + cell(56, "c-name") + cell(80, "c-sector") + cell(48, "n c-prob") + cell(72, "c-bar") + cell(32, "n c-score") + cell(32, "n c-weight") + cell(64, "c-stance") + cell(160, "c-ev") + "</tr>").join("");
+    "<tr>" + cell(16, "c-rank") + cell(56, "c-name") + cell(80, "c-sector") + cell(48, "n c-prob") + cell(40, "n c-delta") + cell(72, "c-bar") + cell(32, "n c-score") + cell(32, "n c-weight") + cell(64, "c-stance") + cell(160, "c-ev") + "</tr>").join("");
 }
 async function load() {
   route();
@@ -810,6 +824,8 @@ async function load() {
   try { d = await fetchData(); }
   catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
+  if (RUN_BEFORE) { PREV = RUN_BEFORE; RUN_BEFORE = null; }
+  else if (DATA && DATA.forecasts) PREV = Object.fromEntries(DATA.forecasts.map(f => [f.company, f.probability]));
   DATA = d;
   document.dispatchEvent(new CustomEvent("conviction:data", {detail: d})); // the tooltips, tour and pages read the run from here
   $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names runs in the background and can take several minutes on this free host.`;
@@ -963,6 +979,8 @@ async function submitFeed(e) {
     const ms = body._elapsed_s == null ? null : body._elapsed_s * 1000;
     rememberRun(body, ms);
     showFeed(body, ms, false);
+    RUN_BEFORE = Object.fromEntries((body.companies || []).map(c => [c.company, c.before]));
+    await load(); // the table now shows the re-run book and each name's move
   } catch (err) {
     fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
   } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
