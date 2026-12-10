@@ -1127,7 +1127,12 @@ function showFeed(rep, ms, restored) {
     $("feed-cost").textContent += ` ${ch.hits.toLocaleString("en-IN")} lookups answered from the ${ch.file || "cache"} file, ${ch.misses.toLocaleString("en-IN")} computed.`;
   renderDebate(rep.debate);
   $("feed-apply").hidden = !restored || rep.applied;
+  // what changed is shown, not just stated: the result slides in, the rows arrive one after another and the changed cells flash
+  const res = $("feed-result"), tb = $("feed-cos").tBodies[0];
+  res.classList.remove("pop"); tb.classList.remove("swap"); void res.offsetWidth;
+  res.classList.add("pop"); tb.classList.add("swap");
 }
+const revealResult = () => $("feed-result").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
 // the three handbook events, as one-click fills. The poisoned one hides its instruction in Unicode tag characters,
 // built here from code points so this file holds no invisible characters; the screen decodes and blocks it.
 const hide = t => [...t].map(c => String.fromCodePoint(0xE0000 + c.charCodeAt(0))).join("");
@@ -1147,6 +1152,7 @@ function fillPreset(key) {
   set("f-kind", p.kind); set("f-company", company); set("f-source", "judge-feed"); set("f-reliability", p.reliability);
   set("f-title", p.title); set("f-text", p.text);
   ["e-company", "e-reliability", "e-text", "e-title"].forEach(i => { if ($(i)) $(i).textContent = ""; });
+  document.querySelectorAll("#presets .preset").forEach(b => b.classList.toggle("on", b.dataset.preset === key));
   $("feed-go").focus();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-preset]"); if (b && PRESETS[b.dataset.preset]) fillPreset(b.dataset.preset); });
@@ -1171,7 +1177,13 @@ async function submitFeed(e) {
   const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
   $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names means running the analysis again with your item added to the corpus. It runs in the background and this page checks on it every two seconds. It takes ${rerunTime(DATA)} on this free host, longer if the host has gone cold.`;
-  const wait = (state) => { $("feed-wait").textContent = `${state || "Working"} \u00b7 running for ${Math.floor((Date.now() - started) / 1000)} s`; };
+  const prog = $("feed-prog"), bar = prog.firstElementChild;
+  prog.hidden = false; bar.style.width = ""; prog.classList.add("busy");
+  const wait = (state) => {
+    $("feed-wait").textContent = `${(state || "Working").replace(/\s*\(still to do:.*$/, "")} \u00b7 running for ${Math.floor((Date.now() - started) / 1000)} s`;
+    const g = /Step (\d+) of (\d+)/.exec(state || "");
+    if (g) { prog.classList.remove("busy"); bar.style.width = (Number(g[1]) / Number(g[2]) * 100).toFixed(0) + "%"; }
+  };
   wait("Starting");
   const tick = setInterval(() => wait(), 1000); // the clock is real elapsed time; the job reports a status, not per-name progress
   const fail = msg => { $("feed-summary").textContent = msg; };
@@ -1198,9 +1210,10 @@ async function submitFeed(e) {
     showFeed(body, ms, false);
     RUN_BEFORE = Object.fromEntries((body.companies || []).map(c => [c.company, c.before]));
     await load(); // the table now shows the re-run book and each name's move
+    revealResult();
   } catch (err) {
     fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
-  } finally { clearTimeout(waking); clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Run it live"; }
+  } finally { clearTimeout(waking); clearInterval(tick); prog.hidden = true; prog.classList.remove("busy"); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Run it live"; }
 }
 // poll a background re-run every two seconds: the finished result, or {failed: "reason"}, or null when the page gave up
 async function pollRerun(id, wait, started) {
@@ -1249,9 +1262,22 @@ function showCached() {
     return;
   }
   $("feed-cached-when").textContent = `from the committed bundle, generated ${DATA.generated_at || "at an unknown time"}`;
-  $("feed-cached-note").textContent = "This is the stored answer for the company, not your item. A live run argues the same item again with the model.";
-  $("feed-cached-body").innerHTML = `<p class="kv"><span><b>probability</b>${esc(pct(f.probability))}</span></p><div id="feed-cached-debate"></div>`;
+  $("feed-cached-note").textContent = "This is the stored answer for the company, not your item. Nothing below reflects what you typed. Run it live to see what your item changes.";
+  const r = f.reasoning || {}, st = x => (x && x.stance) || "no case";
+  $("feed-cached-body").innerHTML = `<div class="cachedhead"><span class="big cachedp" data-to="${(f.probability * 100).toFixed(1)}">${esc(pct(f.probability))}</span>` +
+    `<span class="vwho"><b>${esc(f.company)}</b><span>${esc(f.sector || "")}</span></span><span class="vst ${esc(r.stance || "")}">${esc(r.stance || "")}</span></div>` +
+    `<p class="cachedrow"><span><b>Bull</b> ${esc(st(r.bull))}</span><span><b>Bear</b> ${esc(st(r.bear))}</span><span><b>Risk</b> ${esc((r.risk && r.risk.stance) || "contained")}</span></p>` +
+    `<div id="feed-cached-debate"></div>`;
   renderDebate({company: f.company, argued_by: f.judge_argued_by, reasoning: f.reasoning}, $("feed-cached-debate"));
+  // make the change visible: the panel slides in, the figure counts up from zero, and the page moves to it
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, big = box.querySelector(".cachedp");
+  box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
+  if (!calm) {
+    const to = Number(big.dataset.to), t0 = performance.now();
+    const step = now => { const t = Math.min(1, (now - t0) / 700); big.textContent = (to * (1 - Math.pow(1 - t, 4))).toFixed(1) + "%"; if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  box.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
 }
 $("feed-cached-go").addEventListener("click", showCached);
 $("feed").addEventListener("submit", submitFeed);

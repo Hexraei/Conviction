@@ -373,6 +373,7 @@ combo($("pick-company"));
 combo($("pick-citation"));
 combo($("shock-preset"));
 combo($("pick-cert"));
+combo($("f-kind"));
 
 // the one-line description under the shock picker follows the choice
 const SHOCK_HINT = {

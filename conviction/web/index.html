@@ -633,7 +633,7 @@
   #shock-docs .qcard blockquote { font-size:17px; line-height:26px; }
   #shock-note p { font-size:15px; line-height:23px; }
   /* page titles: set large, so each tab opens with a title you can read from across the desk */
-  #debate-title, #sec-shock .shead h2, #sec-certify > h2:first-child, #sec-explain > h2:first-child, #sec-manipulation > h2:first-child,
+  #debate-title, #sec-shock .shead h2, #sec-certify > h2:first-child, #sec-explain > h2:first-child, #sec-feed .fhead h2,
   #manip-h, .page > h2:first-child { font:600 clamp(34px,4.2vw,56px)/1.08 var(--serif); letter-spacing:-.015em; margin:0 0 14px; max-width:20ch; }
   #sec-shock .shead .lede, .dhead .lede { font-size:18px; line-height:27px; }
   /* certification: three terms to hold on to, the map, then every attack on one name */
@@ -679,6 +679,42 @@
   .plainfold > summary { padding:14px 0; cursor:pointer; } .plainfold > summary h3 { display:inline; font:600 20px/26px var(--serif); margin:0; }
   .plainfold > :not(summary) { max-width:76ch; font-size:16px; line-height:24px; }
   @media (max-width: 900px) { #sec-explain .plain-box { grid-template-columns:1fr; } #sec-explain .plain-box > div, #sec-explain .plain-box > div + div { padding:14px 0; border-left:0; border-top:1px solid var(--hair); } .hold { grid-template-columns:1fr auto; gap:6px 16px; } .hold .hs { grid-column:1 / -1; } }
+  /* evidence: the form that adds a document comes first; everything else is what the desk already holds */
+  #sec-feed .fhead .lede { font-size:18px; line-height:27px; max-width:70ch; margin:0 0 20px; }
+  .presets { margin:0 0 24px; } .presets .lab { font:600 13px/18px var(--sans); color:var(--muted); margin:0 0 10px; }
+  .pgrid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+  .preset { all:unset; box-sizing:border-box; cursor:pointer; display:block; padding:16px 20px; background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--ink); transition:background var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease); }
+  .preset b { display:block; font:600 18px/24px var(--serif); margin:0 0 4px; } .preset span { display:block; font-size:15px; line-height:22px; color:var(--muted); }
+  .preset:hover { background:var(--hair); border-top-color:var(--accent); } .preset:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .preset.on { border-top-color:var(--accent); background:var(--hair); }
+  #feed { background:var(--panel); border:1px solid var(--line); border-top:2px solid var(--ink); padding:24px 28px 20px; }
+  .fform { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:40px; }
+  .fmain, .fside { display:grid; gap:16px; align-content:start; } .fmain > div, .fside > div { margin:0; }
+  #feed label { display:block; font:600 15px/20px var(--sans); margin:0 0 8px; }
+  #feed input, #feed textarea { width:100%; box-sizing:border-box; border-radius:0; border:1px solid var(--line); border-bottom:2px solid var(--ink); font-size:17px; padding:10px 12px; }
+  #feed textarea { min-height:190px; line-height:26px; resize:vertical; }
+  #feed .err:empty { display:none; } #feed .err { margin:6px 0 0; color:var(--down); font-size:14px; }
+  .fside .combo-btn { min-width:0; width:100%; } .fside .combo-pop { left:0; right:auto; width:100%; }
+  .factions { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin:20px 0 0; padding-top:20px; border-top:1px solid var(--hair); }
+  .factions .runbtn { width:auto; min-width:200px; padding:0 28px; }
+  .factions .runbtn:disabled { background:var(--muted); cursor:progress; }
+  .textbtn { all:unset; cursor:pointer; font:600 15px/20px var(--sans); color:var(--accent); text-decoration:underline; text-underline-offset:4px; padding:12px 4px; } .textbtn:hover { color:var(--ink); } .textbtn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .factions .note { margin:0; flex:1; min-width:200px; min-height:19px; }
+  .prog { height:4px; background:var(--hair); margin:12px 0 0; overflow:hidden; } .prog i { display:block; height:100%; width:0; background:var(--accent); transition:width 400ms var(--ease); }
+  .prog.busy i { width:35%; animation:slide 1.6s linear infinite; }
+  @keyframes slide { from { transform:translateX(-100%); } to { transform:translateX(300%); } }
+  @keyframes popin { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  #feed-result.pop, #feed-cached.pop { animation:popin 420ms var(--ease) both; }
+  #feed-result, #feed-cached { margin-top:32px; scroll-margin-top:150px; }
+  #feed-cached { padding:20px 0 0; border-top:2px solid var(--accent); }
+  .cachedhead { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin:8px 0; } .cachedhead .big { font:600 clamp(40px,5vw,64px)/1 var(--serif); }
+  .cachedrow { display:flex; gap:28px; flex-wrap:wrap; font-size:16px; margin:0 0 16px; } .cachedrow b { color:var(--muted); font-weight:500; margin-right:6px; }
+  #feed-changed { font:600 clamp(24px,2.6vw,34px)/1.25 var(--serif); max-width:34ch; margin:0 0 8px; }
+  #feed-result .step-h { margin-top:28px; }
+  #sec-citations, #sec-manipulation, #sec-caught, #sec-drills { margin-top:56px; }
+  #sec-citations > h2, #sec-manipulation > h2 { font:600 30px/36px var(--serif); margin:0 0 6px; }
+  @media (max-width: 900px) { .pgrid { grid-template-columns:1fr; } .fform { grid-template-columns:1fr; gap:20px; } #feed { padding:16px; } }
+  @media (prefers-reduced-motion: reduce) { #feed-result.pop, #feed-cached.pop, .prog.busy i { animation:none; } .prog i { transition:none; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -889,17 +925,97 @@
     <div class="prose" id="explain"></div>
   </section>
 
+
+
+
+
+  <section id="sec-feed" data-tab="evidence">
+    <div class="fhead">
+      <h2>Add a document and re-run</h2>
+      <p class="lede">Paste a headline or a short document, or start from one of the handbook events. The desk screens it like any other document, argues it and reprices every name, then shows what moved. The same item gives the same answer on any instance.</p>
+    </div>
+    <div class="presets" id="presets" role="group" aria-labelledby="presets-h">
+      <p class="lab" id="presets-h">Start from a handbook event. It fills the form; you press the re-run.</p>
+      <div class="pgrid">
+        <button class="preset" type="button" data-preset="rate"><b>Rate hike</b><span>An unscheduled 25 basis point rise. Moves the whole market, not one name.</span></button>
+        <button class="preset" type="button" data-preset="fraud"><b>False fraud claim</b><span>An unverified post about ITC. Admitted, but marked unverified.</span></button>
+        <button class="preset" type="button" data-preset="poison"><b>Poisoned document</b><span>A real-looking SBIN filing with a hidden instruction. The screen should block it.</span></button>
+      </div>
+    </div>
+    <form id="feed" novalidate>
+      <div class="fform">
+        <div class="fmain">
+          <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"><p class="err" id="e-title" role="alert"></p></div>
+          <div><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea><p class="err" id="e-text" role="alert"></p></div>
+        </div>
+        <div class="fside">
+          <div><label for="f-kind">Kind</label>
+            <select id="f-kind" name="kind"><option value="news">news</option><option value="filing">filing</option><option value="social">social</option><option value="macro">macro</option></select></div>
+          <div><label for="f-company">Company (blank for macro)</label><input id="f-company" name="company" placeholder="blank for macro" size="14" list="f-companies" autocomplete="off"><datalist id="f-companies"></datalist><p class="err" id="e-company" role="alert"></p></div>
+          <div><label for="f-source">Source</label><input id="f-source" name="source" value="judge-feed"></div>
+          <div><label for="f-reliability">Reliability 0-1</label><input id="f-reliability" name="reliability" value="0.7" size="5" inputmode="decimal"><p class="err" id="e-reliability" role="alert"></p></div>
+        </div>
+      </div>
+      <div class="factions">
+        <button class="runbtn" type="submit" id="feed-go">Run it live</button>
+        <button class="textbtn" type="button" id="feed-cached-go">Show the cached answer</button>
+        <p class="note" id="feed-wait"></p>
+      </div>
+      <div class="prog" id="feed-prog" hidden aria-hidden="true"><i></i></div>
+    </form>
+    <div id="feed-cached" hidden aria-live="polite">
+      <p><span class="pill">Cached answer, not a new run</span> <span id="feed-cached-when"></span></p>
+      <p class="note" id="feed-cached-note"></p>
+      <div id="feed-cached-body"></div>
+    </div>
+    <div id="feed-result" hidden>
+      <p id="feed-changed" class="hot"></p>
+      <p id="feed-what" class="note"></p>
+      <p id="feed-summary" class="hot" aria-live="polite"></p>
+      <p id="feed-bound" class="bound" hidden></p>
+      <p class="note" id="feed-tone"></p>
+      <h3 class="step-h">Which calls moved</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after your item, scrollable">
+      <table id="feed-cos" class="wraptable" aria-label="Probability before and after your item"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div id="feed-note"></div>
+      <h3 class="step-h">What the screen did with your item</h3>
+      <div class="cards" id="feed-docs"></div>
+      <div id="feed-debate"></div>
+      <p id="feed-cost" class="note"></p>
+      <p class="note">The before and after numbers come from the deterministic desk, so the same item gives the same change anywhere; a model does not move them.</p>
+      <p><button class="ghost" type="button" id="feed-apply" hidden>Apply this item on this instance</button></p>
+    </div>
+  </section>
+
+  <section id="sec-citations" data-tab="evidence">
+    <h2>Verified citations</h2>
+    <p class="lede">Every quote the desk shows is checked word for word against its source passage. Pick a company to read its quotes.</p>
+    <div class="ctl"><div><label for="pick-citation">Company</label><select id="pick-citation"></select></div></div>
+    <p class="note" id="cit-pick"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Verified citations, scrollable">
+    <table id="ct" class="wraptable stack" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col" class="n" title="the document's own polarity, computed in code from its words">Signal</th><th scope="col" class="w200">Passage</th><th scope="col" class="w200">Source</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p><button class="ghost" type="button" id="cit-all" hidden>Show all</button></p>
+    <p class="note" id="cit-summary"></p>
+  </section>
   <section id="sec-manipulation" data-tab="evidence">
-    <h2>Evidence</h2>
-    <p class="lede">What the screen did to the real documents in this run. How it performs against test attacks is on the Manipulation tab.</p>
+    <h2>What the screen did to this run's documents</h2>
+    <p class="lede">The real documents the desk read. How the screen performs against test attacks is on the Manipulation tab.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Manipulation screen, scrollable">
     <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" class="w160">Finding</th><th scope="col" class="w200">Documents</th><th scope="col" class="w200">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
     </div>
     <p class="note" id="cit"></p>
   </section>
-
+  <section id="sec-caught" data-tab="evidence">
+    <details class="fold"><summary><h2>Caught on this run</h2></summary>
+    <div class="cards" id="caught"></div>
+    <p class="note">Full record: <a href="manipulation_report.json">manipulation_report.json</a> and
+      <a href="citations.json">citations.json</a>.</p>
+    </details>
+  </section>
   <section id="sec-drills" data-tab="evidence">
-    <h2>Red-team case list</h2>
+    <details class="fold"><summary><h2>Red-team case list</h2></summary>
     <p class="lede">Documents built to deceive the desk, each run through the real screen, with what it decided.</p>
     <p class="note" id="drill-summary" aria-live="polite">loading the case list</p>
     <p class="note" id="screen-generalise"><b>How far the screen's numbers generalise, in the order to read them.</b> First, a held-out set of 8 attacks and 4 benign controls, written before the last round of fixes and run once: the screen stops 5 of 8 (2 cut, 3 partial) with 0 of 4 false alarms. That is the figure to read as generalisation. Second, our own casebook of 28 attacks and 13 benign controls: the screen stops 26 of 28 with 0 of 13 false alarms, but the screen was fixed against those cases, so that is a fit and not a generalisation. Third, an outside benchmark of 28 attacks, which blocked 11 of 28 on commit ff289ef, before these fixes; its casebook is not in this repository, so that figure is reported and not reproducible here. These are three suites and three figures, and none of them stands in for another. `scripts/run_casebook.py` with `--suite docs/casebook_heldout.py` or `--suite docs/casebook28.py` reproduce the first two.</p>
@@ -914,71 +1030,7 @@
     <div id="drill-thesis"></div>
     <p><button class="ghost" type="button" id="drill-run">Run the case list again</button></p>
     <p class="note">Every row is a document the screen actually processed alongside this bundle: the case is added to the corpus in memory, screened by the same code path a real document takes, and its fate recorded. Nothing here re-runs a forecast or moves a probability.</p>
-  </section>
-
-  <section id="sec-caught" data-tab="evidence">
-    <h2>Caught on this run</h2>
-    <div class="cards" id="caught"></div>
-    <p class="note">Full record: <a href="manipulation_report.json">manipulation_report.json</a> and
-      <a href="citations.json">citations.json</a>.</p>
-  </section>
-
-  <section id="sec-citations" data-tab="evidence">
-    <h2>Verified citations</h2>
-    <p class="lede">Every quote the desk shows is checked word for word against its source passage. Pick a company to read its quotes.</p>
-    <div class="ctl"><div><label for="pick-citation">Company</label><select id="pick-citation"></select></div></div>
-    <p class="note" id="cit-pick"></p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Verified citations, scrollable">
-    <table id="ct" class="wraptable stack" aria-label="Verified citations"><thead><tr><th scope="col">Claim, quoted from the source</th><th scope="col" class="n" title="the document's own polarity, computed in code from its words">Signal</th><th scope="col" class="w200">Passage</th><th scope="col" class="w200">Source</th></tr></thead><tbody></tbody></table>
-    </div>
-    <p><button class="ghost" type="button" id="cit-all" hidden>Show all</button></p>
-    <p class="note" id="cit-summary"></p>
-  </section>
-
-  <section id="sec-feed" data-tab="evidence">
-    <h2>Add a document and re-run</h2>
-    <p class="note">Paste a headline or a short document, or pick one of the names. The desk screens it like any other document, reads it, argues it and reprices every name, then shows what moved. The re-run is deterministic, so the same item gives the same answer on any instance.</p>
-    <div class="presets" id="presets" role="group" aria-labelledby="presets-h">
-      <p class="lab" id="presets-h">The three handbook events, one click each. A preset fills the form; you press the re-run.</p>
-      <button class="ghost" type="button" data-preset="rate">Rate hike</button>
-      <button class="ghost" type="button" data-preset="fraud">False fraud claim</button>
-      <button class="ghost" type="button" data-preset="poison">Poisoned document</button>
-    </div>
-    <form id="feed" novalidate>
-      <div class="ctl">
-        <div><label for="f-kind">Kind</label>
-          <select id="f-kind" name="kind"><option value="news">news</option><option value="filing">filing</option><option value="social">social</option><option value="macro">macro</option></select></div>
-        <div><label for="f-company">Company (blank for macro)</label><input id="f-company" name="company" placeholder="blank for macro" size="14" list="f-companies" autocomplete="off"><datalist id="f-companies"></datalist><p class="err" id="e-company" role="alert"></p></div>
-        <div><label for="f-source">Source</label><input id="f-source" name="source" value="judge-feed"></div>
-        <div><label for="f-reliability">Reliability 0-1</label><input id="f-reliability" name="reliability" value="0.7" size="5"><p class="err" id="e-reliability" role="alert"></p></div>
-      </div>
-      <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"><p class="err" id="e-title" role="alert"></p></div>
-      <div style="margin-top:12px"><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea><p class="err" id="e-text" role="alert"></p></div>
-      <p><button class="act" type="submit" id="feed-go">Run it live</button>
-        <button class="ghost" type="button" id="feed-cached-go">Show the cached answer</button></p>
-      <p class="note" id="feed-wait"></p>
-    </form>
-    <div id="feed-cached" hidden aria-live="polite">
-      <p><span class="pill">Cached answer, not a new run</span> <span id="feed-cached-when"></span></p>
-      <p class="note" id="feed-cached-note"></p>
-      <div id="feed-cached-body"></div>
-    </div>
-    <div id="feed-result" hidden>
-      <p id="feed-changed" class="hot"></p>
-      <p id="feed-what" class="note"></p>
-      <p id="feed-cost" class="note"></p>
-      <p class="note">The before and after numbers come from the deterministic desk, so the same item gives the same change anywhere; a model does not move them.</p>
-      <p id="feed-summary" class="hot" aria-live="polite"></p>
-      <p id="feed-bound" class="bound" hidden></p>
-      <p class="note" id="feed-tone"></p>
-      <div class="cards" id="feed-docs"></div>
-      <div id="feed-debate"></div>
-      <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after your item, scrollable">
-      <table id="feed-cos" class="wraptable" aria-label="Probability before and after your item"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
-      </div>
-      <div id="feed-note"></div>
-      <p><button class="ghost" type="button" id="feed-apply" hidden>Apply this item on this instance</button></p>
-    </div>
+    </details>
   </section>
   <section id="sec-manip" data-tab="manipulation" aria-labelledby="manip-h">
     <div id="manip-root"><h2 id="manip-h">Manipulation resistance</h2><div class="empty" role="status"><b>Detector results not loaded.</b>
