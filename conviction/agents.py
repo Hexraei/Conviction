@@ -15,6 +15,7 @@ from datetime import datetime
 from functools import lru_cache
 
 from .adapter import DataAdapter, PriceRow
+
 from .config import BUDGET, EVIDENCE, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, reads_as_prose, split_sentences
 from .stance import stance_from_balance
@@ -30,6 +31,7 @@ from .debate_evidence import (
 )
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 from .providers import TokenLedger
+from .stance import stance_from_balance
 
 TOPIC_QUERIES = [
     ("revenue growth", "revenue growth demand"),
