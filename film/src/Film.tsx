@@ -27,7 +27,7 @@ export const Film = () => {
 };
 
 /** S8 background texture: a wall of document glyphs. */
-const Wall = () => {
+export const Wall = () => {
   const frame = useCurrentFrame();
   const dim = frame >= 1380 ? 0.35 : 0.7;
   return (

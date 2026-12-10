@@ -7,7 +7,7 @@ import { at, bump, mix, pop, ramp } from "./ui";
 const probs: Record<string, number> = data.probs;
 const weights: Record<string, string> = data.weights;
 const names = Object.keys(probs).sort();
-const sorted = [...names].sort((a, b) => probs[b] - probs[a]);
+export const sorted = [...names].sort((a, b) => probs[b] - probs[a]);
 const SCALE = 0.65; // bar track covers probabilities 0 to 0.65
 const OPEN = "SBIN";
 // the opening tile is drawn last so it sits over its neighbours without a z-index
@@ -28,7 +28,7 @@ const lerpBox = (a: Box, b: Box, t: number): Box => ({
   h: mix(a.h, b.h, t),
 });
 
-const wide = (i: number) => cell(i, 112, 300, 1696, 668, 16);
+export const wide = (i: number) => cell(i, 112, 300, 1696, 668, 16);
 const narrow = (i: number) => cell(i, 112, 232, 1288, 736, 10);
 const CARD: Box = { x: 112, y: 312, w: 1696, h: 656 };
 

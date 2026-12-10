@@ -8,7 +8,8 @@
     "lint": "eslint src",
     "build": "remotion bundle",
     "render": "remotion render Launch out/conviction-launch.mp4 --codec h264 --muted",
-    "stills": "node stills.mjs"
+    "stills": "node stills.mjs",
+    "submission": "remotion render Submission out/conviction-submission.mp4 --codec h264 --muted"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.1",
@@ -22,6 +23,7 @@
     "@remotion/eslint-config-flat": "4.0.549",
     "@types/react": "19.3.3",
     "eslint": "9.39.5",
+    "playwright-core": "1.65.2",
     "typescript": "5.9.3"
   }
 }
