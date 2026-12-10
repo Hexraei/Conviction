@@ -35,6 +35,11 @@ class Passage:
     flags: tuple[str, ...] = ()
     source_url: str | None = None
     fetched_at: str | None = None
+    # Where this passage starts in the shipped document, which still holds any characters the
+    # manipulation screen removed, plus where those removals sit inside the passage:
+    # (offset in the passage's own text, how many characters were taken out there).
+    raw_start: int | None = None
+    removed: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass
@@ -73,6 +78,37 @@ def split_sentences(text: str) -> list[Sentence]:
     return out
 
 
+def removed_runs(doc: Doc) -> list[tuple[int, int]]:
+    """Where the screen took characters out, in the cleaned text's own coordinates."""
+    out: list[tuple[int, int]] = []
+    shift = 0
+    for a, b in (doc.extra or {}).get("invisible_runs") or []:
+        out.append((a - shift, b - a))
+        shift += b - a
+    return out
+
+
+def _raw_index(runs: Sequence[tuple[int, int]], offset: int) -> int:
+    """The offset in the shipped text for an offset in the cleaned text."""
+    return offset + sum(n for at, n in runs if at <= offset)
+
+
+def span_in_source(passage: Passage, start: int, end: int) -> tuple[int, int]:
+    """A quote's span in the document as it shipped, not in the text the screen cleaned.
+
+    The screen removes zero-width and bidi characters before any agent reads a document, so
+    the passage offsets are offsets in the cleaned text. A reader who opens the shipped file
+    slices it with the published span, so the span has to be given in the file's own
+    coordinates; the characters the screen removed sit inside the span and come out again
+    with the same removal the screen did.
+    """
+    if passage.raw_start is None:
+        return passage.start + start, passage.start + end
+    head = passage.raw_start + start + sum(n for at, n in passage.removed if at <= start)
+    tail = passage.raw_start + end + sum(n for at, n in passage.removed if at <= end)
+    return head, tail
+
+
 def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
     """Split a document into paragraph-ish passages, keeping offsets."""
     passages: list[Passage] = []
@@ -80,6 +116,7 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
         return passages
     pos = 0
     text = doc.text
+    runs = removed_runs(doc)
     paras: list[tuple[int, int]] = []
     for m in re.finditer(r"\n\s*\n", text):
         paras.append((pos, m.start()))
@@ -90,6 +127,8 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
         if end <= start:
             continue
         block = text[start:end]
+        inside = tuple((at - start, n) for at, n in runs if start <= at < end)
+        raw_start = _raw_index(runs, start)
         # hard-split very long paragraphs on sentence boundaries
         if len(block) > max_chars:
             cursor = start
@@ -113,6 +152,12 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
                         window_end,
                         source_url=doc.url,
                         fetched_at=doc.fetched_at,
+                        raw_start=raw_start + (cursor - start),
+                        removed=tuple(
+                            (at - (cursor - start), n)
+                            for at, n in inside
+                            if (cursor - start) <= at < (window_end - start)
+                        ),
                     )
                 )
                 idx += 1
@@ -132,6 +177,8 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
                     end,
                     source_url=doc.url,
                     fetched_at=doc.fetched_at,
+                    raw_start=raw_start,
+                    removed=inside,
                 )
             )
             idx += 1

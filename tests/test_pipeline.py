@@ -14,9 +14,10 @@ import offline  # noqa: F401 - clears any real key before anything else
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from conviction import pipeline, portfolio, report
-from conviction.adapter import DatasetError, JsonDatasetAdapter, load_dataset
+from conviction.adapter import DatasetError, Doc, JsonDatasetAdapter, load_dataset
 from conviction.citations import Claim, verify
-from conviction.corpus import Corpus, chunk_document
+from conviction.corpus import Corpus, chunk_document, span_in_source
+from conviction.detectors import strip_invisible
 from conviction.manipulation import screen
 
 STUB = os.path.join(os.path.dirname(__file__), "..", "data", "stub")
@@ -196,6 +197,53 @@ class CitationDiscipline(unittest.TestCase):
         claim = verify(claim, self.corpus)
         self.assertTrue(claim.verified, claim.check)
         self.assertGreater(claim.span[1], claim.span[0])
+
+    def test_a_span_names_the_shipped_text_after_the_screen_cleaned_it(self):
+        """A soft hyphen the screen removes must not move the span off the quote."""
+        clean_sentence = (
+            "Consolidated net debt fell to 61,232 crore in the quarter as operating cash flow "
+            "covered the capital spend."
+        )
+        shipped = clean_sentence.replace("Consolidated", "Consol\u00adidated")
+        doc = Doc(
+            doc_id="SPAN-1",
+            date="2026-05-01",
+            kind="filing",
+            source="NSE",
+            title="Span fixture",
+            text=f"Results for the quarter. {shipped} The desk reads it as deleveraging.",
+            reliability=0.9,
+            company="SPAN",
+        )
+        raw_text = doc.text
+        corpus = Corpus([p for d in screen([doc]).usable for p in chunk_document(d)])
+        passage = next(p for p in corpus.usable() if "net debt" in p.text)
+        claim = Claim(
+            "C-SPAN",
+            "net debt fell",
+            passage.doc_id,
+            passage.passage_id,
+            clean_sentence,
+            (0, 0),
+        )
+        claim = verify(claim, corpus)
+        self.assertTrue(claim.verified, claim.check)
+        start, end = claim.span
+        self.assertEqual(strip_invisible(raw_text[start:end])[0], clean_sentence)
+
+    def test_a_span_with_nothing_removed_is_the_plain_offset(self):
+        doc = Doc(
+            doc_id="SPAN-2",
+            date="2026-05-01",
+            kind="filing",
+            source="NSE",
+            title="Span fixture",
+            text="Revenue grew 10% in the quarter on volume.",
+            reliability=0.9,
+            company="SPAN",
+        )
+        passage = chunk_document(doc)[0]
+        self.assertEqual(span_in_source(passage, 0, 6), (0, 6))
 
 
 class Manipulation(unittest.TestCase):

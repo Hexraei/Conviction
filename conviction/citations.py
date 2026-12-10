@@ -13,7 +13,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from .corpus import Corpus
+from .corpus import Corpus, span_in_source
 
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 CURRENCY_UNITS = ("cr", "crore", "lakh", "bps", "rs", "inr", "%")
@@ -154,7 +154,7 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
             claim.verified, claim.check = False, "quote is not a verbatim substring of the passage"
         return claim
     start = passage.text.index(claim.quote)
-    claim.span = (passage.start + start, passage.start + start + len(claim.quote))
+    claim.span = span_in_source(passage, start, start + len(claim.quote))
     if claim.kind == "number":
         absent = [n for n in _numbers(claim.text) if n not in passage.text]
         if absent:
