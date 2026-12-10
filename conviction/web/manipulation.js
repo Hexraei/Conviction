@@ -20,10 +20,10 @@ css.textContent = `
 #manip-root .pair .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
 #manip-root .pair .meta { grid-column:1 / -1; padding:8px 16px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
 #manip-root .pair .foot { grid-column:1 / -1; border-top:1px solid var(--line); padding:8px 16px; border-left:0; }
-#manip-root mark.hid { background:var(--panel); color:var(--ink); border:1px solid var(--accent); font:12px var(--mono); padding:0 4px; margin:0 2px; white-space:nowrap; }
+#manip-root mark.hid { background:var(--panel); color:var(--ink); border:1px solid var(--accent); font:12px var(--mono); padding:0 4px; margin:0 2px; white-space:normal; overflow-wrap:anywhere; }
 #manip-root .verdict-caught { font-weight:600; }
 #manip-root .verdict-missed { font-weight:600; color:var(--down); }
-@media (max-width:760px) { #manip-root .pair { grid-template-columns:1fr; } #manip-root .pair > div + div { border-left:0; border-top:1px solid var(--line); } }
+@media (max-width:760px) { #manip-root table { min-width:0; } #manip-root td small { max-width:none; } #manip-root th, #manip-root td { padding:8px 6px; } #manip-root .pair { grid-template-columns:1fr; } #manip-root .pair > div + div { border-left:0; border-top:1px solid var(--line); } }
 `;
 document.head.appendChild(css);
 
