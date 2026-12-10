@@ -854,7 +854,13 @@ function showFeed(rep, ms, restored) {
   renderShock(rep, FEED_IDS);
   const cos = rep.companies || [], moved = cos.filter(c => c.changed);
   const top = moved.slice().sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))[0];
-  $("feed-changed").textContent = !cos.length ? "" : !top
+  const stat = ((rep.documents || [])[0] || {}).status;
+  const held = stat === "quarantined" ? "The screen quarantined your document before any agent read it, so no name moved."
+    : stat === "blocked_as_evidence" ? (((rep.documents[0].findings || [])[0] || {}).kind === "planted_rumour"
+        ? "The screen held your item out of the evidence: it is a rumour with no filing or reliable report behind it, so no name moved."
+        : "The screen kept your item out of the evidence, so no name moved.")
+    : "";
+  $("feed-changed").textContent = !cos.length ? "" : held && !top ? held : !top
     ? "No name moved."
     : `${moved.length} of ${cos.length} names moved. The largest move was ${top.company}, from ${pct(top.before)} to ${pct(top.after)} (${pts(top.delta)}).`;
   const ruled = !DATA || !DATA.model || (DATA.model.mode !== "model" && DATA.model.mode !== "partial");
