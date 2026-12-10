@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import Any
 
 from . import explain as explain_mod
-from . import llm
+from . import llm, sentiment
 from . import select as select_mod
 from .adapter import Doc, load_dataset
 from .agents import (
@@ -158,6 +158,7 @@ def run(
             "theses": theses,
         }
     )
+    outputs["sentiment"] = sentiment.report(corpus, docs)
     outputs["explain_md"] = explain_mod.build(outputs)["explain_md"]
     outputs["thesis_md"] = _thesis_markdown(outputs)
     outputs["diff_vs_previous"] = _diff(out_dir, outputs)

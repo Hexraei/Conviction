@@ -12,6 +12,7 @@ import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
+from . import sentiment
 from .adapter import Doc
 
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9%.\-]*")
@@ -146,6 +147,8 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
 class Corpus:
     def __init__(self, passages: Sequence[Passage]):
         self.passages: list[Passage] = list(passages)
+        # one score per document, computed from the passages the run actually reads
+        self.doc_sentiment: dict[str, sentiment.Sentiment] = {}
         self._tf: list[dict[str, float]] = []
         self._idf: dict[str, float] = {}
         self._norm: list[float] = []
@@ -167,6 +170,11 @@ class Corpus:
             vec = {t: (1 + math.log(c)) * self._idf.get(t, 0.0) for t, c in tf.items()}
             norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
             self._norm.append(norm)
+        by_doc: dict[str, list[str]] = {}
+        for p in self.passages:
+            by_doc.setdefault(p.doc_id, []).append(p.text)
+        for doc_id, texts in by_doc.items():
+            self.doc_sentiment[doc_id] = sentiment.score(" ".join(texts))
 
     def usable(self) -> list[Passage]:
         return [p for p in self.passages if p.status == "usable"]

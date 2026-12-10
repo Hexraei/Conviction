@@ -32,6 +32,10 @@ class Claim:
     check: str = ""
     source_url: str | None = None
     fetched_at: str | None = None
+    # the document's polarity, not the sentence's: the claim is one quote, the signal is
+    # what the whole filing or headline said around it
+    doc_signal: float = 0.0
+    doc_terms: tuple[str, ...] = ()
 
     def to_dict(self) -> dict:
         return {
@@ -46,6 +50,8 @@ class Claim:
             "check": self.check,
             "source_url": self.source_url,
             "fetched_at": self.fetched_at,
+            "doc_signal": round(self.doc_signal, 3),
+            "doc_terms": list(self.doc_terms),
         }
 
 
@@ -128,6 +134,10 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
     if passage.doc_id != claim.doc_id:
         claim.verified, claim.check = False, "doc_id does not match passage"
         return claim
+    senti = (getattr(corpus, "doc_sentiment", {}) or {}).get(claim.doc_id)
+    if senti is not None:  # the document's own polarity, attached whether or not it passes
+        claim.doc_signal = senti.score
+        claim.doc_terms = senti.positive + senti.negative
     if passage.status != "usable":
         claim.verified, claim.check = False, f"passage status is {passage.status}"
         return claim

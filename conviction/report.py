@@ -31,6 +31,7 @@ FILES = {
                 "feed_items_used",
                 "budget",
                 "policy",
+                "sentiment",
             )
         }
         | {

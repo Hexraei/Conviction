@@ -479,7 +479,14 @@ function renderCitations(data) {
     $("ct").querySelector("tbody").innerHTML = rows.map(c => {
       const link = safeUrl(c.source_url) ? `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener">open the source</a>`
         : `${esc(c.doc_id)} <span class="note">(in the submitted bundle)</span>`;
+      const sig = Number(c.doc_signal || 0);
+      const why = (c.doc_terms || []).join(", ");
+      const tone = sig > 0.05 ? "up" : sig < -0.05 ? "down" : "muted";
+      const label = `${sig > 0 ? "+" : ""}${sig.toFixed(2)}`;
+      const sigCell = `<span title="${esc(why || "no sentiment words in this document")}">${chip(label, tone)}</span>` +
+        (why ? `<br><span class="note">${esc(short(why, 40))}</span>` : "");
       return row([`“${esc(c.quote.length > 150 ? c.quote.slice(0, 150) + "…" : c.quote)}”`,
+        sigCell,
         `<button type="button" class="lnk mono" data-q="${reg(c)}">${esc(c.passage_id)}</button><br><span class="note">characters ${esc(c.span[0])}–${esc(c.span[1])}</span>`,
         `${link}<br><span class="note">${esc((c.fetched_at || "").slice(0, 16).replace("T", " "))}</span>`]);
     }).join("");
