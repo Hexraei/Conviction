@@ -7,6 +7,8 @@ import statistics
 from collections.abc import Sequence
 
 from .config import FORECAST, LIMITS
+from .exits import INVESTED_FLOOR, fall_below_high, four_numbers
+from .exits import decide as decide_exits
 
 CORRELATION = 0.35  # stated assumption, deliberately conservative for a single-market book
 RISK_PARITY_SCALE = 0.30  # weight = edge x this / vol, before rescaling to gross_target
@@ -316,6 +318,7 @@ def build_with_exits(
     as_of: str,
     base_rate: float,
     min_edge: float | None = None,
+    floor: float = INVESTED_FLOOR,
 ) -> dict:
     """The book after the exit rule has had its say, plus the book it started from.
 
@@ -326,7 +329,14 @@ def build_with_exits(
     """
     before = build(forecasts, base_rate, min_edge)
     verdict = exit_rule(before["holdings"], prices, as_of)
-    leaving = {e["company"] for e in verdict["exits"]}
+    weights = {h["company"]: h["weight"] for h in before["holdings"]}
+    plan = decide_exits(
+        [dict(e, weight=weights[e["company"]]) for e in verdict["exits"]],
+        before["invested_weight"],
+        floor=floor,
+    )
+    verdict = dict(verdict, floor=plan["floor"], blocked=plan["blocked"])
+    leaving = {e["company"] for e in plan["exits"]}
     if not leaving:
         return {"book": before, "before": before, "verdict": dict(verdict, applied=False)}
     kept = [f for f in forecasts if f["company"] not in leaving]
@@ -340,6 +350,7 @@ def _walk_book(
     dates: list[str],
     horizon: int,
     apply_exits: bool,
+    floor: float = INVESTED_FLOOR,
 ) -> dict:
     """Walk fixed weights over the dates, measuring the dip inside each horizon-long step.
 
@@ -349,25 +360,24 @@ def _walk_book(
     """
     active = {h["company"]: h["weight"] for h in holdings}
     exits: list[dict] = []
+    blocked: list[dict] = []
     dips: list[float] = []
     curve, peak, worst = 1.0, 1.0, 0.0
     for i in range(0, max(len(dates) - horizon, 0), horizon):
         start = dates[i]
         if apply_exits:
-            for name in list(active):
-                rows = [close for date, close in series[name].items() if date <= start]
-                if len(rows) < 2 or not max(rows):
-                    continue
-                fall = (max(rows) - rows[-1]) / max(rows)
-                if fall >= EXIT_DRAWDOWN:
-                    exits.append(
-                        {
-                            "company": name,
-                            "date": start,
-                            "drawdown_from_peak": round(fall, 4),
-                        }
-                    )
-                    del active[name]
+            falls = {n: fall_below_high(series[n], start) for n in active}
+            breaches = [
+                {"company": n, "weight": w, "drawdown_from_peak": round(falls[n], 4)}
+                for n, w in active.items()
+                if falls[n] >= EXIT_DRAWDOWN
+            ]
+            plan = decide_exits(breaches, sum(active.values()), floor)
+            for e in plan["exits"]:
+                exits.append({"company": e["company"], "date": start,
+                              "drawdown_from_peak": e["drawdown_from_peak"]})
+                del active[e["company"]]
+            blocked.extend(dict(b, date=start) for b in plan["blocked"])
         step, step_peak, dip = 1.0, 1.0, 0.0
         for j in range(i + 1, i + horizon + 1):
             d0, d1 = dates[j - 1], dates[j]
@@ -386,6 +396,7 @@ def _walk_book(
         "step_drawdowns": dips,
         "invested_at_end": round(sum(active.values()), 4),
         "exits": exits,
+        "blocked": blocked,
     }
 
 
@@ -434,6 +445,7 @@ def rule_backtest(
     horizon: int = 20,
     lookback: int = 252,
     estimate: float = 0.0,
+    floor: float = INVESTED_FLOOR,
 ) -> dict:
     """The exit rule measured on one book twice: same weights, same history, rule off and on.
 
@@ -441,7 +453,7 @@ def rule_backtest(
     the rule took anything out, so the only difference between the two walks is the rule.
     """
     plain = _walk(holdings, prices, as_of, horizon, lookback)
-    ruled = _walk(holdings, prices, as_of, horizon, lookback, apply_exits=True)
+    ruled = _walk(holdings, prices, as_of, horizon, lookback, apply_exits=True, floor=floor)
     if plain is None or ruled is None:
         return {"available": False, "why": "a held name has no price history to walk"}
     invested = round(sum(h["weight"] for h in holdings), 4)
@@ -452,25 +464,19 @@ def rule_backtest(
         "invested": invested,
         "estimate": round(estimate, 4),
         "steps": len(plain["step_drawdowns"]),
-        "without_rule": _four(plain, estimate),
+        "without_rule": four_numbers(plain, estimate),
         "with_rule": dict(
-            _four(ruled, estimate),
+            four_numbers(ruled, estimate),
             invested_at_end=ruled["invested_at_end"],
             exits=ruled["exits"],
+            blocked_by_floor=ruled["blocked"],
         ),
+        "floor": floor,
         "note": (
             f"with the rule the book ends {ruled['invested_at_end']:.1%} invested against "
-            f"{invested:.1%}, so part of the smaller drawdown is the smaller book"
+            f"{invested:.1%}, so part of the smaller drawdown is the smaller book; "
+            f"{len(ruled['blocked'])} exit(s) were blocked by the {floor:.0%} floor"
         ),
-    }
-
-
-def _four(walked: dict, estimate: float) -> dict:
-    return {
-        "realised_max_drawdown": walked["realised_max_drawdown"],
-        "worst_step_drawdown": walked["worst_step_drawdown"],
-        "mean_step_drawdown": walked["mean_step_drawdown"],
-        "steps_over_estimate": sum(1 for d in walked["step_drawdowns"] if d > estimate),
     }
 
 
@@ -481,6 +487,7 @@ def _walk(
     horizon: int,
     lookback: int,
     apply_exits: bool = False,
+    floor: float = INVESTED_FLOOR,
 ) -> dict | None:
     series = {h["company"]: dict(_series(prices.get(h["company"]) or [])) for h in holdings}
     if not holdings or any(not s for s in series.values()):
@@ -489,4 +496,4 @@ def _walk(
     dates = [d for d in dates if d <= as_of][-(lookback + horizon) :]
     if len(dates) <= horizon:
         return None
-    return _walk_book(holdings, series, dates, horizon, apply_exits)
+    return _walk_book(holdings, series, dates, horizon, apply_exits, floor)

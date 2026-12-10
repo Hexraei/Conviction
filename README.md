@@ -14,7 +14,7 @@ Live page: https://conviction-tau.vercel.app/
 | Problem Statement Alignment | The handbook's eight requirements are listed by name in the table at the end of this README, each with the file that implements it. All eight are in place on the committed live run; requirement 01 (Researches) is met now that every admitted document carries a sentiment score. | `conviction/agents.py`, `citations.py`, `forecast.py`, `manipulation.py`, `portfolio.py`, `live.py`; the eight-row table below | 8 of 8 in place |
 | Security | Hash-pinned CSP, same-origin JSON-only POSTs, size and field limits, HTML escaping, no eval, exec, pickle or subprocess. | `wsgi.py`, `conviction/inputs.py`, `SECURITY.md`, `tests/test_security.py` | 36 security tests |
 | Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing, reads the page, its script and the committed extras once at import, and returns the big bodies gzipped with an ETag so a repeat is a 304. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/`, `wsgi.py` | stub run 0.34 s and 27 MB peak RSS (`resource.getrusage`); served from the committed live bundle on a local `wsgiref` server, `/api/outputs` is 906 KB, 105 KB gzipped, answered in 0.02 s and a repeat is a 0.01 s 304; the page is 34.1 KB (8.7 KB gzipped), the script 61.1 KB (19.5 KB gzipped) and the Manipulation module 8.1 KB; live mode in a throwaway clone 0.41 s warm from cache and 7.35 s when 28 Google News requests had to be made, with the 26 price payloads served from a recorded cache because Yahoo answered 429 to that host, so it is not a fully cold pull |
-| Testing | Unit, integration, adversarial and documentation-drift tests, all offline, plus the live path against recorded payloads. | `tests/`, `tests/fixtures/live/`, `docs/TEST_REPORT.md` | 344 tests, about 55 s, coverage last measured at 81.15% on the 234-test suite, before the live-path tests, with CI failing below 79 |
+| Testing | Unit, integration, adversarial and documentation-drift tests, all offline, plus the live path against recorded payloads. | `tests/`, `tests/fixtures/live/`, `docs/TEST_REPORT.md` | 346 tests, about 55 s, coverage last measured at 81.15% on the 234-test suite, before the live-path tests, with CI failing below 79 |
 | Accessibility | One h1, labelled controls, scoped table headers, keyboard-reachable scroll regions, a focus-trapped dialog, reduced-motion and forced-colors styles. | `conviction/web/index.html`, `conviction/web/app.js`, `tests/test_accessibility.py` | 14 tests; checked at 1280 px, screenshots in `docs/screenshots/` |
 
 ## What it does
@@ -78,10 +78,10 @@ What the committed live panel says (25 names, 300 scored calls on 12 dates, 214 
 ## Testing
 
 ```bash
-python3 -m unittest discover -s tests     # 344 tests, about 55 s, no network, no key
+python3 -m unittest discover -s tests     # 346 tests, about 55 s, no network, no key
 ```
 
-Measured on 10 December 2026: 344 tests, 0 failures, 55 s plain. Coverage was last measured on the 234-test suite at 81.15% line and branch of `conviction/` and `wsgi.py` (3392 statements, 565 missed, 1054 branches) and has not been re-measured since the live-path tests were added, so treat it as a floor rather than today's figure. `.github/workflows/ci.yml` fails the build under 79. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the network calls themselves, in `live.py` and `live_fetch.py` (the suite is offline; `tests/test_live.py` replaces the fetch and runs the whole desk against recorded payloads, which covers the parsers, the cache, the publisher matching and the fallback), the real HTTP call to the model provider (`llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
+Measured on 10 December 2026: 346 tests, 0 failures, 55 s plain. Coverage was last measured on the 234-test suite at 81.15% line and branch of `conviction/` and `wsgi.py` (3392 statements, 565 missed, 1054 branches) and has not been re-measured since the live-path tests were added, so treat it as a floor rather than today's figure. `.github/workflows/ci.yml` fails the build under 79. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the network calls themselves, in `live.py` and `live_fetch.py` (the suite is offline; `tests/test_live.py` replaces the fetch and runs the whole desk against recorded payloads, which covers the parsers, the cache, the publisher matching and the fallback), the real HTTP call to the model provider (`llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
 ```
 
 
@@ -99,8 +99,8 @@ These are stated constants, chosen and disclosed, not fitted to data (`convictio
 
 - Correlation between names: 0.35. Two years of daily data is too short to estimate a correlation matrix honestly.
 - Expected excess return: 20% per 100 pp of probability edge, capped at 8% per name.
-- Drawdown estimate: horizon volatility times 3.0, labelled a heuristic. 1.6 was too small: on the committed live book the estimate was 4.54% while the worst 20-session dip the same book actually took was 7.18%, a ratio of 1.58, so the multiple is 3.0 and the same book now estimates 8.51%. Every run reports the realised dip beside the estimate and counts the steps that went deeper than it (`portfolio.json` -> `drawdown_backtest`); the figures above are from a run over the committed live data.
-- Exit rule: a held name 20% or more below its own high over the visible window leaves the book at the next rebalance, and the book is rebuilt from the names that are left. Walked over the same history on the committed live book, the realised drawdown falls from 10.62% to 6.44% and the worst 20-session dip from 7.18% to 6.23%; the book also ends 20.2% invested against 57.4%, so part of that improvement is the smaller book, and the run says so beside the number (`portfolio.json` -> `drawdown_rule_test`).
+- Drawdown estimate: horizon volatility times 3.0, labelled a heuristic. 1.6 was too small: at 1.6 the committed live book estimates 4.59% while the worst 20-session dip the same book actually took is 8.49%, a ratio of 1.85, so the multiple is 3.0 and the same book now estimates 8.61% with 0 of 13 steps going deeper. Every run reports the realised dip beside the estimate and counts the steps that went deeper (`portfolio.json` -> `drawdown_backtest`); the figures are from a run over the committed live data.
+- Exit rule: a held name 20% or more below its own high over the visible window leaves the book at the next rebalance and the book is rebuilt from the names that are left, but the rule may not leave the book less than half invested: an exit that would breach that floor is blocked and counted. Walked over the same history on the committed live book, the realised drawdown falls from 10.82% to 9.12% and the worst 20-session dip from 8.36% to 7.83%, with the book ending 54.7% invested against 63.2%; two exits went through (TCS, HCLTECH) and 26 exit events were blocked by the floor. The run says all of that beside the numbers (`portfolio.json` -> `drawdown_rule_test`).
 - Act threshold: a name is held only if its probability is 0.03 over the base rate (not over a market price); the base rate is 42.9% in the committed live run, 52.2% on the stub.
 - Limits: 8% per name, 25% per sector, 5% cash floor, 10% drawdown trigger, at most 10 names.
 - Sector labels are kept in code because Yahoo's sector endpoint needs a cookie handshake.
@@ -162,7 +162,7 @@ Each row is a committed output or a command you can run. The live rows are the b
 
 | Claim | Number | Where to read it |
 |---|---|---|
-| Tests | 344, all passing, about 55 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
+| Tests | 346, all passing, about 55 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
 | Verified claims | 340 verified, 0 blocked | `outputs/live/citations.json` -> `counts` |
 | Documents screened | 3,231 documents screened (3,066 filings, 150 news, 15 macro), 11 findings: 8 filings whose zero-width or bidi characters were stripped before the screen read them, and 3 passages quarantined inside filings that stay usable (INFY-NSE-72, DRREDDY-NSE-81, NTPC-NSE-116); none was blocked as evidence. The screen sees all 3,231 and the 60-document cap then admits 1,505, so only 3 of those 11 finding documents are among the 1,505 this run read | `outputs/live/manipulation_report.json` |
 | Limit checks | max position, max sector, min cash, max names, drawdown: all true | `outputs/live/portfolio.json` -> `limit_checks` |
@@ -218,7 +218,7 @@ Python 3.10 or newer, standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out   # about 0.2 s
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                     # 344 tests
+python3 -m unittest discover -s tests                                     # 346 tests
 ```
 
 You should see a summary ending in `brier on visible history: calibrated 0.2582 vs coin flip 0.25` (the out-of-sample figure), then in the browser an honesty strip (what the data is, who wrote the arguments, how good the numbers are) above 12 forecast rows. A clone with no key replays the committed model replies in `.cache/llm/`. Setting `CONVICTION_API_KEY` argues the sides live with Groq `openai/gpt-oss-120b` (declared in `outputs/run_meta.json`). Add a feed item and re-run with `python3 -m conviction add-feed-item --item '{"kind":"macro","source":"judge-feed","reliability":0.9,"title":"Emergency 50bps rate hike","text":"The central bank raised the policy rate by 50 bps."}'`.

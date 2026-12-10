@@ -18,6 +18,7 @@ import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction import pipeline
 from conviction.adapter import PriceRow
+from conviction.exits import INVESTED_FLOOR
 from conviction.portfolio import (
     DRAWDOWN_MULTIPLE,
     EXIT_DRAWDOWN,
@@ -104,14 +105,18 @@ class TheRuleInTheBook(unittest.TestCase):
         }
 
     def test_a_name_below_its_high_leaves_the_book(self):
-        applied = build_with_exits(self.forecasts, self.prices, "2099-01-01", base_rate=0.5)
+        applied = build_with_exits(
+            self.forecasts, self.prices, "2099-01-01", base_rate=0.5, floor=0.0
+        )
         self.assertTrue(applied["verdict"]["applied"])
         self.assertEqual([e["company"] for e in applied["verdict"]["exits"]], ["AAA"])
         self.assertEqual([h["company"] for h in applied["book"]["holdings"]], ["BBB"])
         self.assertNotIn("AAA", [h["company"] for h in applied["book"]["holdings"]])
 
     def test_the_weight_goes_to_cash_and_the_book_is_recomputed(self):
-        applied = build_with_exits(self.forecasts, self.prices, "2099-01-01", base_rate=0.5)
+        applied = build_with_exits(
+            self.forecasts, self.prices, "2099-01-01", base_rate=0.5, floor=0.0
+        )
         before, after = applied["before"], applied["book"]
         self.assertGreater(after["cash_weight"], before["cash_weight"])
         self.assertLess(after["invested_weight"], before["invested_weight"])
@@ -119,6 +124,15 @@ class TheRuleInTheBook(unittest.TestCase):
             after["estimated_max_drawdown_horizon"], before["estimated_max_drawdown_horizon"]
         )
         self.assertTrue(all(after["limit_checks"].values()))
+
+    def test_the_floor_keeps_a_name_whose_exit_would_empty_the_book(self):
+        applied = build_with_exits(self.forecasts, self.prices, "2099-01-01", base_rate=0.5)
+        self.assertFalse(applied["verdict"]["applied"])
+        self.assertEqual(applied["verdict"]["floor"], INVESTED_FLOOR)
+        self.assertEqual(
+            [b["company"] for b in applied["verdict"]["blocked"]], ["AAA"]
+        )
+        self.assertIn("AAA", [h["company"] for h in applied["book"]["holdings"]])
 
     def test_a_book_with_no_fallen_name_is_left_alone(self):
         calm = {"AAA": _prices([100.0, 101.0, 102.0]), "BBB": _prices([100.0, 101.0, 102.0])}
@@ -153,7 +167,7 @@ class DrawdownBacktest(unittest.TestCase):
 
     def test_the_rule_is_walked_on_the_same_history_and_holds_less(self):
         prices = {"AAA": _prices([100.0 - i for i in range(60)])}
-        report = rule_backtest([HOLDING], prices, as_of="2099-01-01", horizon=20)
+        report = rule_backtest([HOLDING], prices, as_of="2099-01-01", horizon=20, floor=0.0)
         ruled, plain = report["with_rule"], report["without_rule"]
         self.assertEqual([e["company"] for e in ruled["exits"]], ["AAA"])
         self.assertLessEqual(ruled["realised_max_drawdown"], plain["realised_max_drawdown"])
@@ -161,6 +175,17 @@ class DrawdownBacktest(unittest.TestCase):
         self.assertEqual(ruled["invested_at_end"], 0.0)
         self.assertEqual(report["names"], 1)
         self.assertIn("smaller book", report["note"])
+
+    def test_the_floor_blocks_the_exit_and_the_walk_says_so(self):
+        prices = {"AAA": _prices([100.0 - i for i in range(60)])}
+        report = rule_backtest([HOLDING], prices, as_of="2099-01-01", horizon=20)
+        self.assertEqual(report["with_rule"]["exits"], [])
+        self.assertEqual(
+            [b["company"] for b in report["with_rule"]["blocked_by_floor"]], ["AAA"]
+        )
+        self.assertEqual(report["with_rule"]["invested_at_end"], report["invested"])
+        self.assertEqual(report["floor"], INVESTED_FLOOR)
+        self.assertIn("blocked by the 50% floor", report["note"])
 
     def test_steps_over_the_estimate_are_counted_against_the_estimate_passed_in(self):
         prices = {"AAA": _prices([100.0 - i for i in range(60)])}
