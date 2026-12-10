@@ -9,11 +9,13 @@ rather than trusting a clean-looking report.
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from .corpus import Corpus, span_in_source
+from .sentiment import score as polarity
 
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 CURRENCY_UNITS = ("cr", "crore", "lakh", "bps", "rs", "inr", "%")
@@ -36,6 +38,8 @@ class Claim:
     # what the whole filing or headline said around it
     doc_signal: float = 0.0
     doc_terms: tuple[str, ...] = ()
+    # bull | bear | risk when an agent made the claim; "" for a bare evidence card
+    side: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -132,6 +136,68 @@ def best_overlap(passage_text: str, quote: str) -> float:
     return best
 
 
+DIRECTION_REASON = "direction contradicts the passage"
+_STANCE = {"bull": 1, "bear": -1, "risk": -1}
+
+
+# A passage carrying any of these is mixed whatever else it says: it names a constraint or a
+# risk the lexicon has no word for, so neither side is contradicted by citing it.
+OFFSET_STEMS = (
+    "constrain", "challeng", "risk", "uncertain", "headwind", "pressure", "volatil",
+    "concern", "competition", "inflationary", "overrun", "litigation", "dispute",
+)
+MIN_CUES = 2  # one word ("Growth" in an event title) is a label, not a direction
+
+
+def direction_conflict(side: str, passage_text: str) -> str | None:
+    """The reason a side cannot cite this passage, or None.
+
+    Reuses the sentiment lexicon (signed cue words, three-word negator window, falling
+    numbers). It blocks only a passage that reads one way, with at least two cues and none
+    the other way and no offsetting stem, so a mixed passage is left to the reader: a bull
+    on a passage that only fell, a bear on one that only rose.
+    """
+    stance = _STANCE.get(side)
+    if stance is None:
+        return None
+    got = polarity(passage_text)
+    against, for_ = (got.negative, got.positive) if stance > 0 else (got.positive, got.negative)
+    if len(against) < MIN_CUES or for_:
+        return None
+    low = passage_text.lower()
+    return None if any(stem in low for stem in OFFSET_STEMS) else DIRECTION_REASON
+
+
+ENTAIL_SYSTEM = (
+    "You check a claim against one passage. Answer with a single word: yes if the passage "
+    "supports the claim, no if it does not."
+)
+
+
+def entailment_blocks(claim_text: str, passage_text: str, ask=None) -> bool:
+    """True when the model says the passage does not support the claim. Off by default.
+
+    Runs only with CONVICTION_ENTAIL=1 and a model: a configured key, or an injected
+    `ask(system, user) -> str` (tests). Otherwise it returns False without any call, and
+    an unreadable or missing answer also passes: the deterministic checks already held.
+    """
+    if os.environ.get("CONVICTION_ENTAIL") != "1":
+        return False
+    if ask is None:
+        from .llm_client import ChatProvider
+
+        provider = ChatProvider.from_env()
+        if not provider.available():
+            return False
+
+        def ask(system: str, user: str) -> str:
+            reply = provider.complete(system, user)
+            return reply.text if reply else ""
+
+    answer = ask(ENTAIL_SYSTEM, f"Passage: {passage_text}\nClaim: {claim_text}")
+    return (answer or "").strip().lower().startswith("no")
+
+
 def verify(claim: Claim, corpus: Corpus) -> Claim:
     """Re-check one claim against the corpus. Mutates and returns the claim."""
     passage = corpus.by_id(claim.passage_id)
@@ -177,6 +243,10 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
             claim.verified = False
             claim.check = f"numbers {missing} are not in the cited quote"
             return claim
+    reason = direction_conflict(claim.side, passage.text)
+    if reason:
+        claim.verified, claim.check = False, reason
+        return claim
     if not claim.source_url:
         claim.source_url = passage.source_url
     if not claim.fetched_at:

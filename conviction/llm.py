@@ -25,6 +25,7 @@ import json
 import re
 from typing import TYPE_CHECKING
 
+from .citations import direction_conflict, entailment_blocks
 from .llm_client import CallRecord
 from .llm_client import ChatProvider as ChatProvider
 from .llm_client import FakeProvider as FakeProvider
@@ -124,12 +125,14 @@ def evidence_prompt(pack, role: str, extra: str = "") -> str:
     return json.dumps(payload, ensure_ascii=False)
 
 
-def verify_model_claims(claims: list[dict], pack) -> tuple[list[dict], list[dict]]:
+def verify_model_claims(claims: list[dict], pack, role: str = "") -> tuple[list[dict], list[dict]]:
     """Split the model's claims into (accepted, blocked).
 
     A claim is accepted only when the card exists in this pack and the quote is a
     verbatim substring of that card's own quote. Everything else is blocked with a
-    reason a reader can check.
+    reason a reader can check. With a `role` (bull, bear, risk) a claim whose card reads
+    the opposite way is blocked too, and with CONVICTION_ENTAIL=1 a model may say the
+    card does not support the quote.
     """
     by_id = {c.card_id: c for c in pack.cards}
     accepted, blocked = [], []
@@ -152,6 +155,14 @@ def verify_model_claims(claims: list[dict], pack) -> tuple[list[dict], list[dict
                     "reason": "quote is not a verbatim substring of the cited card",
                 }
             )
+            continue
+        why = direction_conflict(role, card.quote) or (
+            "the passage does not support the claim (model entailment check)"
+            if entailment_blocks(claim["quote"], card.quote)
+            else None
+        )
+        if why:
+            blocked.append({"card_id": claim["card_id"], "quote": claim["quote"], "reason": why})
             continue
         accepted.append(
             {
@@ -254,7 +265,7 @@ def model_argument(
     if parsed["error"]:
         record.note = parsed["error"]
         return fallback.argue(pack), record, []
-    accepted, blocked = verify_model_claims(parsed["claims"], pack)
+    accepted, blocked = verify_model_claims(parsed["claims"], pack, role)
     if role == "bear" and not accepted:
         # one more ask, with the side's purpose spelled out; the run never asks twice
         pushed = (extra + "\n\n" + BEAR_PUSH) if extra else BEAR_PUSH
@@ -264,7 +275,7 @@ def model_argument(
             record.tokens_out += retry.tokens_out
             again = parse_reply(retry.text)
             if not again["error"]:
-                retry_accepted, retry_blocked = verify_model_claims(again["claims"], pack)
+                retry_accepted, retry_blocked = verify_model_claims(again["claims"], pack, role)
                 if retry_accepted:
                     accepted, blocked = retry_accepted, retry_blocked
     accepted = accepted[:max_claims]
