@@ -290,7 +290,14 @@ class Argument:
 
     @property
     def shown(self) -> str:
-        """What a reader sees: the argument, plus the sentence naming the evidence it used."""
+        """What a reader sees: the argument, plus the sentence naming the evidence it used.
+
+        A side with no filing-language case opens with "no evidence survived screening" and
+        then names the statements it does argue from, so the opener is dropped when there is
+        something to list: one sentence, not one that says nothing and one that says what.
+        """
+        if self.cited and self.text in (NO_BULL_CASE, NO_BEAR_CASE):
+            return self.cited
         return f"{self.text} {self.cited}".strip() if self.cited else self.text
 
     def to_dict(self) -> dict:
