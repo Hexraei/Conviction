@@ -301,7 +301,9 @@ function renderShock(r, ids = SHOCK_IDS) {
   $(ids.bound).hidden = !bd.sentence;
   $(ids.bound).textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
   const t = r.market_tone || {};
-  $(ids.tone).textContent = `Market tone ${f4(t.before)} → ${f4(t.after)}. ` +
+  // a company item leaves the market tone alone; say so only when it moved or added a source
+  const toneMoved = f4(t.before) !== f4(t.after) || (t.entered || []).length > 0;
+  $(ids.tone).textContent = (toneMoved ? `Market tone ${f4(t.before)} → ${f4(t.after)}. ` : "") +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}, reliability ${s.reliability})`).join(" ");
   $(ids.docs).innerHTML = (r.documents || []).map(x => {
     const kept = x.status !== "usable";
