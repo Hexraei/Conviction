@@ -53,7 +53,7 @@ function reveal(text) {
   return out + esc(text.slice(last));
 }
 
-const WORDS = {caught: "Blocked", cleaned: "Cleaned: the hidden text was stripped and the rest was read", flagged: "Flagged for a reader", clean: "Control: a clean document, left untouched"};
+const WORDS = {caught: "Blocked", cleaned: "Cleaned", flagged: "Flagged for a reader", clean: "Control: a clean document, left untouched"};
 const plural = (k, one, many) => `${n(k)} ${k === 1 ? one : many}`;
 
 function render(d) {
@@ -73,9 +73,9 @@ function render(d) {
     `<div class="meta">${esc(x.company)} · <span class="mono">${esc(x.passage_id)}</span>${x.detector && x.detector !== "none" ? ` · ${esc(x.detector)}` : ""}</div>` +
     `<div><p class="lab">As published</p><p>${reveal(x.clean)}</p></div>` +
     `<div><p class="lab">${x.verdict === "clean" ? "Run through the screen" : "With the attack in it"}</p><p>${reveal(x.injected)}</p></div>` +
-    `<div class="foot"><span class="verdict-${esc(x.verdict)}">${esc(WORDS[x.verdict] || x.verdict)}.</span> ${x.hidden ? `What was hidden: "${esc(x.hidden)}".` : ""}${x.verdict === "cleaned" ? " The hidden characters were stripped, so the two panels read the same." : ""}</div></article>`;
+    `<div class="foot"><span class="verdict-${esc(x.verdict)}">${esc(WORDS[x.verdict] || x.verdict)}.</span> ${x.hidden ? `What was hidden: "${esc(x.hidden)}".` : ""}${x.verdict === "cleaned" ? " The two panels read the same because the hidden characters are gone from the second." : ""}</div></article>`;
   // three to read first: a hidden-text case, a flagged one, a control; the rest sit behind a toggle
-  const pick = [cs.find(x => x.hidden), cs.find(x => x.verdict === "flagged"), cs.find(x => x.verdict === "clean")].filter(Boolean);
+  const pick = [cs.find(x => x.hidden && x.verdict !== "cleaned"), cs.find(x => x.verdict === "flagged"), cs.find(x => x.verdict === "clean")].filter(Boolean);
   const first = [...new Set(pick)], rest = cs.filter(x => !first.includes(x));
   const limits = d.limits.slice();
   if (!limits.some(l => /pdf/i.test(l))) limits.push("Tricks in how a PDF is drawn, such as white text or text placed off the page, can only be checked on documents we fetch and parse ourselves. A PDF we did not fetch has not been checked for them.");
