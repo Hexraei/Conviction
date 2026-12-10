@@ -12,4 +12,4 @@ If the estimated worst dip over the horizon is above this, every position is sca
 
 ## Why this value
 
-A 10% estimated dip is where we stop calling the book low-risk. The estimate is a heuristic (horizon volatility times 1.6), not a fitted model.
+A 10% estimated dip is where we stop calling the book low-risk. The estimate is a heuristic (horizon volatility times 3.0), not a fitted model.

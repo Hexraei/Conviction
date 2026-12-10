@@ -12,7 +12,7 @@ python3 -m conviction run --dataset data/stub --out outputs
 
 | Number | How to get it | Expected |
 |---|---|---|
-| 328 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 328 tests` then `OK` |
+| 344 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 344 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |
 | Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3293`, `0.2582` calibrated out of sample on 132 calls (`calibrated_in_sample` is 0.2543 on all 180; see the note below) |
@@ -21,7 +21,7 @@ python3 -m conviction run --dataset data/stub --out outputs
 | 5% cash floor | `python3 -c "from conviction.config import LIMITS;print(LIMITS['min_cash'])"` | `0.05` |
 | 10% drawdown trigger | `python3 -c "from conviction.config import LIMITS;print(LIMITS['max_drawdown'])"` | `0.1` |
 | Limits actually held in the run | `python3 -c "import json;print(json.load(open('outputs/portfolio.json'))['limit_checks'])"` | every value `True` |
-| Run time | `time python3 -m conviction run --dataset data/stub --out outputs` | about 0.34 s (tests: about 82 s) |
+| Run time | `time python3 -m conviction run --dataset data/stub --out outputs` | about 0.34 s (tests: about 55 s) |
 | Python version | `python3 --version` | 3.10 or newer; headline numbers from 3.10.12 |
 
 The four limit numbers live in one place, `conviction/config.py`, in the `LIMITS` block. The portfolio code reads them

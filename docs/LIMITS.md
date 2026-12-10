@@ -19,7 +19,7 @@ checked against all of them every run and the result is written to `outputs/port
 
 The caps are enforced in this order inside `build`: pick the top names, scale to `gross_target`, clip each name to
 `max_position`, scale each sector down to `max_sector`, scale everything down if cash would fall below `min_cash`, then check
-the drawdown estimate. Positions under 0.5% are dropped before the cash check. The drawdown estimate is horizon volatility times 1.6, a stated heuristic.
+the drawdown estimate. Positions under 0.5% are dropped before the cash check. The drawdown estimate is horizon volatility times 3.0, a stated heuristic set from the worst 20-session dip the book actually took.
 
 ## Evidence and cost caps
 
