@@ -219,6 +219,7 @@ function renderCertCard(d) {
 }
 function renderForecast(d) {
   renderVerdict(d);
+  if (window.Charts) { Charts.hero($("hero-chart"), d); Charts.dots($("cal-dots"), d.calibration_points || window.CAL_POINTS || null, d.calibration || {}); }
   renderStrip(d);
   renderCertCard(d);
   renderTable(d);
@@ -429,6 +430,7 @@ function renderCertify(d) {
     ? ` The widest, ${esc(worst.company)}'s ${(worst.fragility * 100).toFixed(2)} pt, is five bought accounts posting in different words plus the five documents the 60-document cap pushes out of the admitted pool to make room for them` +
       (worst.company === "SBIN" ? ", among them SBIN's Q4FY26 results press release" : "") + "."
     : "";
+  if (window.Charts && $("cert-map")) { Charts.map($("cert-map"), d); const w = $("cert-table-wrap"); if (w) w.hidden = true; }
   $("cert-lead").innerHTML = `For each name: <b>honest</b> is the probability on the real feed, <b>certified</b> is the lowest probability under any ` +
     `cheap fake that gets past the screen, <b>fragility</b> is the gap. Across ${c.companies.length} names fragility runs ` +
     `<span class="mono hot">${(fr[0] * 100).toFixed(2)}</span> to <span class="mono hot">${(fr[1] * 100).toFixed(2)}</span> percentage points. The book is sized on the certified number.${widest}`;

@@ -101,6 +101,9 @@ def hosted_extras(out_dir: str) -> dict:
     drills = _read(out_dir, "drills.json")
     if drills:
         extras["drills"] = drills
+    points = _read(out_dir, "calibration_points.json")  # the walk-forward calls behind the dot plot
+    if points:
+        extras["calibration_points"] = points
     return extras
 
 

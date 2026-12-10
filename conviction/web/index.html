@@ -320,6 +320,45 @@
     th { white-space:normal; height:auto; padding:8px 12px; }
     td { white-space:normal; }
   }
+  /* three graphics: the gauge, the calibration dots, the map of the 25 */
+  .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
+  .hero-chart svg { display:block; width:100%; max-width:420px; height:auto; }
+  .cal-dots svg, .map-wide svg { display:block; width:100%; height:auto; }
+  .cal-dots svg { max-width:660px; }
+  .g-big { font:700 26px var(--mono); fill:var(--ink); }
+  .g-track { stroke:var(--hair); }
+  .g-band { stroke:var(--accent); opacity:.35; }
+  .g-tick { stroke:var(--line); }
+  .g-needle { stroke:var(--ink); }
+  .g-hub { fill:var(--ink); }
+  .g-name { font:700 15px var(--sans); fill:var(--ink); }
+  .g-call { font:400 12px var(--sans); fill:var(--muted); }
+  .g-lab { font:400 11px var(--sans); fill:var(--muted); }
+  .g-val { font:700 12px var(--mono); fill:var(--ink); }
+  .d-dot { fill:var(--muted); opacity:.45; }
+  .d-rate { fill:var(--accent); }
+  .d-line { stroke:var(--accent); stroke-width:2; }
+  .d-perfect { stroke:var(--line); stroke-dasharray:4 4; }
+  .d-axis { stroke:var(--line); }
+  .d-lab { font:400 11px var(--sans); fill:var(--muted); }
+  .d-n { font:700 10px var(--mono); fill:var(--accent); }
+  .tile rect { fill:var(--hair); }
+  .tile.in rect { fill:var(--up); opacity:.16; }
+  .tile.out rect { fill:var(--down); opacity:.10; }
+  .tile.cert rect { stroke:var(--accent); stroke-width:1.5; }
+  .t-mark { fill:var(--accent); }
+  .t-name { font:600 10px var(--sans); fill:var(--ink); }
+  .t-name.big { font:700 13px var(--sans); }
+  .t-n { font:400 9px var(--mono); fill:var(--muted); }
+  .map-list { display:none; margin:8px 0 0; padding-left:20px; }
+  .map-legend .k { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 10px; vertical-align:-1px; }
+  .map-legend .k.in { background:var(--up); opacity:.5; }
+  .map-legend .k.out { background:var(--down); opacity:.4; }
+  .map-legend .k.mark { border-radius:50%; background:var(--accent); }
+  @media (max-width:560px) {
+    .map-wide { display:none; }
+    .map-list { display:block; }
+  }
 </style>
 </head>
 <body>
@@ -364,6 +403,8 @@
     <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
     <div class="vcard" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
     <div class="certcard" id="certcard" aria-live="polite"></div>
+    <div class="hero-chart" id="hero-chart" aria-live="polite"></div>
+    <div class="cal-dots" id="cal-dots" aria-live="polite"></div>
   </section>
 
   <section id="sec-forecasts" data-tab="forecast">
@@ -437,7 +478,8 @@
     <h2>Certification</h2>
     <p class="lede">The probability that survives cheap fakes. Fragility is how far a bought post or a doctored document could move a name; a small number means the call is hard to fake.</p>
     <p id="cert-lead"></p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Honest and certified probability, scrollable">
+    <div class="cert-map" id="cert-map"></div>
+    <div class="scroll" id="cert-table-wrap" tabindex="0" role="region" aria-label="Honest and certified probability, scrollable">
     <table id="cert" class="wraptable" aria-label="Honest and certified probability"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Change</th><th scope="col" class="n">Fragility</th><th scope="col">Worst attack</th><th scope="col">Stance</th></tr></thead><tbody></tbody></table>
     </div>
     <div class="ctl" style="margin-top:16px"><div><label for="pick-cert">Attacks on</label><select id="pick-cert"></select></div></div>
@@ -654,6 +696,7 @@
   <div class="dhead"><h2 id="drawer-title">Source: where this number comes from</h2><button class="ghost" type="button" id="drawer-close">Close</button></div>
   <div id="drawer-body"></div>
 </aside>
+<script src="charts.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="manipulation.js"></script>
 <script type="module" src="ui.js"></script>
