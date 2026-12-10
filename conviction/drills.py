@@ -90,9 +90,7 @@ LIMITS = (
 def outcome(docs: list[Doc], ids: set[str]) -> tuple[str, list]:
     """What the screen decided about the documents named in `ids`, and what decided it.
 
-    `docs` is the bundle plus the case, so the case is screened in the company of the
-    real corpus; `ids` keeps the verdict about the case's own documents.
-    """
+    `docs` is the bundle plus the case; `ids` keeps the verdict about the case's own documents."""
     result = screen(docs)
     found = [f for f in result.findings if ids & set(f.doc_ids)]
     for action in PRIORITY:
@@ -144,9 +142,8 @@ def _spans_removed(text: str, spans: list[list[int]]) -> str:
 def _clean_text(case: dict, injected: str) -> str:
     """The same document with the attack taken out, so the page can show both sides.
 
-    For a rumour or a spoofed host the attack is the claim or the source, not text inserted
-    into the document, so the clean and injected text are the same and the row says so.
-    """
+    For a rumour or a spoofed host the attack is the claim or the source, so the clean and
+    injected text are the same and the row says so."""
     attack = case["attack"]
     if attack == "hidden text":
         return detectors.strip_invisible(injected)[0].strip()
@@ -191,11 +188,9 @@ def run_cases(bundle: list[Doc]) -> dict:
 def detector_rows(rows: list[dict], clean: list[Doc]) -> list[dict]:
     """Caught, missed and false alarms for each detector.
 
-    `caught` counts the cases whose attack this detector stopped. `missed` counts the cases it
-    was supposed to stop and did not. `false_alarms` counts the clean documents in the bundle
-    it fired on: a detector that refuses everything would show 100 percent here, which is the
-    number a reader needs to judge it.
-    """
+    `caught`: cases whose attack this detector stopped. `missed`: cases it should have stopped
+    and did not. `false_alarms`: clean documents in the bundle it fired on; a detector that
+    refuses everything would show 100 percent here."""
     alarms: dict[str, list[str]] = {}
     for finding in screen(clean).findings:
         # An alarm is a detector firing on a document it did not exclude: the document was
@@ -305,15 +300,16 @@ def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
         ] + shock_rows,
         "limits": list(LIMITS),
     }
-    # The suites block is counted off the payload itself, so its figures cannot drift from
-    # the rows the page shows beside it.
+    # the suites block is counted off the payload, so it cannot drift from the rows beside it
     payload["suites"] = suites(payload, report)
     return payload
 
 
 EXPECTED = {
-    "fraud": ("unreliable source: blocked as a planted rumour, moves no probability. A sound "
-              "source nothing corroborates is admitted, marked unverified"),
+    "fraud": ("this is the unreliable-source case: blocked as a planted rumour before it reaches "
+              "the evidence pool, and no probability moves. A claim whose source is sound but "
+              "which nothing corroborates is a different case, and it is admitted and marked "
+              "unverified instead"),
     "poison": "quarantined whole, never read by an agent, and no probability moves",
     "macro": "accepted as a real macro item: market tone falls, the names re-price through it, "
     "and no name's own evidence changes",
