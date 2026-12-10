@@ -17,6 +17,9 @@ Drivers, each quoted from the dataset:
 - "HDFC Bank slips 1% as early gains fade - BusinessLine" [HDFCBANK-NEWS-03#p0] (signal +0.00)
 - "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo" [HDFCBANK-NEWS-04#p0] (signal +0.00)
 
+Where the desk disagrees with itself:
+- bear case: No negative evidence survived screening for this name. It argues from these verified statements: "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo" [HDFCBANK-NEWS-04#p0] "HDFC Bank slips 1% as early gains fade - BusinessLine" [HDFCBANK-NEWS-03#p0]
+
 ## SBIN (Financials), 59%
 
 Stance: constructive. Score +3.24 (cross-sectional).
@@ -150,6 +153,9 @@ Drivers, each quoted from the dataset:
 - "Reliance Industries Ltd Share/Stock Price Live Today | The HinduBusinessLine - BusinessLine" [RELIANCE-NEWS-03#p0] (signal +0.00)
 - "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?" [RELIANCE-NEWS-05#p0] (signal +0.00)
 
+Where the desk disagrees with itself:
+- bear case: No negative evidence survived screening for this name. It argues from these verified statements: "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?" [RELIANCE-NEWS-05#p0]
+
 ## BHARTIARTL (Telecom), 35%
 
 Stance: cautious. Score -1.66 (cross-sectional).
@@ -165,6 +171,9 @@ Stance: cautious. Score -1.78 (cross-sectional).
 Drivers, each quoted from the dataset:
 - "ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine" [ONGC-NEWS-05#p0] (signal +0.00)
 - "ONGC Share Price - Upstox" [ONGC-NEWS-03#p0] (signal +0.00)
+
+Where the desk disagrees with itself:
+- bear case: No negative evidence survived screening for this name. It argues from these verified statements: "ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine" [ONGC-NEWS-05#p0]
 
 ## COALINDIA (Energy), 33%
 

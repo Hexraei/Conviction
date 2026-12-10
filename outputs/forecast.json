@@ -289,6 +289,7 @@
           "answers": {
             "target": "Operating margin expanded 156 bps to 21.9%, helped by softer input costs and better mix.",
             "source": "rules",
+            "basis": "quote",
             "no_counter": false,
             "text": "Set against it, the bear's own evidence reads: \"Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.\""
           }
@@ -446,8 +447,8 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name. The verified statements it screened: \"Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.\" [A26-FIL-Q1#p1] \"Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.\" [A26-FIL-Q2#p1]",
+            "stance": "cautious",
+            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.\" [A26-FIL-Q1#p1] \"Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.\" [A26-FIL-Q2#p1]",
             "card_ids": [],
             "strength": 0.0
           },
@@ -500,15 +501,16 @@
           "answers": {}
         },
         "bear": {
-          "stance": "no_case",
+          "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name.",
+          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.\" [A26-FIL-Q1#p1] \"Revenue from operations for the quarter grew 32.8% year on year to 9038 crore, driven by volume growth in the core segment.\" [A26-FIL-Q2#p1]",
           "answers": {
             "target": "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment.",
             "source": "rules",
-            "no_counter": true,
-            "text": "The bear found no counter to this in the evidence it was given."
+            "basis": "price",
+            "no_counter": false,
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 18% volatility annualised and -0% off its 120-day peak."
           }
         },
         "risk": {
@@ -655,8 +657,8 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name. The verified statements it screened: \"Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.\" [A23-FIL-Q2#p1] \"Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.\" [A23-FIL-Q1#p1]",
+            "stance": "cautious",
+            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.\" [A23-FIL-Q2#p1] \"Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.\" [A23-FIL-Q1#p1]",
             "card_ids": [],
             "strength": 0.0
           },
@@ -709,15 +711,16 @@
           "answers": {}
         },
         "bear": {
-          "stance": "no_case",
+          "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name.",
+          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.\" [A23-FIL-Q2#p1] \"Revenue from operations for the quarter grew 16.2% year on year to 6233 crore, driven by volume growth in the core segment.\" [A23-FIL-Q1#p1]",
           "answers": {
             "target": "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment.",
             "source": "rules",
-            "no_counter": true,
-            "text": "The bear found no counter to this in the evidence it was given."
+            "basis": "price",
+            "no_counter": false,
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 24% volatility annualised and -0% off its 120-day peak."
           }
         },
         "risk": {
@@ -1614,8 +1617,8 @@
           },
           {
             "agent": "bear",
-            "stance": "no_case",
-            "text": "No negative evidence survived screening for this name. The verified statements it screened: \"Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.\" [A17-FIL-Q1#p1] \"Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.\" [A17-FIL-Q2#p1]",
+            "stance": "cautious",
+            "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.\" [A17-FIL-Q1#p1] \"Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.\" [A17-FIL-Q2#p1]",
             "card_ids": [],
             "strength": 0.0
           },
@@ -1660,15 +1663,16 @@
           "answers": {}
         },
         "bear": {
-          "stance": "no_case",
+          "stance": "cautious",
           "strength": 0.0,
           "claims": [],
-          "text": "No negative evidence survived screening for this name.",
+          "text": "No negative evidence survived screening for this name. It screened these verified statements and none reads against it: \"Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.\" [A17-FIL-Q1#p1] \"Revenue from operations for the quarter grew 28.3% year on year to 3184 crore, driven by volume growth in the core segment.\" [A17-FIL-Q2#p1]",
           "answers": {
             "target": "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment.",
             "source": "rules",
-            "no_counter": true,
-            "text": "The bear found no counter to this in the evidence it was given."
+            "basis": "price",
+            "no_counter": false,
+            "text": "No quoted counter survived screening for this name, so the bear answers from the price: 23% volatility annualised and -2% off its 120-day peak."
           }
         },
         "risk": {
@@ -2129,6 +2133,7 @@
           "answers": {
             "target": "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment.",
             "source": "rules",
+            "basis": "quote",
             "no_counter": false,
             "text": "Set against it, the bear's own evidence reads: \"Operating margin contracted 20 bps to 21.3%, pressured by input cost inflation.\""
           }
@@ -2365,6 +2370,7 @@
           "answers": {
             "target": "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment.",
             "source": "rules",
+            "basis": "quote",
             "no_counter": false,
             "text": "Set against it, the bear's own evidence reads: \"Operating margin contracted 22 bps to 19.1%, pressured by input cost inflation.\""
           }
@@ -2592,6 +2598,7 @@
           "answers": {
             "target": "Revenue from operations for the quarter grew 4.8% year on year to 8920 crore, driven by volume growth in the core segment.",
             "source": "rules",
+            "basis": "quote",
             "no_counter": false,
             "text": "Set against it, the bear's own evidence reads: \"Operating margin contracted 16 bps to 15.5%, pressured by input cost inflation.\""
           }
@@ -2853,6 +2860,7 @@
           "answers": {
             "target": "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment.",
             "source": "rules",
+            "basis": "quote",
             "no_counter": false,
             "text": "Set against it, the bear's own evidence reads: \"Revenue from operations for the quarter grew -0.8% year on year to 8886 crore, driven by volume growth in the core segment.\""
           }

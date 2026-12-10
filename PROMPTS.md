@@ -44,8 +44,17 @@ cite each one.*
   passage id in brackets.
 - Strength is the sum of signal times source reliability, so a strong claim from a weak
   source counts for less.
-- If no positive card survived screening it returns the stance `no_case` with an empty
-  citation list. It does not argue from absence.
+- When no positive card survived screening it argues from the statements the bundle does
+  hold instead of falling silent: the verified sentences that read for holding (sales,
+  orders, investment, a rating action, a share that rose) are quoted with their passage
+  ids, chosen by `conviction/debate_evidence.py`. A live pull is headlines, and headline
+  wording ("shares jump") is deliberately absent from the polarity lists, so without this
+  the bull had nothing to say about any real name.
+- It still does not argue from absence: when the bundle holds no such statement the side
+  says so and quotes nothing.
+- The stance is always `constructive`, and the sentence a reader sees is kept out of
+  `text`, which is what the model is prompted with and what its reply cache key is built
+  from, so a recorded reply still matches.
 
 ## Bear agent (`BearAgent.argue`)
 
@@ -54,8 +63,14 @@ signal, and cite each one.*
 
 - Mirror of the bull agent over negative-signal cards, same three-card limit, same
   strength formula.
-- Returns `no_case` rather than inventing a worry when the record has no negative
-  evidence.
+- When no negative card survived screening it argues from the statements that read
+  against (a slip, a crash, a resignation, a probe, a volatile share), and never quotes a
+  sentence the bull is already quoting: a statement goes to one side only.
+- With nothing quoted to answer from, the bear answers the bull from the price the desk
+  measured (realised volatility, distance from the 120-day peak) and the page says that
+  is what it did.
+- Returns the stance `cautious` rather than inventing a worry when the record has no
+  negative evidence.
 
 ## Risk agent (`RiskAgent.argue`)
 
@@ -76,9 +91,11 @@ anything the verifier refused.*
 
 - Balance is bull strength minus bear strength minus 0.3 times risk strength. Risk
   weight is discounted because the risk case is about tradability, not direction.
-- Stance comes from the calibrated probability, not from the debate: constructive at
-  0.58 or above, cautious at 0.42 or below, neutral in between. The debate explains the
-  number; it does not set it.
+- The judge settles the stance: it weighs the three cases, reads the calibrated
+  probability against the bands and names the call, constructive at 0.58 or above,
+  cautious at 0.42 or below, neutral in between. The probability itself is fixed by the
+  scoring code before the debate runs, so the debate settles the call and no argument can
+  move the number.
 - Drivers are taken from the cards, with their passage ids, so every sentence on the
   forecast row can be traced. Cards with no signal and no number in the quote are
   skipped as not being a driver.

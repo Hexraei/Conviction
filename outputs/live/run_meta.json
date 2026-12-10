@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T03:33:29",
+  "generated_at": "2026-12-10T08:28:17",
   "as_of": "2026-12-08",
   "horizon_days": 20,
   "dataset": {
@@ -506,7 +506,7 @@
   },
   "model": {
     "mode": "rules-only",
-    "note": "rules-only: the model path was switched off for this run",
+    "note": "rules-only: this run was generated with no CONVICTION_API_KEY set, so every case was argued by the deterministic agents. Sides the model actually wrote, of 25 companies: bull 0, bear 0, risk 0, judge 0; a company counts as model-argued only when it made both bull and bear",
     "provider": "none",
     "base_url": "https://api.groq.com/openai/v1",
     "model": "openai/gpt-oss-120b",
@@ -546,16 +546,89 @@
       "ULTRACEMCO",
       "WIPRO"
     ],
-    "calls": [],
+    "calls": [
+      {
+        "role": "bull",
+        "company": "RELIANCE",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "RELIANCE",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "RELIANCE",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "RELIANCE",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "ONGC",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "ONGC",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "ONGC",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "ONGC",
+        "ok": false,
+        "note": "provider unavailable: no CONVICTION_API_KEY set",
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "retries": 0
+      }
+    ],
     "keys_configured": 0,
     "keys_served": {},
     "cache_hits": 0,
     "calls_ok": 0,
-    "calls_failed": 0,
+    "calls_failed": 8,
     "tokens_in": 0,
     "tokens_out": 0,
     "blocked_model_claims": [],
-    "stopped": ""
+    "stopped": "provider failing (no CONVICTION_API_KEY set); remaining companies argued by rules"
   },
   "calibration": {
     "platt": {
@@ -642,7 +715,12 @@
     }
   },
   "diff_vs_previous": {
-    "first_run": true
+    "previous_run": "2026-12-10T08:28:10",
+    "probability_changes": [],
+    "added_positions": [],
+    "removed_positions": [],
+    "new_feed_items": [],
+    "feed_item_effects": []
   },
   "feed_items_used": [],
   "budget": {
