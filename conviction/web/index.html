@@ -66,8 +66,12 @@
   .vcard { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:24px 28px; box-shadow:var(--shadow); }
   .vrow { display:flex; align-items:flex-end; gap:32px; flex-wrap:wrap; }
   .vmain .num { font:600 46px/1.15 var(--sans); letter-spacing:-.02em; display:block; }
-  .vmain .cap, .vk .cap { display:block; color:var(--muted); font-size:12px; line-height:16px; }
+  .vk .cap { display:block; color:var(--muted); font-size:12px; line-height:16px; }
   .vk .num { font-size:24px; display:block; }
+  .vmain { flex-basis:100%; }
+  .vmain .num { display:inline; font-size:56px; }
+  .vmain .cap { display:inline; margin-left:10px; color:var(--ink); font:500 26px/1.2 var(--sans); }
+  .claim > .note { margin:0 0 4px; padding-left:8px; border-left:2px solid var(--ink); font-size:12px; line-height:16px; }
   .strip { list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border-top:2px solid var(--ink); border-bottom:1px solid var(--line); counter-reset:step; }
   .strip li { padding:14px 18px 14px 0; min-width:0; }
     .strip b { display:block; font:600 14px/20px var(--sans); }
@@ -320,7 +324,7 @@
     nav { flex-wrap:wrap; }
     nav a { padding:8px 10px; white-space:nowrap; }
     .fgrid { grid-template-columns:1fr; gap:20px; }
-    .vmain .num { font-size:38px; }
+    .vmain .num { font-size:38px; } .vmain .cap { font-size:19px; }
     #fc thead th { position:static; }
     .vcard { padding:16px; } .vrow { gap:16px; }
     .strip { grid-template-columns:1fr; } .strip li { border-right:0; border-bottom:1px solid var(--line); } .strip li:last-child { border-bottom:0; }
@@ -413,7 +417,7 @@
 
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast</h2>
-    <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days. Click a probability to read the argument behind it, or a passage id to see the exact sentence it rests on.</p>
+    <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days. Click a probability to read its argument.</p>
     <p class="correction" id="correction">An earlier version of this page carried a calibration that was inverted: it gave its highest probabilities to the names that resolved worst. We found it by scoring the desk against its own history and recalibrated it. That reduced the inversion and did not remove it, and the figure above is the recalibrated one. On 950 held-out calls the corrected score shows no measurable skill, and on this sample it scores slightly worse than a coin flip rather than slightly better.</p>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
@@ -425,7 +429,7 @@
 
   <section id="sec-portfolio" data-tab="forecast">
     <h2>Paper book</h2>
-    <p class="lede">What a portfolio would hold if the forecasts were acted on, inside stated limits. It is paper only: no orders are placed.</p>
+    <p class="lede">What the forecasts would hold inside stated limits. Paper only: no orders are placed.</p>
     <div class="twocol">
       <div class="scroll" tabindex="0" role="region" aria-label="Paper portfolio, scrollable">
         <table id="pf" aria-label="Paper portfolio"><thead><tr><th scope="col">Name</th><th scope="col">Sector</th><th scope="col" class="n">Weight</th><th scope="col" class="n">P(beat)</th><th scope="col" class="n">Edge</th><th scope="col" class="n">Notional INR</th></tr></thead><tbody></tbody></table>
@@ -501,7 +505,7 @@
 
   <section id="sec-explain" data-tab="plain">
     <h2>For an investor, in plain words</h2>
-    <p class="lede">The same result without the jargon.</p>
+    
     <div class="plain-box" id="plain-box"></div>
     <div class="prose" id="explain"></div>
   </section>
