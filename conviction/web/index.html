@@ -345,19 +345,32 @@
 
   <section id="sec-feed" data-tab="evidence">
     <h2>Add a document and re-run</h2>
+    <p class="note">Paste a headline or a short document, or pick one of the names. The desk screens it like any other document, reads it, argues it and reprices every name, then shows what moved. The re-run is deterministic, so the same item gives the same answer on any instance.</p>
     <form id="feed" novalidate>
       <div class="ctl">
         <div><label for="f-kind">Kind</label>
           <select id="f-kind" name="kind"><option value="news">news</option><option value="filing">filing</option><option value="social">social</option><option value="macro">macro</option></select></div>
-        <div><label for="f-company">Company code (blank for macro)</label><input id="f-company" name="company" placeholder="blank for macro" size="14"></div>
+        <div><label for="f-company">Company (blank for macro)</label><input id="f-company" name="company" placeholder="blank for macro" size="14" list="f-companies" autocomplete="off"><datalist id="f-companies"></datalist><p class="err" id="e-company" role="alert"></p></div>
         <div><label for="f-source">Source</label><input id="f-source" name="source" value="judge-feed"></div>
         <div><label for="f-reliability">Reliability 0-1</label><input id="f-reliability" name="reliability" value="0.7" size="5"><p class="err" id="e-reliability" role="alert"></p></div>
       </div>
       <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"><p class="err" id="e-title" role="alert"></p></div>
       <div style="margin-top:12px"><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea><p class="err" id="e-text" role="alert"></p></div>
-      <p><button class="act" type="submit" id="feed-go">Re-run the whole desk</button></p>
+      <p><button class="act" type="submit" id="feed-go">Re-run the desk with this item</button></p>
     </form>
-    <pre id="diff" aria-live="polite">No run yet.</pre>
+    <div id="feed-result" hidden>
+      <p id="feed-what" class="note"></p>
+      <p id="feed-summary" class="hot" aria-live="polite"></p>
+      <p id="feed-bound" class="bound" hidden></p>
+      <p class="note" id="feed-tone"></p>
+      <div class="cards" id="feed-docs"></div>
+      <div id="feed-debate"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after your item, scrollable">
+      <table id="feed-cos" class="wraptable" aria-label="Probability before and after your item"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div id="feed-note"></div>
+      <p><button class="ghost" type="button" id="feed-apply" hidden>Apply this item on this instance</button></p>
+    </div>
   </section>
 </main>
 

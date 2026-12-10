@@ -66,6 +66,15 @@ def settings() -> dict:
     }
 
 
+def _budget_deadline() -> float | None:
+    """The monotonic instant this provider must stop calling the model, or None."""
+    raw = os.environ.get("CONVICTION_MODEL_SECONDS")
+    try:
+        return time.monotonic() + float(raw) if raw else None
+    except ValueError:
+        return None
+
+
 def retry_after_seconds(headers: Any, default: float = 8.0) -> float:
     """How long to wait after a 429: honour retry-after when the provider sends it."""
     for key in ("retry-after", "Retry-After", "x-ratelimit-reset-requests"):
@@ -142,6 +151,12 @@ class ChatProvider:
         self.timeout = timeout
         self.max_retries = max_retries
         self._sleep = sleep
+        # A hard wall-clock budget for the whole provider, from CONVICTION_MODEL_SECONDS.
+        # The hosted "add an item and re-run" happens while a judge waits, so it may spend
+        # only so long on the model: once the budget is gone every further call returns None
+        # at once and the deterministic agents answer instead, so a request can never hang
+        # on a provider that has stopped responding.
+        self.deadline = _budget_deadline()
         self.key_index = 0
         self.served: dict[int, int] = {}  # key slot -> calls it answered, never the key
         self.last_error = ""
@@ -169,6 +184,24 @@ class ChatProvider:
         provider.temperature = s["temperature"]
         return provider
 
+    def expired(self) -> bool:
+        """True when the budget this provider was given is spent."""
+        return self.deadline is not None and time.monotonic() >= self.deadline
+
+    def remaining(self) -> float | None:
+        """Seconds left in the budget, or None when no budget was set."""
+        return None if self.deadline is None else max(0.0, self.deadline - time.monotonic())
+
+    def _can_back_off(self, seconds: float) -> bool:
+        """A retry is worth starting only when the budget can also pay for the call."""
+        left = self.remaining()
+        return left is None or left > seconds + 1.0
+
+    def _call_timeout(self) -> int:
+        """The socket timeout for one call: the budget left, never more than the default."""
+        left = self.remaining()
+        return self.timeout if left is None else max(1, min(self.timeout, int(left)))
+
     def available(self) -> bool:
         return bool(self.keys)
 
@@ -194,6 +227,9 @@ class ChatProvider:
             return cached
         if not self.available():
             self.last_error = "no CONVICTION_API_KEY set"
+            return None
+        if self.expired():
+            self.last_error = "the model budget for this request is spent"
             return None
         budget = self.max_tokens
         for _ in range(2):
@@ -266,6 +302,9 @@ class ChatProvider:
         url = f"{self.base_url}/chat/completions"
         attempts = 0
         while attempts <= self.max_retries:
+            if self.expired():
+                self.last_error = "the model budget for this request is spent"
+                return None
             attempts += 1
             request = urllib.request.Request(
                 url,
@@ -278,7 +317,7 @@ class ChatProvider:
                 },
             )
             try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                with urllib.request.urlopen(request, timeout=self._call_timeout()) as response:
                     payload = json.loads(response.read().decode("utf-8"))
                 return self._read_payload(payload)
             except urllib.error.HTTPError as exc:
@@ -291,14 +330,14 @@ class ChatProvider:
                 if exc.code in (429, 500, 502, 503, 504):
                     if self._rotate():
                         continue
-                    if attempts <= self.max_retries:
+                    if attempts <= self.max_retries and self._can_back_off(8.0 * attempts):
                         self.retries += 1
                         self._sleep(retry_after_seconds(exc.headers, default=8.0 * attempts))
                         continue
                 return None
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 self.last_error = f"{type(exc).__name__}: {exc}"
-                if attempts <= self.max_retries:
+                if attempts <= self.max_retries and self._can_back_off(2.0 * attempts):
                     self.retries += 1
                     self._sleep(2.0 * attempts)
                     continue

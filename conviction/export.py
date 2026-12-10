@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Sequence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "web", "index.html")
@@ -62,6 +63,26 @@ def run_shock(
     return shock.apply_shock(
         dataset, [shock.preset(preset, target or None)], certificate=certificate
     )
+
+
+def run_item(
+    dataset: str,
+    item: dict,
+    base_feed: Sequence[dict] = (),
+    certificate: dict | None = None,
+) -> dict:
+    """One judge-typed feed item through the shock machinery.
+
+    The page's add-a-document form and the shock tab answer with the same report, because
+    they are the same question: what did this item do to the desk. `apply_shock` runs the
+    desk clean and again with the item in the feed, so the answer carries the screening
+    verdict on the item, every company's probability before and after, the claims that
+    entered or left, and the bound. It runs rules-only by design, which is what makes the
+    answer identical on every host and short enough to wait for in front of a judge.
+    """
+    from . import shock
+
+    return shock.apply_shock(dataset, [item], base_feed=base_feed, certificate=certificate)
 
 
 def hosted_extras(out_dir: str) -> dict:

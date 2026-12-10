@@ -14,7 +14,7 @@ Live page: https://conviction-tau.vercel.app/
 | Problem Statement Alignment | The handbook's eight requirements are listed by name in the table at the end of this README, each with the file that implements it. Seven are in place on the committed live run; requirement 01 (Researches) is partly met, because no filings feed is connected and no sentiment is extracted from the live documents. | `conviction/agents.py`, `citations.py`, `forecast.py`, `manipulation.py`, `portfolio.py`; the eight-row table below | 7 of 8 in place, 1 partly |
 | Security | Hash-pinned CSP, same-origin JSON-only POSTs, size and field limits, HTML escaping, no eval, exec, pickle or subprocess. | `wsgi.py`, `conviction/inputs.py`, `SECURITY.md`, `tests/test_security.py` | 31 security tests |
 | Efficiency | Deterministic run with no network; model replies cached on disk; a declared token budget; the hosted page serves the committed run instead of recomputing, reads the page, its script and the committed extras once at import, and returns the big bodies gzipped with an ETag so a repeat is a 304. | `conviction/pipeline.py`, `llm_client.py`, `.cache/llm/`, `wsgi.py` | stub run 0.28 s and 26 MB peak RSS (`resource.getrusage`, re-timed after the certified shortlist added its walk-forward call); on production `/api/outputs` is 176 KB and 35 KB gzipped in 0.25 s, and a repeat is a 0.16 s 304; the page is 28.2 KB (7.4 KB gzipped) and the script 43.5 KB (14.1 KB gzipped); live mode in a throwaway clone 0.41 s warm from cache and 7.35 s when 28 Google News requests had to be made, with the 26 price payloads served from a recorded cache because Yahoo answered 429 to that host, so it is not a fully cold pull |
-| Testing | Unit, integration, adversarial and documentation-drift tests, all offline, plus the live path against recorded payloads. | `tests/`, `tests/fixtures/live/`, `docs/TEST_REPORT.md` | 270 tests, about 50 s, 81% line and branch coverage (81.15% measured on the 234-test suite, before the live-path tests), with CI failing below 79 |
+| Testing | Unit, integration, adversarial and documentation-drift tests, all offline, plus the live path against recorded payloads. | `tests/`, `tests/fixtures/live/`, `docs/TEST_REPORT.md` | 272 tests, about 50 s, 81% line and branch coverage (81.15% measured on the 234-test suite, before the live-path tests), with CI failing below 79 |
 | Accessibility | One h1, labelled controls, scoped table headers, keyboard-reachable scroll regions, a focus-trapped dialog, reduced-motion and forced-colors styles. | `conviction/web/index.html`, `conviction/web/app.js`, `tests/test_accessibility.py` | 14 tests; checked at 1280 px, screenshots in `docs/screenshots/` |
 
 ## What it does
@@ -77,10 +77,10 @@ What the committed live panel says (25 names, 300 scored calls on 12 dates, 214 
 ## Testing
 
 ```bash
-python3 -m unittest discover -s tests     # 270 tests, about 50 s, no network, no key
+python3 -m unittest discover -s tests     # 272 tests, about 50 s, no network, no key
 ```
 
-Measured on 10 December 2026: 270 tests, 0 failures, 52 s plain. Coverage was last measured on the 234-test suite at 81.15% line and branch of `conviction/` and `wsgi.py` (3392 statements, 565 missed, 1054 branches) and has not been re-measured since the live-path tests were added, so treat it as a floor rather than today's figure. `.github/workflows/ci.yml` fails the build under 79. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the network calls themselves, in `live.py` and `live_fetch.py` (the suite is offline; `tests/test_live.py` replaces the fetch and runs the whole desk against recorded payloads, which covers the parsers, the cache, the publisher matching and the fallback), the real HTTP call to the model provider (`llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
+Measured on 10 December 2026: 272 tests, 0 failures, 52 s plain. Coverage was last measured on the 234-test suite at 81.15% line and branch of `conviction/` and `wsgi.py` (3392 statements, 565 missed, 1054 branches) and has not been re-measured since the live-path tests were added, so treat it as a floor rather than today's figure. `.github/workflows/ci.yml` fails the build under 79. `ruff check .` and `mypy` are clean and run in `.github/workflows/ci.yml`. Not covered: the network calls themselves, in `live.py` and `live_fetch.py` (the suite is offline; `tests/test_live.py` replaces the fetch and runs the whole desk against recorded payloads, which covers the parsers, the cache, the publisher matching and the fallback), the real HTTP call to the model provider (`llm_client.py` 74%), the serve loop in `server.py` (43%), and browser scripting such as the focus trap and the 15 s timeout, which were checked by hand. File-by-file counts and coverage are in `docs/TEST_REPORT.md`.
 
 ## Accessibility
 
@@ -158,7 +158,7 @@ Each row is a committed output or a command you can run. The live rows are the b
 
 | Claim | Number | Where to read it |
 |---|---|---|
-| Tests | 270, all passing, about 50 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
+| Tests | 272, all passing, about 50 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
 | Verified claims | 36 verified, 0 blocked | `outputs/live/citations.json` -> `counts` |
 | Documents screened | 165 documents read (150 news, 15 macro), 0 findings on this pull; the screen is exercised by the three shocks | `outputs/live/manipulation_report.json` |
 | Limit checks | max position, max sector, min cash, max names, drawdown: all true | `outputs/live/portfolio.json` -> `limit_checks` |
@@ -188,7 +188,7 @@ Each item says what the desk does about the gap, then the gap.
 - **Filings.** The desk reads news that reports filing figures and names the publisher, because NSE and BSE refuse anonymous access. The gap is the largest in the build: no filing text is read directly on live runs.
 - **Social data.** The coordinated-hype detector runs on the stub and on items a judge adds, and says so when it has nothing to run on. There is no live social feed.
 - **News depth.** Quotes come from the headline and snippet the feed returns, with the link in the citation so a reader can check; article bodies are not on main.
-- **Hosted demo.** A cold start serves the committed run, so `/api/outputs` answers in about 0.3 s (0.25 s measured on 10 December). A feed item re-runs the whole desk: 0.14 s measured end to end on a local server with no key, and with a key set the added network time is at most four model calls for that company. The hosted instance keeps the re-run in memory only, so it resets on a cold start.
+- **Hosted demo.** A cold start serves the committed run, so `/api/outputs` answers in about 0.3 s (0.25 s measured on 10 December). A judge's item re-runs the whole desk and answers with the same report the Shock tab renders: the screening verdict on the item, every name's probability before and after, the claims that entered or left, the bound, and the debate for the company it is about. The run is deterministic and takes about 1 s; the model is tried first for that company under a hard 10 s budget (`CONVICTION_JUDGE_MODEL_SECONDS`) and the deterministic agents argue whatever it did not answer, so a request cannot hang on a provider that has stopped responding, and the panel says which engine wrote the cases. Serverless state is per instance, so the page keeps the items it added in the browser and asks `/api/feed/replay` for the same answer after a reload: the desk is deterministic, so a different instance returns the identical report. Nothing a judge adds can edit the committed bundle: the re-run writes to a temporary directory.
 - **Paper only.** The book is sized and stress-tested on paper. There is no broker connection and no order.
 
 ## Security and manipulation handling
@@ -205,7 +205,7 @@ Python 3.10 or newer, standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out   # about 0.2 s
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                     # 270 tests
+python3 -m unittest discover -s tests                                     # 272 tests
 ```
 
 You should see a summary ending in `brier on visible history: calibrated 0.2582 vs coin flip 0.25` (the out-of-sample figure), then in the browser an honesty strip (what the data is, who wrote the arguments, how good the numbers are) above 12 forecast rows. A clone with no key replays the committed model replies in `.cache/llm/`. Setting `CONVICTION_API_KEY` argues the sides live with Groq `openai/gpt-oss-120b` (declared in `outputs/run_meta.json`). Add a feed item and re-run with `python3 -m conviction add-feed-item --item '{"kind":"macro","source":"judge-feed","reliability":0.9,"title":"Emergency 50bps rate hike","text":"The central bank raised the policy rate by 50 bps."}'`.

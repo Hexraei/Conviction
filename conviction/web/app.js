@@ -287,17 +287,23 @@ function renderReasoning(data) {
   show(start);
 }
 
-// ---- market shock ----------------------------------------------------------------
-function renderShock(r) {
+// ---- market shock, and the same view for a document a judge adds -------------------
+// The Shock tab and the add-a-document form answer the same question - what did this item
+// do to the desk - so they render through one function and cannot drift apart.
+const SHOCK_IDS = {summary: "shock-summary", bound: "shock-bound", tone: "shock-tone",
+                   docs: "shock-docs", cos: "shock-cos", note: "shock-note"};
+const FEED_IDS = {summary: "feed-summary", bound: "feed-bound", tone: "feed-tone",
+                  docs: "feed-docs", cos: "feed-cos", note: "feed-note"};
+function renderShock(r, ids = SHOCK_IDS) {
   // the summary is written by the shock library in lower-case clauses; sentence case it for the page
-  $("shock-summary").textContent = sentenceCase(r.summary);
+  $(ids.summary).textContent = sentenceCase(r.summary);
   const bd = r.bound || {};
-  $("shock-bound").hidden = !bd.sentence;
-  $("shock-bound").textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
+  $(ids.bound).hidden = !bd.sentence;
+  $(ids.bound).textContent = bd.sentence ? "Bound: " + bd.sentence + "." : "";
   const t = r.market_tone || {};
-  $("shock-tone").textContent = `Market tone ${f4(t.before)} → ${f4(t.after)}. ` +
+  $(ids.tone).textContent = `Market tone ${f4(t.before)} → ${f4(t.after)}. ` +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}, reliability ${s.reliability})`).join(" ");
-  $("shock-docs").innerHTML = (r.documents || []).map(x => {
+  $(ids.docs).innerHTML = (r.documents || []).map(x => {
     const kept = x.status !== "usable";
     const why = (x.findings || []).map(g => esc(g.reason)).join(" ") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`;
     const stopped = (x.findings || []).map(g => g.excerpt).filter(Boolean)[0];
@@ -307,13 +313,13 @@ function renderShock(r) {
   }).join("") || '<p class="note">No item.</p>';
   const all = (r.companies || []).slice().sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   const cos = all.filter(c => c.changed);
-  $("shock-cos").querySelector("tbody").innerHTML = cos.map(c => row([
+  $(ids.cos).querySelector("tbody").innerHTML = cos.map(c => row([
     `<button type="button" class="lnk" data-company="${esc(c.company)}"><b>${esc(c.company)}</b></button>`,
     pct(c.before), pct(c.after), delta(c.delta, pts(c.delta)),
     c.delta > 0 ? chip("up", "up") : c.delta < 0 ? chip("down", "down") : chip("flat", "muted"),
     c.stance_before === c.stance_after ? esc(c.stance_after) : `${esc(c.stance_before)} → ${esc(c.stance_after)}`,
     `${esc(c.entered.length)} / ${esc(c.left.length)}`], ["", "n num", "n num", "n", "", "", "n num"])).join("");
-  $("shock-cos").hidden = !cos.length;
+  $(ids.cos).hidden = !cos.length;
   const lines = [];
   all.forEach(c => {
     c.entered.slice(0, 3).forEach(q => lines.push(`<p><span class="pill">entered</span> ${esc(c.company)}: ${esc(short(q.quote, 120))} <button type="button" class="lnk mono" data-q="${reg(q)}">${esc(q.passage_id)}</button></p>`));
@@ -322,7 +328,7 @@ function renderShock(r) {
   const kept = (r.documents || []).some(x => x.status !== "usable");
   if (kept && !cos.length) lines.unshift('<div class="empty" role="status"><b>Nothing moved because the item never got in.</b><p class="note">The screen kept it out of the evidence, so no agent read it. That is the feature working, not a missing result.</p></div>');
   else if (!cos.length) lines.unshift('<div class="empty" role="status"><b>No name moved.</b></div>');
-  $("shock-note").innerHTML = lines.join("") || '<p class="note">No sentence entered or left any company\'s evidence.</p>';
+  $(ids.note).innerHTML = lines.join("") || '<p class="note">No sentence entered or left any company\'s evidence.</p>';
 }
 async function runShock() {
   const preset = $("shock-preset").value, company = $("shock-company").value.trim().toUpperCase();
@@ -632,28 +638,120 @@ async function load() {
   renderEvidence(d);
   if (d.shocks && d.shocks.poison) renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison);
   else runShock();
+  const names = $("f-companies");
+  if (names) names.innerHTML = (d.forecasts || []).map(f =>
+    `<option value="${esc(f.company)}">${esc(f.sector || "")}</option>`).join("");
   route();
+  restoreFeed();
 }
 
-$("feed").addEventListener("submit", async e => {
+// The item a judge adds is stored in this browser, because the run that answers it lives
+// in one serverless instance and a reload can land on another. The desk is deterministic,
+// so the same items give the same answer anywhere: the page sends them back and the
+// function replays them, which is what makes the result survive a reload.
+const FEED_KEY = "conviction.feed.v1";
+let FEED_SHOWN = false;
+function storedItems() {
+  try { const raw = localStorage.getItem(FEED_KEY); const v = raw ? JSON.parse(raw) : []; return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function rememberItems(items) {
+  try { localStorage.setItem(FEED_KEY, JSON.stringify(items)); } catch (e) { /* private mode: the panel still works for this page */ }
+}
+function renderDebate(d) {
+  const box = $("feed-debate"), r = d && d.reasoning;
+  if (!r) { box.innerHTML = ""; return; }
+  const head = s => `<p class="kv"><span><b>stance</b>${esc((s && s.stance) || "")}</span>` +
+    `<span><b>strength</b>${esc(f2(s && s.strength))}</span></p>`;
+  const side = (title, s, empty) => {
+    s = s || {};
+    const claims = (s.claims || []).map(claimHtml).join("");
+    // a side with no case says so once: `text` is that sentence when it has no claim
+    const said = s.text ? `<p class="note">${esc(s.text)}</p>`
+                        : (claims ? "" : `<p class="note">${esc(empty)}</p>`);
+    return `<div class="side"><h3>${esc(title)}</h3>${head(s)}${claims}${said}</div>`;
+  };
+  const risk = r.risk || {};
+  const wrote = d.argued_by === "model"
+    ? "The model wrote the cases below and every quote in them passed the citation verifier."
+    : "The deterministic agents wrote the cases below. The model was tried first and did not answer inside the seconds this request allows, so the desk fell back rather than make a judge wait.";
+  box.innerHTML = `<h3 style="margin-top:20px">The desk argues ${esc(d.company)}</h3>` +
+    `<p class="note">${esc(wrote)}</p><div class="debate">` +
+    side("Bull", r.bull, "No positive evidence survived screening for this name.") +
+    side("Bear", r.bear, "No negative evidence survived screening for this name.") +
+    `<div class="side"><h3>Risk</h3>${head(risk)}` +
+    ((risk.points && risk.points.length) ? `<ul>${risk.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+      : `<p class="note">No risk flag crossed its threshold for this name.</p>`) + `</div></div>` +
+    `<p class="hot">Judge: ${esc(r.judge_note || r.judge_reason || "")}</p>`;
+}
+function showFeed(rep, ms, restored) {
+  FEED_SHOWN = true;
+  $("feed-result").hidden = false;
+  const it = rep.item || {};
+  const label = it.title ? short(it.title, 120) : short(it.text || "", 120);
+  const took = ms == null ? "" : ` \u00b7 answered in ${(ms / 1000).toFixed(1)} s`;
+  $("feed-what").innerHTML = `You added <b>${esc(label)}</b>` +
+    (it.company ? ` on <b>${esc(it.company)}</b>` : " (macro: no company)") +
+    ` \u00b7 ${esc(it.kind || "news")} \u00b7 reliability ${esc(it.reliability)}${took}` +
+    (restored ? ` \u00b7 <span class="pill">restored from your last add, replayed on this instance</span>` : "");
+  renderShock(rep, FEED_IDS);
+  renderDebate(rep.debate);
+  $("feed-apply").hidden = !restored || rep.applied;
+}
+async function submitFeed(e) {
   e.preventDefault();
   const item = Object.fromEntries(new FormData(e.target).entries());
-  const bad = {title: item.title.trim() ? "" : "Add a headline.", text: item.text.trim() ? "" : "Paste the item text.",
-               reliability: (Number(item.reliability) >= 0 && Number(item.reliability) <= 1 && item.reliability.trim() !== "") ? "" : "Reliability is a number from 0 to 1."};
-  Object.entries(bad).forEach(([k, v]) => { $("e-" + k).textContent = v; });
+  item.company = (item.company || "").trim().toUpperCase();
+  const known = new Set(((DATA && DATA.forecasts) || []).map(f => f.company));
+  const bad = {
+    text: item.text.trim() ? "" : "Paste the item text.",
+    company: item.company && known.size && !known.has(item.company) ? `No name ${item.company} in this run. Pick one of the ${known.size}, or leave it blank for a macro item.` : "",
+    reliability: (Number(item.reliability) >= 0 && Number(item.reliability) <= 1 && item.reliability.trim() !== "") ? "" : "Reliability is a number from 0 to 1."
+  };
+  Object.entries(bad).forEach(([k, v]) => { const el = $("e-" + k); if (el) el.textContent = v; });
   if (Object.values(bad).some(Boolean)) return;
   item.reliability = parseFloat(item.reliability);
   if (!item.company) delete item.company;
-  const out = $("diff"), go = $("feed-go");
+  if (!item.title.trim()) delete item.title;
+  const go = $("feed-go");
   go.disabled = true; go.textContent = "Running\u2026";
-  out.textContent = "re-running the whole desk…";
+  $("feed-result").hidden = false;
+  $("feed-summary").textContent = "The desk is screening your item, reading it and re-running. It answers in about a second; the first request after a quiet spell can take longer while the server starts.";
+  const started = Date.now();
   try {
     const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
-    const body = await r.json();
-    out.textContent = (r.ok ? "Added. The desk re-ran with it.\n" : `The desk refused it (HTTP ${r.status}).\n`) + JSON.stringify(body, null, 2);
-    if (r.ok) await load();
-  } catch (err) { out.textContent = "The desk did not answer: " + (err && err.message || err); }
-  finally { go.disabled = false; go.textContent = "Re-run the whole desk"; }
+    const body = await r.json().catch(() => null);
+    if (!r.ok || !body || body.error) {
+      $("feed-summary").textContent = "The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r.status}).`);
+      return;
+    }
+    rememberItems(body.items || []);
+    showFeed(body, Date.now() - started, false);
+  } catch (err) {
+    $("feed-summary").textContent = "The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.";
+  } finally { go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+}
+async function restoreFeed() {
+  if (window.__STATIC__ || FEED_SHOWN) return;
+  const items = storedItems();
+  if (!items.length) return;
+  try {
+    const r = await fetch("/api/feed/replay", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({items}) });
+    const body = await r.json().catch(() => null);
+    if (r.ok && body && body.item) showFeed(body, null, true);
+  } catch (e) { /* a restore that fails leaves the committed run on screen, which is honest */ }
+}
+$("feed").addEventListener("submit", submitFeed);
+$("feed-apply").addEventListener("click", async () => {
+  const items = storedItems();
+  if (!items.length) return;
+  const btn = $("feed-apply");
+  btn.disabled = true; btn.textContent = "Applying\u2026";
+  try {
+    const r = await fetch("/api/feed/replay", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({items, apply: true}) });
+    const body = await r.json().catch(() => null);
+    if (r.ok && body) { FEED_SHOWN = false; showFeed(body, null, false); await load(); }
+  } finally { btn.disabled = false; btn.textContent = "Apply this item on this instance"; }
 });
 initSort();
 load();

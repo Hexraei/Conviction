@@ -22,7 +22,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from conviction import export, inputs, pipeline, report, serving
+from conviction import export, inputs, judge, pipeline, report, serving
 from conviction.live import DIR_ENV
 from conviction.shock import ShockError
 
@@ -168,27 +168,42 @@ def configure(dataset: str, out: str, feed: str, as_of: str | None = None) -> No
     _SHOCKS.clear()
 
 
-def _feed_count(path: str) -> int:
-    """How many items the feed already holds, so a run cannot grow without bound."""
-    if not os.path.exists(path):
-        return 0
-    with open(path, encoding="utf-8") as fh:
-        return sum(1 for line in fh if line.strip())
+def _judge_out() -> str:
+    """Where a judge-triggered run writes: never the repository.
+
+    A judge adding an item must not be able to edit the committed bundle, on a host whose
+    filesystem is writable. The page reads runs from memory, so the temporary directory is
+    enough; the committed outputs stay exactly as they were checked in.
+    """
+    if "judge_out" not in _PATHS:
+        _PATHS["judge_out"] = tempfile.mkdtemp(prefix="conviction-judge-")
+    return _PATHS["judge_out"]
 
 
-def _run(model_focus: list[str] | None = None) -> dict:
+def _run(
+    model_focus: list[str] | None = None,
+    out_dir: str | None = None,
+    feed_path: str | None = None,
+    publish: bool = True,
+) -> dict:
     """One full pass of the desk. The caller holds _LOCK."""
     if DATASET in ("live", "live-nse"):
         _pin_live_cache()
+    out_dir = out_dir or _out_dir()
     out = pipeline.run(
-        DATASET, _out_dir(), feed_path=_feed_path(), as_of=_CFG["as_of"], model_focus=model_focus
+        DATASET,
+        out_dir,
+        feed_path=feed_path or _feed_path(),
+        as_of=_CFG["as_of"],
+        model_focus=model_focus,
     )
     try:
-        report.write(out, _out_dir())
+        report.write(out, out_dir)
     except OSError:
         pass
-    _STATE.clear()
-    _STATE.update(out)
+    if publish:
+        _STATE.clear()
+        _STATE.update(out)
     return out
 
 
@@ -375,28 +390,27 @@ def _over_limit(environ: dict) -> bool:
     return False
 
 
+def _publish(out: dict) -> None:
+    _STATE.clear()
+    _STATE.update(out)
+
+
 def _feed(payload: object, start_response):
-    """POST /api/feed: validate, append, re-run the desk with the model on that company only."""
-    item, problem = inputs.validate_item(payload)
-    if problem:
-        return _json(start_response, "400 Bad Request", {"error": problem})
+    """POST /api/feed: validate, append, and answer with what the item did to the desk."""
     with _LOCK:
-        room = inputs.check_feed_room(_feed_count(_feed_path()))
-        if room:
-            return _json(start_response, "400 Bad Request", {"error": room})
-        with open(_feed_path(), "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(item, ensure_ascii=False) + "\n")
-        focus = [str(item["company"]).upper()] if item.get("company") else None
-        out = _run(focus)
-    return _json(
-        start_response,
-        "200 OK",
-        {
-            "ok": True,
-            "diff": out.get("diff_vs_previous", {}),
-            "feed_items_used": out.get("feed_items_used", []),
-        },
-    )
+        status, body = judge.add(
+            DATASET, payload, _feed_path(), _judge_out(), EXTRAS.get("certificate"), _publish
+        )
+    return _json(start_response, status, body)
+
+
+def _replay(payload: object, start_response):
+    """POST /api/feed/replay: the same answer again from the items, on any instance."""
+    with _LOCK:
+        status, body = judge.replay(
+            DATASET, payload, _feed_path(), _judge_out(), EXTRAS.get("certificate"), _publish
+        )
+    return _json(start_response, status, body)
 
 
 def _served_name() -> str:
@@ -444,13 +458,18 @@ def _dispatch(environ: dict, start_response):
         # never needs a route that runs a shock just to be complete
         body = json.dumps(dict(_state(), **EXTRAS), ensure_ascii=False).encode()
         return _cached(start_response, environ, body, JSON)
-    if method == "POST" and path in ("/api/feed", "/api/shock"):
-        if path == "/api/feed" and _over_limit(environ):
+    if method == "POST" and path in ("/api/feed", "/api/feed/replay", "/api/shock"):
+        if path.startswith("/api/feed") and _over_limit(environ):
             return _json(start_response, "429 Too Many Requests", {"error": "slow down"})
         payload, error = _read_json(environ, start_response)
         if error is not None:
             return error
-        return (_feed if path == "/api/feed" else _shock)(payload, start_response)
+        handler = {
+            "/api/feed": _feed,
+            "/api/feed/replay": _replay,
+            "/api/shock": _shock,
+        }[path]
+        return handler(payload, start_response)
     return _respond(start_response, "404 Not Found", b"not found", "text/plain")
 
 

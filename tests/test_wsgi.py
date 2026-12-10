@@ -73,26 +73,51 @@ class WsgiApp(unittest.TestCase):
         self.assertEqual(len(data["forecasts"]), 12)
         self.assertIn("citations", data)
 
-    def test_feed_post_reruns_and_returns_a_diff(self):
-        status, body = call(
-            "POST",
-            "/api/feed",
-            json.dumps(
-                {
-                    "kind": "news",
-                    "company": "A07",
-                    "source": "wsgi-test",
-                    "reliability": 0.8,
-                    "title": "order win",
-                    "text": "A07 said it won an order worth 900 crore with execution starting "
-                    "next quarter.",
-                }
-            ),
-        )
+    ITEM = {
+        "kind": "news",
+        "company": "A07",
+        "source": "wsgi-test",
+        "reliability": 0.8,
+        "title": "order win",
+        "text": "A07 said it won an order worth 900 crore with execution starting next quarter.",
+    }
+
+    def test_feed_post_answers_with_what_the_item_did(self):
+        status, body = call("POST", "/api/feed", json.dumps(self.ITEM))
         self.assertTrue(status.startswith("200"))
         payload = json.loads(body)
-        self.assertTrue(payload["ok"])
-        self.assertIn("diff", payload)
+        self.assertEqual(payload["item"]["company"], "A07")
+        self.assertEqual(payload["items"], [payload["item"]])
+        self.assertFalse(payload["replayed"])
+        # the item is screened and reported like any shock document
+        self.assertEqual(payload["documents"][0]["doc_id"], "feed-000")
+        self.assertIn("status", payload["documents"][0])
+        # every company carries both sides of the comparison, so the page can show the move
+        row = next(c for c in payload["companies"] if c["company"] == "A07")
+        self.assertIsNotNone(row["before"])
+        self.assertIsNotNone(row["after"])
+        self.assertIn("summary", payload)
+        # and the debate for that company comes back with it
+        self.assertEqual(payload["debate"]["company"], "A07")
+        self.assertIn("bull", payload["debate"]["reasoning"])
+
+    def test_replay_answers_the_same_without_adding_again(self):
+        _, body = call("POST", "/api/feed", json.dumps(self.ITEM))
+        first = json.loads(body)
+        status, again = call("POST", "/api/feed/replay", json.dumps({"items": first["items"]}))
+        self.assertTrue(status.startswith("200"))
+        replay = json.loads(again)
+        self.assertTrue(replay["replayed"])
+        self.assertFalse(replay["applied"])
+        self.assertEqual(
+            [(c["company"], c["before"], c["after"]) for c in replay["companies"]],
+            [(c["company"], c["before"], c["after"]) for c in first["companies"]],
+            "the desk is deterministic: a reload on another instance gets the same answer",
+        )
+
+    def test_replay_rejects_an_empty_list(self):
+        status, _ = call("POST", "/api/feed/replay", json.dumps({"items": []}))
+        self.assertTrue(status.startswith("400"))
 
     def test_bad_json_is_rejected(self):
         status, _ = call("POST", "/api/feed", "{not json")

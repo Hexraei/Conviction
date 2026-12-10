@@ -34,6 +34,7 @@ from .bound import bound, worst_case_for
 from .corpus import chunk_document, split_sentences
 from .inputs import validate_item
 from .shock_render import render as render
+from .shock_render import summary as _summary
 
 MACRO_ID = "market"  # claims from macro documents belong to no single company
 
@@ -431,26 +432,6 @@ def _documents(
             }
         )
     return documents
-
-
-def _summary(result: dict, moved: list[dict]) -> str:
-    docs = result["documents"]
-    kept_out = [d for d in docs if d["status"] != "usable"]
-    parts = []
-    if kept_out:
-        parts.append(
-            f"{len(kept_out)} of {len(docs)} shock item(s) were kept out of the evidence "
-            f"({', '.join(sorted({d['status'] for d in kept_out}))})"
-        )
-    if moved:
-        top = moved[0]
-        parts.append(
-            f"{len(moved)} compan{'y' if len(moved) == 1 else 'ies'} changed; "
-            f"largest move {top['company']} {top['before']:.4f} to {top['after']:.4f}"
-        )
-    else:
-        parts.append("no company's probability or evidence changed")
-    return ". ".join(parts) + "."
 
 
 def main(argv: list[str] | None = None) -> int:

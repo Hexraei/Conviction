@@ -34,3 +34,33 @@ def render(result: dict[str, Any], top: int = 8) -> str:
             out.append(f"    ~ {sig['doc_id']} ({sig['polarity']:+}): {sig['quote'][:100]}")
     out += ["", result["summary"]]
     return "\n".join(out)
+
+
+def summary(result: dict[str, Any], moved: list[dict[str, Any]]) -> str:
+    """One sentence on what the item did, without calling a no-op a move.
+
+    An item can enter the evidence pool and leave every probability where it was, because
+    direction comes from a fixed word list; that is a real outcome, and the sentence says so
+    instead of reporting "largest move 0.6095 to 0.6095".
+    """
+    docs = result["documents"]
+    kept_out = [d for d in docs if d["status"] != "usable"]
+    parts = []
+    if kept_out:
+        parts.append(
+            f"{len(kept_out)} of {len(docs)} shock item(s) were kept out of the evidence "
+            f"({', '.join(sorted({d['status'] for d in kept_out}))})"
+        )
+    shifted = [c for c in moved if abs(c.get("delta") or 0.0) >= 1e-6]
+    claims = sum(len(c.get("entered") or []) + len(c.get("left") or []) for c in moved)
+    if shifted:
+        top = max(shifted, key=lambda c: abs(c["delta"]))
+        parts.append(
+            f"{len(shifted)} compan{'y' if len(shifted) == 1 else 'ies'} moved; "
+            f"largest move {top['company']} {top['before']:.4f} to {top['after']:.4f}"
+        )
+    elif claims:
+        parts.append(f"no probability moved: {claims} claim(s) entered or left the evidence pool")
+    else:
+        parts.append("no company's probability or evidence changed")
+    return ". ".join(parts) + "."
