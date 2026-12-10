@@ -31,7 +31,7 @@ Weights are from the handbook, section 2.7.
 | Citation accuracy | 20 | Every claim carries a passage id and a quote, and is re-checked against that passage before it is published. {{VERIFIED_CLAIMS}} claims verified, {{BLOCKED_CLAIMS}} blocked and listed with the reason. | `conviction/citations.py`, `outputs/live/citations.json`, the Evidence tab |
 | Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text. A red-team case list with controls runs through the same screen on the bundle the page serves, and the certification pass prices what a surviving fake could still move. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. {{BOOK}}, {{STRESS}} across the stress scenarios. | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
-| Explainability and UX | 15 | A plain-English page for the run, a glossary of every term the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
+| Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
 | Engineering | 10 | Standard library only, no runtime dependency. 326 tests run offline in about 80 seconds. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
 
 ## The eight required capabilities
@@ -51,7 +51,7 @@ Numbered as the handbook numbers them, section 2.5.
 
 ## Live judging: add a document and re-run
 
-The Shock tab has a form for one item: a headline, some text, a source and a reliability score. Submitting it posts to `/api/feed`, and the desk re-runs the whole analysis with that item in the feed. The answer is the report the tab renders:
+The Shock tab has a form for one item: kind, company, source, reliability, headline and text. Three one-click presets fill it for the handbook's own Market Shock events, a rate hike, a false fraud claim and a poisoned document. Submitting posts to `/api/feed`, and the desk re-runs the whole analysis with that item in the feed. The answer is the report the tab renders:
 
 - the screening verdict on the item, and the reason when it was held out;
 - every name's probability before and after, with the direction of the change;
