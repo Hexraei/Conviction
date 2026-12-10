@@ -119,10 +119,11 @@ document.addEventListener("click", e => { // touch has no hover: a tap on a plai
 });
 
 // ---- theme switch ---------------------------------------------------------------------------------------
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>', SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 function syncTheme() {
   const mode = root.getAttribute("data-theme-mode") || "light";
   const dark = root.getAttribute("data-theme") === "dark", t = document.querySelector("[data-theme-toggle]");
-  if (t) { t.textContent = dark ? "Light" : "Dark"; t.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme"); }
+  if (t) { t.innerHTML = dark ? SUN : MOON; t.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme"); }
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-theme-toggle]");

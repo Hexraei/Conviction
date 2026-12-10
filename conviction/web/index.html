@@ -35,15 +35,23 @@
   .wrap { max-width:1360px; margin:0 auto; padding:0 24px; }
   /* A. header: brand, what this run is, tools, then the tabs */
   header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
-  .runbar { min-height:64px; display:flex; align-items:center; gap:16px; padding-top:10px; padding-bottom:10px; }
+  .runbar { min-height:96px; display:flex; align-items:center; gap:28px; padding-top:16px; padding-bottom:16px; }
   .brand { display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 auto; }
   .mark { width:36px; height:36px; flex:none; border-radius:9px; background:var(--accent); display:grid; place-items:center; }
   .mark svg { width:22px; height:22px; stroke:var(--on-accent); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .bt { min-width:0; }
   h1 { margin:0; font:600 22px/26px var(--serif); letter-spacing:-.01em; white-space:nowrap; }
   #sub { display:block; color:var(--muted); font-size:13px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .chips { display:flex; gap:8px; align-items:center; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; }
-  .tools { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+  .chips { display:flex; gap:28px; align-items:center; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-start; }
+  .scores { display:flex; gap:28px; align-items:center; flex-shrink:0; }
+  /* a run readout: a rule, a small label, a figure. Not a pill. */
+  .runbar .chip { display:block; border:0; border-left:3px solid var(--ink); border-radius:0; background:none; padding:2px 0 2px 12px; font:600 22px/26px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); }
+  .runbar .chip .rl { display:block; font:500 12px/16px var(--sans); color:var(--muted); }
+  .runbar .chip.live { border-left-color:var(--up); color:var(--up); }
+  .runbar .chip.amber { border-left-color:var(--warn); color:var(--warn); background:none; }
+  .iconbtn { display:inline-grid; place-items:center; width:44px; height:44px; padding:0; }
+  .iconbtn svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .tools { display:flex; gap:12px; align-items:center; flex-shrink:0; }
   .chip { display:inline-block; font:600 12px/22px var(--sans); padding:0 9px; border:1px solid var(--line); background:var(--bg);
           color:var(--ink); white-space:nowrap; border-radius:3px; }
   .chip.amber { color:var(--warn); background:var(--amber-bg); border-color:var(--amber-line); }
@@ -51,7 +59,8 @@
   .chip.up { color:var(--up); }
   .chip.down { color:var(--down); }
   nav { display:flex; flex-wrap:wrap; gap:2px; padding:0; }
-  nav a { padding:10px 14px; color:var(--muted); text-decoration:none; font:600 14px/20px var(--sans); border-bottom:2px solid transparent; }
+  nav { margin-left:-18px; }
+  nav a { padding:16px 18px; color:var(--muted); text-decoration:none; font:600 15px/22px var(--sans); border-bottom:2px solid transparent; }
   nav a:hover { color:var(--ink); background:var(--hair); }
   nav a[aria-current="page"] { color:var(--accent); border-bottom-color:var(--accent); }
   main#main { max-width:1360px; margin:0 auto; padding:32px 24px 56px; }
@@ -363,11 +372,12 @@
   :root { --t-hover:120ms; --t-count:420ms; --ease:cubic-bezier(0.2,0,0,1); }
   .home-link { color:inherit; text-decoration:none; }
   .home-link:hover h1 { text-decoration:underline; text-underline-offset:4px; }
-  body[data-view="home"] .brand, body[data-view="home"] footer.site-footer { display:none; }
+  body[data-view="home"] .brand, body[data-view="home"] footer.site-footer, body[data-view="home"] #tour-btn, body[data-view="home"] #chips .rt-cut { display:none; }
   #sec-home { padding-bottom:0; }
-  .wordmark { margin:8px 0 0; font:400 clamp(64px,13vw,168px)/.85 "Archivo Black",var(--sans); letter-spacing:-.02em; text-transform:uppercase; white-space:nowrap; color:var(--ink); }
-  .tagline { margin:14px 0 2px; font:600 26px/32px var(--serif); }
-  .intro { margin:0 0 16px; color:var(--muted); font-size:16px; line-height:24px; }
+  .hero { padding:72px 0 64px; }
+  .wordmark { margin:0; font:400 clamp(64px,13vw,168px)/.85 "Archivo Black",var(--sans); letter-spacing:-.02em; text-transform:uppercase; white-space:nowrap; color:var(--ink); }
+  .tagline { margin:56px 0 0; font:600 34px/42px var(--serif); max-width:28ch; }
+  .intro { margin:28px 0 0; color:var(--muted); font-size:18px; line-height:28px; max-width:56ch; }
   .crit { list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); }
   .crit li { display:grid; grid-template-columns:minmax(200px,1fr) minmax(300px,1.5fr) minmax(0,2fr) auto; gap:4px 24px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
   .crit h2 { margin:0; font:600 16px/22px var(--serif); }
@@ -385,7 +395,7 @@
   .crit .sk { display:block; height:14px; margin:8px 0 0; }
   .crit .sk.big { width:96px; height:24px; margin:3px 0 0; }
   .crit .sk.wide { width:70%; }
-  .crit li.loading::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent, var(--hair), transparent); transform:translateX(-100%); animation:shimmer 1.6s linear infinite; pointer-events:none; }
+  .crit li.loading::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg) 85%, transparent), transparent); transform:translateX(-100%); animation:shimmer 1.6s linear infinite; pointer-events:none; }
   @keyframes shimmer { to { transform:translateX(100%); } }
   .runlist { list-style:none; margin:0; padding:0; }
   .runlist li { padding:6px 0; border-bottom:1px solid var(--hair); }
@@ -394,7 +404,7 @@
   .homefoot { margin:32px 0 0; padding:16px 0 0; border-top:1px solid var(--line); color:var(--muted); font-size:13px; line-height:19px; max-width:90ch; }
   #sec-home h2.sec { margin:28px 0 8px; font:600 18px/24px var(--serif); }
   @media (max-width: 900px) { .crit li { grid-template-columns:1fr auto; } .crit .cx { grid-column:1 / -1; } .crit .cv { grid-column:1 / -1; } .crit h2 { grid-column:1; } .crit .proof { grid-column:2; grid-row:1; } }
-  @media (max-width: 640px) { .wordmark { font-size:calc((100vw - 32px) / 7.6); } .tagline { font-size:22px; line-height:28px; } }
+  @media (max-width: 640px) { .wordmark { font-size:calc((100vw - 32px) / 7.6); } .tagline { font-size:24px; line-height:30px; margin-top:36px; } .hero { padding:40px 0 40px; } .intro { font-size:16px; line-height:24px; } .runbar { gap:16px; min-height:0; } .chips, .scores { gap:20px; } .scores { flex-basis:100%; } .chips { flex-basis:auto; } nav { margin-left:-12px; } nav a { padding:12px 12px; } }
   /* the four tables that were scrolling sideways on a phone: one row is one block, each cell labelled by its column */
   @media (max-width: 700px) {
     table.stack, #ct.stack, #drill-cases.stack, #drill-shocks.stack, #pf.stack { display:block; width:100%; min-width:0; table-layout:auto; }
@@ -441,8 +451,9 @@
     <div class="tools">
       <button class="act" type="button" id="retry" hidden>Retry</button>
       <button class="ghost" type="button" id="tour-btn" aria-haspopup="dialog">Take the tour</button>
-      <button class="ghost" type="button" id="theme-seg" data-theme-toggle aria-label="Switch to the dark theme">Dark</button>
+      <button class="ghost iconbtn" type="button" id="theme-seg" data-theme-toggle aria-label="Switch to the dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
+    <div class="scores" id="scores" role="group" aria-label="How good the forecast score is"></div>
   </div>
   <div class="wrap">
     <nav aria-label="Views" id="tabs">
@@ -459,16 +470,18 @@
 <!--NOSCRIPT-->
 <main id="main" tabindex="-1">
   <section id="sec-home" data-tab="home" aria-label="Home">
+    <div class="hero">
     <p class="wordmark" role="heading" aria-level="1">Conviction</p>
     <p class="tagline">Which NSE stocks will beat the index, and can you prove it?</p>
     <p class="intro">A research desk that scores <span id="home-n"></span>NSE names, shows its reasoning, and says when it has no skill.</p>
+    </div>
     <ul class="crit" id="crit" aria-label="The six scoring criteria, each with its proof">
-      <li class="loading" data-crit="forecast"><h2>Forecast<span class="wt">weight 20</span></h2><p class="cv"><span class="sk big"></span></p><p class="cx">Its odds that a stock beats the index, scored against a coin flip.</p><a class="proof" href="#forecast">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
-      <li class="loading" data-crit="citations"><h2>Citations<span class="wt">weight 20</span></h2><p class="cv"><span class="sk big"></span></p><p class="cx">Every quote it shows is checked word for word against its source.</p><a class="proof" href="#evidence">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
-      <li class="loading" data-crit="manipulation"><h2>Manipulation resistance<span class="wt">weight 20</span></h2><p class="cv"><span class="sk big"></span></p><p class="cx">Planted fakes and hidden instructions are run through the screen, and the misses are listed.</p><a class="proof" href="#evidence">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
-      <li class="loading" data-crit="risk"><h2>Risk<span class="wt">weight 15</span></h2><p class="cv"><span class="sk big"></span></p><p class="cx">A paper book with limits, and the worst loss it expects over the forecast window.</p><a class="proof" href="#forecast">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
-      <li class="loading" data-crit="ux"><h2>Explainability and UX<span class="wt">weight 15</span></h2><p class="cv"><span class="sk big"></span></p><p class="cx">Every view explains itself, and one tab says it all without jargon.</p><a class="proof" href="#plain">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
-      <li class="loading" data-crit="engineering"><h2>Engineering<span class="wt">weight 10</span></h2><p class="cv"><span class="sk big"></span></p><p class="cx">Standard library only, with tests that run offline.</p><a class="proof" href="#how">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
+      <li class="loading" data-crit="forecast"><h2>Forecast<span class="wt">weight 20</span></h2><p class="cv"><span class="sk big"></span><span class="sk wide"></span></p><p class="cx">Its odds that a stock beats the index, scored against a coin flip.</p><a class="proof" href="#forecast">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
+      <li class="loading" data-crit="citations"><h2>Citations<span class="wt">weight 20</span></h2><p class="cv"><span class="sk big"></span><span class="sk wide"></span></p><p class="cx">Every quote it shows is checked word for word against its source.</p><a class="proof" href="#evidence">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
+      <li class="loading" data-crit="manipulation"><h2>Manipulation resistance<span class="wt">weight 20</span></h2><p class="cv"><span class="sk big"></span><span class="sk wide"></span></p><p class="cx">Planted fakes and hidden instructions are run through the screen, and the misses are listed.</p><a class="proof" href="#evidence">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
+      <li class="loading" data-crit="risk"><h2>Risk<span class="wt">weight 15</span></h2><p class="cv"><span class="sk big"></span><span class="sk wide"></span></p><p class="cx">A paper book with limits, and the worst loss it expects over the forecast window.</p><a class="proof" href="#forecast">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
+      <li class="loading" data-crit="ux"><h2>Explainability and UX<span class="wt">weight 15</span></h2><p class="cv"><span class="sk big"></span><span class="sk wide"></span></p><p class="cx">Every view explains itself, and one tab says it all without jargon.</p><a class="proof" href="#plain">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
+      <li class="loading" data-crit="engineering"><h2>Engineering<span class="wt">weight 10</span></h2><p class="cv"><span class="sk big"></span><span class="sk wide"></span></p><p class="cx">Standard library only, with tests that run offline.</p><a class="proof" href="#how">See the proof<span class="ar" aria-hidden="true">&#8594;</span></a></li>
     </ul>
     <h2 class="sec">What you can run</h2>
     <ul class="runlist">

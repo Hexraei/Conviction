@@ -3,9 +3,9 @@
 const $ = id => document.getElementById(id);
 const n0 = v => Number(v).toLocaleString("en-IN");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SEEN_KEY = "conviction.home.counted.v1";
-const seen = () => { try { return sessionStorage.getItem(SEEN_KEY) === "1"; } catch (e) { return false; } };
-const mark = () => { try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) { /* private mode: it just counts again next visit */ } };
+// The count runs once per page load. Moving between tabs and back never repeats it.
+let counted = false;
+const HOLD_MS = 600; // the skeleton stays long enough to be read as a skeleton, even when the run arrives at once
 const num = v => typeof v === "number" && isFinite(v);
 
 // each reader returns {to, fmt, unit} or null when the run does not carry the figure
@@ -67,23 +67,22 @@ function fill(d) {
   const home = $("sec-home");
   if (!home) return;
   // count up only on the first paint of a session, and only if the page is on screen
-  const animate = !REDUCED && !seen() && home.style.display !== "none";
-  if (animate) mark();
+  const animate = !REDUCED && !counted && home.style.display !== "none";
+  if (animate) counted = true;
   home.querySelectorAll("#crit li").forEach(li => paint(li, READERS[li.dataset.crit](d), animate));
   const names = (d.forecasts || []).length;
   $("home-n").textContent = names ? `${names} ` : "";
-  const none = /no measurable skill/.test((d.calibration || {}).reading || "");
   const cutoff = d.as_of ? new Date(d.as_of + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"}) : "";
   $("homefoot").firstChild.textContent =
     (cutoff ? `Cutoff ${cutoff}. ` : "") +
-    (none ? "The score does not beat a coin flip, so read the forecasts as a method, not as advice. " : "The score is a record, not a promise. ") +
-    "The book is paper only. ";
+    "Every score is tested against a coin flip and reported either way. The book is paper only, with no real orders. ";
 }
 
 function fail() {
   document.querySelectorAll("#crit li").forEach(li => paint(li, null, false));
 }
 
-document.addEventListener("conviction:data", e => fill(e.detail));
-document.addEventListener("conviction:fail", fail);
-if (window.__DATA__) fill(window.__DATA__); // a static snapshot can deliver its run before this module loads
+const later = fn => { const wait = REDUCED ? 0 : Math.max(0, HOLD_MS - performance.now()); wait ? setTimeout(fn, wait) : fn(); };
+document.addEventListener("conviction:data", e => later(() => fill(e.detail)));
+document.addEventListener("conviction:fail", () => later(fail));
+if (window.__DATA__) later(() => fill(window.__DATA__)); // a static snapshot can deliver its run before this module loads

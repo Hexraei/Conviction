@@ -35,6 +35,7 @@ function delta(v, text) {
   return `<span class="num ${dir}">${dir === "flat" ? "" : GLYPH[dir] + " "}${text}</span>`;
 }
 const chip = (text, tone = "") => `<span class="chip ${tone}">${esc(text)}</span>`;
+const readout = (label, value, tone = "") => `<span class="chip ${tone}"><span class="rl">${esc(label)}</span>${esc(value)}</span>`;
 const STANCE_TONE = {constructive: "amber", neutral: "", cautious: "muted"};
 const stanceChip = st => st ? chip(st, STANCE_TONE[st] || "") : DASH;
 const dayMonth = iso => {
@@ -103,9 +104,10 @@ function renderHonesty(d) {
     `<br><span class="hot">${none ? "NO MEASURABLE SKILL" : "SKILL: SEE READING"}</span> ` +
     (c.skill_vs_coin_flip == null ? "" : `(${esc(sgn(c.skill_vs_coin_flip))} ± ${esc(f4(c.brier_standard_error))})`);
   // The run bar says what the run is, in the same words as the footer. A missing value reads as a dash.
-  $("chips").innerHTML = chip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive ? "up" : "amber") +
-    chip(d.as_of ? "cutoff " + dayMonth(d.as_of) : "cutoff \u2013", "muted") +
-    chip(b.calibrated == null ? "Brier \u2013" : "Brier " + f4(b.calibrated) + ", coin flip " + f4(b.coin_flip_0_5), "muted");
+  $("chips").innerHTML = chip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive && !failed ? "live" : "amber") +
+    readout("Cutoff", d.as_of ? dayMonth(d.as_of) : "\u2013", "rt-cut");
+  $("scores").innerHTML = readout("Brier", b.calibrated == null ? "\u2013" : f4(b.calibrated)) +
+    readout("Coin flip", b.coin_flip_0_5 == null ? "\u2013" : f4(b.coin_flip_0_5));
   $("sub").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why.`;
   // findings are counted per document; "kept out" is only the ones whose action took the document or a passage out of the evidence
   const fnd = ((d.screening || {}).findings || []);
