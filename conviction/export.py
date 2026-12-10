@@ -174,7 +174,15 @@ def _inline_script(html: str, data: dict) -> str:
         f"<script>window.__DATA__={blob};window.__STATIC__=true;</script>\n"
         f'<script type="module">\n{script}\n</script>'
     )
-    return html.replace(MODULE_TAG, inline, 1)
+    html = html.replace(MODULE_TAG, inline, 1)
+    # the other scripts the page loads go in too, so the snapshot has the theme switch, tooltips and tour
+    for name, kind in (("theme.js", ""), ("manipulation.js", ' type="module"'), ("ui.js", ' type="module"')):
+        tag = f'<script{kind} src="{name}"></script>'
+        path = os.path.join(HERE, "web", name)
+        if tag in html and os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                html = html.replace(tag, f"<script{kind}>\n{fh.read()}\n</script>", 1)
+    return html
 
 
 def export(outputs: dict, out_dir: str, site_dir: str) -> str:

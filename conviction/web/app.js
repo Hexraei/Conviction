@@ -715,7 +715,7 @@ $("drawer").addEventListener("keydown", e => {
 });
 
 // ---- views ------------------------------------------------------------------------
-const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence", "manipulation"];
+const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence", "manipulation", "how", "data", "help"];
 function showView(view, only) {
   if (!VIEWS.includes(view)) view = "forecast";
   document.querySelectorAll("#tabs a").forEach(a => {
@@ -726,6 +726,7 @@ function showView(view, only) {
   });
   closeDrawer();
   closePanel(false);
+  document.dispatchEvent(new CustomEvent("conviction:view", {detail: view}));
 }
 function route() {
   const q = new URLSearchParams(location.search).get("view");
@@ -787,6 +788,7 @@ async function load() {
   catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
   DATA = d;
+  document.dispatchEvent(new CustomEvent("conviction:data", {detail: d})); // the tooltips, tour and pages read the run from here
   $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names runs in the background and can take several minutes on this free host.`;
   if (window.__STATIC__) {
     const form = $("feed");

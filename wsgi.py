@@ -33,7 +33,6 @@ DATASET = os.environ.get("CONVICTION_DATASET") or os.path.join(HERE, "data", "st
 DATASET = DATASET if DATASET in ("live", "live-nse") else os.path.abspath(DATASET)
 WEB = os.path.join(HERE, "conviction", "web", "index.html")
 APP_JS = os.path.join(HERE, "conviction", "web", "app.js")
-MANIP_JS = os.path.join(HERE, "conviction", "web", "manipulation.js")
 REPO_OUTPUTS = os.path.join(HERE, "outputs")
 REPO_CACHE = os.path.join(HERE, "data", "cache", "live")
 # A committed live pull, when the repository carries one: the bundle the desk read, and the
@@ -64,7 +63,8 @@ if _LIVE:  # a committed live pull wins over the stub, and says so on the page
     REPO_OUTPUTS = LIVE_OUTPUTS
 PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
 APP_JS_BYTES = _read_asset(APP_JS)
-MANIP_JS_BYTES = _read_asset(MANIP_JS)
+# the other scripts the page loads, each read once at import like app.js
+STATIC_JS = {f"/{n}": _read_asset(os.path.join(HERE, "conviction", "web", n)) for n in ("theme.js", "ui.js", "manipulation.js")}
 MANIP_JSON = os.path.join(REPO_OUTPUTS, "manipulation.json")  # absent until a run writes it
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
 
@@ -450,10 +450,10 @@ def _dispatch(environ: dict, start_response):
         if not APP_JS_BYTES:
             return _respond(start_response, "404 Not Found", b"not found", "text/plain")
         return _cached(start_response, environ, APP_JS_BYTES, "text/javascript; charset=utf-8")
-    if method == "GET" and path == "/manipulation.js":
-        if not MANIP_JS_BYTES:
+    if method == "GET" and path in STATIC_JS:
+        if not STATIC_JS[path]:
             return _respond(start_response, "404 Not Found", b"not found", "text/plain")
-        return _cached(start_response, environ, MANIP_JS_BYTES, "text/javascript; charset=utf-8")
+        return _cached(start_response, environ, STATIC_JS[path], "text/javascript; charset=utf-8")
     if method == "GET" and path == "/api/manipulation":
         body = _read_asset(MANIP_JSON)  # per request, so a fresh run shows without a restart
         if not body:

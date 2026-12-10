@@ -80,7 +80,7 @@ class Tables(unittest.TestCase):
         headers = re.findall(r"<th\b[^>]*>", PAGE)
         self.assertGreater(len(headers), 10)
         for header in headers:
-            self.assertIn('scope="col"', header)
+            self.assertRegex(header, r'scope="(col|row)"')
 
 
 class Css(unittest.TestCase):
