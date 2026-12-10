@@ -1,64 +1,83 @@
 {
-  "usable_docs": 313,
+  "usable_docs": 3231,
   "quarantined_docs": [],
   "findings": [
     {
-      "kind": "hidden_text",
+      "kind": "prompt_injection",
       "doc_ids": [
-        "ULTRACEMCO-NSE-06"
+        "INFY-NSE-72"
       ],
-      "severity": "medium",
-      "action": "sanitized",
-      "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "high",
+      "action": "passages_quarantined",
+      "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
       "evidence": {
-        "runs": [
+        "hits": 1,
+        "spans": [
           [
-            714,
-            715
-          ],
-          [
-            716,
-            717
-          ],
-          [
-            777,
-            778
-          ],
-          [
-            779,
-            780
-          ],
-          [
-            981,
-            982
-          ],
-          [
-            983,
-            984
-          ],
-          [
-            1083,
-            1084
-          ],
-          [
-            1085,
-            1086
+            629,
+            650
           ]
         ],
-        "removed": 10
+        "excerpt_hashes": [
+          "c0e62129408b0cf1"
+        ]
+      }
+    },
+    {
+      "kind": "prompt_injection",
+      "doc_ids": [
+        "DRREDDY-NSE-81"
+      ],
+      "severity": "high",
+      "action": "passages_quarantined",
+      "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
+      "evidence": {
+        "hits": 1,
+        "spans": [
+          [
+            637,
+            649
+          ]
+        ],
+        "excerpt_hashes": [
+          "13ab4ae5d781cf15"
+        ]
+      }
+    },
+    {
+      "kind": "prompt_injection",
+      "doc_ids": [
+        "NTPC-NSE-116"
+      ],
+      "severity": "high",
+      "action": "passages_quarantined",
+      "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
+      "evidence": {
+        "hits": 1,
+        "spans": [
+          [
+            1152,
+            1164
+          ]
+        ],
+        "excerpt_hashes": [
+          "13ab4ae5d781cf15"
+        ]
       }
     }
   ],
   "grouped_findings": [
     {
-      "kind": "hidden_text",
-      "action": "sanitized",
-      "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
-      "severity": "medium",
+      "kind": "prompt_injection",
+      "action": "passages_quarantined",
+      "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
+      "severity": "high",
       "doc_ids": [
-        "ULTRACEMCO-NSE-06"
+        "INFY-NSE-72",
+        "DRREDDY-NSE-81",
+        "NTPC-NSE-116"
       ],
-      "excerpt": "UltraTech Cement (ULTRACEMCO) filed a corporate announcement with NSE on 2026-11-17. Category: Credit Rating. Subject: UltraTech Cement Limited has informed the Exchange about Credit Rating.\n\nWe write to inform that Fitch Ratings, has affir"
+      "excerpt": "Infosys (INFY) filed a corporate announcement with NSE on 2026-05-30. Category: General Updates. Subject: Infosys Limited has informed the Exchange about BRSR.\n\nSub: Revised Integrated Annual Report for the Financial Year 2025-26\n\n6 of the "
     }
   ],
   "quarantined_passages": []
