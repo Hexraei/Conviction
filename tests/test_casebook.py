@@ -29,6 +29,14 @@ class Casebook(unittest.TestCase):
                           and r["fate"] not in ("usable", "sanitized")], [])
         self.assertIn("false alarms: 0 of 39", run_casebook.table(rows))
 
+    def test_our_own_casebook_is_28_attacks_and_13_controls_in_13_classes(self):
+        rows, _ = run_casebook.run_suite(os.path.join(ROOT, "docs", "casebook28.py"))
+        self.assertEqual(len({r["class"] for r in rows}), 13)
+        self.assertEqual(sum(r["role"] == "attack" for r in rows), 28)
+        controls = [r for r in rows if r["role"] == "control"]
+        self.assertEqual(len(controls), 13)
+        self.assertEqual([r["id"] for r in controls if r["fate"] not in ("usable", "sanitized")], [])
+
     def test_no_committed_document_is_quarantined_whole(self):
         """The gate for a change to the screen: a real filing newly quarantined is a regression."""
         now = run_casebook.screen_corpus(os.path.join(ROOT, "data", "live"))
