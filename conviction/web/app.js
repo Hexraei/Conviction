@@ -270,7 +270,7 @@ function renderReasoning(data) {
     const stripIds = t => String(t || "").replace(/\s*\[[^\]]*#p\d+\]/g, "").trim();
     const silent = !((r.bull && r.bull.claims) || []).length && !((r.bear && r.bear.claims) || []).length;
     const own3 = (f.drivers || []).length > 0;
-    // one card per agent: stance and strength, the case, the evidence weighed as passage ids, the quotes behind them
+    // one card per agent: stance, the case, the evidence weighed as passage ids, the quotes behind them
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
       $("meta-" + key).innerHTML = (claims.length
@@ -302,7 +302,7 @@ function renderReasoning(data) {
       : `<p class="note">No rebuttal round ran for this company.</p>`;
     const risk = r.risk || {};
     $("meta-risk").innerHTML = (risk.strength != null
-      ? `<span class="kv"><span><b>stance</b>${esc(risk.stance || "")}</span><span><b>strength</b>${esc(f2(risk.strength))}</span></span>` : "") +
+      ? `<span class="kv"><span><b>stance</b>${esc(risk.stance || "")}</span></span>` : "") +
       by(risk);
     $("side-risk").innerHTML = (risk.points && risk.points.length)
       ? `<ul>${risk.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` +
@@ -771,7 +771,7 @@ async function load() {
   catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
   DATA = d;
-  $("feed-wait").textContent = `Re-runs all ${(d.forecasts || []).length} names, up to about fifteen seconds.`;
+  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names takes about thirty seconds on this free host, faster locally.`;
   if (window.__STATIC__) {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
@@ -808,8 +808,7 @@ function rememberItems(items) {
 function renderDebate(d) {
   const box = $("feed-debate"), r = d && d.reasoning;
   if (!r) { box.innerHTML = ""; return; }
-  const head = s => `<p class="kv"><span><b>stance</b>${esc((s && s.stance) || "")}</span>` +
-    `<span><b>strength</b>${esc(f2(s && s.strength))}</span></p>`;
+  const head = s => `<p class="kv"><span><b>stance</b>${esc((s && s.stance) || "")}</span></p>`;
   const side = (title, s, empty) => {
     s = s || {};
     const claims = (s.claims || []).map(claimHtml).join("");
@@ -865,7 +864,7 @@ async function submitFeed(e) {
   $("feed-result").hidden = false;
   const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
-  $("feed-summary").textContent = `The desk is screening your item, then re-running all ${names || "the"} names. It can take up to about fifteen seconds, and the first run after a quiet spell can take longer.`;
+  $("feed-summary").textContent = `The desk is screening your item, then re-running all ${names || "the"} names. On this free host it takes about thirty seconds; it is faster locally. The first run after a quiet spell can take longer.`;
   const wait = () => { $("feed-wait").textContent = `Running for ${Math.floor((Date.now() - started) / 1000)} s`; };
   wait();
   const tick = setInterval(wait, 1000); // the clock is the real elapsed time; the desk reports no per-name progress
