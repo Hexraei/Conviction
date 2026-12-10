@@ -15,10 +15,8 @@ from datetime import datetime
 from functools import lru_cache
 
 from .adapter import DataAdapter, PriceRow
-
-from .config import BUDGET, EVIDENCE, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
+from .config import BUDGET, EVIDENCE
 from .corpus import Corpus, reads_as_prose, split_sentences
-from .stance import stance_from_balance
 from .debate_evidence import (
     NO_BEAR_CASE,
     NO_BULL_CASE,
@@ -29,6 +27,7 @@ from .debate_evidence import (
     reads_for,
     split_by_side,
 )
+from .injected import injected_passages, keep_injected_first
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 from .providers import TokenLedger
 from .stance import stance_from_balance
@@ -203,11 +202,7 @@ class ResearchAgent:
         cards: list[EvidenceCard] = []
         injected_ids: set[str] = set()
         seen_sentences: set = set()
-        # An item someone typed into the desk is read whatever it says. Retrieval ranks by
-        # relevance to a fixed topic query, so a claim about an auditor never surfaces as a
-        # candidate under a company's earnings query and no agent ever sees it. The injected
-        # passages are seeded into every topic for that company instead.
-        seeded = self._injected_passages(company)
+        seeded = injected_passages(self.corpus, company)
         for topic, query in TOPIC_QUERIES:
             hits = list(seeded) + self.corpus.retrieve(
                 query,
@@ -252,28 +247,11 @@ class ResearchAgent:
                     )
                     if len(cards) >= EVIDENCE["top_k"] * len(TOPIC_QUERIES):
                         break
-        # Sorting by signal strength would drop a claim that carries no sentiment word and
-        # no number, which is what a rumour looks like, so the injected sentences keep their
-        # slots and the rest fill what is left.
-        injected_cards = [c for c in cards if c.card_id in injected_ids]
-        rest = [c for c in cards if c.card_id not in injected_ids]
-        rest.sort(key=lambda c: -abs(c.signal) * c.reliability)
-        room = max(BUDGET["max_evidence_cards"] - len(injected_cards), 0)
-        cards = injected_cards + rest[:room]
+        cards = keep_injected_first(cards, injected_ids, BUDGET["max_evidence_cards"])
         if not cards:
             cards = self._headline_cards(company)
         self.ledger.spend(sum(len(c.quote) // 4 for c in cards))
         return EvidencePack(company=company, sector=sector, stats=stats, cards=cards)
-
-    def _injected_passages(self, company: str) -> list[tuple[object, float]]:
-        """The passages of any item typed into the desk: this company's, or market-wide."""
-        return [
-            (p, 1.0)
-            for p in self.corpus.passages
-            if "injected" in (getattr(p, "flags", ()) or ())
-            and p.status == "usable"
-            and (not p.company or p.company == company)
-        ]
 
     def _headline_cards(self, company: str) -> list[EvidenceCard]:
         """Cards from the company's own recent headlines, when no topic query matched.

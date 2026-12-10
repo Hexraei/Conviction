@@ -411,7 +411,7 @@ function renderShock(r, ids = SHOCK_IDS) {
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}${s.reliability == null || s.reliability === "" ? "" : `, reliability ${s.reliability}`})`).join(" ");
   // an item the desk admitted but could not check: its own wording, the weight of a blocked reason
   const UNVERIFIED = "Admitted, not verified. No filing or reliable report corroborates this claim, so the desk carries it as an unverified claim and does not treat it as fact.";
-  const unverified = x => x.verification === "unverified" || (x.findings || []).some(g => g.kind === "unverified_claim");
+  const unverified = x => x.verification === "unverified" || (x.findings || []).some(g => g.kind === "unverified_news");
   const docs = r.documents || [];
   const nBlocked = docs.filter(x => x.status !== "usable").length, nUnv = docs.filter(x => x.status === "usable" && unverified(x)).length;
   const counts = docs.length ? `<p class="note">${docs.length - nBlocked} admitted (${nUnv} of them unverified), ${nBlocked} blocked or quarantined.</p>` : "";
