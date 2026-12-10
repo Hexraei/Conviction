@@ -1,39 +1,21 @@
 # Test report
 
-Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Linux, no network, no API key, from a clean checkout of this tree. Re-run it with the commands in the last section.
+The test counts and wall time below were measured on this tree on 10 December 2026, Linux, no network, no API key. The coverage figures are older: they were measured on the 234-test suite and have not been re-measured since the live-path tests were added, so they are a floor, not today's number. Re-run it all with the commands in the last section.
 
 ## Result
 
 | Measure | Figure |
 |---|---|
-| Tests discovered and run | 307 |
+| Tests discovered and run | 319 |
 | Failures, errors, skips | 0, 0, 0 |
-| Wall time, plain run | 51.5 s (66.9 s before the shared certify baseline and the sentiment cache) |
-| Wall time under coverage | about 176 s, run in three chunks (63 s, 19 s, 94 s) |
-| Line and branch coverage of `conviction/` and `wsgi.py` | 81.15% (3392 statements, 565 missed; 1054 branches), measured on 10 December 2026 on the 234-test suite; not re-measured since the live-path tests were added. CI now fails under 79 |
-| ruff (E, F, I, B, UP, 100 columns) | 0 findings |
-| mypy | 0 errors in 33 source files |
-
-## What the 310 tests are
-
-| File | Tests | What it checks |
-|---|---|---|
-| `tests/test_pipeline.py` | 33 | The whole desk on the stub: citations, verification refusals, forecast, portfolio limits, stress tests, run diff |
-| `tests/test_certify.py` | 35 | Adversarial certification: attack library, the gate on what counts as an attack, certified number, sizing |
-| `tests/test_security.py` | 36 | Response headers, CSP script-src 'self', 413/400/415/403/500 paths, escaping of hostile text, path handling, no eval, exec, pickle or subprocess |
-| `tests/test_shock.py` | 26 | Handbook shocks, quarantine behaviour, model keys never seen by shock runs |
-| `tests/test_accessibility.py` | 14 | Page structure: one h1, labelled controls, scoped table headers, focus, reduced motion, forced colors |
-| `tests/test_cli.py` | 9 | `run`, `inspect`, `export`, `serve`, `add-feed-item` and their refusals |
-| `tests/test_ui_plumbing.py` | 10 | Shock endpoint, cold-start serving of the committed run, static export |
-| `tests/test_agentic.py`, `test_polarity.py`, `test_reasoning.py` | 7, 7, 7 | Model path with a fake provider and the reply cache, sentence polarity, the reasoning block |
-| `tests/test_live.py` | 28 | The live path against recorded payloads: the bundle parses and validates, the cache is written with a URL per request, the whole desk runs with the network dead, publisher names match as Google News prints them, a headline is not quoted twice, and a committed live bundle is served while half a bundle falls back to the stub |
-| `tests/test_docs.py` | 8 | Numbers in the docs match the constants in code, and the test count quoted in the docs matches discovery |
-| `tests/test_wsgi.py` | 9 | The hosted entry point answers the same routes, gzips the big bodies, and answers a matching ETag with a 304 |
-| `tests/test_limits.py`, `test_budget.py`, `test_prompts_doc.py` | 4, 3, 1 | File, function and argument size caps; the token budget; PROMPTS.md equals the prompts the code sends |
+| Wall time, plain run | 79.7 s |
+| Line and branch coverage of `conviction/` and `wsgi.py` | 81.15% (3392 statements, 565 missed; 1054 branches), measured on the 234-test suite before the live-path tests were added and not re-measured since. CI fails under 79 |
+| ruff (E, F, I, B, UP, 100 columns) | 0 findings, from the CI run on this tree |
+| mypy | 0 errors, from the CI run on this tree |
 
 ## What is covered
 
-Per-module line and branch coverage from the same run, every module in `conviction/` plus `wsgi.py` (the modules split out of larger ones, `adapter_files`, `bound`, `certify_render`, `live_fetch`, `pipeline_support` and `shock_render`, are included):
+Per-module line and branch coverage from the 234-test coverage run, every module in `conviction/` plus `wsgi.py` (the modules split out of larger ones, `adapter_files`, `bound`, `certify_render`, `live_fetch`, `pipeline_support` and `shock_render`, are included):
 
 | Module | Statements | Cover |
 |---|---|---|
@@ -82,7 +64,7 @@ Per-module line and branch coverage from the same run, every module in `convicti
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 310 tests, about 50 s
+python3 -m unittest discover -s tests                 # 319 tests, about 82 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report
