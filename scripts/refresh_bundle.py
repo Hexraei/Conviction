@@ -42,6 +42,8 @@ def main(argv: list[str] | None = None) -> int:
 
     step("run the desk", ["-m", "conviction", "run", "--dataset", args.dataset, "--out", args.out])
     step("certify the run", ["-m", "conviction.certify", "--dataset", args.dataset, "--out", args.out])
+    step("write the calibration dots", ["scripts/build_calibration_points.py", "--dataset", args.dataset,
+                                         "--out", args.out])
     if not args.skip_site:
         # export re-runs the desk with whatever dataset it is given and writes into --out, so
         # the dataset has to be passed here too: the default is the stub, and leaving it off is
