@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from collections.abc import Sequence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -180,7 +181,13 @@ def _inline_script(html: str, data: dict) -> str:
     html = html.replace(MODULE_TAG, inline, 1)
     # the other scripts go in too, so the snapshot has the theme switch, tooltips and tour
     module = ' type="module"'
-    for name, kind in (("theme.js", ""), ("manipulation.js", module), ("ui.js", module)):
+    for name, kind in (
+        ("theme.js", ""),
+        ("vendor/echarts.js", ""),
+        ("charts.js", ""),
+        ("manipulation.js", module),
+        ("ui.js", module),
+    ):
         tag = f'<script{kind} src="{name}"></script>'
         path = os.path.join(HERE, "web", name)
         if tag in html and os.path.exists(path):
@@ -211,6 +218,7 @@ def export(outputs: dict, out_dir: str, site_dir: str) -> str:
                 payload = fh.read()
             with open(os.path.join(site_dir, name), "w", encoding="utf-8") as fh:
                 fh.write(payload)
+    shutil.copytree(os.path.join(HERE, "web", "fonts"), os.path.join(site_dir, "fonts"), dirs_exist_ok=True)
     with open(os.path.join(site_dir, ".nojekyll"), "w", encoding="utf-8") as fh:
         fh.write("")
     return path

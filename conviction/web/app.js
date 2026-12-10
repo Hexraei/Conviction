@@ -181,7 +181,27 @@ function renderVerdict(d) {
     k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
     `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
       : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
-    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>`;
+    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>` +
+    caveatHtml(c, none) + reliabilityHtml(c);
+}
+// the figure and its caveat sit in one block: the expected excess is never read without the score's own record
+function caveatHtml(c, none) {
+  const b = c.brier || {};
+  if (b.calibrated == null) return "";
+  return `<p class="caveat"><b>Read the return with this.</b> The expected excess is a model estimate, not a promise. ` +
+    (none ? `On calls it was not fitted on, the score has no measurable skill: Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`
+      : `On calls it was not fitted on, the score has Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`) + `</p>`;
+}
+// when the score says 60 to 80%, how often did the name actually beat the index? One row per probability bucket.
+function reliabilityHtml(c) {
+  const rows = (c.reliability_buckets || []).filter(r => r && r.n != null);
+  if (!rows.length) return "";
+  const range = r => { const m = /^(\d+)-(\d+)%$/.exec(r.bucket || ""); return m ? [Number(m[1]) / 100, Number(m[2]) / 100] : null; };
+  const off = rows.filter(r => { const g = range(r); return g && (r.observed_rate < g[0] || r.observed_rate > g[1]); }).length;
+  return `<div class="rel"><h3>How often each probability came true</h3>` +
+    `<table aria-label="Reliability by probability bucket"><thead><tr><th scope="col">Score gave</th><th scope="col" class="n">Calls</th><th scope="col" class="n">Beat the index</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><th scope="row">${esc(r.bucket)}</th><td class="n">${esc(r.n)}</td><td class="n">${(r.observed_rate * 100).toFixed(1)}%</td></tr>`).join("") +
+    `</tbody></table><p class="note">A calibrated score would land inside each range. ${off} of ${rows.length} buckets landed outside theirs.</p></div>`;
 }
 // the four steps between a filing and a number, each with a count read from the run itself
 function renderStrip(d) {

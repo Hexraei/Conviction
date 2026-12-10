@@ -8,14 +8,19 @@
 <meta name="description" content="Conviction argues every NSE large cap bull against bear, publishes a probability that it beats the index, and shows the exact quoted sentence behind each claim.">
 <script src="theme.js"></script>
 <style>
-  :root { color-scheme:light; --bg:#f4f5f7; --panel:#ffffff; --line:#d5dbe3; --hair:#e8ebf0; --ink:#141a22; --muted:#4d5767; --accent:#0a6469;
-          --on-accent:#ffffff; --accent-soft:#e3f1f1; --up:#0a7547; --down:#b02339; --warn:#7c4d00; --amber-bg:#fff3d6; --amber-line:#e3c06a;
-          --shadow:0 1px 2px rgba(20,26,34,.06); --scrim:rgba(20,26,34,.45); --hdr:112px;
-          --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
-          --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-          --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,"Times New Roman",serif; }
-  :root[data-theme="dark"] { color-scheme:dark; --bg:#0d1015; --panel:#141820; --line:#2a313c; --hair:#1d232c; --ink:#e4e8ee; --muted:#a0a9b6; --accent:#4cc3bc;
-          --on-accent:#06201f; --accent-soft:#12302f; --up:#4cc38a; --down:#f27d88; --warn:#f2b04d; --amber-bg:#2a2118; --amber-line:#5a4520;
+  @font-face { font-family:"Fraunces"; src:url("fonts/fraunces.woff2") format("woff2"); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Switzer"; src:url("fonts/switzer-400.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Switzer"; src:url("fonts/switzer-500.woff2") format("woff2"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"Switzer"; src:url("fonts/switzer-600.woff2") format("woff2"); font-weight:600 700; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight:100 800; font-style:normal; font-display:swap; }
+  :root { color-scheme:light; --bg:#f4efe4; --panel:#fffcf5; --line:#d6cdb9; --hair:#e7dfcd; --ink:#1c1b17; --muted:#59554a; --accent:#1b6b3f;
+          --on-accent:#ffffff; --accent-soft:#e0eddc; --up:#1b6b3f; --down:#a8302b; --warn:#7c4d00; --amber-bg:#f8ecc9; --amber-line:#d9bb6a;
+          --shadow:none; --scrim:rgba(28,27,23,.45); --hdr:112px;
+          --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+          --sans:Switzer,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+          --serif:Fraunces,"Iowan Old Style",Palatino,Georgia,serif; }
+  :root[data-theme="dark"] { color-scheme:dark; --bg:#15140f; --panel:#1d1b15; --line:#38352b; --hair:#27251d; --ink:#ece7d9; --muted:#aaa493; --accent:#5cc08a;
+          --on-accent:#0a2014; --accent-soft:#1a2e20; --up:#5cc08a; --down:#f08a82; --warn:#f2b04d; --amber-bg:#2a2118; --amber-line:#5a4520;
           --shadow:none; --scrim:rgba(0,0,0,.6); }
   * { box-sizing:border-box; }
   html { background:var(--bg); scroll-padding-top:calc(var(--hdr) + 16px); -webkit-text-size-adjust:100%; }
@@ -23,8 +28,9 @@
   a { color:var(--ink); text-decoration-color:var(--muted); text-underline-offset:3px; }
   a:hover { text-decoration-color:var(--ink); }
   code, .mono { font-family:var(--mono); font-size:12px; }
-  .n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; line-height:1.2; }
-  .num { font-variant-numeric:tabular-nums; font-weight:600; line-height:1.2; }
+  .n, .num, .big, .cell .imp { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .n { text-align:right; white-space:nowrap; line-height:1.2; }
+  .num { font-weight:600; line-height:1.2; }
   .wrap { max-width:1360px; margin:0 auto; padding:0 24px; }
   /* A. header: brand, what this run is, tools, then the tabs */
   header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
@@ -59,7 +65,7 @@
   /* B. verdict card */
   .vcard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 28px; box-shadow:var(--shadow); }
   .vrow { display:flex; align-items:flex-end; gap:32px; flex-wrap:wrap; }
-  .vmain .num { font:600 46px/1.15 var(--serif); letter-spacing:-.01em; display:block; }
+  .vmain .num { font:600 46px/1.15 var(--mono); letter-spacing:-.02em; display:block; }
   .vmain .cap, .vk .cap { display:block; color:var(--muted); font-size:12px; line-height:16px; }
   .vk .num { font-size:24px; display:block; }
   .strip { list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border:1px solid var(--line); border-radius:12px; background:var(--panel); box-shadow:var(--shadow); counter-reset:step; }
@@ -130,7 +136,7 @@
   .cell { padding:12px 16px; border-right:1px solid var(--line); }
   .cell:last-child { border-right:0; }
   .cell .nm { color:var(--muted); font-size:12px; line-height:16px; min-height:32px; }
-  .cell .imp { font:600 20px/24px var(--sans); font-variant-numeric:tabular-nums; margin:4px 0 8px; }
+  .cell .imp { font:600 20px/24px var(--mono); font-variant-numeric:tabular-nums; margin:4px 0 8px; }
   .cell .lim { height:4px; background:var(--line); position:relative; }
   .cell .lim i { position:absolute; left:0; top:0; bottom:0; background:var(--down); }
   /* forms */
@@ -157,7 +163,7 @@
   .judge p { margin:0 0 8px; max-width:72ch; }
   .judge .jstance { font:600 20px/24px var(--sans); }
   .verdict { display:flex; gap:16px; align-items:baseline; margin:0 0 8px; flex-wrap:wrap; }
-  .big { font:600 32px/1.2 var(--sans); font-variant-numeric:tabular-nums; }
+  .big { font:600 32px/1.2 var(--mono); font-variant-numeric:tabular-nums; }
   .kv { display:flex; gap:24px; flex-wrap:wrap; font-size:13px; margin:0 0 8px; }
   .kv span b { color:var(--muted); font-weight:400; margin-right:8px; }
   .pill { font:12px var(--mono); padding:1px 6px; border:1px solid var(--line); border-radius:6px; color:var(--muted); background:var(--bg); }
@@ -322,34 +328,15 @@
   }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
-  .hero-chart svg { display:block; width:100%; max-width:420px; height:auto; }
-  .cal-dots svg, .map-wide svg { display:block; width:100%; height:auto; }
-  .cal-dots svg { max-width:660px; }
-  .g-big { font:700 26px var(--mono); fill:var(--ink); }
-  .g-track { stroke:var(--hair); }
-  .g-band { stroke:var(--accent); opacity:.35; }
-  .g-tick { stroke:var(--line); }
-  .g-needle { stroke:var(--ink); }
-  .g-hub { fill:var(--ink); }
-  .g-name { font:700 15px var(--sans); fill:var(--ink); }
-  .g-call { font:400 12px var(--sans); fill:var(--muted); }
-  .g-lab { font:400 11px var(--sans); fill:var(--muted); }
-  .g-val { font:700 12px var(--mono); fill:var(--ink); }
-  .d-dot { fill:var(--muted); opacity:.45; }
-  .d-rate { fill:var(--accent); }
-  .d-line { stroke:var(--accent); stroke-width:2; }
-  .d-perfect { stroke:var(--line); stroke-dasharray:4 4; }
-  .d-axis { stroke:var(--line); }
-  .d-lab { font:400 11px var(--sans); fill:var(--muted); }
-  .d-n { font:700 10px var(--mono); fill:var(--accent); }
-  .tile rect { fill:var(--hair); }
-  .tile.in rect { fill:var(--up); opacity:.16; }
-  .tile.out rect { fill:var(--down); opacity:.10; }
-  .tile.cert rect { stroke:var(--accent); stroke-width:1.5; }
-  .t-mark { fill:var(--accent); }
-  .t-name { font:600 10px var(--sans); fill:var(--ink); }
-  .t-name.big { font:700 13px var(--sans); }
-  .t-n { font:400 9px var(--mono); fill:var(--muted); }
+  .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
+  .rel { margin-top:16px; max-width:520px; }
+  .rel h3 { margin:0 0 6px; }
+  .rel table { table-layout:auto; }
+  .rel th, .rel td { height:36px; }
+  h2[tabindex="-1"]:focus { outline:none; }
+  .ec { width:100%; }
+  .hero-chart .ec { max-width:440px; }
+  .cal-dots .ec { max-width:680px; }
   .map-list { display:none; margin:8px 0 0; padding-left:20px; }
   .map-legend .k { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 10px; vertical-align:-1px; }
   .map-legend .k.in { background:var(--up); opacity:.5; }
@@ -696,6 +683,7 @@
   <div class="dhead"><h2 id="drawer-title">Source: where this number comes from</h2><button class="ghost" type="button" id="drawer-close">Close</button></div>
   <div id="drawer-body"></div>
 </aside>
+<script src="vendor/echarts.js"></script>
 <script src="charts.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="manipulation.js"></script>

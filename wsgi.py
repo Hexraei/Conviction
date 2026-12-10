@@ -63,10 +63,7 @@ if _LIVE:  # a committed live pull wins over the stub, and says so on the page
     REPO_OUTPUTS = LIVE_OUTPUTS
 PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
 APP_JS_BYTES = _read_asset(APP_JS)
-# the other scripts the page loads, each read once at import like app.js
-WEB_DIR = os.path.join(HERE, "conviction", "web")
-_JS = ("theme.js", "ui.js", "manipulation.js", "charts.js")
-STATIC_JS = {f"/{n}": _read_asset(os.path.join(WEB_DIR, n)) for n in _JS}
+STATIC = serving.static_assets(os.path.join(HERE, "conviction", "web"))  # scripts, charts, fonts
 MANIP_JSON = os.path.join(REPO_OUTPUTS, "manipulation.json")  # absent until a run writes it
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
 
@@ -99,7 +96,7 @@ SECURITY_HEADERS = [
 # because the page sets bar widths through style, which cannot execute code.
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; "
-    "img-src 'self' data:; connect-src 'self'; base-uri 'none'; "
+    "img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; "
     "form-action 'none'; frame-ancestors 'none'"
 )
 # Cached bodies are revalidated every time: a feed post re-runs the desk, so the data
@@ -452,10 +449,8 @@ def _dispatch(environ: dict, start_response):
         if not APP_JS_BYTES:
             return _respond(start_response, "404 Not Found", b"not found", "text/plain")
         return _cached(start_response, environ, APP_JS_BYTES, "text/javascript; charset=utf-8")
-    if method == "GET" and path in STATIC_JS:
-        if not STATIC_JS[path]:
-            return _respond(start_response, "404 Not Found", b"not found", "text/plain")
-        return _cached(start_response, environ, STATIC_JS[path], "text/javascript; charset=utf-8")
+    if method == "GET" and path in STATIC:
+        return _cached(start_response, environ, *STATIC[path])
     if method == "GET" and path == "/api/manipulation":
         body = _read_asset(MANIP_JSON)  # per request, so a fresh run shows without a restart
         if not body:
