@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 from wsgiref.util import setup_testing_defaults
 
@@ -125,6 +126,61 @@ class WsgiApp(unittest.TestCase):
 
     def test_unknown_path_is_404(self):
         self.assertTrue(call("GET", "/nope")[0].startswith("404"))
+
+
+class Rerun(unittest.TestCase):
+    """The background route: a job id at once, then the answer when the desk is done."""
+
+    ITEM = {
+        "kind": "news",
+        "company": "A07",
+        "source": "rerun-test",
+        "reliability": 0.8,
+        "title": "order win",
+        "text": "A07 said it won an order worth 900 crore with execution starting next quarter.",
+    }
+
+    def setUp(self):
+        """A re-run appends to the feed the whole module shares, so put the file back after."""
+        self.feed = wsgi._feed_path()
+        before = None
+        if os.path.exists(self.feed):
+            with open(self.feed, "rb") as fh:
+                before = fh.read()
+
+        def restore():
+            if before is None:
+                if os.path.exists(self.feed):
+                    os.remove(self.feed)
+            else:
+                with open(self.feed, "wb") as fh:
+                    fh.write(before)
+
+        self.addCleanup(restore)
+
+    def test_a_rerun_answers_with_a_job_and_the_job_reaches_done(self):
+        status, body = call("POST", "/api/rerun", json.dumps(self.ITEM))
+        self.assertTrue(status.startswith("202"), status)
+        job = json.loads(body)
+        self.assertEqual(sorted(job), ["job_id", "started_at"])
+        state: dict = {}
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            status, body = call("GET", "/api/rerun/" + job["job_id"])
+            self.assertTrue(status.startswith("200"), status)
+            state = json.loads(body)
+            self.assertIn(state["status"], ("queued", "running", "done", "failed"))
+            self.assertGreaterEqual(state["elapsed_s"], 0)
+            if state["status"] in ("done", "failed"):
+                break
+            time.sleep(0.1)
+        self.assertEqual(state.get("status"), "done", state)
+        self.assertEqual(state["result"]["item"]["company"], "A07")
+
+    def test_an_unknown_job_id_is_a_404(self):
+        status, body = call("GET", "/api/rerun/job-not-a-real-one")
+        self.assertTrue(status.startswith("404"), status)
+        self.assertIn("error", json.loads(body))
 
 
 class Transfer(unittest.TestCase):
