@@ -619,13 +619,67 @@ function renderPlain(d) {
   const failed = (ds.warnings || []).some(w => String(w).startsWith("LIVE FETCH FAILED"));
   const live = /live/i.test(String(ds.root || "")) && !failed;
   $("plain-box").innerHTML =
-    `<p><b>Before you read on.</b> ${live ? "These prices are real NSE prices." : "This is an offline, anonymised practice market, not today's prices" + (failed ? " (a live fetch was tried and failed)." : ".")}</p>` +
-    `<p>${s ? `The model wrote the bull case for ${esc(s.bull)} of ${esc(n)} companies and the bear case for ${esc(s.bear)}; fixed rules wrote the rest.` : esc(m.note || "")} Every quoted sentence is checked word for word against its source.</p>` +
-    `<p>${/no measurable skill/.test(c.reading || "")
-      ? `On past data the score was <b>no better than flipping a coin</b> (error ${esc(f4(b.calibrated))} against ${esc(f4(b.coin_flip_0_5))} for a coin, measured on data it was not fitted to). The percentages below rank names; they are not a promise.`
-      : esc(c.reading || "")}</p>`;
+    `<div><h3>The prices</h3><p>${live ? "These are real NSE prices." : "An offline, anonymised practice market, not today's prices" + (failed ? " (a live fetch was tried and failed)." : ".")}</p></div>` +
+    `<div><h3>Who wrote it</h3><p>${s ? `The model wrote the bull case for ${esc(s.bull)} of ${esc(n)} companies and the bear case for ${esc(s.bear)}; fixed rules wrote the rest.` : esc(m.note || "")} Every quote is checked word for word against its source.</p></div>` +
+    `<div><h3>How good is it</h3><p>${/no measurable skill/.test(c.reading || "")
+      ? `On past data the score was <b>no better than a coin flip</b> (error ${esc(f4(b.calibrated))} against ${esc(f4(b.coin_flip_0_5))}, on data it was not fitted to). Read the percentages as a ranking, not a promise.`
+      : esc(c.reading || "")}</p></div>`;
   $("explain").innerHTML = renderMarkdown(d.explain_md);
   addListen($("explain"));
+  structurePlain($("explain"));
+}
+// The written report is long. Show it as a short summary, one row per holding, and folded sections for the rest.
+function structurePlain(root) {
+  const kids = [...root.children];
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const sections = [];
+  let cur = null;
+  kids.forEach(k => { if (k.tagName === "H3") { cur = {h: k, body: []}; sections.push(cur); } else if (cur) cur.body.push(k); });
+  if (!sections.length) return;
+  const out = document.createDocumentFragment();
+  sections.forEach(sec => {
+    const title = sec.h.textContent.trim();
+    if (/^What the desk concluded/i.test(title)) {
+      const box = mk("div", "plain-intro");
+      const [lead, ...rest] = sec.body;
+      rest.forEach(p => { p.classList.add("meta"); box.append(p); });
+      if (lead) {
+        lead.textContent = lead.textContent.replace(/^A quick orientation\.\s*/i, "");
+        const d = mk("details"); d.append(mk("summary", "", "How the desk read the data"), lead);
+        box.append(d);
+      }
+      out.append(box);
+    } else if (/^The paper portfolio/i.test(title)) {
+      const list = mk("div", "holds");
+      list.append(mk("h3", "", title));
+      let h = null, tail = null;
+      sec.body.forEach(p => {
+        const t = p.textContent, m = /^(.+?) \((.+?)\), about ([\d.]+)% of the paper book\./.exec(t);
+        if (m) {
+          h = mk("article", "hold");
+          const n = mk("div", "hn"); n.append(mk("b", "", m[1]), mk("span", "", m[2]));
+          const w = mk("div", "hw", m[3] + "%"); w.append(mk("small", "", "of the book"));
+          const body = mk("div", "hs");
+          h.append(n, w, body);
+          list.append(h);
+        } else if (h && /^In plain words:/i.test(t)) {
+          const sent = t.replace(/^In plain words:\s*/i, ""); h.querySelector(".hs").append(mk("p", "", sent.charAt(0).toUpperCase() + sent.slice(1)));
+        } else if (h && /^(Main reason|Price context)/i.test(t)) {
+          let d = h.querySelector("details");
+          if (!d) { d = mk("details"); d.append(mk("summary", "", "The reason and the price")); h.querySelector(".hs").append(d); }
+          d.append(p);
+        } else { tail = p; tail.classList.add("cashline"); h = null; list.append(p); }
+      });
+      out.append(list);
+    } else {
+      const d = mk("details", "fold plainfold");
+      if (/What could make this wrong/i.test(title)) d.open = true;
+      const sm = mk("summary"); sm.append(mk("h3", "", title));
+      d.append(sm, ...sec.body);
+      out.append(d);
+    }
+  });
+  root.replaceChildren(out);
 }
 // Hindi and Tamil summaries: read aloud with the device's own voice, only if it has one for the language
 const LISTEN = [{lang: "hi-IN", name: "Hindi", head: "\u0939\u093f\u0902\u0926\u0940"}, {lang: "ta-IN", name: "Tamil", head: "\u0ba4\u0bae\u0bbf\u0bb4\u0bbf\u0bb2\u0bcd"}];
