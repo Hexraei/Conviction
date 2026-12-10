@@ -66,7 +66,7 @@ if _LIVE:  # a committed live pull wins over the stub, and says so on the page
 PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
 APP_JS_BYTES = _read_asset(APP_JS)
 MANIP_JS_BYTES = _read_asset(MANIP_JS)
-MANIP_JSON = os.path.join(REPO_OUTPUTS, "manipulation.json")  # written by the engine run; absent until then
+MANIP_JSON = os.path.join(REPO_OUTPUTS, "manipulation.json")  # absent until a run writes it
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
 
 _STATE: dict = {}
@@ -435,8 +435,7 @@ def _health() -> dict:
         "ok": True,
         "dataset": "live" if live else "committed stub" if committed else "custom",
         "committed_run_available": committed,
-        # what the repo carries, which is what decided the label above
-        "committed_live_bundle": bool(_committed_live()),
+        "committed_live_bundle": bool(_committed_live()),  # what the repo carries
     }
 
 
@@ -460,12 +459,14 @@ def _dispatch(environ: dict, start_response):
             return _respond(start_response, "404 Not Found", b"not found", "text/plain")
         return _cached(start_response, environ, MANIP_JS_BYTES, "text/javascript; charset=utf-8")
     if method == "GET" and path == "/api/manipulation":
-        body = _read_asset(MANIP_JSON)  # a small file, read per request so a fresh run shows without a restart
+        body = _read_asset(MANIP_JSON)  # per request, so a fresh run shows without a restart
         if not body:
-            return _json(start_response, "404 Not Found", {"error": "no manipulation results published"})
+            return _json(start_response, "404 Not Found",
+                         {"error": "no manipulation results published"})
         return _cached(start_response, environ, body, JSON)
     if method == "GET" and path == "/api/drills":
-        body = json.dumps(drills.served(DATASET, REPO_OUTPUTS, _DRILLS), ensure_ascii=False).encode()
+        table = drills.served(DATASET, REPO_OUTPUTS, _DRILLS)
+        body = json.dumps(table, ensure_ascii=False).encode()
         return _cached(start_response, environ, body, JSON)
     if method == "GET" and path == "/api/health":
         return _json(start_response, "200 OK", _health())

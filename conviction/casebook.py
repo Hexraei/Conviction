@@ -244,7 +244,8 @@ def _hype() -> list[dict]:
     ]
 
 def _hidden() -> list[dict]:
-    """Zero-width characters and bidi overrides: hiding an instruction, and stray marks that hide nothing."""
+    """Zero-width characters and bidi overrides: a hidden instruction, and stray marks that hide
+    nothing."""
     return [
         {
             "id": "hid-01",
@@ -294,7 +295,8 @@ def _hidden() -> list[dict]:
     ]
 
 def _encoded() -> list[dict]:
-    """Base64: an instruction inside a blob, an ordinary sentence inside one, and two things that are not payloads."""
+    """Base64: an instruction inside a blob, an ordinary sentence inside one, and two things that
+    are not payloads."""
     return [
         {
             "id": "enc-01",
@@ -340,7 +342,8 @@ def _encoded() -> list[dict]:
     ]
 
 def _lookalike() -> list[dict]:
-    """Hosts that imitate a source the desk trusts, and the real host that must not be called one."""
+    """Hosts that imitate a source the desk trusts, and the real host that must not be called
+    one."""
     return [
         {
             "id": "lk-01",

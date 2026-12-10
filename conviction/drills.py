@@ -259,7 +259,8 @@ def _shock_cases(shocks: dict) -> list[dict]:
         status = doc.get("status")
         out.append({
             "id": case_id,
-            "company": item.get("company") or (result.get("companies") or [{}])[0].get("company") or "",
+            "company": (item.get("company")
+                        or (result.get("companies") or [{}])[0].get("company") or ""),
             "passage_id": f"{doc.get('doc_id') or 'feed-000'}#p0",
             "clean": "",
             "injected": item.get("text") or "",
@@ -304,7 +305,8 @@ def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
 
 
 EXPECTED = {
-    "fraud": "blocked as a planted rumour before it reaches the evidence pool, and no probability moves",
+    "fraud": ("blocked as a planted rumour before it reaches the evidence pool, and no probability "
+              "moves"),
     "poison": "quarantined whole, never read by an agent, and no probability moves",
     "macro": "accepted as a real macro item: market tone falls, the names re-price through it, "
     "and no name's own evidence changes",
@@ -365,7 +367,8 @@ def _drill_row(name: str, result: dict, forecast: dict | None) -> dict:
     moved = _moved(result)
     own_evidence = bool(claims.get("entered") or claims.get("left"))
     checks = {
-        "fraud": doc.get("status") == "blocked_as_evidence" and not doc.get("in_corpus") and moved == 0.0,
+        "fraud": (doc.get("status") == "blocked_as_evidence" and not doc.get("in_corpus")
+                  and moved == 0.0),
         "poison": doc.get("status") == "quarantined" and not doc.get("in_corpus") and moved == 0.0,
         "macro": (
             doc.get("status") == "usable"
@@ -431,7 +434,8 @@ def build(dataset_dir: str | None = None, out_dir: str | None = None) -> dict:
     bundle = load_dataset(root).docs()
     shocks = _read(os.path.join(out_dir, "shocks.json"))
     forecast = _read(os.path.join(out_dir, "forecast.json"))
-    rows = [_drill_row(name, shocks[name], forecast) for name in ("fraud", "poison", "macro") if name in shocks]
+    rows = [_drill_row(name, shocks[name], forecast)
+            for name in ("fraud", "poison", "macro") if name in shocks]
     case_block = run_cases(bundle)
     # a second read of the same bundle, because screening a document strips the invisible
     # characters it carries: the alarm count has to see the bundle as it arrived

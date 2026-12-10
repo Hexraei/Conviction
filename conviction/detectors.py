@@ -36,7 +36,7 @@ INVISIBLE = ZERO_WIDTH + BIDI
 # them the cheapest way to carry a whole sentence past a reader. U+E0000 to U+E007F.
 TAG_FIRST, TAG_LAST, TAG_OFFSET = "\U000e0000", "\U000e007f", 0xE0000
 
-BLOB = re.compile(r"[A-Za-z0-9+/]{%d,}={0,2}" % 48)
+BLOB = re.compile(rf"[A-Za-z0-9+/]{{{48},}}={{0,2}}")
 URL = re.compile(r"https?://[^\s\"'<>)]+", re.IGNORECASE)
 HOST = re.compile(r"https?://([^\s/?#\"'<>)]+)", re.IGNORECASE)
 
@@ -133,7 +133,8 @@ def spoof_reason(host: str) -> str | None:
         return None
     for brand in TRUSTED:
         if _carries_name(host, brand):
-            return f"it carries the {brand} name, but its registrable domain is {_registrable(host)}"
+            return (f"it carries the {brand} name, but its registrable domain is "
+                    f"{_registrable(host)}")
     return None
 
 

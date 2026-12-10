@@ -21,9 +21,9 @@ from support import OUTPUTS, PAGE, ROOT, STUB
 
 DATASET, OUT = str(STUB), str(OUTPUTS)
 
-from conviction import detectors, drills
-from conviction.adapter import Doc, load_dataset
-from conviction.manipulation import screen
+from conviction import detectors, drills  # noqa: E402
+from conviction.adapter import Doc, load_dataset  # noqa: E402
+from conviction.manipulation import screen  # noqa: E402
 
 NEW_KINDS = {"hidden_text", "encoded_payload", "lookalike_source"}
 
@@ -177,7 +177,8 @@ class ManipulationContract(unittest.TestCase):
 
     def test_the_top_level_keys_are_the_agreed_four(self):
         self.assertEqual(set(self.api), {"corpus", "detectors", "cases", "limits"})
-        self.assertEqual(set(self.api["corpus"]), {"documents", "injected_cases", "clean_documents"})
+        self.assertEqual(set(self.api["corpus"]),
+                         {"documents", "injected_cases", "clean_documents"})
 
     def test_every_detector_row_has_the_agreed_fields(self):
         self.assertTrue(self.api["detectors"])
@@ -197,8 +198,10 @@ class ManipulationContract(unittest.TestCase):
         self.assertEqual(self.api["corpus"]["documents"], self.api["corpus"]["clean_documents"])
         for row in self.api["detectors"]:
             mine = [c for c in cases if c["detector"] == row["id"]]
-            self.assertEqual(row["caught"], sum(1 for c in mine if c["verdict"] == "caught"), row["id"])
-            self.assertEqual(row["missed"], sum(1 for c in mine if c["verdict"] == "missed"), row["id"])
+            self.assertEqual(row["caught"],
+                             sum(1 for c in mine if c["verdict"] == "caught"), row["id"])
+            self.assertEqual(row["missed"],
+                             sum(1 for c in mine if c["verdict"] == "missed"), row["id"])
 
     def test_nothing_was_missed_and_the_shocks_are_in_the_list(self):
         self.assertEqual(sum(1 for c in self.api["cases"] if c["verdict"] == "missed"), 0)
