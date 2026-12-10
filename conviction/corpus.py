@@ -73,6 +73,97 @@ def split_sentences(text: str) -> list[Sentence]:
     return out
 
 
+_PROSE_VERBS = frozenset(
+    """
+    is are was were be been being has have had do does did will would can could may might must
+    said says reported reports report expects expect expected grew grow grows grown rose rise
+    rises risen fell fall falls fallen added adds noted notes remains remain remained increased
+    increase increases decreased decrease decreases recorded records posted posts registered
+    registers clocked clocks witnessed witnesses continues continue continued announced announces
+    informed informs stated states declared declares approved approves provided provides providing
+    based including includes include estimated estimates estimate plans plan planned reached
+    reaches stands stood came come made make makes took take takes given gives give set sets saw
+    sees seen keeps keep kept wrote writes written told tells tell thinks think believes believe
+    holds hold held gains gain gained lost loses driving delivers deliver delivered underscores
+    demonstrate demonstrated expand expanded investing invest reflecting reflects affirm affirms
+    balancing balance resulted resulting
+    """.split()
+)
+
+# Plural nouns that would otherwise pass for a verb because they end in s.
+_PROSE_NOUNS = frozenset(
+    """
+    growth figures details business businesses sales services shares risks costs operations
+    segments revenues profits charges loans deposits margins orders results holdings gains losses
+    customers markets products solutions capabilities initiatives efficiencies rates volumes
+    period periods quarter quarters year years months days
+    """.split()
+)
+
+_TABLE_POINTER = re.compile(
+    r"\btables?\s+(?:below|above|that follow)\b|\bin the table\b|\btable (?:below|above)\b", re.I
+)
+
+# Openers that mark a filing form rather than a statement about the business.
+_FORM_OPENERS = (
+    "particulars",
+    "category:",
+    "subject:",
+    "name of the entity",
+    "details regarding",
+    "sr. no",
+    "sr no",
+    "annexure",
+    "note:",
+    "notes:",
+)
+
+
+def _reads_as_verb(token: str) -> bool:
+    clean = re.sub(r"[^A-Za-z']", "", token).lower()
+    if not clean:
+        return False
+    if clean in _PROSE_VERBS:
+        return True
+    if clean in _PROSE_NOUNS:
+        return False
+    if len(clean) >= 5 and (clean.endswith("ed") or clean.endswith("ing")):
+        return True
+    return len(clean) >= 4 and clean.endswith("s") and not clean.endswith("ss")
+
+
+def reads_as_prose(text: str) -> bool:
+    """Whether a quoted sentence reads as a statement rather than a table fragment.
+
+    The desk quotes sentences as its drivers, and a filing's tables split into rows that look
+    like sentences to a sentence splitter: column headers, label-and-number runs, form fields.
+    A quote has to carry eight words or more, at least one verb, under a quarter digits and
+    percent signs, an opening capital rather than a mid-row start or a form label, and a full
+    stop, so what the page shows is something a person could read out loud.
+    """
+    tokens = text.split()
+    if len(tokens) < 8:
+        return False
+    compact = "".join(tokens)
+    if not compact:
+        return False
+    if sum(c.isdigit() or c == "%" for c in compact) / len(compact) >= 0.25:
+        return False
+    if _TABLE_POINTER.search(text):
+        return False
+    body = text.lstrip(' \t\n\u2022\u25aa-\u2013\u2014*"\'\u201c\u2018(')
+    if not body or not (body[0].isupper() or body[0].isdigit()):
+        return False
+    if body.split()[0].endswith(":"):
+        return False
+    if " ".join(body.lower().split()).startswith(_FORM_OPENERS):
+        return False
+    tail = text.rstrip().rstrip('"\u2019\u201d)]')
+    if not tail or tail[-1] not in ".!?":
+        return False
+    return any(_reads_as_verb(t) for t in tokens)
+
+
 def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
     """Split a document into paragraph-ish passages, keeping offsets."""
     passages: list[Passage] = []

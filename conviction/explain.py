@@ -12,6 +12,8 @@ dataset's provenance over another's.
 
 from __future__ import annotations
 
+from .corpus import reads_as_prose
+
 LIVE_MANIFEST = "live-nse"
 
 ANONYMISED = (
@@ -131,7 +133,10 @@ def _plain_one(holding: dict, forecast: dict) -> list[str]:
         f"That is a lean, not a certainty."
     )
     if forecast.get("drivers"):
-        d = forecast["drivers"][0]
+        d = next(
+            (q for q in forecast["drivers"] if reads_as_prose(q["claim"])),
+            forecast["drivers"][0],
+        )
         lines.append(f'Main reason, from the dataset: "{d["claim"]}" ({d["passage_id"]}).')
     pc = forecast.get("price_context", {})
     if pc:
