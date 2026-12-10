@@ -101,9 +101,12 @@ def _external_row() -> dict:
         "attacks": int(external.get("attacks") or external.get("cases") or 0),
         "admitted_after": int(external.get("admitted_after") or 0),
         "admitted_before": int(external.get("admitted_before") or 0),
-        "controls": str(external.get("controls") or ""),
+        "controls": int(external.get("controls") or 0),
+        "controls_flagged_before": int(external.get("controls_flagged_before") or 0),
+        "controls_flagged_after": int(external.get("controls_flagged_after") or 0),
         "shares_cases": bool(external.get("shares_cases")),
-        "counted": "Read from the reviewer's own file; the numbers are theirs, not ours.",
+        "counted": ("Read from the reviewer's own file, which holds the before and after runs "
+                    "and the case objects every count here was computed from."),
     })
     return row
 

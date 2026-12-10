@@ -248,15 +248,34 @@ class ManipulationContract(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as fh:
             json.dump({"label": "An independent suite", "author": "an independent reviewer",
                        "artifact": "conviction/casebook.py", "classes": 13, "attacks": 26,
-                       "admitted_after": 0, "admitted_before": 26,
-                       "controls": "39 benign controls, 1 false alarm"}, fh)
+                       "admitted_after": 0, "admitted_before": 26, "controls": 39,
+                       "controls_flagged_before": 1, "controls_flagged_after": 0}, fh)
         with mock.patch.object(suites, "EXTERNAL_SUITE", path):
             api = drills.manipulation_api(self.report, {})
         ext = api["suites"]["items"][1]
         self.assertTrue(ext["artifact_present"])
         self.assertEqual(ext["artifact"], "conviction/casebook.py")
         self.assertEqual((ext["attacks"], ext["classes"], ext["admitted_after"],
-                          ext["admitted_before"]), (26, 13, 0, 26))
+                          ext["admitted_before"], ext["controls"]), (26, 13, 0, 26, 39))
+        # the committed artifact's published counts are recomputed from its own two runs
+        committed = suites._read(suites.EXTERNAL_SUITE)
+        self.assertTrue(committed, "docs/external-suite.json is in the tree")
+        for run in committed["runs"]:
+            attacks = [r for r in run["cases"] if r["role"] == "attack"]
+            controls = [r for r in run["cases"] if r["role"] == "control"]
+            self.assertEqual(run["counts"]["attacks"], len(attacks), run["name"])
+            self.assertEqual(run["counts"]["classes"], len({r["class"] for r in attacks}))
+            self.assertEqual(run["counts"]["controls"], len(controls))
+            self.assertEqual(run["counts"]["admitted"],
+                             sum(1 for r in attacks if r["fate"] == "usable"), run["name"])
+        before, after = committed["runs"]
+        self.assertEqual(committed["admitted_before"], before["counts"]["admitted"])
+        self.assertEqual(committed["admitted_after"], after["counts"]["admitted"])
+        self.assertEqual(committed["attacks"], after["counts"]["attacks"])
+        self.assertEqual(committed["classes"], after["counts"]["classes"])
+        self.assertEqual(committed["controls"], after["counts"]["controls"])
+        self.assertFalse(committed["shares_cases"], "the outside suite shares no case with ours")
+
         # the outside suite's attacks are never folded into our row
         self.assertEqual(api["suites"]["items"][0]["cases"], len(api["cases"]))
         self.assertEqual(api["corpus"]["injected_cases"], len(api["cases"]))

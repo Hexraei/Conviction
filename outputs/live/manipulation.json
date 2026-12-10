@@ -381,10 +381,18 @@
    {
     "id": "external",
     "label": "An independent suite",
-    "author": "run by someone outside this project",
+    "author": "written by an outside reviewer against the screen at commit 704a8fc, then re-run unchanged against the hardened screen",
     "artifact": "docs/external-suite.json",
-    "artifact_present": false,
-    "state": "docs/external-suite.json is not in this tree, so this row shows no figure from this suite. It is here so the gap is visible: a missing row would read as a suite that does not exist."
+    "artifact_present": true,
+    "classes": 13,
+    "attacks": 26,
+    "admitted_after": 0,
+    "admitted_before": 26,
+    "controls": 39,
+    "controls_flagged_before": 1,
+    "controls_flagged_after": 0,
+    "shares_cases": false,
+    "counted": "Read from the reviewer's own file, which holds the before and after runs and the case objects every count here was computed from."
    }
   ]
  }
