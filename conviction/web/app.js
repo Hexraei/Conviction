@@ -52,7 +52,7 @@ function claimHtml(claim) {
     ? ` <a href="${safeUrl(claim.source_url)}" target="_blank" rel="noopener">source</a>` : "";
   return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
          `<p class="note"><button type="button" class="lnk mono" data-q="${reg(claim)}">${esc(claim.passage_id)}</button> ` +
-         `${esc(claim.doc_id)} · reliability ${esc(claim.reliability)}${source}</p></div>`;
+         `${esc(claim.doc_id)}${claim.reliability == null || claim.reliability === "" ? "" : ` · reliability ${esc(claim.reliability)}`}${source}</p></div>`;
 }
 
 // ---- the three lines that are part of the product ---------------------------------
@@ -252,7 +252,9 @@ function renderReasoning(data) {
             : `${who === "bull" ? "No statement in this bundle reads for holding." : "No statement in this bundle reads against holding."} The ${who} stays silent rather than invent a case.`) + `</p></div>`;
         return;
       }
-      const ids = claims.map(c => `<button type="button" class="lnk mono" data-q="${reg(c)}">${esc(c.passage_id)}</button>`).join("");
+      const seen = new Map();
+      claims.forEach(c => { const e = seen.get(c.passage_id); if (e) e.n++; else seen.set(c.passage_id, {c, n: 1}); });
+      const ids = [...seen.values()].map(({c, n}) => `<button type="button" class="lnk mono" data-q="${reg(c)}">${esc(c.passage_id)}</button>${n > 1 ? ` <span class="note">${n} quotes</span>` : ""}`).join("");
       $("side-" + key).innerHTML = `<p class="case">${esc(stripIds(side.text) || claims.map(c => c.quote).join(" "))}</p>` +
         `<p class="note">Evidence weighed:</p><div class="ids">${ids}</div>` +
         `<details><summary>Read the ${claims.length} quote${claims.length === 1 ? "" : "s"}</summary>${claims.map(claimHtml).join("")}</details>`;
@@ -325,7 +327,7 @@ function renderShock(r, ids = SHOCK_IDS) {
   // a company item leaves the market tone alone; say so only when it moved or added a source
   const toneMoved = f4(t.before) !== f4(t.after) || (t.entered || []).length > 0;
   $(ids.tone).textContent = (toneMoved ? `Market tone ${f4(t.before)} → ${f4(t.after)}. ` : "") +
-    (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}, reliability ${s.reliability})`).join(" ");
+    (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}${s.reliability == null || s.reliability === "" ? "" : `, reliability ${s.reliability}`})`).join(" ");
   $(ids.docs).innerHTML = (r.documents || []).map(x => {
     const kept = x.status !== "usable";
     const why = (x.findings || []).map(g => esc(g.reason)).join(" ") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`;
@@ -722,7 +724,7 @@ function showFeed(rep, ms, restored) {
   const took = ms == null ? "" : ` \u00b7 answered in ${(ms / 1000).toFixed(1)} s`;
   $("feed-what").innerHTML = `You added <b>${esc(label)}</b>` +
     (it.company ? ` on <b>${esc(it.company)}</b>` : " (macro: no company)") +
-    ` \u00b7 ${esc(it.kind || "news")} \u00b7 reliability ${esc(it.reliability)}${took}` +
+    ` \u00b7 ${esc(it.kind || "news")}${it.reliability == null || it.reliability === "" ? "" : ` \u00b7 reliability ${esc(it.reliability)}`}${took}` +
     (restored ? ` \u00b7 <span class="pill">restored from your last add, replayed on this instance</span>` : "");
   renderShock(rep, FEED_IDS);
   renderDebate(rep.debate);
