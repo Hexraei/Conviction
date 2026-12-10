@@ -90,8 +90,9 @@ and the commands that reproduce them are in [`PROOF.md`](PROOF.md).
 
 ## Known limits
 
-- No filings feed on live data (NSE and BSE block anonymous access) and no social feed. The coordinated-hype check
-  still runs but has nothing to read live. `run_meta.json` says so.
+- No social feed on live data. The coordinated-hype check still runs but has nothing to read live, and
+  `run_meta.json` says so. BSE blocks anonymous requests, so filings come from NSE's corporate-announcements
+  endpoint: the summaries on a live pull, and the filing PDF's own text in the frozen bundle.
 - Correlation between names, expected excess return per unit of edge, and the drawdown estimate are stated constants,
   not fitted models.
 - Shocks and certificates re-run the desk many times, so they always run rules-only, whatever keys are set

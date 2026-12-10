@@ -1,14 +1,21 @@
-"""Live NSE data: prices from Yahoo Finance, text from Google News RSS.
+"""Live NSE data: prices from Yahoo Finance, news from Google News RSS, filings from NSE.
 
-Both are free, keyless and public, and both are listed as acceptable starting
-points in the promptwaves handbook (yfinance for prices; any source for text,
-with terms respected and sources cited). Every request is cached on disk with
-its URL and fetch time, so a run is reproducible, costs nothing to repeat, and
-every citation can name where it came from.
+All three are free, keyless and public, and all three are listed as acceptable
+starting points in the promptwaves handbook (yfinance for prices; any source for
+text, with terms respected and sources cited). Every request is cached on disk
+with its URL and fetch time, so a run is reproducible, costs nothing to repeat,
+and every citation can name where it came from.
 
-What is *not* connected is stated rather than faked: there is no filings API in
-this build (NSE and BSE both refuse anonymous API access), and no social feed.
-The desk reads news items that report filing figures, and says so in
+Filings come from the exchange itself: NSE's public corporate-announcements
+endpoint, one request per company, no cookie and no key. It answers a browser
+User-Agent and drops a default one, which is why `UA` is sent on every request.
+What this path keeps is the announcement subject and NSE's own summary of it, four
+per company; the PDF behind each one is tens of megabytes, so it is read at freeze
+time by `scripts/pull_nse_filings.py` and shipped in the frozen bundle, not pulled
+inside a request.
+
+What is *not* connected is stated rather than faked: there is no social feed, so
+coordinated-hype detection has nothing to run on in a live pull. It says so in
 `run_meta.json` and the README.
 """
 
@@ -22,10 +29,11 @@ import urllib.parse
 import urllib.request
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from .adapter import DataAdapter, Doc, PriceRow
 from .live_fetch import (
+    ANNOUNCEMENTS_DAYS,
     INDEX_SYMBOL,
     IST,
     MACRO_QUERIES,
@@ -34,6 +42,8 @@ from .live_fetch import (
     MIN_USABLE,
     RSS,
     UNIVERSE,
+    _announcements_parser,
+    _announcements_url,
     _chart_url,
     _get,
     _macro_parser,
@@ -68,6 +78,13 @@ TERMS = {
         "Google News RSS: headlines, publisher and links are kept per item; the "
         "article itself is never copied, only the headline and snippet the feed "
         "returns, with the publisher named."
+    ),
+    "filings": (
+        "NSE corporate announcements, the public JSON behind the exchange's "
+        "corporate-filings page: free, keyless, informational use under NSE's terms "
+        "of use. The subject and NSE's summary are kept with the filing's own URL on "
+        "nsearchives.nseindia.in, so a quote points at the exchange's copy; the PDF "
+        "text is quoted from that copy and not redistributed."
     ),
 }
 
@@ -216,6 +233,7 @@ class LiveAdapter(DataAdapter):
         names = [f"prices_{symbol}.json" for symbol, _, _ in self._universe]
         names.append("index.json")
         names += [f"news_{symbol}.json" for symbol, _, _ in self._universe]
+        names += [f"filings_{symbol}.json" for symbol, _, _ in self._universe]
         names += [f"macro_{i}.json" for i in range(len(MACRO_QUERIES))]
         return names
 
@@ -260,6 +278,23 @@ class LiveAdapter(DataAdapter):
             if not os.path.exists(os.path.join(self._dir, task[0])):
                 self._ensure(*task)
                 time.sleep(1.6)
+        # Filings before news: an exchange announcement carries more of a thesis than a
+        # headline, and if a deadline cuts this run short the better evidence should be
+        # the evidence that landed.
+        today = datetime.now(IST)
+        filing_tasks = [
+            (
+                f"filings_{symbol}.json",
+                "NSE corporate announcements",
+                _announcements_url(
+                    symbol, today - timedelta(days=ANNOUNCEMENTS_DAYS), today
+                ),
+                _announcements_parser,
+            )
+            for symbol, _name, _ in self._universe
+        ]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(lambda t: self._ensure(*t), filing_tasks))
         with ThreadPoolExecutor(max_workers=2) as pool:
             list(pool.map(lambda t: self._ensure(*t), news_tasks))
         # anything the rate limiter refused gets one last slow, serial retry
@@ -373,6 +408,26 @@ class LiveAdapter(DataAdapter):
                         fetched_at=payload.get("fetched_at"),
                     )
                 )
+        for symbol, _name, _ in self._universe:
+            payload = self._read(f"filings_{symbol}.json") or {}
+            for i, item in enumerate(payload.get("items", []), start=1):
+                text = item["title"]
+                if item.get("summary") and item["summary"] != item["title"]:
+                    text = f"{item['title']}. {item['summary']}"
+                docs.append(
+                    Doc(
+                        doc_id=f"{symbol}-NSE-{i:02d}",
+                        date=item["date"],
+                        kind="filing",
+                        source="NSE corporate announcements",
+                        title=item["title"],
+                        text=text,
+                        reliability=0.95,  # an exchange filing is the highest-trust text here
+                        company=symbol,
+                        url=item.get("url"),
+                        fetched_at=payload.get("fetched_at"),
+                    )
+                )
         for i, _ in enumerate(MACRO_QUERIES):
             payload = self._read(f"macro_{i}.json") or {}
             for j, item in enumerate(payload.get("items", [])):
@@ -394,8 +449,8 @@ class LiveAdapter(DataAdapter):
         self._docs = docs
         if not any(d.kind == "filing" for d in docs):
             self.warnings.append(
-                "no filings source connected (NSE and BSE refuse anonymous API access): "
-                "evidence is prices plus news that reports filing figures"
+                "the NSE announcements endpoint returned nothing for this pull, so there "
+                "is no filing text: evidence is prices plus news that reports filing figures"
             )
         if not any(d.kind == "social" for d in docs):
             self.warnings.append(
@@ -427,7 +482,10 @@ class LiveAdapter(DataAdapter):
             "documents": kinds,
             # the live bundle has no filings source, and `inspect` prints this line for
             # every dataset; a missing key used to raise a KeyError there
-            "filing_coverage": f"0/{len(self._companies)}",
+            "filing_coverage": (
+                f"{len({d.company for d in docs if d.kind == 'filing'})}"
+                f"/{len(self._companies)}"
+            ),
             "requests": len(self.sources),
             "warnings": self.warnings,
             "terms": self._meta.get("terms", {}),

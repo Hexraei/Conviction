@@ -17,7 +17,7 @@ lost. It is not a record of meetings.
 | Portfolio caps | 8% per name, 25% per sector, 5% cash, 10% drawdown trigger, 10 names (`config.py`) | Sizing by conviction alone | The book is often mostly cash: 38.4% invested in the stub run. |
 | Stated, not fitted | Correlation 0.35, expected excess return, and the drawdown estimate are stated constants | Estimating them from a 300-session window | Less precise, and labelled as heuristics. A short window cannot support a fitted matrix honestly. |
 | Standard library only | No dependencies, no install step | A web framework, pandas, a model SDK | More hand-written code. Nothing to break on a judge's machine. |
-| Free live data | Yahoo Finance chart endpoint for prices, Google News RSS for text, cached on disk with URL and fetch time | Paid feeds, or scraping exchange sites | No filings and no social feed on live data. NSE and BSE block anonymous access. Said plainly in `run_meta.json`. |
+| Free live data | Yahoo Finance chart endpoint for prices, Google News RSS for text, NSE corporate announcements for filings, cached on disk with URL and fetch time | Paid feeds, or scraping exchange sites | No social feed on live data. BSE blocks anonymous access, so filings are the NSE copy of a dual-listed disclosure. Said plainly in `run_meta.json`. |
 | Stub bundle for demos | `data/stub`, made with a fixed seed, with planted traps | Using live data only | The demo numbers describe the stub, not the real market, and are labelled that way. |
 | Paper only | No broker, no orders | Any live trading | None, on purpose. |
 

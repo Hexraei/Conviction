@@ -20,6 +20,17 @@ UA = (
 CHART_HOSTS = ("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")
 CHART = "{host}/v8/finance/chart/{symbol}?range={range}&interval=1d"
 RSS = "https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"
+# NSE's own corporate-announcements endpoint, the public JSON behind the exchange's
+# corporate-filings page. Free, keyless and cookie-free, but it needs a browser
+# User-Agent: a default curl or urllib UA has its connection dropped or times out, which
+# reads like a network fault rather than a refusal. The `.in` host is the one that
+# answers; www.nseindia.com 301s to it.
+ANNOUNCEMENTS = (
+    "https://www.nseindia.in/api/corporate-announcements"
+    "?index=equities&symbol={symbol}&from_date={frm}&to_date={to}"
+)
+ANNOUNCEMENTS_DAYS = 120  # how far back a live pull asks
+ANNOUNCEMENTS_PER_COMPANY = 4  # a live pull keeps summaries; the frozen bundle keeps PDFs
 INDEX_SYMBOL = "^NSEI"
 
 # A third-party response is read to a cap, not to exhaustion: a feed or a two-year daily
@@ -273,6 +284,104 @@ def _news_parser(payload: bytes) -> dict:
 
 def _macro_parser(payload: bytes) -> dict:
     return {"items": _rss_items(payload, 5)}
+
+
+# Administrative categories: no information about the business, so they never reach the
+# evidence pool. A denylist rather than an allowlist, so a new material category NSE adds
+# is not silently dropped.
+FILING_SKIP = frozenset(
+    {
+        "Copy of Newspaper Publication",
+        "Trading Window",
+        "Shareholders meeting",
+        "Amendment to AOA/MOA",
+        "ESOP/ESOS/ESPS",
+        "Record Date",
+        "Allotment of Securities",
+        "Disclosure under SEBI Takeover Regulations",
+        "Incorporation",
+        "Loss of Share Certificates",
+        "Issue of Securities",
+        "Certificate under SEBI (Depositories and Participants) Regulations, 2018",
+        "Change in Director(s)",
+        "Change in Management",
+        "Spurt in Volume",
+    }
+)
+
+# Material first: a results or board outcome filing moves a thesis, an investor-meet
+# notice does not. Anything unlisted sorts last rather than being thrown away.
+FILING_RANK = {
+    "Outcome of Board Meeting": 0,
+    "Clarification - Financial Results": 0,
+    "Financial Results": 0,
+    "Press Release": 1,
+    "Action(s) taken or orders passed": 2,
+    "Credit Rating": 2,
+    "Award of Order / Receipt of Order": 2,
+    "Bagging/Receiving of orders/contracts": 2,
+    "Acquisition": 3,
+    "Amalgamation/Merger": 3,
+    "Demerger": 3,
+    "Sale or disposal": 3,
+    "Resignation of Director/KMP/SMP": 3,
+    "Appointment": 3,
+    "Analysts/Institutional Investor Meet/Con. Call Updates": 4,
+    "Updates": 9,
+    "General Updates": 9,
+}
+
+
+def _announcements_url(symbol: str, frm: datetime, to: datetime) -> str:
+    return ANNOUNCEMENTS.format(
+        symbol=urllib.parse.quote(symbol), frm=f"{frm:%d-%m-%Y}", to=f"{to:%d-%m-%Y}"
+    )
+
+
+def _announcements_parser(payload: bytes) -> dict:
+    """The material announcements for one company, as citable items.
+
+    The endpoint returns the filing's subject, NSE's own short summary of it and the URL
+    of the PDF on the exchange's archive host. The PDF is not read here: a results filing
+    runs to tens of megabytes and a request must not be doing that. The frozen bundle
+    carries the PDF text, quoted page by page.
+    """
+    rows = json.loads(payload)
+    if not isinstance(rows, list):
+        return {"items": []}
+    items: list[dict] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        category = (row.get("desc") or "").strip()
+        if category in FILING_SKIP:
+            continue
+        raw = (row.get("an_dt") or "").strip()
+        try:
+            filed = datetime.strptime(raw, "%d-%b-%Y %H:%M:%S").date().isoformat()
+        except ValueError:
+            continue
+        title = " ".join((row.get("attchmntText") or "").split())
+        url = (row.get("attchmntFile") or "").strip()
+        if not title or not url.startswith("http"):
+            continue
+        items.append(
+            {
+                "date": filed,
+                "title": title[:200],
+                "summary": " ".join((row.get("voiceSummary") or "").split()),
+                "url": url,
+                "category": category,
+                "rank": FILING_RANK.get(category, 9),
+            }
+        )
+    items.sort(key=lambda i: (i["rank"], i["date"]), reverse=False)
+    kept: list[dict] = []
+    for rank in sorted({i["rank"] for i in items}):
+        group = [i for i in items if i["rank"] == rank]
+        group.sort(key=lambda i: i["date"], reverse=True)
+        kept.extend(group)
+    return {"items": kept[:ANNOUNCEMENTS_PER_COMPANY]}
 
 
 def _norm_source(name: str) -> str:

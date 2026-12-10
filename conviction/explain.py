@@ -40,11 +40,12 @@ INTRO_STUB = (
     "it can be scored on.\n"
 )
 INTRO_LIVE = (
-    "A quick orientation. The desk read two years of daily prices for real NSE-listed companies "
-    "and the recent headlines about them, pulled from public sources when the run started: "
-    "prices from Yahoo Finance's public chart endpoint, headlines from Google News RSS. No "
-    "filings feed and no social feed are connected, so the evidence is prices plus the news "
-    "items that report filing figures, and the run says so. It argued with itself, threw out "
+    "A quick orientation. The desk read two years of daily prices for real NSE-listed companies, "
+    "the recent headlines about them and the exchange's own corporate announcements, pulled from "
+    "public sources when the run started: prices from Yahoo Finance's public chart endpoint, "
+    "headlines from Google News RSS, filings from NSE's corporate-announcements endpoint. No "
+    "social feed is connected, so the coordinated-hype check has nothing to read live and the run "
+    "says so. It argued with itself, threw out "
     "anything it could not trace to a document, ignored documents that tried to give it "
     "instructions, and then wrote down probabilities it can be scored on.\n"
 )

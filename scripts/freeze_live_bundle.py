@@ -11,7 +11,9 @@ what to commit. Dropping those two directories into the repository is what switc
 hosted page from the stub to real NSE names; with either missing the page keeps the stub.
 
 What it does not do: fetch anything. Run `python3 -m conviction run --dataset live` first
-(or `inspect`), on a machine the two endpoints will answer.
+(or `inspect`), on a machine the endpoints will answer, and run
+`scripts/pull_nse_filings.py` for the filing half of the bundle: that script reads the
+filing PDFs, which is the one thing a live run deliberately leaves out.
 """
 
 from __future__ import annotations
@@ -103,8 +105,9 @@ def write_bundle(adapter, bundle: Path = BUNDLE) -> dict:
         "note": (
             "a frozen live NSE pull: real tickers, real trading dates, prices from Yahoo "
             "Finance's public chart endpoint and headlines from Google News RSS, both "
-            "cached with their URL and fetch time. No filings feed and no social feed are "
-            "connected, so filings.jsonl and social.jsonl are empty on purpose."
+            "cached with their URL and fetch time, plus the corporate announcements NSE "
+            "publishes (scripts/pull_nse_filings.py). No social feed is connected, so "
+            "social.jsonl is empty on purpose."
         ),
         "fetched_at": meta.get("fetched_at"),
         "cache_dir": meta.get("cache_dir"),
