@@ -16,6 +16,7 @@ from collections.abc import Sequence
 from . import doccache
 from .adapter import DataAdapter
 from .agents import EvidencePack, _recency_weight, driver_cards, price_stats
+from .band import band_for, band_table
 from .config import FORECAST
 from .corpus import Corpus, split_sentences
 
@@ -216,8 +217,22 @@ def walk_forward_blocks(
     lookback_days: int = 170,
 ) -> list[list[tuple[float, int]]]:
     """Resolved (score, outcome) pairs grouped by the date they were scored, oldest first."""
+    dated = walk_forward_dated(adapter, corpus, companies, as_of, horizon, step, lookback_days)
+    return [pairs for _, pairs in dated]
+
+
+def walk_forward_dated(
+    adapter: DataAdapter,
+    corpus: Corpus,
+    companies: Sequence[str],
+    as_of: str,
+    horizon: int,
+    step: int = 10,
+    lookback_days: int = 170,
+) -> list[tuple[str, list[tuple[float, int]]]]:
+    """The same blocks as `walk_forward_blocks`, each with the date it was scored."""
     dates = sorted({r.date for c in companies for r in adapter.prices(c) if r.date <= as_of})
-    blocks: list[list[tuple[float, int]]] = []
+    blocks: list[tuple[str, list[tuple[float, int]]]] = []
     for date in dates[-lookback_days:][::step]:
         feats = {}
         sentiment = sentiment_by_company(corpus, date)
@@ -232,27 +247,34 @@ def walk_forward_blocks(
             y = forward_outcome(adapter, code, date, horizon)
             if y is not None:
                 pairs.append((s, y))
-        blocks.append(pairs)
+        blocks.append((date, pairs))
     return blocks
 
 
-def out_of_sample_errors(
+def out_of_sample_calls(
     blocks: Sequence[list[tuple[float, int]]], horizon: int, step: int
-) -> list[float]:
-    """Squared errors of the shipped mapping on dates it was not fitted on.
+) -> list[tuple[float, int, int]]:
+    """(probability, outcome, block index) for each call scored on dates it was not fitted on.
 
     For each date block the Platt curve is refitted on earlier blocks only, skipping the
     blocks whose 20-session outcomes had not resolved yet at that date (the embargo).
     """
     lag = -(-horizon // step)
-    errors: list[float] = []
+    calls: list[tuple[float, int, int]] = []
     for t, test in enumerate(blocks):
         train = [pair for block in blocks[: max(t - lag + 1, 0)] for pair in block]
         if len(train) < 30:
             continue
         fit = fit_platt(train)
-        errors += [(_sigmoid(fit["a"] * sc + fit["b"]) - y) ** 2 for sc, y in test]
-    return errors
+        calls += [(_sigmoid(fit["a"] * sc + fit["b"]), y, t) for sc, y in test]
+    return calls
+
+
+def out_of_sample_errors(
+    blocks: Sequence[list[tuple[float, int]]], horizon: int, step: int
+) -> list[float]:
+    """Squared errors of the shipped mapping on dates it was not fitted on."""
+    return [(p - y) ** 2 for p, y, _ in out_of_sample_calls(blocks, horizon, step)]
 
 
 def walk_forward(
@@ -321,7 +343,8 @@ def calibration_report(
     horizon: int,
     step: int = 10,
 ) -> dict:
-    blocks = walk_forward_blocks(adapter, corpus, companies, as_of, horizon, step)
+    dated = walk_forward_dated(adapter, corpus, companies, as_of, horizon, step)
+    blocks = [pairs for _, pairs in dated]
     pairs = [pair for block in blocks for pair in block]
     platt = fit_platt(pairs)
     base_rate = (sum(y for _, y in pairs) / len(pairs)) if pairs else 0.5
@@ -381,6 +404,9 @@ def calibration_report(
         "skill_vs_coin_flip": round(skill, 4) if n else None,
         "reading": reading,
         "reliability_buckets": reliability,
+        "band_table": band_table(
+            [(p, y, dated[t][0]) for p, y, t in out_of_sample_calls(blocks, horizon, step)]
+        ),
         "method": (
             f"walk-forward over history available at the run date only: score computed at each "
             f"date "
@@ -441,6 +467,7 @@ def build_forecast(
                     for c in driver_cards(pack.cards, 5)
                 ],
                 "price_context": pack.stats.to_dict(),
+                "band": band_for(round(p, 4), cal["band_table"]),
             }
         )
     records.sort(key=lambda r: -r["probability"])
