@@ -13,7 +13,7 @@ import offline  # noqa: F401 - clears any real key before anything else
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from conviction import pipeline, portfolio, report
+from conviction import explain, pipeline, portfolio, report
 from conviction.adapter import DatasetError, Doc, JsonDatasetAdapter, load_dataset
 from conviction.citations import Claim, verify
 from conviction.corpus import Corpus, chunk_document, span_in_source
@@ -118,6 +118,40 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("not investment advice", text)
         self.assertIn("paper", text)
         self.assertIn("Risk disclosures", text)
+        # The Hindi and Tamil sections are composed from the run, not fixed notices.
+        book = self.out["portfolio"]["holdings"]
+        top = max(book, key=lambda h: h["probability"])
+        share = f"{top['probability'] * 100:.0f}%"
+        scored = len(self.out["forecasts"])
+        documents = self.out["screening"]["usable_docs"]
+        for heading, months, caveat, held, names, days in (
+            (
+                "## हिंदी में (bonus)",
+                explain.HINDI_MONTHS,
+                "गारंटी नहीं है:",
+                f"{len(book)} को अपनी किताब",
+                f"{scored} नामों",
+                f"{self.out['horizon_days']} कारोबारी दिनों",
+            ),
+            (
+                "## தமிழில் (bonus)",
+                explain.TAMIL_MONTHS,
+                "உறுதிமொழி அல்ல:",
+                f"{len(book)}ஐ மட்டும்",
+                f"{scored} நிறுவனங்களை",
+                f"{self.out['horizon_days']} வர்த்தக நாட்களுக்கானது",
+            ),
+        ):
+            section = text.split(heading, 1)[1]
+            self.assertIn(explain._date_in(self.out["as_of"], months), section)
+            self.assertIn(days, section)
+            self.assertIn(names, section)
+            self.assertIn(held, section)
+            self.assertIn(top["company"], section)
+            self.assertIn(str(documents), section)
+            warning = section.split(caveat, 1)[1].split(". ", 1)[0]
+            self.assertIn(share, warning)  # the example probability is this run's own call
+
 
 
 class CitationDiscipline(unittest.TestCase):

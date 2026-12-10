@@ -63,29 +63,246 @@ SNAPSHOT_LIVE = (
     "in advance.\n"
 )
 
-HINDI_STUB = (
-    "यह रिपोर्ट सिर्फ़ पढ़ाई और जानकारी के लिए है, निवेश की सलाह नहीं है। सारे सौदे कागज़ी "
-    "(paper) हैं, "
-    "कोई असली ऑर्डर नहीं गया और कोई पैसा नहीं लगा। कंपनियों के नाम और तारीख़ें जान-बूझकर "
-    "बदली गई हैं, "
-    "इसलिए किसी असली कंपनी से नाम मिलाने की कोशिश मत कीजिए। डेस्क जो संभावना (probability) "
-    "लिखता है, वह "
-    "गारंटी नहीं है: 62% का मतलब है कि पाँच में से लगभग दो बार यह ग़लत हो सकता है। हर आँकड़ा "
-    "सिर्फ़ दिए गए "
-    "डेटासेट से आया है, और जिन दस्तावेज़ों में छिपी हुई हेराफेरी मिली उन्हें बाहर कर दिया गया है।\n"
+HINDI_MONTHS = (
+    "जनवरी",
+    "फ़रवरी",
+    "मार्च",
+    "अप्रैल",
+    "मई",
+    "जून",
+    "जुलाई",
+    "अगस्त",
+    "सितंबर",
+    "अक्टूबर",
+    "नवंबर",
+    "दिसंबर",
 )
-HINDI_LIVE = (
-    "यह रिपोर्ट सिर्फ़ पढ़ाई और जानकारी के लिए है, निवेश की सलाह नहीं है। सारे सौदे कागज़ी "
-    "(paper) हैं, "
-    "कोई असली ऑर्डर नहीं गया और कोई पैसा नहीं लगा। यहाँ असली NSE कंपनियों के असली कारोबारी "
-    "दाम और उनके "
-    "बारे में छपी ख़बरें इस्तेमाल हुई हैं, जो चलाने के समय सार्वजनिक स्रोतों से ली गईं और कैश "
-    "में रखी गईं। "
-    "डेस्क जो संभावना (probability) लिखता है, वह "
-    "गारंटी नहीं है: 62% का मतलब है कि पाँच में से लगभग दो बार यह ग़लत हो सकता है। हर आँकड़ा "
-    "उसी लिए हुए "
-    "डेटा से आया है, और जिन दस्तावेज़ों में छिपी हुई हेराफेरी मिली उन्हें बाहर कर दिया गया है।\n"
+TAMIL_MONTHS = (
+    "ஜனவரி",
+    "பிப்ரவரி",
+    "மார்ச்",
+    "ஏப்ரல்",
+    "மே",
+    "ஜூன்",
+    "ஜூலை",
+    "ஆகஸ்ட்",
+    "செப்டம்பர்",
+    "அக்டோபர்",
+    "நவம்பர்",
+    "டிசம்பர்",
 )
+
+
+def _date_in(value, months: tuple[str, ...]) -> str | None:
+    """`2026-12-08` as `8 दिसंबर 2026` or `8 டிசம்பர் 2026`, in the given month names."""
+    parts = str(value or "").split("-")
+    if len(parts) != 3:
+        return None
+    try:
+        year, month, day = (int(part) for part in parts)
+    except ValueError:
+        return None
+    if not 1 <= month <= 12:
+        return None
+    return f"{day} {months[month - 1]} {year}"
+
+
+def _with_probability(rows: list[dict]) -> list[dict]:
+    """The rows that carry a probability, so a missing one is skipped rather than guessed."""
+    return [r for r in rows if isinstance(r.get("probability"), (int, float))]
+
+
+def _run_figures(outputs: dict) -> tuple[dict | None, dict | None]:
+    """The strongest holding and the strongest name overall, as the run scored them."""
+    book = outputs.get("portfolio") or {}
+    holdings = _with_probability(list(book.get("holdings") or []))
+    forecasts = _with_probability(list(outputs.get("forecasts") or []))
+    top_holding = max(holdings, key=lambda r: r["probability"]) if holdings else None
+    top_any = max(forecasts, key=lambda r: r["probability"]) if forecasts else None
+    return top_holding, top_any
+
+
+def _documents_line(outputs: dict, many: str, none: str) -> str | None:
+    """The documents-read sentence in the caller's language, or None when the run has no count."""
+    screening = outputs.get("screening") or {}
+    documents = screening.get("usable_docs")
+    if documents is None:
+        documents = (outputs.get("dataset") or {}).get("documents")
+    if not documents:
+        return None
+    quarantined = screening.get("quarantined_docs")
+    excluded = len(quarantined) if isinstance(quarantined, list) else quarantined
+    return (many if excluded else none).format(documents=documents, excluded=excluded or 0)
+
+
+def hindi(outputs: dict) -> str:
+    """The Hindi section, written from this run's own figures.
+
+    Every number here is read off the run: the horizon and the cutoff date, how many
+    names the desk scored and how many the book holds, the strongest holding and its
+    probability, the documents read and how many were thrown out as manipulated. A
+    figure the outputs do not carry drops its sentence instead of being invented, and
+    the example in the probability warning is this run's own call rather than a fixed
+    number that a reader could mistake for the run's result.
+    """
+    live = is_live(outputs)
+    holdings = (outputs.get("portfolio") or {}).get("holdings") or []
+    top_holding, top_any = _run_figures(outputs)
+    sentences: list[str] = []
+
+    sentences.append(
+        "यह रिपोर्ट सिर्फ़ पढ़ाई और जानकारी के लिए है, निवेश की सलाह नहीं। सारे सौदे कागज़ी "
+        "(paper) हैं: कोई असली ऑर्डर नहीं गया और कोई पैसा नहीं लगा।"
+    )
+
+    horizon = outputs.get("horizon_days")
+    as_of = _date_in(outputs.get("as_of"), HINDI_MONTHS)
+    if horizon and as_of:
+        sentences.append(f"यह अनुमान {as_of} के डेटा के बाद के {horizon} कारोबारी दिनों के लिए है।")
+    elif horizon:
+        sentences.append(f"यह अनुमान अगले {horizon} कारोबारी दिनों के लिए है।")
+    elif as_of:
+        sentences.append(f"यह अनुमान {as_of} तक के डेटा पर बना है।")
+
+    scored = len(outputs.get("forecasts") or [])
+    if scored and holdings:
+        sentences.append(
+            f"डेस्क ने {scored} नामों को आँका और उनमें से {len(holdings)} को अपनी किताब में रखा।"
+        )
+    elif scored:
+        sentences.append(f"डेस्क ने {scored} नामों को आँका।")
+
+    if top_holding is not None:
+        sentences.append(
+            f"सबसे भरोसेमंद होल्डिंग {top_holding['company']} है: डेस्क मानता है कि बाज़ार से "
+            f"बेहतर करने की इसकी संभावना (probability) {top_holding['probability'] * 100:.0f}% है।"
+        )
+    elif holdings:
+        sentences.append(f"किताब में सबसे ऊपर {holdings[0]['company']} है।")
+
+    documents = _documents_line(
+        outputs,
+        many="कुल {documents} दस्तावेज़ पढ़े गए। इनमें से {excluded} में छिपी हुई हेराफेरी मिली, "
+        "इसलिए उन्हें बाहर कर दिया गया।",
+        none="कुल {documents} दस्तावेज़ पढ़े गए। इनमें से किसी को हेराफेरी के कारण पूरी तरह बाहर "
+        "नहीं करना पड़ा।",
+    )
+    if documents:
+        sentences.append(documents)
+
+    if live:
+        sentences.append(
+            "यहाँ असली NSE कंपनियों के असली कारोबारी भाव और उनके बारे में छपी ख़बरें इस्तेमाल हुई "
+            "हैं, जो चलाने के समय सार्वजनिक स्रोतों से ली गईं।"
+        )
+    else:
+        sentences.append(
+            "यहाँ कंपनियों के नाम और तारीख़ें जान-बूझकर बदली गई हैं, इसलिए इन्हें किसी असली "
+            "कंपनी से जोड़कर मत देखिए।"
+        )
+
+    example = top_holding or top_any
+    if example is not None:
+        probability = example["probability"]
+        misses = max(1, round(5 * (1 - probability)))
+        sentences.append(
+            f"डेस्क जो संभावना (probability) लिखता है, वह गारंटी नहीं है: {probability * 100:.0f}% "
+            f"का मतलब यह नहीं कि बात पक्की है, ऐसा अनुमान पाँच में से लगभग {misses} बार ग़लत हो "
+            "सकता है।"
+        )
+    else:
+        sentences.append(
+            "डेस्क जो संभावना (probability) लिखता है, वह गारंटी नहीं है, और कोई अनुमान पक्का नहीं "
+            "होता।"
+        )
+
+    return " ".join(sentences) + "\n"
+
+
+def tamil(outputs: dict) -> str:
+    """The Tamil section, on the same rules as the Hindi one: this run's own figures only.
+
+    Written in the Tamil a first-time investor reads, not a translation of the English
+    page. Anything the outputs do not carry is left out, and the probability in the
+    warning is the run's own call.
+    """
+    live = is_live(outputs)
+    holdings = (outputs.get("portfolio") or {}).get("holdings") or []
+    top_holding, top_any = _run_figures(outputs)
+    sentences: list[str] = []
+
+    sentences.append(
+        "இந்த அறிக்கை படிப்பதற்கும் தகவலுக்கும் மட்டுமே; இது முதலீட்டு ஆலோசனை அல்ல. எல்லா "
+        "வணிகமும் காகிதத்தில் (paper) மட்டுமே: உண்மையான ஆர்டர் எதுவும் போகவில்லை, பணம் எதுவும் "
+        "முதலீடாகவில்லை."
+    )
+
+    horizon = outputs.get("horizon_days")
+    as_of = _date_in(outputs.get("as_of"), TAMIL_MONTHS)
+    if horizon and as_of:
+        sentences.append(
+            f"இந்த மதிப்பீடு {as_of} தரவுக்குப் பிறகு வரும் {horizon} வர்த்தக நாட்களுக்கானது."
+        )
+    elif horizon:
+        sentences.append(f"இந்த மதிப்பீடு அடுத்த {horizon} வர்த்தக நாட்களுக்கானது.")
+    elif as_of:
+        sentences.append(f"இந்த மதிப்பீடு {as_of} வரையிலான தரவை வைத்து எழுதப்பட்டது.")
+
+    scored = len(outputs.get("forecasts") or [])
+    if scored and holdings:
+        sentences.append(
+            f"டெஸ்க் {scored} நிறுவனங்களை மதிப்பீடு செய்தது; அவற்றில் {len(holdings)}ஐ மட்டும் "
+            "தன் காகிதக் கணக்கில் வைத்திருக்கிறது."
+        )
+    elif scored:
+        sentences.append(f"டெஸ்க் {scored} நிறுவனங்களை மதிப்பீடு செய்தது.")
+
+    if top_holding is not None:
+        sentences.append(
+            f"அதிக நம்பிக்கையான பங்கு {top_holding['company']}: சந்தையை விட சிறப்பாகச் செய்யும் "
+            f"வாய்ப்பு (probability) {top_holding['probability'] * 100:.0f}% என்று டெஸ்க் "
+            "கணக்கிடுகிறது."
+        )
+    elif holdings:
+        sentences.append(f"கணக்கில் முதல் இடத்தில் {holdings[0]['company']} உள்ளது.")
+
+    documents = _documents_line(
+        outputs,
+        many="மொத்தம் {documents} ஆவணங்கள் படிக்கப்பட்டன. அவற்றில் {excluded} ஆவணங்கள் "
+        "செயற்கையாகத் திருத்தப்பட்டவை எனக் கண்டறியப்பட்டு விலக்கப்பட்டன.",
+        none="மொத்தம் {documents} ஆவணங்கள் படிக்கப்பட்டன. அவற்றில் எதையும் செயற்கையாகத் "
+        "திருத்தப்பட்ட ஆவணம் என்பதற்காக முழுமையாக விலக்க வேண்டியிருக்கவில்லை.",
+    )
+    if documents:
+        sentences.append(documents)
+
+    if live:
+        sentences.append(
+            "இங்கே உண்மையான NSE நிறுவனங்களின் உண்மையான வர்த்தக விலைகளும், அவற்றைப் பற்றிய "
+            "செய்திகளும் பயன்படுத்தப்பட்டுள்ளன; இவை இயக்கிய நேரத்தில் பொதுவான ஆதாரங்களில் "
+            "இருந்து எடுக்கப்பட்டவை."
+        )
+    else:
+        sentences.append(
+            "இங்கே நிறுவனங்களின் பெயர்களும் தேதிகளும் வேண்டுமென்றே மாற்றப்பட்டுள்ளன; எனவே "
+            "இவற்றை உண்மையான நிறுவனங்களுடன் ஒப்பிட வேண்டாம்."
+        )
+
+    example = top_holding or top_any
+    if example is not None:
+        probability = example["probability"]
+        misses = max(1, round(5 * (1 - probability)))
+        sentences.append(
+            f"டெஸ்க் சொல்லும் probability உறுதிமொழி அல்ல: {probability * 100:.0f}% என்றால் அது "
+            f"நிச்சயம் நடக்கும் என்று அர்த்தமல்ல; இது போன்ற மதிப்பீடு ஐந்தில் ஏறக்குறைய {misses} "
+            "முறை தவறாகலாம்."
+        )
+    else:
+        sentences.append(
+            "டெஸ்க் சொல்லும் probability உறுதிமொழி அல்ல; எந்த மதிப்பீடும் நிச்சயமானது அல்ல."
+        )
+
+    return " ".join(sentences) + "\n"
 
 
 def is_live(outputs: dict) -> bool:
@@ -221,7 +438,9 @@ def build(outputs: dict) -> dict[str, str]:
     lines.append("")
 
     lines.append("## हिंदी में (bonus)\n")
-    lines.append(HINDI_LIVE if live else HINDI_STUB)
+    lines.append(hindi(outputs))
+    lines.append("## தமிழில் (bonus)\n")
+    lines.append(tamil(outputs))
 
     markdown = "\n".join(lines)
     return {"explain_md": markdown}
