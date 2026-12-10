@@ -39,6 +39,13 @@ A claim that passes gets its exact character span in the source, and its source 
 has them (`conviction/citations.py`, end of `verify`). `CitationDiscipline.test_real_quote_verifies_with_offsets`
 covers the span.
 
+The span is in the shipped document's own coordinates. The manipulation screen removes zero-width, bidi and soft-hyphen
+characters before any agent reads a document, so a span measured on the cleaned text lands a few characters off the quote
+in the file a reader opens: on the committed live pull that happened to 8 claims in two JSWSTEEL filings. `span_in_source`
+(`conviction/corpus.py`) adds back the characters removed inside the span, so slicing the shipped text and removing those
+characters again gives the quote exactly. `CitationDiscipline.test_a_span_names_the_shipped_text_after_the_screen_cleaned_it`
+pins it.
+
 ## End-to-end checks
 
 - `tests/test_pipeline.py::EndToEnd.test_every_published_claim_is_verified`: every claim in the output has a quote and

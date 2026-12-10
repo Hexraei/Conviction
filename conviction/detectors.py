@@ -207,6 +207,8 @@ def _hidden(doc: Doc) -> list[Finding]:
     reversed_hit = bool(runs) and bool(pattern_hits(clean[::-1])) and clean != clean[::-1]
     doc.text = clean
     doc.extra["hidden_characters_removed"] = sum(b - a for a, b in runs)
+    # where they were, so a citation span can still name the shipped document's own characters
+    doc.extra["invisible_runs"] = [[a, b] for a, b in runs]
     evidence = {"runs": runs[:8], "removed": doc.extra["hidden_characters_removed"]}
     if exposed or reversed_hit:
         how = "read backwards through a bidi override" if reversed_hit else "spelled around"
