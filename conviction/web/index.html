@@ -780,6 +780,22 @@
     nav a { transition:color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease); }
     html.theming, html.theming *, html.theming *::before, html.theming *::after { transition:background-color 260ms ease, color 260ms ease, border-color 260ms ease, fill 260ms ease !important; }
   }
+  /* about pages: same left edge as the title, steps as one row, tab list as a ledger, sections divided by rules */
+  .page { max-width:none; }
+  .page > p, .page > ul, .page > ol:not(.steps4), .page > table, .page > details { max-width:68ch; }
+  .page h3 { margin:44px 0 12px; padding-top:16px; border-top:1px solid var(--hair); font:600 22px/28px var(--serif); max-width:68ch; }
+  .page .steps4 + h3 { margin-top:44px; }
+  .steps4 { grid-template-columns:repeat(4, minmax(0,1fr)); gap:0 28px; margin:28px 0 0; max-width:none; padding:0 !important; }
+  .steps4 li { padding:14px 0 0; border-top:2px solid var(--ink); }
+  .steps4 li::before { position:static; display:block; width:auto; height:auto; margin:0 0 10px; font:600 28px/1 var(--serif); color:var(--accent); place-items:unset; }
+  .steps4 b { font-size:17px; line-height:24px; margin-bottom:4px; }
+  .page td:first-child, .page th:first-child { padding-left:0; }
+  .page ul.plain { list-style:none; padding:0; }
+  .page ul.plain li { margin:0; padding:10px 0; border-bottom:1px solid var(--hair); }
+  #sec-how ul.plain li { display:grid; grid-template-columns:150px 1fr; gap:16px; }
+  .page ul.plain li b { font-weight:600; }
+  @media (max-width: 900px) { .steps4 { grid-template-columns:1fr 1fr; gap:20px 24px; } }
+  @media (max-width: 560px) { .steps4 { grid-template-columns:1fr; } #sec-how ul.plain li { grid-template-columns:1fr; gap:2px; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -1121,13 +1137,13 @@
     </ol>
     <h3>What each tab is for</h3>
     <ul class="plain">
-      <li><b>Forecast</b>: the probabilities, the paper portfolio and the stress tests.</li>
-      <li><b>Debate</b>: the argument behind one probability, with its quoted evidence.</li>
-      <li><b>Shock</b>: add one item and see what moves. The poisoned filing should be blocked.</li>
-      <li><b>Certify</b>: how hard each shortlisted probability is to fake.</li>
-      <li><b>Plain English</b>: the same result without jargon.</li>
-      <li><b>Evidence</b>: every quote, what the screen caught, and a form to add your own document and re-run the desk.</li>
-      <li><b>Manipulation</b>: how the screen scored against attacks we planted, including its false alarms.</li>
+      <li><b>Forecast</b><span>The probabilities, the paper portfolio and the stress tests.</span></li>
+      <li><b>Debate</b><span>The argument behind one probability, with its quoted evidence.</span></li>
+      <li><b>Shock</b><span>Add one item and see what moves. The poisoned filing should be blocked.</span></li>
+      <li><b>Certify</b><span>How hard each shortlisted probability is to fake.</span></li>
+      <li><b>Plain English</b><span>The same result without jargon.</span></li>
+      <li><b>Evidence</b><span>Every quote, what the screen caught, and a form to add your own document and re-run the desk.</span></li>
+      <li><b>Manipulation</b><span>How the screen scored against attacks we planted, including its false alarms.</span></li>
     </ul>
     <h3>How to read a probability</h3>
     <p>50% is a coin flip. A probability above 50% means the desk thinks the name is more likely than not to beat the index; below 50%, less likely. The small tick on each bar marks 50%.</p>
