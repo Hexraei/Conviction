@@ -314,10 +314,14 @@ function combo(sel) {
     [...list.children].forEach(li => li.setAttribute("aria-selected", String(li.dataset.v === sel.value)));
   };
   const build = () => {
-    list.innerHTML = [...sel.options].map((o, i) => {
-      const [n, v] = split(o.textContent);
-      return `<li role="option" id="${sel.id}-o${i}" data-v="${o.value.replace(/"/g, "&quot;")}"><span class="cn">${n}</span><span class="cv">${v}</span></li>`;
-    }).join("");
+    list.replaceChildren(...[...sel.options].map((o, i) => {
+      const [n, v] = split(o.textContent), li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.id = `${sel.id}-o${i}`;
+      li.dataset.v = o.value;
+      [["cn", n], ["cv", v]].forEach(([cls, t]) => { const sp = document.createElement("span"); sp.className = cls; sp.textContent = t; li.append(sp); });
+      return li;
+    }));
     sync();
   };
   const mark = i => {
