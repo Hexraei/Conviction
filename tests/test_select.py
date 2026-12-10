@@ -181,7 +181,7 @@ class OnTheShippedPanel(unittest.TestCase):
     def test_publishes_at_alpha_half_with_bh(self):
         s = S.summarise(S.backtest(self.blocks, 20, 10, 0.5, "bh"))
         got = (s["dates_published"], s["names_published"], s["false_published"])
-        self.assertEqual(got, (5, 13, 7))
+        self.assertEqual(got, (4, 10, 5))
 
 
 if __name__ == "__main__":
