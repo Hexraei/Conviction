@@ -20,7 +20,6 @@ from .config import FORECAST
 from .corpus import Corpus, split_sentences
 
 FEATURE_WEIGHTS = {
-    "momentum_20": 0.9,
     "momentum_60": 0.7,
     "rel_strength_20": 0.8,
     "vol_60": -0.6,
