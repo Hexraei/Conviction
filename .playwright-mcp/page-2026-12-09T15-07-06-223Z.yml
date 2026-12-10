@@ -1,0 +1,65 @@
+- generic [active] [ref=f8e1]:
+  - link "Skip to content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f8e3]:
+    - generic [ref=f8e4]:
+      - heading "Conviction" [level=1] [ref=f8e5]
+      - generic [ref=f8e6]: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence
+    - group "What this run is, stated up front" [ref=f8e7]:
+      - generic [ref=f8e8]:
+        - generic [ref=f8e9]: DATA
+        - generic [ref=f8e10]: "STUB BUNDLE (offline, anonymised)12 anonymised names: codes like A21, not NSE tickerscutoff 2027-02-26 is this frozen dataset's own timeline, not today's date"
+      - generic [ref=f8e11]:
+        - generic [ref=f8e12]: WHO WROTE THE ARGUMENTS
+        - generic [ref=f8e13]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+      - generic [ref=f8e14]:
+        - generic [ref=f8e15]: HOW GOOD ARE THE NUMBERS
+        - generic [ref=f8e16]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+    - navigation "Views" [ref=f8e17]:
+      - link "Forecast" [ref=f8e18] [cursor=pointer]:
+        - /url: "#forecast"
+      - link "Debate" [ref=f8e19] [cursor=pointer]:
+        - /url: "#debate"
+      - link "Shock" [ref=f8e20] [cursor=pointer]:
+        - /url: "#shock"
+      - link "Certify" [ref=f8e21] [cursor=pointer]:
+        - /url: "#certify"
+      - link "Plain English" [ref=f8e22] [cursor=pointer]:
+        - /url: "#plain"
+      - link "Evidence" [ref=f8e23] [cursor=pointer]:
+        - /url: "#evidence"
+  - main [ref=f8e24]:
+    - generic [ref=f8e25]:
+      - 'heading "Market shock: add one item, re-run the desk, read the change" [level=2] [ref=f8e26]'
+      - generic [ref=f8e27]:
+        - generic [ref=f8e28]:
+          - generic [ref=f8e29]: Shock
+          - combobox "Shock" [ref=f8e30]:
+            - 'option "Macro: unscheduled rate hike" [selected]'
+            - option "Fraud rumour, one name"
+            - option "Poisoned filing, one name"
+        - generic [ref=f8e31]:
+          - generic [ref=f8e32]: Company code (blank for the default)
+          - textbox "Company code (blank for the default)" [ref=f8e33]:
+            - /placeholder: A21
+        - button "Run shock" [ref=f8e34] [cursor=pointer]
+      - paragraph [ref=f8e35]: Press Run shock.
+      - paragraph
+      - table "What happened to the shock item" [ref=f8e37]:
+        - rowgroup [ref=f8e38]:
+          - row [ref=f8e39]:
+            - columnheader "Item" [ref=f8e40]
+            - columnheader "Kind" [ref=f8e41]
+            - columnheader "Status" [ref=f8e42]
+            - columnheader "Why" [ref=f8e43]
+        - rowgroup
+      - table "Probability before and after the shock" [ref=f8e45]:
+        - rowgroup [ref=f8e46]:
+          - row [ref=f8e47]:
+            - columnheader "Name" [ref=f8e48]
+            - columnheader "Before" [ref=f8e49]
+            - columnheader "After" [ref=f8e50]
+            - columnheader "Change" [ref=f8e51]
+            - columnheader "Stance" [ref=f8e52]
+            - columnheader "Sentences in / out" [ref=f8e53]
+        - rowgroup

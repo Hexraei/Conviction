@@ -1,0 +1,116 @@
+- generic [active] [ref=f11e1]:
+  - link "Skip to content" [ref=f11e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f11e3]:
+    - generic [ref=f11e4]:
+      - heading "Conviction" [level=1] [ref=f11e5]
+      - generic [ref=f11e6]: Which of 25 NSE names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=f11e7]:
+        - generic [ref=f11e8]: LIVE NSE
+        - generic [ref=f11e9]: cutoff 8 Dec 2026
+        - generic [ref=f11e10]: Brier 0.2824
+  - navigation "Views" [ref=f11e12]:
+    - link "Forecast" [ref=f11e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=f11e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=f11e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=f11e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=f11e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=f11e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=f11e19]:
+    - region "The debate behind one probability" [ref=f11e20]:
+      - heading "The debate behind one probability" [level=2] [ref=f11e21]
+      - generic [ref=f11e23]:
+        - generic [ref=f11e24]: Company
+        - combobox "Company" [ref=f11e25]:
+          - option "HINDUNILVR — 62.0%"
+          - option "HDFCBANK — 61.0%" [selected]
+          - option "SBIN — 58.8%"
+          - option "LT — 58.2%"
+          - option "DRREDDY — 54.4%"
+          - option "AXISBANK — 53.3%"
+          - option "ICICIBANK — 52.3%"
+          - option "ITC — 51.2%"
+          - option "HCLTECH — 49.7%"
+          - option "MARUTI — 48.0%"
+          - option "TCS — 47.7%"
+          - option "SUNPHARMA — 46.2%"
+          - option "WIPRO — 42.4%"
+          - option "INFY — 42.0%"
+          - option "ULTRACEMCO — 38.8%"
+          - option "JSWSTEEL — 37.9%"
+          - option "POWERGRID — 37.7%"
+          - option "NTPC — 37.4%"
+          - option "RELIANCE — 35.4%"
+          - option "BHARTIARTL — 34.8%"
+          - option "ONGC — 34.3%"
+          - option "COALINDIA — 33.4%"
+          - option "BAJFINANCE — 31.9%"
+          - option "TATASTEEL — 19.3%"
+          - option "TMPV — 15.1%"
+      - generic [ref=f11e26]:
+        - generic [ref=f11e27]: 61.0%
+        - generic [ref=f11e28]: HDFCBANK · Financials · constructive
+        - generic [ref=f11e29]: argued by rules
+      - paragraph [ref=f11e30]: "constructive at 61.0%: bull 0.00 against bear 0.00, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious."
+      - status [ref=f11e31]:
+        - text: HDFCBANK has no bull or bear case in this run. This run argued with rules only, and the bull and bear speak only when a quoted passage survives screening; for this name none did. The probability above still comes from the scoring code and the price.
+        - paragraph [ref=f11e32]: "Verified quotes this name does have:"
+        - generic [ref=f11e33]:
+          - blockquote [ref=f11e34]: HDFC Bank slips 1% as early gains fade - BusinessLine
+          - paragraph [ref=f11e35]:
+            - button "HDFCBANK-NEWS-03#p0" [ref=f11e36] [cursor=pointer]
+            - text: HDFCBANK-NEWS-03 · reliability
+        - generic [ref=f11e37]:
+          - blockquote [ref=f11e38]: HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes - Kotak Neo
+          - paragraph [ref=f11e39]:
+            - button "HDFCBANK-NEWS-04#p0" [ref=f11e40] [cursor=pointer]
+            - text: HDFCBANK-NEWS-04 · reliability
+      - generic [ref=f11e41]:
+        - generic [ref=f11e42]:
+          - heading "Bull" [level=3] [ref=f11e43]
+          - generic [ref=f11e44]:
+            - paragraph [ref=f11e45]:
+              - generic [ref=f11e46]: stanceno_case
+              - generic [ref=f11e47]: strength0.00
+            - paragraph [ref=f11e48]: No positive evidence survived screening for this company.
+        - generic [ref=f11e49]:
+          - heading "Bear, answering the bull" [level=3] [ref=f11e50]
+          - generic [ref=f11e51]:
+            - paragraph [ref=f11e52]:
+              - generic [ref=f11e53]: stanceno_case
+              - generic [ref=f11e54]: strength0.00
+            - paragraph [ref=f11e55]: No negative evidence survived screening for this company.
+            - generic [ref=f11e56]:
+              - heading "Answering the bull the desk, from the bear's own evidence" [level=3] [ref=f11e57]
+              - paragraph [ref=f11e58]: The bear found no counter to this in the evidence it was given.
+        - generic [ref=f11e59]:
+          - heading "Risk, from the price" [level=3] [ref=f11e60]
+          - generic [ref=f11e61]:
+            - paragraph [ref=f11e62]:
+              - generic [ref=f11e63]: stancecontained
+              - generic [ref=f11e64]: strength0.00
+            - paragraph [ref=f11e65]: No risk flag crossed its threshold for this company.
+            - paragraph [ref=f11e66]:
+              - generic [ref=f11e67]: 20d10.5%
+              - generic [ref=f11e68]: vol25.8%
+              - generic [ref=f11e69]: off peak-0.4%
+      - paragraph [ref=f11e70]: The desk's probability and stance come from the scoring code. The judge explains them; it does not set them. Every quote is a verbatim sentence from a passage; click a passage id to see which.
+  - contentinfo [ref=f11e71]:
+    - generic [ref=f11e72]:
+      - group "What this run is, stated plainly" [ref=f11e73]:
+        - generic [ref=f11e74]:
+          - generic [ref=f11e75]: Data
+          - generic [ref=f11e76]: LIVE NSE25 NSE names · cutoff 2026-12-08
+        - generic [ref=f11e77]:
+          - generic [ref=f11e78]: Who wrote the arguments
+          - generic [ref=f11e79]: RULES ONLYbull 0 · bear 0 · risk 0 · judge 0 of 25Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=f11e80]:
+          - generic [ref=f11e81]: How good are the numbers
+          - generic [ref=f11e82]: Brier 0.2824 300 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0324 ± 0.0121)
+      - paragraph [ref=f11e83]: "This run: horizon 20 trading days · 36 claims verified word for word · 0 unsupported · 0 manipulation findings kept out of the evidence."

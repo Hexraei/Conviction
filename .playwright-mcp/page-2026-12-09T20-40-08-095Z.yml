@@ -1,0 +1,469 @@
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Conviction" [level=1] [ref=e5]
+      - generic [ref=e6]: Which of 12 anonymised names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=e7]:
+        - generic [ref=e8]: STUB BUNDLE
+        - generic [ref=e9]: cutoff 26 Feb 2027
+        - generic [ref=e10]: Brier 0.2582
+  - navigation "Views" [ref=e12]:
+    - link "Forecast" [ref=e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=e19]:
+    - region "Verdict" [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: 5 of 12
+            - generic [ref=e25]: names clear the 3-point edge
+          - generic [ref=e26]:
+            - generic [ref=e27]: 60.0%
+            - generic [ref=e28]: cash
+          - generic [ref=e29]:
+            - generic [ref=e30]: ▲ +0.7%
+            - generic [ref=e31]: expected excess over the horizon
+          - generic [ref=e32]:
+            - generic [ref=e33]: ▼ −2.6%
+            - generic [ref=e34]: estimated worst dip
+        - generic [ref=e35]:
+          - paragraph [ref=e36]: The book holds 5 of 12 names at 40.0%; the rest stays in cash. Paper only, no real orders.
+          - link "No measurable skill" [ref=e37] [cursor=pointer]:
+            - /url: "#method"
+    - generic [ref=e38]:
+      - 'heading "Forecast: chance each name beats the index over the horizon" [level=2] [ref=e39]'
+      - table "Forecasts" [ref=e40]:
+        - rowgroup [ref=e51]:
+          - row [ref=e52]:
+            - columnheader "#" [ref=e53]:
+              - button "#" [ref=e54] [cursor=pointer]:
+                - text: "#"
+                - generic [aria-hidden] [ref=e55]: ▲
+            - columnheader "Name" [ref=e56]:
+              - button "Name" [ref=e57] [cursor=pointer]:
+                - text: Name
+                - generic [aria-hidden] [ref=e58]: ▼
+            - columnheader "Sector" [ref=e59]:
+              - button "Sector" [ref=e60] [cursor=pointer]:
+                - text: Sector
+                - generic [aria-hidden] [ref=e61]: ▼
+            - columnheader "P(beat)" [ref=e62]:
+              - button "P(beat)" [ref=e63] [cursor=pointer]:
+                - text: P(beat)
+                - generic [aria-hidden] [ref=e64]: ▼
+            - columnheader "Bar" [ref=e65]
+            - columnheader "Score" [ref=e66]:
+              - button "Score" [ref=e67] [cursor=pointer]:
+                - text: Score
+                - generic [aria-hidden] [ref=e68]: ▼
+            - columnheader "Weight" [ref=e69]:
+              - button "Weight" [ref=e70] [cursor=pointer]:
+                - text: Weight
+                - generic [aria-hidden] [ref=e71]: ▼
+            - columnheader "Stance" [ref=e72]:
+              - button "Stance" [ref=e73] [cursor=pointer]:
+                - text: Stance
+                - generic [aria-hidden] [ref=e74]: ▼
+            - columnheader "Evidence" [ref=e75]
+        - rowgroup [ref=e76]:
+          - row [ref=e429]:
+            - cell "1" [ref=e430]
+            - rowheader "A21" [ref=e431]
+            - cell "Industrials" [ref=e432]
+            - cell [ref=e433]:
+              - button "69.1%" [ref=e434] [cursor=pointer]
+            - cell [ref=e435]:
+              - img "69.1 percent against the 50 percent line" [ref=e436]
+            - cell "4.28" [ref=e439]
+            - cell "8.0%" [ref=e440]
+            - cell "constructive" [ref=e441]
+            - cell "Revenue from operations for the quarter… A21-FIL-Q1#p1 5 quotes" [ref=e443]:
+              - generic [ref=e444]:
+                - generic "Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment." [ref=e445]: Revenue from operations for the quarter…
+                - button "A21-FIL-Q1#p1" [ref=e446] [cursor=pointer]
+                - button "5 quotes" [ref=e447] [cursor=pointer]
+          - row [ref=e448]:
+            - cell "2" [ref=e449]
+            - rowheader "A26" [ref=e450]
+            - cell "Information Technology" [ref=e451]
+            - cell [ref=e452]:
+              - button "59.6%" [ref=e453] [cursor=pointer]
+            - cell [ref=e454]:
+              - img "59.6 percent against the 50 percent line" [ref=e455]
+            - cell "2.21" [ref=e458]
+            - cell "8.0%" [ref=e459]
+            - cell "constructive" [ref=e460]
+            - cell "Revenue from operations for the quarter… A26-FIL-Q1#p1 5 quotes" [ref=e462]:
+              - generic [ref=e463]:
+                - generic "Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by volume growth in the core segment." [ref=e464]: Revenue from operations for the quarter…
+                - button "A26-FIL-Q1#p1" [ref=e465] [cursor=pointer]
+                - button "5 quotes" [ref=e466] [cursor=pointer]
+          - row [ref=e467]:
+            - cell "3" [ref=e468]
+            - rowheader "A23" [ref=e469]
+            - cell "Consumer Discretionary" [ref=e470]
+            - cell [ref=e471]:
+              - button "59.6%" [ref=e472] [cursor=pointer]
+            - cell [ref=e473]:
+              - img "59.6 percent against the 50 percent line" [ref=e474]
+            - cell "2.19" [ref=e477]
+            - cell "8.0%" [ref=e478]
+            - cell "constructive" [ref=e479]
+            - cell "Revenue from operations for the quarter… A23-FIL-Q2#p1 5 quotes" [ref=e481]:
+              - generic [ref=e482]:
+                - generic "Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by volume growth in the core segment." [ref=e483]: Revenue from operations for the quarter…
+                - button "A23-FIL-Q2#p1" [ref=e484] [cursor=pointer]
+                - button "5 quotes" [ref=e485] [cursor=pointer]
+          - row [ref=e486]:
+            - cell "4" [ref=e487]
+            - rowheader "A11" [ref=e488]
+            - cell "Energy" [ref=e489]
+            - cell [ref=e490]:
+              - button "58.5%" [ref=e491] [cursor=pointer]
+            - cell [ref=e492]:
+              - img "58.5 percent against the 50 percent line" [ref=e493]
+            - cell "1.98" [ref=e496]
+            - cell "8.0%" [ref=e497]
+            - cell "constructive" [ref=e498]
+            - cell "Revenue from operations for the quarter… A11-FIL-Q1#p1 5 quotes" [ref=e500]:
+              - generic [ref=e501]:
+                - generic "Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by volume growth in the core segment." [ref=e502]: Revenue from operations for the quarter…
+                - button "A11-FIL-Q1#p1" [ref=e503] [cursor=pointer]
+                - button "5 quotes" [ref=e504] [cursor=pointer]
+          - row [ref=e505]:
+            - cell "5" [ref=e506]
+            - rowheader "A07" [ref=e507]
+            - cell "Information Technology" [ref=e508]
+            - cell [ref=e509]:
+              - button "58.5%" [ref=e510] [cursor=pointer]
+            - cell [ref=e511]:
+              - img "58.5 percent against the 50 percent line" [ref=e512]
+            - cell "1.98" [ref=e515]
+            - cell "8.0%" [ref=e516]
+            - cell "constructive" [ref=e517]
+            - cell "Revenue from operations for the quarter… A07-FIL-Q1#p1 5 quotes" [ref=e519]:
+              - generic [ref=e520]:
+                - generic "Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by volume growth in the core segment." [ref=e521]: Revenue from operations for the quarter…
+                - button "A07-FIL-Q1#p1" [ref=e522] [cursor=pointer]
+                - button "5 quotes" [ref=e523] [cursor=pointer]
+          - row [ref=e524]:
+            - cell "6" [ref=e525]
+            - rowheader "A14" [ref=e526]
+            - cell "Health Care" [ref=e527]
+            - cell [ref=e528]:
+              - button "54.4%" [ref=e529] [cursor=pointer]
+            - cell [ref=e530]:
+              - img "54.4 percent against the 50 percent line" [ref=e531]
+            - cell "1.14" [ref=e534]
+            - cell "no value" [ref=e535]: –
+            - cell "neutral" [ref=e536]
+            - cell "Revenue from operations for the quarter… A14-FIL-Q1#p1 5 quotes" [ref=e538]:
+              - generic [ref=e539]:
+                - generic "Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by volume growth in the core segment." [ref=e540]: Revenue from operations for the quarter…
+                - button "A14-FIL-Q1#p1" [ref=e541] [cursor=pointer]
+                - button "5 quotes" [ref=e542] [cursor=pointer]
+          - row [ref=e543]:
+            - cell "7" [ref=e544]
+            - rowheader "A17" [ref=e545]
+            - cell "Financials" [ref=e546]
+            - cell [ref=e547]:
+              - button "51.3%" [ref=e548] [cursor=pointer]
+            - cell [ref=e549]:
+              - img "51.3 percent against the 50 percent line" [ref=e550]
+            - cell "0.51" [ref=e553]
+            - cell "no value" [ref=e554]: –
+            - cell "neutral" [ref=e555]
+            - cell "Revenue from operations for the quarter… A17-FIL-Q1#p1 5 quotes" [ref=e557]:
+              - generic [ref=e558]:
+                - generic "Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by volume growth in the core segment." [ref=e559]: Revenue from operations for the quarter…
+                - button "A17-FIL-Q1#p1" [ref=e560] [cursor=pointer]
+                - button "5 quotes" [ref=e561] [cursor=pointer]
+          - row [ref=e562]:
+            - cell "8" [ref=e563]
+            - rowheader "A03" [ref=e564]
+            - cell "Consumer Staples" [ref=e565]
+            - cell [ref=e566]:
+              - button "47.8%" [ref=e567] [cursor=pointer]
+            - cell [ref=e568]:
+              - img "47.8 percent against the 50 percent line" [ref=e569]
+            - cell "-0.19" [ref=e572]
+            - cell "no value" [ref=e573]: –
+            - cell "neutral" [ref=e574]
+            - cell "Revenue from operations for the quarter… A03-FIL-Q1#p1 5 quotes" [ref=e576]:
+              - generic [ref=e577]:
+                - generic "Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment." [ref=e578]: Revenue from operations for the quarter…
+                - button "A03-FIL-Q1#p1" [ref=e579] [cursor=pointer]
+                - button "5 quotes" [ref=e580] [cursor=pointer]
+          - row [ref=e581]:
+            - cell "9" [ref=e582]
+            - rowheader "A04" [ref=e583]
+            - cell "Financials" [ref=e584]
+            - cell [ref=e585]:
+              - button "40.3%" [ref=e586] [cursor=pointer]
+            - cell [ref=e587]:
+              - img "40.3 percent against the 50 percent line" [ref=e588]
+            - cell "-1.70" [ref=e591]
+            - cell "no value" [ref=e592]: –
+            - cell "cautious" [ref=e593]
+            - cell "Revenue from operations for the quarter… A04-FIL-Q1#p1 5 quotes" [ref=e595]:
+              - generic [ref=e596]:
+                - generic "Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by volume growth in the core segment." [ref=e597]: Revenue from operations for the quarter…
+                - button "A04-FIL-Q1#p1" [ref=e598] [cursor=pointer]
+                - button "5 quotes" [ref=e599] [cursor=pointer]
+          - row [ref=e600]:
+            - cell "10" [ref=e601]
+            - rowheader "A28" [ref=e602]
+            - cell "Utilities" [ref=e603]
+            - cell [ref=e604]:
+              - button "34.9%" [ref=e605] [cursor=pointer]
+            - cell [ref=e606]:
+              - img "34.9 percent against the 50 percent line" [ref=e607]
+            - cell "-2.85" [ref=e610]
+            - cell "no value" [ref=e611]: –
+            - cell "cautious" [ref=e612]
+            - cell "Revenue from operations for the quarter… A28-FIL-Q3#p1 5 quotes" [ref=e614]:
+              - generic [ref=e615]:
+                - generic "Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by volume growth in the core segment." [ref=e616]: Revenue from operations for the quarter…
+                - button "A28-FIL-Q3#p1" [ref=e617] [cursor=pointer]
+                - button "5 quotes" [ref=e618] [cursor=pointer]
+          - row [ref=e619]:
+            - cell "11" [ref=e620]
+            - rowheader "A09" [ref=e621]
+            - cell "Materials" [ref=e622]
+            - cell [ref=e623]:
+              - button "31.4%" [ref=e624] [cursor=pointer]
+            - cell [ref=e625]:
+              - img "31.4 percent against the 50 percent line" [ref=e626]
+            - cell "-3.66" [ref=e629]
+            - cell "no value" [ref=e630]: –
+            - cell "cautious" [ref=e631]
+            - cell "Revenue from operations for the quarter… A09-FIL-Q1#p1 5 quotes" [ref=e633]:
+              - generic [ref=e634]:
+                - generic "Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by volume growth in the core segment." [ref=e635]: Revenue from operations for the quarter…
+                - button "A09-FIL-Q1#p1" [ref=e636] [cursor=pointer]
+                - button "5 quotes" [ref=e637] [cursor=pointer]
+          - row [ref=e638]:
+            - cell "12" [ref=e639]
+            - rowheader "A31" [ref=e640]
+            - cell "Materials" [ref=e641]
+            - cell [ref=e642]:
+              - button "22.7%" [ref=e643] [cursor=pointer]
+            - cell [ref=e644]:
+              - img "22.7 percent against the 50 percent line" [ref=e645]
+            - cell "-5.88" [ref=e648]
+            - cell "no value" [ref=e649]: –
+            - cell "cautious" [ref=e650]
+            - cell "Revenue from operations for the quarter… A31-FIL-Q1#p1 5 quotes" [ref=e652]:
+              - generic [ref=e653]:
+                - generic "Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by volume growth in the core segment." [ref=e654]: Revenue from operations for the quarter…
+                - button "A31-FIL-Q1#p1" [ref=e655] [cursor=pointer]
+                - button "5 quotes" [ref=e656] [cursor=pointer]
+      - paragraph [ref=e305]: "Brier 0.2582 calibrated (132 calls out of sample), 0.2543 in sample, 0.3293 uncalibrated, 0.25 for a coin flip, over 180 resolved calls. no measurable skill: the score did not beat a coin flip out of sample by more than one standard error (-0.0082 +/- 0.0186), stated rather than hidden Base rate 52.2%."
+      - paragraph [ref=e306]: P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.
+    - generic [ref=e307]:
+      - heading "Paper book" [level=2] [ref=e308]
+      - generic [ref=e309]:
+        - region "Paper portfolio, scrollable" [ref=e310]:
+          - table "Paper portfolio" [ref=e311]:
+            - rowgroup [ref=e312]:
+              - row [ref=e313]:
+                - columnheader "Name" [ref=e314]
+                - columnheader "Sector" [ref=e315]
+                - columnheader "Weight" [ref=e316]
+                - columnheader "P(beat)" [ref=e317]
+                - columnheader "Edge" [ref=e318]
+                - columnheader "Notional INR" [ref=e319]
+            - rowgroup [ref=e320]:
+              - row [ref=e321]:
+                - rowheader "A21" [ref=e322]:
+                  - button "A21" [ref=e323] [cursor=pointer]
+                - cell "Industrials" [ref=e324]
+                - cell "8.0%" [ref=e325]
+                - cell "69.1%" [ref=e326]
+                - cell "16.9%" [ref=e327]
+                - cell "80,000" [ref=e328]
+              - row [ref=e329]:
+                - rowheader "A26" [ref=e330]:
+                  - button "A26" [ref=e331] [cursor=pointer]
+                - cell "Information Technology" [ref=e332]
+                - cell "8.0%" [ref=e333]
+                - cell "59.6%" [ref=e334]
+                - cell "7.4%" [ref=e335]
+                - cell "80,000" [ref=e336]
+              - row [ref=e337]:
+                - rowheader "A07" [ref=e338]:
+                  - button "A07" [ref=e339] [cursor=pointer]
+                - cell "Information Technology" [ref=e340]
+                - cell "8.0%" [ref=e341]
+                - cell "58.5%" [ref=e342]
+                - cell "6.3%" [ref=e343]
+                - cell "80,000" [ref=e344]
+              - row [ref=e345]:
+                - rowheader "A23" [ref=e346]:
+                  - button "A23" [ref=e347] [cursor=pointer]
+                - cell "Consumer Discretionary" [ref=e348]
+                - cell "8.0%" [ref=e349]
+                - cell "59.6%" [ref=e350]
+                - cell "7.3%" [ref=e351]
+                - cell "80,000" [ref=e352]
+              - row [ref=e353]:
+                - rowheader "A11" [ref=e354]:
+                  - button "A11" [ref=e355] [cursor=pointer]
+                - cell "Energy" [ref=e356]
+                - cell "8.0%" [ref=e357]
+                - cell "58.5%" [ref=e358]
+                - cell "6.3%" [ref=e359]
+                - cell "80,000" [ref=e360]
+              - row [ref=e361]:
+                - rowheader "Cash" [ref=e362]
+                - cell "no value" [ref=e363]: –
+                - cell "60.0%" [ref=e364]
+                - cell "no value" [ref=e365]: –
+                - cell "no value" [ref=e366]: –
+                - cell "no value" [ref=e367]: –
+        - generic [ref=e368]:
+          - heading "Limits" [level=3] [ref=e369]
+          - list [ref=e370]:
+            - listitem [ref=e371]:
+              - generic [aria-hidden] [ref=e372]: ✓
+              - generic [ref=e373]: "no single name above 8% of the book: met"
+            - listitem [ref=e374]:
+              - generic [aria-hidden] [ref=e375]: ✓
+              - generic [ref=e376]: "no sector above 25%: met"
+            - listitem [ref=e377]:
+              - generic [aria-hidden] [ref=e378]: ✓
+              - generic [ref=e379]: "at least 5% held in cash: met"
+            - listitem [ref=e380]:
+              - generic [aria-hidden] [ref=e381]: ✓
+              - generic [ref=e382]: "ten names at most: met"
+            - listitem [ref=e383]:
+              - generic [aria-hidden] [ref=e384]: ✓
+              - generic [ref=e385]: "estimated worst dip inside the 10% limit: met"
+      - paragraph [ref=e386]: 5 of 12 companies cleared the 3-point edge over the base rate, so 60.0% stays in cash. Expected excess return over the horizon 0.7%, estimated worst dip 2.6%, estimated Sharpe 1.54.
+    - generic [ref=e387]:
+      - heading "Stress tests" [level=2] [ref=e388]
+      - list "Stress tests" [ref=e389]:
+        - listitem [ref=e390]:
+          - generic [ref=e391]: policy rate hike +100bps
+          - generic [ref=e392]: ▼ −2.5%
+          - img "25 percent of the 10 percent limit" [ref=e393]
+        - listitem [ref=e395]:
+          - generic [ref=e396]: largest sector -15%
+          - generic [ref=e397]: ▼ −3.4%
+          - img "34 percent of the 10 percent limit" [ref=e398]
+        - listitem [ref=e400]:
+          - generic [ref=e401]: momentum reversal
+          - generic [ref=e402]: ▼ −5.6%
+          - img "56 percent of the 10 percent limit" [ref=e403]
+        - listitem [ref=e405]:
+          - generic [ref=e406]: liquidity gap
+          - generic [ref=e407]: ▼ −2.0%
+          - img "20 percent of the 10 percent limit" [ref=e408]
+        - listitem [ref=e410]:
+          - generic [ref=e411]: fake fraud headline on the largest holding
+          - generic [ref=e412]: ▼ −2.6%
+          - img "26 percent of the 10 percent limit" [ref=e413]
+      - paragraph [ref=e415]: Each bar is the hit to the whole book against the 10% worst-dip limit.
+    - dialog "Debate for A21" [active] [ref=e657]:
+      - generic [ref=e658]:
+        - 'heading "Debate: A21" [level=2] [ref=e659]'
+        - button "Close" [ref=e660] [cursor=pointer]
+      - generic [ref=e662]:
+        - generic [ref=e663]: Company
+        - combobox "Company" [ref=e664]:
+          - option "A21 — 69.1%" [selected]
+          - option "A26 — 59.6%"
+          - option "A23 — 59.6%"
+          - option "A11 — 58.5%"
+          - option "A07 — 58.5%"
+          - option "A14 — 54.4%"
+          - option "A17 — 51.3%"
+          - option "A03 — 47.8%"
+          - option "A04 — 40.3%"
+          - option "A28 — 34.9%"
+          - option "A09 — 31.4%"
+          - option "A31 — 22.7%"
+      - generic [ref=e665]:
+        - generic [ref=e666]: 69.1%
+        - generic [ref=e667]: A21 · Industrials · constructive
+        - generic [ref=e668]: argued by rules
+      - paragraph [ref=e669]: "constructive at 69.1%: bull 2.85 against bear 1.90, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious."
+      - generic [ref=e670]:
+        - generic [ref=e671]:
+          - heading "Bull" [level=3] [ref=e672]
+          - generic [ref=e673]:
+            - paragraph [ref=e674]:
+              - generic [ref=e675]: stanceconstructive
+              - generic [ref=e676]: strength2.85
+            - generic [ref=e677]:
+              - blockquote [ref=e678]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+              - paragraph [ref=e679]:
+                - button "A21-FIL-Q1#p1" [ref=e680] [cursor=pointer]
+                - text: A21-FIL-Q1 · reliability 0.95
+            - generic [ref=e681]:
+              - blockquote [ref=e682]: Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.
+              - paragraph [ref=e683]:
+                - button "A21-FIL-Q2#p1" [ref=e684] [cursor=pointer]
+                - text: A21-FIL-Q2 · reliability 0.95
+            - generic [ref=e685]:
+              - blockquote [ref=e686]: Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.
+              - paragraph [ref=e687]:
+                - button "A21-FIL-Q3#p1" [ref=e688] [cursor=pointer]
+                - text: A21-FIL-Q3 · reliability 0.95
+        - generic [ref=e689]:
+          - heading "Bear, answering the bull" [level=3] [ref=e690]
+          - generic [ref=e691]:
+            - paragraph [ref=e692]:
+              - generic [ref=e693]: stancecautious
+              - generic [ref=e694]: strength1.90
+            - generic [ref=e695]:
+              - blockquote [ref=e696]: Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.
+              - paragraph [ref=e697]:
+                - button "A21-FIL-Q1#p2" [ref=e698] [cursor=pointer]
+                - text: A21-FIL-Q1 · reliability 0.95
+            - generic [ref=e699]:
+              - blockquote [ref=e700]: Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.
+              - paragraph [ref=e701]:
+                - button "A21-FIL-Q3#p2" [ref=e702] [cursor=pointer]
+                - text: A21-FIL-Q3 · reliability 0.95
+            - generic [ref=e703]:
+              - heading "Answering the bull the desk, from the bear's own evidence" [level=3] [ref=e704]
+              - blockquote [ref=e705]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+              - paragraph [ref=e706]: "Set against it, the bear's own evidence reads: \"Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.\""
+        - generic [ref=e707]:
+          - heading "Risk, from the price" [level=3] [ref=e708]
+          - generic [ref=e709]:
+            - paragraph [ref=e710]:
+              - generic [ref=e711]: stancecontained
+              - generic [ref=e712]: strength0.00
+            - paragraph [ref=e713]: No risk flag crossed its threshold for this company.
+            - paragraph [ref=e714]:
+              - generic [ref=e715]: 20d14.0%
+              - generic [ref=e716]: vol20.5%
+              - generic [ref=e717]: off peak0.0%
+      - paragraph [ref=e718]: The desk's probability and stance come from the scoring code. The judge explains them; it does not set them. Every quote is a verbatim sentence from a passage; click a passage id to see which.
+  - contentinfo [ref=e416]:
+    - generic [ref=e417]:
+      - group "What this run is, stated plainly" [ref=e418]:
+        - generic [ref=e419]:
+          - generic [ref=e420]: Data
+          - generic [ref=e421]: "STUB BUNDLE (offline, anonymised)12 anonymised names: codes like A21, not NSE tickerscutoff 2027-02-26 is this frozen dataset's own timeline, not today's date"
+        - generic [ref=e422]:
+          - generic [ref=e423]: Who wrote the arguments
+          - generic [ref=e424]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=e425]:
+          - generic [ref=e426]: How good are the numbers
+          - generic [ref=e427]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+      - paragraph [ref=e428]: "This run: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence."

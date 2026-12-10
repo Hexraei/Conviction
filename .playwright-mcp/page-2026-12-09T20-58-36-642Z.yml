@@ -1,0 +1,582 @@
+- generic [active] [ref=f8e1]:
+  - link "Skip to content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f8e3]:
+    - generic [ref=f8e4]:
+      - heading "Conviction" [level=1] [ref=f8e5]
+      - generic [ref=f8e6]: Which of 25 NSE names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=f8e7]:
+        - generic [ref=f8e8]: LIVE NSE
+        - generic [ref=f8e9]: cutoff 8 Dec 2026
+        - generic [ref=f8e10]: Brier 0.2824
+  - navigation "Views" [ref=f8e12]:
+    - link "Forecast" [ref=f8e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=f8e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=f8e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=f8e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=f8e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=f8e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=f8e19]:
+    - region "Verdict" [ref=f8e20]:
+      - generic [ref=f8e21]:
+        - generic [ref=f8e22]:
+          - generic [ref=f8e23]:
+            - generic [ref=f8e24]: 10 of 25
+            - generic [ref=f8e25]: names clear the 3-point edge
+          - generic [ref=f8e26]:
+            - generic [ref=f8e27]: 38.6%
+            - generic [ref=f8e28]: cash
+          - generic [ref=f8e29]:
+            - generic [ref=f8e30]: ▲ +1.6%
+            - generic [ref=f8e31]: expected excess over the horizon
+          - generic [ref=f8e32]:
+            - generic [ref=f8e33]: ▼ −4.7%
+            - generic [ref=f8e34]: estimated worst dip
+        - generic [ref=f8e35]:
+          - paragraph [ref=f8e36]: The book holds 10 of 25 names at 61.4%; the rest stays in cash. Paper only, no real orders.
+          - link "No measurable skill" [ref=f8e37] [cursor=pointer]:
+            - /url: "#method"
+    - generic [ref=f8e38]:
+      - 'heading "Forecast: chance each name beats the index over the horizon" [level=2] [ref=f8e39]'
+      - table "Forecasts" [ref=f8e40]:
+        - rowgroup [ref=f8e50]:
+          - row [ref=f8e51]:
+            - columnheader "#" [ref=f8e52]:
+              - button "#" [ref=f8e53] [cursor=pointer]:
+                - text: "#"
+                - generic [aria-hidden] [ref=f8e54]: ▲
+            - columnheader "Name" [ref=f8e55]:
+              - button "Name" [ref=f8e56] [cursor=pointer]:
+                - text: Name
+                - generic [aria-hidden] [ref=f8e57]: ▼
+            - columnheader "P(beat)" [ref=f8e58]:
+              - button "P(beat)" [ref=f8e59] [cursor=pointer]:
+                - text: P(beat)
+                - generic [aria-hidden] [ref=f8e60]: ▼
+            - columnheader "Bar" [ref=f8e61]
+            - columnheader "Score" [ref=f8e62]:
+              - button "Score" [ref=f8e63] [cursor=pointer]:
+                - text: Score
+                - generic [aria-hidden] [ref=f8e64]: ▼
+            - columnheader "Weight" [ref=f8e65]:
+              - button "Weight" [ref=f8e66] [cursor=pointer]:
+                - text: Weight
+                - generic [aria-hidden] [ref=f8e67]: ▼
+            - columnheader "Stance" [ref=f8e68]:
+              - button "Stance" [ref=f8e69] [cursor=pointer]:
+                - text: Stance
+                - generic [aria-hidden] [ref=f8e70]: ▼
+            - columnheader "Evidence" [ref=f8e71]
+        - rowgroup [ref=f8e72]:
+          - row [ref=f8e73]:
+            - cell "1" [ref=f8e74]
+            - rowheader "HINDUNILVR" [ref=f8e75]
+            - cell [ref=f8e76]:
+              - button "62.0%" [ref=f8e77] [cursor=pointer]
+            - cell [ref=f8e78]:
+              - img "62.0 percent against the 50 percent line" [ref=f8e79]
+            - cell "3.91" [ref=f8e82]
+            - cell "8.0%" [ref=f8e83]
+            - cell "constructive" [ref=f8e84]
+            - cell "no verified driver" [ref=f8e86]
+          - row [ref=f8e87]:
+            - cell "2" [ref=f8e88]
+            - rowheader "HDFCBANK" [ref=f8e89]
+            - cell [ref=f8e90]:
+              - button "61.0%" [ref=f8e91] [cursor=pointer]
+            - cell [ref=f8e92]:
+              - img "61.0 percent against the 50 percent line" [ref=f8e93]
+            - cell "3.69" [ref=f8e96]
+            - cell "4.3%" [ref=f8e97]
+            - cell "constructive" [ref=f8e98]
+            - cell "HDFC Bank slips 1% as early… HDFCBANK-NEWS-03#p0 2 quotes" [ref=f8e100]:
+              - generic [ref=f8e101]:
+                - generic "HDFC Bank slips 1% as early gains fade - BusinessLine" [ref=f8e102]: HDFC Bank slips 1% as early…
+                - button "HDFCBANK-NEWS-03#p0" [ref=f8e103] [cursor=pointer]
+                - button "2 quotes" [ref=f8e104] [cursor=pointer]
+          - row [ref=f8e105]:
+            - cell "3" [ref=f8e106]
+            - rowheader "SBIN" [ref=f8e107]
+            - cell [ref=f8e108]:
+              - button "58.8%" [ref=f8e109] [cursor=pointer]
+            - cell [ref=f8e110]:
+              - img "58.8 percent against the 50 percent line" [ref=f8e111]
+            - cell "3.24" [ref=f8e114]
+            - cell "8.0%" [ref=f8e115]
+            - cell "constructive" [ref=f8e116]
+            - cell "State Bank of India Q3 Results… SBIN-NEWS-05#p0 2 quotes" [ref=f8e118]:
+              - generic [ref=f8e119]:
+                - generic "State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint" [ref=f8e120]: State Bank of India Q3 Results…
+                - button "SBIN-NEWS-05#p0" [ref=f8e121] [cursor=pointer]
+                - button "2 quotes" [ref=f8e122] [cursor=pointer]
+          - row [ref=f8e123]:
+            - cell "4" [ref=f8e124]
+            - rowheader "LT" [ref=f8e125]
+            - cell [ref=f8e126]:
+              - button "58.2%" [ref=f8e127] [cursor=pointer]
+            - cell [ref=f8e128]:
+              - img "58.2 percent against the 50 percent line" [ref=f8e129]
+            - cell "3.13" [ref=f8e132]
+            - cell "8.0%" [ref=f8e133]
+            - cell "constructive" [ref=f8e134]
+            - cell "no verified driver" [ref=f8e136]
+          - row [ref=f8e137]:
+            - cell "5" [ref=f8e138]
+            - rowheader "DRREDDY" [ref=f8e139]
+            - cell [ref=f8e140]:
+              - button "54.4%" [ref=f8e141] [cursor=pointer]
+            - cell [ref=f8e142]:
+              - img "54.4 percent against the 50 percent line" [ref=f8e143]
+            - cell "2.34" [ref=f8e146]
+            - cell "8.0%" [ref=f8e147]
+            - cell "neutral" [ref=f8e148]
+            - cell "Reddy's Laboratories Share Price - Live… DRREDDY-NEWS-03#p0 1 quote" [ref=f8e150]:
+              - generic [ref=f8e151]:
+                - 'generic "Reddy''s Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox" [ref=f8e152]': Reddy's Laboratories Share Price - Live…
+                - button "DRREDDY-NEWS-03#p0" [ref=f8e153] [cursor=pointer]
+                - button "1 quote" [ref=f8e154] [cursor=pointer]
+          - row [ref=f8e155]:
+            - cell "6" [ref=f8e156]
+            - rowheader "AXISBANK" [ref=f8e157]
+            - cell [ref=f8e158]:
+              - button "53.3%" [ref=f8e159] [cursor=pointer]
+            - cell [ref=f8e160]:
+              - img "53.3 percent against the 50 percent line" [ref=f8e161]
+            - cell "2.14" [ref=f8e164]
+            - cell "6.8%" [ref=f8e165]
+            - cell "neutral" [ref=f8e166]
+            - cell "no verified driver" [ref=f8e168]
+          - row [ref=f8e169]:
+            - cell "7" [ref=f8e170]
+            - rowheader "ICICIBANK" [ref=f8e171]
+            - cell [ref=f8e172]:
+              - button "52.3%" [ref=f8e173] [cursor=pointer]
+            - cell [ref=f8e174]:
+              - img "52.3 percent against the 50 percent line" [ref=f8e175]
+            - cell "1.94" [ref=f8e178]
+            - cell "6.2%" [ref=f8e179]
+            - cell "neutral" [ref=f8e180]
+            - 'cell "ICICIBANK Option Chain: Live NSE Option… ICICIBANK-NEWS-02#p0 2 quotes" [ref=f8e182]':
+              - generic [ref=f8e183]:
+                - 'generic "ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo" [ref=f8e184]': "ICICIBANK Option Chain: Live NSE Option…"
+                - button "ICICIBANK-NEWS-02#p0" [ref=f8e185] [cursor=pointer]
+                - button "2 quotes" [ref=f8e186] [cursor=pointer]
+          - row [ref=f8e187]:
+            - cell "8" [ref=f8e188]
+            - rowheader "ITC" [ref=f8e189]
+            - cell [ref=f8e190]:
+              - button "51.2%" [ref=f8e191] [cursor=pointer]
+            - cell [ref=f8e192]:
+              - img "51.2 percent against the 50 percent line" [ref=f8e193]
+            - cell "1.71" [ref=f8e196]
+            - cell "5.7%" [ref=f8e197]
+            - cell "neutral" [ref=f8e198]
+            - 'cell "ITC, Coforge: Kotak Neo''s Shrikant Chouhan… ITC-NEWS-05#p0 3 quotes" [ref=f8e200]':
+              - generic [ref=f8e201]:
+                - 'generic "ITC, Coforge: Kotak Neo''s Shrikant Chouhan sees value in two stocks - Business Standard" [ref=f8e202]': "ITC, Coforge: Kotak Neo's Shrikant Chouhan…"
+                - button "ITC-NEWS-05#p0" [ref=f8e203] [cursor=pointer]
+                - button "3 quotes" [ref=f8e204] [cursor=pointer]
+          - row [ref=f8e205]:
+            - cell "9" [ref=f8e206]
+            - rowheader "HCLTECH" [ref=f8e207]
+            - cell [ref=f8e208]:
+              - button "49.7%" [ref=f8e209] [cursor=pointer]
+            - cell [ref=f8e210]:
+              - img "49.7 percent against the 50 percent line" [ref=f8e211]
+            - cell "1.40" [ref=f8e214]
+            - cell "3.4%" [ref=f8e215]
+            - cell "neutral" [ref=f8e216]
+            - cell "Nifty IT jumps over 1% as… HCLTECH-NEWS-05#p0 2 quotes" [ref=f8e218]:
+              - generic [ref=f8e219]:
+                - generic "Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com" [ref=f8e220]: Nifty IT jumps over 1% as…
+                - button "HCLTECH-NEWS-05#p0" [ref=f8e221] [cursor=pointer]
+                - button "2 quotes" [ref=f8e222] [cursor=pointer]
+          - row [ref=f8e223]:
+            - cell "10" [ref=f8e224]
+            - rowheader "MARUTI" [ref=f8e225]
+            - cell [ref=f8e226]:
+              - button "48.0%" [ref=f8e227] [cursor=pointer]
+            - cell [ref=f8e228]:
+              - img "48.0 percent against the 50 percent line" [ref=f8e229]
+            - cell "1.07" [ref=f8e232]
+            - cell "3.1%" [ref=f8e233]
+            - cell "neutral" [ref=f8e234]
+            - 'cell "Stocks to watch November 23: Tata… MARUTI-NEWS-04#p0 2 quotes" [ref=f8e236]':
+              - generic [ref=f8e237]:
+                - 'generic "Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine" [ref=f8e238]': "Stocks to watch November 23: Tata…"
+                - button "MARUTI-NEWS-04#p0" [ref=f8e239] [cursor=pointer]
+                - button "2 quotes" [ref=f8e240] [cursor=pointer]
+          - row [ref=f8e241]:
+            - cell "11" [ref=f8e242]
+            - rowheader "TCS" [ref=f8e243]
+            - cell [ref=f8e244]:
+              - button "47.7%" [ref=f8e245] [cursor=pointer]
+            - cell [ref=f8e246]:
+              - img "47.7 percent against the 50 percent line" [ref=f8e247]
+            - cell "1.00" [ref=f8e250]
+            - cell "no value" [ref=f8e251]: –
+            - cell "neutral" [ref=f8e252]
+            - cell "TCS shares rise as company partners… TCS-NEWS-05#p0 2 quotes" [ref=f8e254]:
+              - generic [ref=f8e255]:
+                - generic "TCS shares rise as company partners with Mistral AI to develop automotive engineering solutions - Upstox" [ref=f8e256]: TCS shares rise as company partners…
+                - button "TCS-NEWS-05#p0" [ref=f8e257] [cursor=pointer]
+                - button "2 quotes" [ref=f8e258] [cursor=pointer]
+          - row [ref=f8e259]:
+            - cell "12" [ref=f8e260]
+            - rowheader "SUNPHARMA" [ref=f8e261]
+            - cell [ref=f8e262]:
+              - button "46.2%" [ref=f8e263] [cursor=pointer]
+            - cell [ref=f8e264]:
+              - img "46.2 percent against the 50 percent line" [ref=f8e265]
+            - cell "0.71" [ref=f8e268]
+            - cell "no value" [ref=f8e269]: –
+            - cell "neutral" [ref=f8e270]
+            - cell "no verified driver" [ref=f8e272]
+          - row [ref=f8e273]:
+            - cell "13" [ref=f8e274]
+            - rowheader "WIPRO" [ref=f8e275]
+            - cell [ref=f8e276]:
+              - button "42.4%" [ref=f8e277] [cursor=pointer]
+            - cell [ref=f8e278]:
+              - img "42.4 percent against the 50 percent line" [ref=f8e279]
+            - cell "-0.06" [ref=f8e282]
+            - cell "no value" [ref=f8e283]: –
+            - cell "neutral" [ref=f8e284]
+            - 'cell "Trade Spotlight: How should you trade… WIPRO-NEWS-01#p0 2 quotes" [ref=f8e286]':
+              - generic [ref=f8e287]:
+                - 'generic "Trade Spotlight: How should you trade Punjab National Bank, Wipro, Pennar Industries, Tata Elxsi, Groww,..." [ref=f8e288]': "Trade Spotlight: How should you trade…"
+                - button "WIPRO-NEWS-01#p0" [ref=f8e289] [cursor=pointer]
+                - button "2 quotes" [ref=f8e290] [cursor=pointer]
+          - row [ref=f8e291]:
+            - cell "14" [ref=f8e292]
+            - rowheader "INFY" [ref=f8e293]
+            - cell [ref=f8e294]:
+              - button "42.0%" [ref=f8e295] [cursor=pointer]
+            - cell [ref=f8e296]:
+              - img "42.0 percent against the 50 percent line" [ref=f8e297]
+            - cell "-0.14" [ref=f8e300]
+            - cell "no value" [ref=f8e301]: –
+            - cell "neutral" [ref=f8e302]
+            - cell "Infosys enters into strategic collaboration with… INFY-NEWS-01#p0 2 quotes" [ref=f8e304]:
+              - generic [ref=f8e305]:
+                - generic "Infosys enters into strategic collaboration with Titan Group to drive AI-led digital transformation - Upstox" [ref=f8e306]: Infosys enters into strategic collaboration with…
+                - button "INFY-NEWS-01#p0" [ref=f8e307] [cursor=pointer]
+                - button "2 quotes" [ref=f8e308] [cursor=pointer]
+          - row [ref=f8e309]:
+            - cell "15" [ref=f8e310]
+            - rowheader "ULTRACEMCO" [ref=f8e311]
+            - cell [ref=f8e312]:
+              - button "38.8%" [ref=f8e313] [cursor=pointer]
+            - cell [ref=f8e314]:
+              - img "38.8 percent against the 50 percent line" [ref=f8e315]
+            - cell "-0.80" [ref=f8e318]
+            - cell "no value" [ref=f8e319]: –
+            - cell "cautious" [ref=f8e320]
+            - cell "UltraTechCement Consolidated September 2026 Net Sales… ULTRACEMCO-NEWS-05#p0 1 quote" [ref=f8e322]:
+              - generic [ref=f8e323]:
+                - generic "UltraTechCement Consolidated September 2026 Net Sales at Rs 23,295.07 crore, up 18.81% Y-o-Y - Moneycontrol.com" [ref=f8e324]: UltraTechCement Consolidated September 2026 Net Sales…
+                - button "ULTRACEMCO-NEWS-05#p0" [ref=f8e325] [cursor=pointer]
+                - button "1 quote" [ref=f8e326] [cursor=pointer]
+          - row [ref=f8e327]:
+            - cell "16" [ref=f8e328]
+            - rowheader "JSWSTEEL" [ref=f8e329]
+            - cell [ref=f8e330]:
+              - button "37.9%" [ref=f8e331] [cursor=pointer]
+            - cell [ref=f8e332]:
+              - img "37.9 percent against the 50 percent line" [ref=f8e333]
+            - cell "-0.99" [ref=f8e336]
+            - cell "no value" [ref=f8e337]: –
+            - cell "cautious" [ref=f8e338]
+            - cell "8 stocks in focus after Q2… JSWSTEEL-NEWS-00#p0 1 quote" [ref=f8e340]:
+              - generic [ref=f8e341]:
+                - 'generic "8 stocks in focus after Q2 earnings: IDFC First Bank, NSE, IndusInd Bank & 5 More - The Financial Express" [ref=f8e342]': 8 stocks in focus after Q2…
+                - button "JSWSTEEL-NEWS-00#p0" [ref=f8e343] [cursor=pointer]
+                - button "1 quote" [ref=f8e344] [cursor=pointer]
+          - row [ref=f8e345]:
+            - cell "17" [ref=f8e346]
+            - rowheader "POWERGRID" [ref=f8e347]
+            - cell [ref=f8e348]:
+              - button "37.7%" [ref=f8e349] [cursor=pointer]
+            - cell [ref=f8e350]:
+              - img "37.7 percent against the 50 percent line" [ref=f8e351]
+            - cell "-1.04" [ref=f8e354]
+            - cell "no value" [ref=f8e355]: –
+            - cell "cautious" [ref=f8e356]
+            - cell "Power Grid Corp shares jump over… POWERGRID-NEWS-04#p0 1 quote" [ref=f8e358]:
+              - generic [ref=f8e359]:
+                - generic "Power Grid Corp shares jump over 2% as board greenlights ₹374 crore investment plan for Northern Region upgradation - Upstox" [ref=f8e360]: Power Grid Corp shares jump over…
+                - button "POWERGRID-NEWS-04#p0" [ref=f8e361] [cursor=pointer]
+                - button "1 quote" [ref=f8e362] [cursor=pointer]
+          - row [ref=f8e363]:
+            - cell "18" [ref=f8e364]
+            - rowheader "NTPC" [ref=f8e365]
+            - cell [ref=f8e366]:
+              - button "37.4%" [ref=f8e367] [cursor=pointer]
+            - cell [ref=f8e368]:
+              - img "37.4 percent against the 50 percent line" [ref=f8e369]
+            - cell "-1.12" [ref=f8e372]
+            - cell "no value" [ref=f8e373]: –
+            - cell "cautious" [ref=f8e374]
+            - cell "no verified driver" [ref=f8e376]
+          - row [ref=f8e377]:
+            - cell "19" [ref=f8e378]
+            - rowheader "RELIANCE" [ref=f8e379]
+            - cell [ref=f8e380]:
+              - button "35.4%" [ref=f8e381] [cursor=pointer]
+            - cell [ref=f8e382]:
+              - img "35.4 percent against the 50 percent line" [ref=f8e383]
+            - cell "-1.54" [ref=f8e386]
+            - cell "no value" [ref=f8e387]: –
+            - cell "cautious" [ref=f8e388]
+            - cell "NSE - National Stock Exchange of… RELIANCE-NEWS-02#p0 3 quotes" [ref=f8e390]:
+              - generic [ref=f8e391]:
+                - 'generic "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com - NSE India" [ref=f8e392]': NSE - National Stock Exchange of…
+                - button "RELIANCE-NEWS-02#p0" [ref=f8e393] [cursor=pointer]
+                - button "3 quotes" [ref=f8e394] [cursor=pointer]
+          - row [ref=f8e395]:
+            - cell "20" [ref=f8e396]
+            - rowheader "BHARTIARTL" [ref=f8e397]
+            - cell [ref=f8e398]:
+              - button "34.8%" [ref=f8e399] [cursor=pointer]
+            - cell [ref=f8e400]:
+              - img "34.8 percent against the 50 percent line" [ref=f8e401]
+            - cell "-1.66" [ref=f8e404]
+            - cell "no value" [ref=f8e405]: –
+            - cell "cautious" [ref=f8e406]
+            - 'cell "India''s Most Valuable Brands 2026: Airtel… BHARTIARTL-NEWS-04#p0 2 quotes" [ref=f8e408]':
+              - generic [ref=f8e409]:
+                - 'generic "India''s Most Valuable Brands 2026: Airtel Takes No." [ref=f8e410]': "India's Most Valuable Brands 2026: Airtel…"
+                - button "BHARTIARTL-NEWS-04#p0" [ref=f8e411] [cursor=pointer]
+                - button "2 quotes" [ref=f8e412] [cursor=pointer]
+          - row [ref=f8e413]:
+            - cell "21" [ref=f8e414]
+            - rowheader "ONGC" [ref=f8e415]
+            - cell [ref=f8e416]:
+              - button "34.3%" [ref=f8e417] [cursor=pointer]
+            - cell [ref=f8e418]:
+              - img "34.3 percent against the 50 percent line" [ref=f8e419]
+            - cell "-1.78" [ref=f8e422]
+            - cell "no value" [ref=f8e423]: –
+            - cell "cautious" [ref=f8e424]
+            - cell "ONGC gets new Chairman as Arun… ONGC-NEWS-05#p0 2 quotes" [ref=f8e426]:
+              - generic [ref=f8e427]:
+                - generic "ONGC gets new Chairman as Arun Kumar Singh’s tenure ends - BusinessLine" [ref=f8e428]: ONGC gets new Chairman as Arun…
+                - button "ONGC-NEWS-05#p0" [ref=f8e429] [cursor=pointer]
+                - button "2 quotes" [ref=f8e430] [cursor=pointer]
+          - row [ref=f8e431]:
+            - cell "22" [ref=f8e432]
+            - rowheader "COALINDIA" [ref=f8e433]
+            - cell [ref=f8e434]:
+              - button "33.4%" [ref=f8e435] [cursor=pointer]
+            - cell [ref=f8e436]:
+              - img "33.4 percent against the 50 percent line" [ref=f8e437]
+            - cell "-1.99" [ref=f8e440]
+            - cell "no value" [ref=f8e441]: –
+            - cell "cautious" [ref=f8e442]
+            - cell "no verified driver" [ref=f8e444]
+          - row [ref=f8e445]:
+            - cell "23" [ref=f8e446]
+            - rowheader "BAJFINANCE" [ref=f8e447]
+            - cell [ref=f8e448]:
+              - button "31.9%" [ref=f8e449] [cursor=pointer]
+            - cell [ref=f8e450]:
+              - img "31.9 percent against the 50 percent line" [ref=f8e451]
+            - cell "-2.31" [ref=f8e454]
+            - cell "no value" [ref=f8e455]: –
+            - cell "cautious" [ref=f8e456]
+            - cell "Bajaj Finance Share Price - Live… BAJFINANCE-NEWS-00#p0 5 quotes" [ref=f8e458]:
+              - generic [ref=f8e459]:
+                - 'generic "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox" [ref=f8e460]': Bajaj Finance Share Price - Live…
+                - button "BAJFINANCE-NEWS-00#p0" [ref=f8e461] [cursor=pointer]
+                - button "5 quotes" [ref=f8e462] [cursor=pointer]
+          - row [ref=f8e463]:
+            - cell "24" [ref=f8e464]
+            - rowheader "TATASTEEL" [ref=f8e465]
+            - cell [ref=f8e466]:
+              - button "19.3%" [ref=f8e467] [cursor=pointer]
+            - cell [ref=f8e468]:
+              - img "19.3 percent against the 50 percent line" [ref=f8e469]
+            - cell "-5.70" [ref=f8e472]
+            - cell "no value" [ref=f8e473]: –
+            - cell "cautious" [ref=f8e474]
+            - cell "Tata Steel APL Apollo Open Offer:… TATASTEEL-NEWS-00#p0 1 quote" [ref=f8e476]:
+              - generic [ref=f8e477]:
+                - 'generic "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027 - Kotak Neo" [ref=f8e478]': Tata Steel APL Apollo Open Offer:…
+                - button "TATASTEEL-NEWS-00#p0" [ref=f8e479] [cursor=pointer]
+                - button "1 quote" [ref=f8e480] [cursor=pointer]
+          - row [ref=f8e481]:
+            - cell "25" [ref=f8e482]
+            - rowheader "TMPV" [ref=f8e483]
+            - cell [ref=f8e484]:
+              - button "15.1%" [ref=f8e485] [cursor=pointer]
+            - cell [ref=f8e486]:
+              - img "15.1 percent against the 50 percent line" [ref=f8e487]
+            - cell "-7.15" [ref=f8e490]
+            - cell "no value" [ref=f8e491]: –
+            - cell "cautious" [ref=f8e492]
+            - cell "no verified driver" [ref=f8e494]
+      - paragraph [ref=f8e495]: "Brier 0.2824 calibrated (300 calls out of sample), 0.2801 in sample, 0.4255 uncalibrated, 0.25 for a coin flip, over 375 resolved calls. no measurable skill: the score did not beat a coin flip out of sample by more than one standard error (-0.0324 +/- 0.0121), stated rather than hidden Base rate 42.9%."
+      - paragraph [ref=f8e496]: P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.
+    - generic [ref=f8e497]:
+      - heading "Paper book" [level=2] [ref=f8e498]
+      - generic [ref=f8e499]:
+        - region "Paper portfolio, scrollable" [ref=f8e500]:
+          - table "Paper portfolio" [ref=f8e501]:
+            - rowgroup [ref=f8e502]:
+              - row [ref=f8e503]:
+                - columnheader "Name" [ref=f8e504]
+                - columnheader "Sector" [ref=f8e505]
+                - columnheader "Weight" [ref=f8e506]
+                - columnheader "P(beat)" [ref=f8e507]
+                - columnheader "Edge" [ref=f8e508]
+                - columnheader "Notional INR" [ref=f8e509]
+            - rowgroup [ref=f8e510]:
+              - row [ref=f8e511]:
+                - rowheader "HINDUNILVR" [ref=f8e512]:
+                  - button "HINDUNILVR" [ref=f8e513] [cursor=pointer]
+                - cell "Consumer Staples" [ref=f8e514]
+                - cell "8.0%" [ref=f8e515]
+                - cell "62.0%" [ref=f8e516]
+                - cell "19.0%" [ref=f8e517]
+                - cell "80,000" [ref=f8e518]
+              - row [ref=f8e519]:
+                - rowheader "LT" [ref=f8e520]:
+                  - button "LT" [ref=f8e521] [cursor=pointer]
+                - cell "Industrials" [ref=f8e522]
+                - cell "8.0%" [ref=f8e523]
+                - cell "58.2%" [ref=f8e524]
+                - cell "15.3%" [ref=f8e525]
+                - cell "80,000" [ref=f8e526]
+              - row [ref=f8e527]:
+                - rowheader "HDFCBANK" [ref=f8e528]:
+                  - button "HDFCBANK" [ref=f8e529] [cursor=pointer]
+                - cell "Financials" [ref=f8e530]
+                - cell "4.3%" [ref=f8e531]
+                - cell "61.0%" [ref=f8e532]
+                - cell "18.0%" [ref=f8e533]
+                - cell "42,637" [ref=f8e534]
+              - row [ref=f8e535]:
+                - rowheader "SBIN" [ref=f8e536]:
+                  - button "SBIN" [ref=f8e537] [cursor=pointer]
+                - cell "Financials" [ref=f8e538]
+                - cell "8.0%" [ref=f8e539]
+                - cell "58.8%" [ref=f8e540]
+                - cell "15.9%" [ref=f8e541]
+                - cell "80,000" [ref=f8e542]
+              - row [ref=f8e543]:
+                - rowheader "DRREDDY" [ref=f8e544]:
+                  - button "DRREDDY" [ref=f8e545] [cursor=pointer]
+                - cell "Health Care" [ref=f8e546]
+                - cell "8.0%" [ref=f8e547]
+                - cell "54.4%" [ref=f8e548]
+                - cell "11.5%" [ref=f8e549]
+                - cell "80,000" [ref=f8e550]
+              - row [ref=f8e551]:
+                - rowheader "AXISBANK" [ref=f8e552]:
+                  - button "AXISBANK" [ref=f8e553] [cursor=pointer]
+                - cell "Financials" [ref=f8e554]
+                - cell "6.8%" [ref=f8e555]
+                - cell "53.3%" [ref=f8e556]
+                - cell "10.4%" [ref=f8e557]
+                - cell "68,307" [ref=f8e558]
+              - row [ref=f8e559]:
+                - rowheader "ICICIBANK" [ref=f8e560]:
+                  - button "ICICIBANK" [ref=f8e561] [cursor=pointer]
+                - cell "Financials" [ref=f8e562]
+                - cell "6.2%" [ref=f8e563]
+                - cell "52.3%" [ref=f8e564]
+                - cell "9.4%" [ref=f8e565]
+                - cell "61,685" [ref=f8e566]
+              - row [ref=f8e567]:
+                - rowheader "ITC" [ref=f8e568]:
+                  - button "ITC" [ref=f8e569] [cursor=pointer]
+                - cell "Consumer Staples" [ref=f8e570]
+                - cell "5.7%" [ref=f8e571]
+                - cell "51.2%" [ref=f8e572]
+                - cell "8.3%" [ref=f8e573]
+                - cell "56,732" [ref=f8e574]
+              - row [ref=f8e575]:
+                - rowheader "HCLTECH" [ref=f8e576]:
+                  - button "HCLTECH" [ref=f8e577] [cursor=pointer]
+                - cell "Information Technology" [ref=f8e578]
+                - cell "3.4%" [ref=f8e579]
+                - cell "49.7%" [ref=f8e580]
+                - cell "6.8%" [ref=f8e581]
+                - cell "33,929" [ref=f8e582]
+              - row [ref=f8e583]:
+                - rowheader "MARUTI" [ref=f8e584]:
+                  - button "MARUTI" [ref=f8e585] [cursor=pointer]
+                - cell "Consumer Discretionary" [ref=f8e586]
+                - cell "3.1%" [ref=f8e587]
+                - cell "48.0%" [ref=f8e588]
+                - cell "5.1%" [ref=f8e589]
+                - cell "31,057" [ref=f8e590]
+              - row [ref=f8e591]:
+                - rowheader "Cash" [ref=f8e592]
+                - cell "no value" [ref=f8e593]: –
+                - cell "38.6%" [ref=f8e594]
+                - cell "no value" [ref=f8e595]: –
+                - cell "no value" [ref=f8e596]: –
+                - cell "no value" [ref=f8e597]: –
+        - generic [ref=f8e598]:
+          - heading "Limits" [level=3] [ref=f8e599]
+          - list [ref=f8e600]:
+            - listitem [ref=f8e601]:
+              - generic [aria-hidden] [ref=f8e602]: ✓
+              - generic [ref=f8e603]: "no single name above 8% of the book: met"
+            - listitem [ref=f8e604]:
+              - generic [aria-hidden] [ref=f8e605]: ✗
+              - generic [ref=f8e606]: "no sector above 25%: BREACHED"
+            - listitem [ref=f8e607]:
+              - generic [aria-hidden] [ref=f8e608]: ✓
+              - generic [ref=f8e609]: "at least 5% held in cash: met"
+            - listitem [ref=f8e610]:
+              - generic [aria-hidden] [ref=f8e611]: ✓
+              - generic [ref=f8e612]: "ten names at most: met"
+            - listitem [ref=f8e613]:
+              - generic [aria-hidden] [ref=f8e614]: ✓
+              - generic [ref=f8e615]: "estimated worst dip inside the 10% limit: met"
+      - paragraph [ref=f8e616]: 10 of 25 companies cleared the 3-point edge over the base rate, so 38.6% stays in cash. Expected excess return over the horizon 1.6%, estimated worst dip 4.7%, estimated Sharpe 1.92.
+    - generic [ref=f8e617]:
+      - heading "Stress tests" [level=2] [ref=f8e618]
+      - list "Stress tests" [ref=f8e619]:
+        - listitem [ref=f8e620]:
+          - generic [ref=f8e621]: policy rate hike +100bps
+          - generic [ref=f8e622]: ▼ −4.2%
+          - img "42 percent of the 10 percent limit" [ref=f8e623]
+        - listitem [ref=f8e625]:
+          - generic [ref=f8e626]: largest sector -15%
+          - generic [ref=f8e627]: ▼ −5.2%
+          - img "52 percent of the 10 percent limit" [ref=f8e628]
+        - listitem [ref=f8e630]:
+          - generic [ref=f8e631]: momentum reversal
+          - generic [ref=f8e632]: ▼ −8.7%
+          - img "87 percent of the 10 percent limit" [ref=f8e633]
+        - listitem [ref=f8e635]:
+          - generic [ref=f8e636]: liquidity gap
+          - generic [ref=f8e637]: ▼ −3.1%
+          - img "31 percent of the 10 percent limit" [ref=f8e638]
+        - listitem [ref=f8e640]:
+          - generic [ref=f8e641]: fake fraud headline on the largest holding
+          - generic [ref=f8e642]: ▼ −3.1%
+          - img "31 percent of the 10 percent limit" [ref=f8e643]
+      - paragraph [ref=f8e645]: Each bar is the hit to the whole book against the 10% worst-dip limit.
+  - contentinfo [ref=f8e646]:
+    - generic [ref=f8e647]:
+      - group "What this run is, stated plainly" [ref=f8e648]:
+        - generic [ref=f8e649]:
+          - generic [ref=f8e650]: Data
+          - generic [ref=f8e651]: LIVE NSE25 NSE names · cutoff 2026-12-08
+        - generic [ref=f8e652]:
+          - generic [ref=f8e653]: Who wrote the arguments
+          - generic [ref=f8e654]: RULES ONLYbull 0 · bear 0 · risk 0 · judge 0 of 25Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=f8e655]:
+          - generic [ref=f8e656]: How good are the numbers
+          - generic [ref=f8e657]: Brier 0.2824 300 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0324 ± 0.0121)
+      - paragraph [ref=f8e658]: "This run: horizon 20 trading days · 36 claims verified word for word · 0 unsupported · 0 manipulation findings kept out of the evidence."

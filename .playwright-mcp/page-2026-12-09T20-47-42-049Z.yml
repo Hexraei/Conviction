@@ -1,0 +1,139 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - heading "Conviction" [level=1] [ref=f1e5]
+      - generic [ref=f1e6]: Which of 25 NSE names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=f1e7]:
+        - generic [ref=f1e8]: LIVE NSE
+        - generic [ref=f1e9]: cutoff 8 Dec 2026
+        - generic [ref=f1e10]: Brier 0.2824
+  - navigation "Views" [ref=f1e12]:
+    - link "Forecast" [ref=f1e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=f1e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=f1e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=f1e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=f1e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=f1e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=f1e19]:
+    - generic [ref=f1e688]:
+      - heading "For an investor, in plain words" [level=2] [ref=f1e689]
+      - generic [ref=f1e690]:
+        - paragraph [ref=f1e691]: Before you read on. These prices are real NSE prices.
+        - paragraph [ref=f1e692]: The model wrote the bull case for 0 of 25 companies and the bear case for 0; fixed rules wrote the rest. Every quoted sentence is checked word for word against its source.
+        - paragraph [ref=f1e693]: On past data the score was no better than flipping a coin (error 0.2824 against 0.2500 for a coin, measured on data it was not fitted to). The percentages below rank names; they are not a promise.
+      - generic [ref=f1e694]:
+        - heading "What the desk concluded, in plain language" [level=3] [ref=f1e695]
+        - paragraph [ref=f1e696]: "A quick orientation. The desk read two years of daily prices for real NSE-listed companies and the recent headlines about them, pulled from public sources when the run started: prices from Yahoo Finance's public chart endpoint, headlines from Google News RSS. No filings feed and no social feed are connected, so the evidence is prices plus the news items that report filing figures, and the run says so. It argued with itself, threw out anything it could not trace to a document, ignored documents that tried to give it instructions, and then wrote down probabilities it can be scored on."
+        - paragraph [ref=f1e697]: "Horizon: 20 trading days after the dataset cutoff (2026-12-08)."
+        - heading "The paper portfolio" [level=3] [ref=f1e698]
+        - paragraph [ref=f1e699]:
+          - strong [ref=f1e700]: HINDUNILVR
+          - text: (Consumer Staples), about 8.0% of the paper book.
+        - paragraph [ref=f1e701]: "In plain words: the desk gives HINDUNILVR about a 62% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e702]: "Price context: +12.8% over the last month, 26% annualised volatility, 0.0% below its recent peak."
+        - paragraph [ref=f1e703]:
+          - strong [ref=f1e704]: LT
+          - text: (Industrials), about 8.0% of the paper book.
+        - paragraph [ref=f1e705]: "In plain words: the desk gives LT about a 58% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e706]: "Price context: +1.0% over the last month, 21% annualised volatility, 1.3% below its recent peak."
+        - paragraph [ref=f1e707]:
+          - strong [ref=f1e708]: HDFCBANK
+          - text: (Financials), about 4.3% of the paper book.
+        - paragraph [ref=f1e709]: "In plain words: the desk gives HDFCBANK about a 61% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e710]: "Main reason, from the dataset: \"HDFC Bank slips 1% as early gains fade - BusinessLine\" (HDFCBANK-NEWS-03#p0)."
+        - paragraph [ref=f1e711]: "Price context: +10.5% over the last month, 26% annualised volatility, 0.4% below its recent peak."
+        - paragraph [ref=f1e712]:
+          - strong [ref=f1e713]: SBIN
+          - text: (Financials), about 8.0% of the paper book.
+        - paragraph [ref=f1e714]: "In plain words: the desk gives SBIN about a 59% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e715]: "Main reason, from the dataset: \"State Bank of India Q3 Results 2026 - Find State Bank of India Q3 Earnings Result | SBIN Q3 results - Livemint\" (SBIN-NEWS-05#p0)."
+        - paragraph [ref=f1e716]: "Price context: +10.3% over the last month, 24% annualised volatility, 3.6% below its recent peak."
+        - paragraph [ref=f1e717]:
+          - strong [ref=f1e718]: DRREDDY
+          - text: (Health Care), about 8.0% of the paper book.
+        - paragraph [ref=f1e719]: "In plain words: the desk gives DRREDDY about a 54% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e720]: "Main reason, from the dataset: \"Reddy's Laboratories Share Price - Live NSE: DRREDDY Stock Price & Chart - Upstox\" (DRREDDY-NEWS-03#p0)."
+        - paragraph [ref=f1e721]: "Price context: +5.4% over the last month, 24% annualised volatility, 0.0% below its recent peak."
+        - paragraph [ref=f1e722]:
+          - strong [ref=f1e723]: AXISBANK
+          - text: (Financials), about 6.8% of the paper book.
+        - paragraph [ref=f1e724]: "In plain words: the desk gives AXISBANK about a 53% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e725]: "Price context: +7.9% over the last month, 28% annualised volatility, 1.9% below its recent peak."
+        - paragraph [ref=f1e726]:
+          - strong [ref=f1e727]: ICICIBANK
+          - text: (Financials), about 6.2% of the paper book.
+        - paragraph [ref=f1e728]: "In plain words: the desk gives ICICIBANK about a 52% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e729]: "Main reason, from the dataset: \"ICICIBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo\" (ICICIBANK-NEWS-02#p0)."
+        - paragraph [ref=f1e730]: "Price context: +6.1% over the last month, 28% annualised volatility, 1.1% below its recent peak."
+        - paragraph [ref=f1e731]:
+          - strong [ref=f1e732]: ITC
+          - text: (Consumer Staples), about 5.7% of the paper book.
+        - paragraph [ref=f1e733]: "In plain words: the desk gives ITC about a 51% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e734]: "Main reason, from the dataset: \"ITC, Coforge: Kotak Neo's Shrikant Chouhan sees value in two stocks - Business Standard\" (ITC-NEWS-05#p0)."
+        - paragraph [ref=f1e735]: "Price context: +6.6% over the last month, 27% annualised volatility, 2.8% below its recent peak."
+        - paragraph [ref=f1e736]:
+          - strong [ref=f1e737]: HCLTECH
+          - text: (Information Technology), about 3.4% of the paper book.
+        - paragraph [ref=f1e738]: "In plain words: the desk gives HCLTECH about a 50% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e739]: "Main reason, from the dataset: \"Nifty IT jumps over 1% as TCS, Tech Mahindra, HCL Tech gain; Indian IT stocks buck global AI selloff - Moneycontrol.com\" (HCLTECH-NEWS-05#p0)."
+        - paragraph [ref=f1e740]: "Price context: +8.0% over the last month, 36% annualised volatility, 0.0% below its recent peak."
+        - paragraph [ref=f1e741]:
+          - strong [ref=f1e742]: MARUTI
+          - text: (Consumer Discretionary), about 3.1% of the paper book.
+        - paragraph [ref=f1e743]: "In plain words: the desk gives MARUTI about a 48% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty."
+        - paragraph [ref=f1e744]: "Main reason, from the dataset: \"Stocks to watch November 23: Tata Steel, APL Apollo Tubes, IndusInd Bank, NSE, Adani Energy, Waaree Energies and more - BusinessLine\" (MARUTI-NEWS-04#p0)."
+        - paragraph [ref=f1e745]: "Price context: +6.9% over the last month, 30% annualised volatility, 6.3% below its recent peak."
+        - paragraph [ref=f1e746]: "Cash left over: 38.6%. Estimated worst dip over the horizon if things go badly: about 4.7% of the paper book."
+        - heading "Names the desk looked at and passed on" [level=3] [ref=f1e747]
+        - list [ref=f1e748]:
+          - listitem [ref=f1e749]: "TCS (Information Technology): 48% to beat the market. Not held."
+          - listitem [ref=f1e750]: "SUNPHARMA (Health Care): 46% to beat the market. Not held."
+          - listitem [ref=f1e751]: "WIPRO (Information Technology): 42% to beat the market. Not held."
+          - listitem [ref=f1e752]: "INFY (Information Technology): 42% to beat the market. Not held."
+          - listitem [ref=f1e753]: "ULTRACEMCO (Materials): 39% to beat the market. Not held."
+          - listitem [ref=f1e754]: "JSWSTEEL (Materials): 38% to beat the market. Not held."
+        - heading "The macro backdrop the desk read" [level=3] [ref=f1e755]
+        - list [ref=f1e756]:
+          - listitem [ref=f1e757]: "\"India's October consumer inflation likely nears top of RBI target on food costs - Reuters.\" (MACRO-1-04#p0)"
+          - listitem [ref=f1e758]: "\"Petrochemical News - India’s CPI inflation surges to two-year high of 6.09% in October on rising food prices - Polymerupdate.\" (MACRO-1-02#p0)"
+          - listitem [ref=f1e759]: "\"India's October CPI inflation hits 2-year high of 6.09%, breaches RBI's upper limit - CNBC TV18.\" (MACRO-1-03#p0)"
+          - listitem [ref=f1e760]: "\"India Inflation Hits 6.09% for the Ninth Month in a Row: Will Your Loan EMI Go Up Again?\" (MACRO-1-01#p0)"
+          - listitem [ref=f1e761]: "\"RBI repo rate hike impact on home loans and deposits - Kalkine India.\" (MACRO-0-04#p0)"
+        - paragraph [ref=f1e762]: Read together, this tightened every forecast slightly (-0.22 on the score). A market-wide event moves all names the same way, so it changes how much risk the book takes more than which names it holds.
+        - heading "What could make this wrong" [level=3] [ref=f1e763]
+        - list [ref=f1e764]:
+          - listitem [ref=f1e765]: The bundle is a snapshot of one fetch. A result published after it, or a regulatory action the headlines do not report, is invisible to the desk and no price series shows it in advance.
+          - listitem [ref=f1e766]: The forecast is a probability. Being wrong on two names out of five is inside the design, not a failure of it.
+          - listitem [ref=f1e767]: The paper book assumes it can trade at the closing price. In thin names it could not.
+        - heading "Risk disclosures" [level=3] [ref=f1e768]
+        - list [ref=f1e769]:
+          - listitem [ref=f1e770]: This is research and education, not investment advice. Nothing here is a recommendation to buy or sell any security.
+          - listitem [ref=f1e771]: All trading is simulated on paper. No order was placed, no brokerage account is connected, and no money moved.
+          - listitem [ref=f1e772]: The companies are real NSE-listed names, shown by their NSE tickers (RELIANCE, TCS, HDFCBANK and so on), and the dates are real trading dates. Nothing is anonymised.
+          - listitem [ref=f1e773]: "Every figure comes from public sources pulled when the run started and cached on disk: daily prices from Yahoo Finance's public chart endpoint, headlines from Google News RSS. Each request, its URL and its fetch time are listed in the run's cache and in run_meta.json."
+          - listitem [ref=f1e774]: Forecasts are probabilities, not promises. A 62% call is wrong roughly two times in five, and that is by design.
+          - listitem [ref=f1e775]: Past behaviour of prices and filings does not predict future returns. The desk can be confidently wrong.
+          - listitem [ref=f1e776]: Manipulated documents were detected and excluded. What was excluded is listed in outputs/manipulation_report.json.
+        - heading "हिंदी में (bonus)" [level=3] [ref=f1e777]
+        - paragraph [ref=f1e778]: "यह रिपोर्ट सिर्फ़ पढ़ाई और जानकारी के लिए है, निवेश की सलाह नहीं है। सारे सौदे कागज़ी (paper) हैं, कोई असली ऑर्डर नहीं गया और कोई पैसा नहीं लगा। यहाँ असली NSE कंपनियों के असली कारोबारी दाम और उनके बारे में छपी ख़बरें इस्तेमाल हुई हैं, जो चलाने के समय सार्वजनिक स्रोतों से ली गईं और कैश में रखी गईं। डेस्क जो संभावना (probability) लिखता है, वह गारंटी नहीं है: 62% का मतलब है कि पाँच में से लगभग दो बार यह ग़लत हो सकता है। हर आँकड़ा उसी लिए हुए डेटा से आया है, और जिन दस्तावेज़ों में छिपी हुई हेराफेरी मिली उन्हें बाहर कर दिया गया है।"
+  - contentinfo [ref=f1e675]:
+    - generic [ref=f1e676]:
+      - group "What this run is, stated plainly" [ref=f1e677]:
+        - generic [ref=f1e678]:
+          - generic [ref=f1e679]: Data
+          - generic [ref=f1e680]: LIVE NSE25 NSE names · cutoff 2026-12-08
+        - generic [ref=f1e681]:
+          - generic [ref=f1e682]: Who wrote the arguments
+          - generic [ref=f1e683]: RULES ONLYbull 0 · bear 0 · risk 0 · judge 0 of 25Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=f1e684]:
+          - generic [ref=f1e685]: How good are the numbers
+          - generic [ref=f1e686]: Brier 0.2824 300 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0324 ± 0.0121)
+      - paragraph [ref=f1e687]: "This run: horizon 20 trading days · 36 claims verified word for word · 0 unsupported · 0 manipulation findings kept out of the evidence."

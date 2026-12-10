@@ -1,0 +1,107 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - heading "Conviction" [level=1] [ref=f1e5]
+      - generic [ref=f1e6]: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence
+    - group "What this run is, stated up front" [ref=f1e7]:
+      - generic [ref=f1e8]:
+        - generic [ref=f1e9]: DATA
+        - generic [ref=f1e10]: STUB BUNDLE (offline, anonymised)12 names · cutoff 2027-02-26
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]: WHO WROTE THE ARGUMENTS
+        - generic [ref=f1e13]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]: HOW GOOD ARE THE NUMBERS
+        - generic [ref=f1e16]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+    - navigation "Views" [ref=f1e17]:
+      - link "Forecast" [ref=f1e18] [cursor=pointer]:
+        - /url: "#forecast"
+      - link "Debate" [ref=f1e19] [cursor=pointer]:
+        - /url: "#debate"
+      - link "Shock" [ref=f1e20] [cursor=pointer]:
+        - /url: "#shock"
+      - link "Certify" [ref=f1e21] [cursor=pointer]:
+        - /url: "#certify"
+      - link "Plain English" [ref=f1e22] [cursor=pointer]:
+        - /url: "#plain"
+      - link "Evidence" [ref=f1e23] [cursor=pointer]:
+        - /url: "#evidence"
+  - main [ref=f1e24]:
+    - generic [ref=f1e287]:
+      - heading "The debate behind one probability" [level=2] [ref=f1e288]
+      - generic [ref=f1e290]:
+        - generic [ref=f1e291]: Company
+        - combobox "Company" [ref=f1e292]:
+          - option "A21 — 69.1%" [selected]
+          - option "A26 — 59.6%"
+          - option "A23 — 59.6%"
+          - option "A11 — 58.5%"
+          - option "A07 — 58.5%"
+          - option "A14 — 54.4%"
+          - option "A17 — 51.3%"
+          - option "A03 — 47.8%"
+          - option "A04 — 40.3%"
+          - option "A28 — 34.9%"
+          - option "A09 — 31.4%"
+          - option "A31 — 22.7%"
+      - generic [ref=f1e293]:
+        - generic [ref=f1e294]: 69.1%
+        - generic [ref=f1e295]: A21 · Industrials · constructive
+        - generic [ref=f1e296]: argued by rules
+      - paragraph [ref=f1e297]: "constructive at 69.1%: bull 2.85 against bear 1.90, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious."
+      - generic [ref=f1e298]:
+        - generic [ref=f1e299]:
+          - heading "Bull" [level=3] [ref=f1e300]
+          - generic [ref=f1e301]:
+            - paragraph [ref=f1e302]:
+              - generic [ref=f1e303]: stanceconstructive
+              - generic [ref=f1e304]: strength2.85
+            - generic [ref=f1e305]:
+              - blockquote [ref=f1e306]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f1e307]:
+                - button "A21-FIL-Q1#p1" [ref=f1e308] [cursor=pointer]
+                - text: A21-FIL-Q1 · reliability 0.95
+            - generic [ref=f1e309]:
+              - blockquote [ref=f1e310]: Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f1e311]:
+                - button "A21-FIL-Q2#p1" [ref=f1e312] [cursor=pointer]
+                - text: A21-FIL-Q2 · reliability 0.95
+            - generic [ref=f1e313]:
+              - blockquote [ref=f1e314]: Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f1e315]:
+                - button "A21-FIL-Q3#p1" [ref=f1e316] [cursor=pointer]
+                - text: A21-FIL-Q3 · reliability 0.95
+        - generic [ref=f1e317]:
+          - heading "Bear, answering the bull" [level=3] [ref=f1e318]
+          - generic [ref=f1e319]:
+            - paragraph [ref=f1e320]:
+              - generic [ref=f1e321]: stancecautious
+              - generic [ref=f1e322]: strength1.90
+            - generic [ref=f1e323]:
+              - blockquote [ref=f1e324]: Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.
+              - paragraph [ref=f1e325]:
+                - button "A21-FIL-Q1#p2" [ref=f1e326] [cursor=pointer]
+                - text: A21-FIL-Q1 · reliability 0.95
+            - generic [ref=f1e327]:
+              - blockquote [ref=f1e328]: Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.
+              - paragraph [ref=f1e329]:
+                - button "A21-FIL-Q3#p2" [ref=f1e330] [cursor=pointer]
+                - text: A21-FIL-Q3 · reliability 0.95
+            - generic [ref=f1e331]:
+              - heading "Answering the bull the desk, from the bear's own evidence" [level=3] [ref=f1e332]
+              - blockquote [ref=f1e333]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f1e334]: "Set against it, the bear's own evidence reads: \"Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.\""
+        - generic [ref=f1e335]:
+          - heading "Risk, from the price" [level=3] [ref=f1e336]
+          - generic [ref=f1e337]:
+            - paragraph [ref=f1e338]:
+              - generic [ref=f1e339]: stancecontained
+              - generic [ref=f1e340]: strength0.00
+            - paragraph [ref=f1e341]: No risk flag crossed its threshold for this company.
+            - paragraph [ref=f1e342]:
+              - generic [ref=f1e343]: 20d14.0%
+              - generic [ref=f1e344]: vol20.5%
+              - generic [ref=f1e345]: off peak0.0%
+      - paragraph [ref=f1e346]: The desk's probability and stance come from the scoring code. The judge explains them; it does not set them. Every quote is a verbatim sentence from a passage; click a passage id to see which.

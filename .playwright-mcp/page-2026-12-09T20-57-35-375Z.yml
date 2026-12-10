@@ -1,0 +1,105 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - heading "Conviction" [level=1] [ref=f3e5]
+      - generic [ref=f3e6]: Which of 25 NSE names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=f3e7]:
+        - generic [ref=f3e8]: LIVE NSE
+        - generic [ref=f3e9]: cutoff 8 Dec 2026
+        - generic [ref=f3e10]: Brier 0.2824
+  - navigation "Views" [ref=f3e12]:
+    - link "Forecast" [ref=f3e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=f3e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=f3e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=f3e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=f3e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=f3e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=f3e19]:
+    - region "The debate behind one probability" [ref=f3e20]:
+      - heading "The debate behind one probability" [level=2] [ref=f3e21]
+      - generic [ref=f3e23]:
+        - generic [ref=f3e24]: Company
+        - combobox "Company" [ref=f3e25]:
+          - option "HINDUNILVR — 62.0%" [selected]
+          - option "HDFCBANK — 61.0%"
+          - option "SBIN — 58.8%"
+          - option "LT — 58.2%"
+          - option "DRREDDY — 54.4%"
+          - option "AXISBANK — 53.3%"
+          - option "ICICIBANK — 52.3%"
+          - option "ITC — 51.2%"
+          - option "HCLTECH — 49.7%"
+          - option "MARUTI — 48.0%"
+          - option "TCS — 47.7%"
+          - option "SUNPHARMA — 46.2%"
+          - option "WIPRO — 42.4%"
+          - option "INFY — 42.0%"
+          - option "ULTRACEMCO — 38.8%"
+          - option "JSWSTEEL — 37.9%"
+          - option "POWERGRID — 37.7%"
+          - option "NTPC — 37.4%"
+          - option "RELIANCE — 35.4%"
+          - option "BHARTIARTL — 34.8%"
+          - option "ONGC — 34.3%"
+          - option "COALINDIA — 33.4%"
+          - option "BAJFINANCE — 31.9%"
+          - option "TATASTEEL — 19.3%"
+          - option "TMPV — 15.1%"
+      - generic [ref=f3e26]:
+        - generic [ref=f3e27]: 62.0%
+        - generic [ref=f3e28]: HINDUNILVR · Consumer Staples · constructive
+        - generic [ref=f3e29]: argued by rules
+      - paragraph [ref=f3e30]: "constructive at 62.0%: bull 0.00 against bear 0.00, with the risk case discounted to 0.12. The stance band is 0.58 constructive, 0.42 cautious."
+      - generic [ref=f3e31]:
+        - generic [ref=f3e32]:
+          - heading "Bull" [level=3] [ref=f3e33]
+          - generic [ref=f3e34]:
+            - paragraph [ref=f3e35]:
+              - generic [ref=f3e36]: stanceno_case
+              - generic [ref=f3e37]: strength0.00
+            - paragraph [ref=f3e38]: No positive evidence survived screening for this company.
+        - generic [ref=f3e39]:
+          - heading "Bear, answering the bull" [level=3] [ref=f3e40]
+          - generic [ref=f3e41]:
+            - paragraph [ref=f3e42]:
+              - generic [ref=f3e43]: stanceno_case
+              - generic [ref=f3e44]: strength0.00
+            - paragraph [ref=f3e45]: No negative evidence survived screening for this company.
+            - generic [ref=f3e46]:
+              - heading "Answering the bull the desk, from the bear's own evidence" [level=3] [ref=f3e47]
+              - paragraph [ref=f3e48]: The bear found no counter to this in the evidence it was given.
+        - generic [ref=f3e49]:
+          - heading "Risk, from the price" [level=3] [ref=f3e50]
+          - generic [ref=f3e51]:
+            - paragraph [ref=f3e52]:
+              - generic [ref=f3e53]: stancecautious
+              - generic [ref=f3e54]: strength0.40
+            - list [ref=f3e55]:
+              - listitem [ref=f3e56]: no usable filing evidence at all
+            - paragraph [ref=f3e57]: "No claim is cited here: these are measured facts about the price, not statements from a document."
+            - paragraph [ref=f3e58]:
+              - generic [ref=f3e59]: 20d12.8%
+              - generic [ref=f3e60]: vol25.9%
+              - generic [ref=f3e61]: off peak0.0%
+      - paragraph [ref=f3e62]: The desk's probability and stance come from the scoring code. The judge explains them; it does not set them. Every quote is a verbatim sentence from a passage; click a passage id to see which.
+  - contentinfo [ref=f3e63]:
+    - generic [ref=f3e64]:
+      - group "What this run is, stated plainly" [ref=f3e65]:
+        - generic [ref=f3e66]:
+          - generic [ref=f3e67]: Data
+          - generic [ref=f3e68]: LIVE NSE25 NSE names · cutoff 2026-12-08
+        - generic [ref=f3e69]:
+          - generic [ref=f3e70]: Who wrote the arguments
+          - generic [ref=f3e71]: RULES ONLYbull 0 · bear 0 · risk 0 · judge 0 of 25Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=f3e72]:
+          - generic [ref=f3e73]: How good are the numbers
+          - generic [ref=f3e74]: Brier 0.2824 300 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0324 ± 0.0121)
+      - paragraph [ref=f3e75]: "This run: horizon 20 trading days · 36 claims verified word for word · 0 unsupported · 0 manipulation findings kept out of the evidence."

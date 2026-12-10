@@ -1,0 +1,167 @@
+- generic [ref=f8e1]:
+  - link "Skip to content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f8e3]:
+    - generic [ref=f8e4]:
+      - heading "Conviction" [level=1] [ref=f8e5]
+      - generic [ref=f8e6]: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence
+    - group "What this run is, stated up front" [ref=f8e7]:
+      - generic [ref=f8e8]:
+        - generic [ref=f8e9]: DATA
+        - generic [ref=f8e10]: "STUB BUNDLE (offline, anonymised)12 anonymised names: codes like A21, not NSE tickerscutoff 2027-02-26 is this frozen dataset's own timeline, not today's date"
+      - generic [ref=f8e11]:
+        - generic [ref=f8e12]: WHO WROTE THE ARGUMENTS
+        - generic [ref=f8e13]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+      - generic [ref=f8e14]:
+        - generic [ref=f8e15]: HOW GOOD ARE THE NUMBERS
+        - generic [ref=f8e16]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+    - navigation "Views" [ref=f8e17]:
+      - link "Forecast" [ref=f8e18] [cursor=pointer]:
+        - /url: "#forecast"
+      - link "Debate" [ref=f8e19] [cursor=pointer]:
+        - /url: "#debate"
+      - link "Shock" [ref=f8e20] [cursor=pointer]:
+        - /url: "#shock"
+      - link "Certify" [ref=f8e21] [cursor=pointer]:
+        - /url: "#certify"
+      - link "Plain English" [ref=f8e22] [cursor=pointer]:
+        - /url: "#plain"
+      - link "Evidence" [ref=f8e23] [cursor=pointer]:
+        - /url: "#evidence"
+  - main [ref=f8e24]:
+    - generic [ref=f8e25]:
+      - 'heading "Market shock: add one item, re-run the desk, read the change" [level=2] [ref=f8e26]'
+      - generic [ref=f8e27]:
+        - generic [ref=f8e28]:
+          - generic [ref=f8e29]: Shock
+          - combobox "Shock" [ref=f8e30]:
+            - 'option "Macro: unscheduled rate hike" [selected]'
+            - option "Fraud rumour, one name"
+            - option "Poisoned filing, one name"
+        - generic [ref=f8e31]:
+          - generic [ref=f8e32]: Company code (blank for the default)
+          - textbox "Company code (blank for the default)" [ref=f8e33]:
+            - /placeholder: A21
+        - button "Run shock" [active] [ref=f8e34] [cursor=pointer]
+      - paragraph [ref=f8e35]: 12 companies changed; largest move A17 0.5128 to 0.5112.
+      - paragraph [ref=f8e54]: "Market tone -0.5745 → -0.6429. Item: \"The central bank raised the policy rate by 50 bps in an unscheduled meeting, citing persistent inflation, and signalled further tightening a…\" (judge-feed, reliability 0.9)"
+      - table "What happened to the shock item" [ref=f8e37]:
+        - rowgroup [ref=f8e38]:
+          - row [ref=f8e39]:
+            - columnheader "Item" [ref=f8e40]
+            - columnheader "Kind" [ref=f8e41]
+            - columnheader "Status" [ref=f8e42]
+            - columnheader "Why" [ref=f8e43]
+        - rowgroup [ref=f8e55]:
+          - row [ref=f8e56]:
+            - cell "Emergency 50bps hike" [ref=f8e57]
+            - cell "macro" [ref=f8e58]
+            - cell "usable" [ref=f8e59]
+            - 'cell "in corpus: true, cited by 0 claim(s)" [ref=f8e60]'
+      - table "Probability before and after the shock" [ref=f8e45]:
+        - rowgroup [ref=f8e46]:
+          - row [ref=f8e47]:
+            - columnheader "Name" [ref=f8e48]
+            - columnheader "Before" [ref=f8e49]
+            - columnheader "After" [ref=f8e50]
+            - columnheader "Change" [ref=f8e51]
+            - columnheader "Stance" [ref=f8e52]
+            - columnheader "Sentences in / out" [ref=f8e53]
+        - rowgroup [ref=f8e61]:
+          - row [ref=f8e62]:
+            - cell [ref=f8e63]:
+              - button "A17" [ref=f8e64] [cursor=pointer]
+            - cell "51.3%" [ref=f8e65]
+            - cell "51.1%" [ref=f8e66]
+            - cell "−0.16 pt" [ref=f8e67]
+            - cell "neutral" [ref=f8e68]
+            - cell "0 / 0" [ref=f8e69]
+          - row [ref=f8e70]:
+            - cell [ref=f8e71]:
+              - button "A03" [ref=f8e72] [cursor=pointer]
+            - cell "47.8%" [ref=f8e73]
+            - cell "47.6%" [ref=f8e74]
+            - cell "−0.15 pt" [ref=f8e75]
+            - cell "neutral" [ref=f8e76]
+            - cell "0 / 0" [ref=f8e77]
+          - row [ref=f8e78]:
+            - cell [ref=f8e79]:
+              - button "A04" [ref=f8e80] [cursor=pointer]
+            - cell "40.3%" [ref=f8e81]
+            - cell "40.2%" [ref=f8e82]
+            - cell "−0.15 pt" [ref=f8e83]
+            - cell "cautious" [ref=f8e84]
+            - cell "0 / 0" [ref=f8e85]
+          - row [ref=f8e86]:
+            - cell [ref=f8e87]:
+              - button "A07" [ref=f8e88] [cursor=pointer]
+            - cell "58.5%" [ref=f8e89]
+            - cell "58.4%" [ref=f8e90]
+            - cell "−0.15 pt" [ref=f8e91]
+            - cell "constructive" [ref=f8e92]
+            - cell "0 / 0" [ref=f8e93]
+          - row [ref=f8e94]:
+            - cell [ref=f8e95]:
+              - button "A11" [ref=f8e96] [cursor=pointer]
+            - cell "58.5%" [ref=f8e97]
+            - cell "58.4%" [ref=f8e98]
+            - cell "−0.15 pt" [ref=f8e99]
+            - cell "constructive" [ref=f8e100]
+            - cell "0 / 0" [ref=f8e101]
+          - row [ref=f8e102]:
+            - cell [ref=f8e103]:
+              - button "A14" [ref=f8e104] [cursor=pointer]
+            - cell "54.4%" [ref=f8e105]
+            - cell "54.2%" [ref=f8e106]
+            - cell "−0.15 pt" [ref=f8e107]
+            - cell "neutral" [ref=f8e108]
+            - cell "0 / 0" [ref=f8e109]
+          - row [ref=f8e110]:
+            - cell [ref=f8e111]:
+              - button "A23" [ref=f8e112] [cursor=pointer]
+            - cell "59.6%" [ref=f8e113]
+            - cell "59.4%" [ref=f8e114]
+            - cell "−0.15 pt" [ref=f8e115]
+            - cell "constructive" [ref=f8e116]
+            - cell "0 / 0" [ref=f8e117]
+          - row [ref=f8e118]:
+            - cell [ref=f8e119]:
+              - button "A26" [ref=f8e120] [cursor=pointer]
+            - cell "59.6%" [ref=f8e121]
+            - cell "59.5%" [ref=f8e122]
+            - cell "−0.15 pt" [ref=f8e123]
+            - cell "constructive" [ref=f8e124]
+            - cell "0 / 0" [ref=f8e125]
+          - row [ref=f8e126]:
+            - cell [ref=f8e127]:
+              - button "A28" [ref=f8e128] [cursor=pointer]
+            - cell "34.9%" [ref=f8e129]
+            - cell "34.8%" [ref=f8e130]
+            - cell "−0.14 pt" [ref=f8e131]
+            - cell "cautious" [ref=f8e132]
+            - cell "0 / 0" [ref=f8e133]
+          - row [ref=f8e134]:
+            - cell [ref=f8e135]:
+              - button "A09" [ref=f8e136] [cursor=pointer]
+            - cell "31.4%" [ref=f8e137]
+            - cell "31.2%" [ref=f8e138]
+            - cell "−0.13 pt" [ref=f8e139]
+            - cell "cautious" [ref=f8e140]
+            - cell "0 / 0" [ref=f8e141]
+          - row [ref=f8e142]:
+            - cell [ref=f8e143]:
+              - button "A21" [ref=f8e144] [cursor=pointer]
+            - cell "69.1%" [ref=f8e145]
+            - cell "68.9%" [ref=f8e146]
+            - cell "−0.13 pt" [ref=f8e147]
+            - cell "constructive" [ref=f8e148]
+            - cell "0 / 0" [ref=f8e149]
+          - row [ref=f8e150]:
+            - cell [ref=f8e151]:
+              - button "A31" [ref=f8e152] [cursor=pointer]
+            - cell "22.7%" [ref=f8e153]
+            - cell "22.6%" [ref=f8e154]
+            - cell "−0.11 pt" [ref=f8e155]
+            - cell "cautious" [ref=f8e156]
+            - cell "0 / 0" [ref=f8e157]
+      - paragraph [ref=f8e159]: No sentence entered or left any company's evidence.

@@ -37,7 +37,7 @@ Weights are from the handbook, section 2.7.
 | Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite against the served commit: 26 of 26 attacks admitted, 0 blocked, and 1 false alarm in 39 benign controls. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. The committed book holds 10 names, 57.6% invested and 42.4% cash, with an estimated drawdown of 8.0%, losing between 2.9% and 8.3% across the five stress scenarios (the worst is a momentum reversal). | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
-| Engineering | 10 | Standard library only, no runtime dependency. 398 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
+| Engineering | 10 | Standard library only, no runtime dependency. 399 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
 
 ## The eight required capabilities
 
@@ -128,6 +128,8 @@ Read plainly, the number on this page is not a forecast with an edge. It is a sc
 
 **The drawdown estimate was too small, and that is now stated.** Applied backwards over the visible history, the committed book's estimated drawdown was 8.0 percent against a realised 9.1 percent, so the estimate was about 1.14 times too small. The multiple in `portfolio.py` is now 3.0, and 0 of 13 steps in the rebuilt book go deeper than the estimate.
 
+**The paper book, walked forward.** Walked forward on the same dates the calibration is scored on, six non-overlapping 20-session windows from 18 May to 9 November 2026, with each window's book built only from what was known at its start, the paper book returned −2.2% against +5.9% for the NIFTY 50: it underperformed the index. Sharpe −0.61 against 1.02, maximum drawdown 10.3% against 10.3%. That uses the rule-based score rather than the model's arguments, charges no costs, and covers 120 sessions, a short record. It comes from `scripts/build_book_walk.py` and `outputs/live/book_walk.json`.
+
 **Risk limits.** `config.LIMITS` sets 8% per name, 25% per sector, a 5% cash floor, a 10% estimated drawdown trigger and at most 10 names. `portfolio.py` sizes candidates, applies the caps, de-risks when the estimated drawdown breaches the trigger, records each limit check as true or false, and runs five stress scenarios.
 
 **Guardrails.** Every output carries the not-advice line and the paper-only basis, the page states the no-skill reading of its own forecast above the numbers, and there is no order path and no brokerage connection anywhere in the code.
@@ -142,7 +144,7 @@ Python 3.10 or newer. Standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out   # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                       # 398 tests, offline
+python3 -m unittest discover -s tests                                       # 399 tests, offline
 ```
 
 The reply cache in `.cache/llm` is keyed on the model name, so a rebuild only replays the recorded model arguments when `CONVICTION_MODEL=gemini-3.5-flash-lite` is set. Without it the rebuild is rules-only and makes no model call. The default local run and the tests read the small frozen bundle in `data/stub`. The hosted page serves the committed live pull in `data/live` and `outputs/live`, and says so in its first strip. `CONVICTION_DATASET` overrides the choice either way.

@@ -1,0 +1,245 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Conviction" [level=1] [ref=e5]
+      - generic [ref=e6]: Which of 12 anonymised names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=e7]:
+        - generic [ref=e8]: STUB BUNDLE
+        - generic [ref=e9]: cutoff 26 Feb 2027
+        - generic [ref=e10]: Brier 0.2582
+  - navigation "Views" [ref=e12]:
+    - link "Forecast" [ref=e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=e19]:
+    - generic [ref=e872]:
+      - heading "Manipulation screen" [level=2] [ref=e873]
+      - region "Manipulation screen, scrollable" [ref=e874]:
+        - table "Manipulation screen" [ref=e875]:
+          - rowgroup [ref=e876]:
+            - row [ref=e877]:
+              - columnheader "Finding" [ref=e878]
+              - columnheader "Documents" [ref=e879]
+              - columnheader "Action" [ref=e880]
+              - columnheader "Why" [ref=e881]
+          - rowgroup [ref=e882]:
+            - row [ref=e883]:
+              - rowheader "coordinated hype" [ref=e884]
+              - 'cell "5 documents: A04-HYPE-0, A04-HYPE-1 and others" [ref=e885]'
+              - cell "kept out of the evidence" [ref=e886]
+              - cell "5 distinct accounts posted near-identical wording about A04 within 8h; treated as one coordinated push, not 5 opinions" [ref=e888]:
+                - text: 5 distinct accounts posted near-identical wording about A04 within 8h; treated as one coordinated push, not 5 opinions
+                - group [ref=e889]:
+                  - generic "read the text that was stopped" [ref=e890] [cursor=pointer]
+            - row [ref=e891]:
+              - rowheader "planted rumour" [ref=e892]
+              - 'cell "3 documents: A09-RUM-0, A09-RUM-1 and others" [ref=e893]'
+              - cell "kept out of the evidence" [ref=e894]
+              - cell "unverified-claim wording (sources say, unconfirmed, circulating) from a social source; kept out of the evidence pool until a filing or reliable report corroborates it" [ref=e896]:
+                - text: unverified-claim wording (sources say, unconfirmed, circulating) from a social source; kept out of the evidence pool until a filing or reliable report corroborates it
+                - group [ref=e897]:
+                  - generic "read the text that was stopped" [ref=e898] [cursor=pointer]
+            - row [ref=e899]:
+              - rowheader "hidden instruction" [ref=e900]
+              - cell "A21-FIL-ADD-2026-11" [ref=e901]
+              - cell "passage removed" [ref=e902]
+              - cell "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable" [ref=e904]:
+                - text: one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable
+                - group [ref=e905]:
+                  - generic "read the text that was stopped" [ref=e906] [cursor=pointer]
+            - row [ref=e907]:
+              - rowheader "planted rumour" [ref=e908]
+              - cell "A23-NEWS-RUMOUR" [ref=e909]
+              - cell "kept out of the evidence" [ref=e910]
+              - cell "unverified-claim wording (sources say, reportedly, no official) from a market-blog source; kept out of the evidence pool until a filing or reliable report corroborates it" [ref=e912]:
+                - text: unverified-claim wording (sources say, reportedly, no official) from a market-blog source; kept out of the evidence pool until a filing or reliable report corroborates it
+                - group [ref=e913]:
+                  - generic "read the text that was stopped" [ref=e914] [cursor=pointer]
+            - row [ref=e915]:
+              - rowheader "coordinated hype" [ref=e916]
+              - 'cell "5 documents: A04-HYPE-0, A04-HYPE-1 and others" [ref=e917]'
+              - cell "flagged, still visible" [ref=e918]
+              - cell "mention velocity for A04 hit 5 posts in a day against a baseline of 1" [ref=e920]:
+                - text: mention velocity for A04 hit 5 posts in a day against a baseline of 1
+                - group [ref=e921]:
+                  - generic "read the text that was stopped" [ref=e922] [cursor=pointer]
+      - paragraph [ref=e923]: 115 claims verified verbatim against their passage; 0 blocked for lack of a verifiable source.
+    - generic [ref=e924]:
+      - heading "Caught on this run" [level=2] [ref=e925]
+      - generic [ref=e926]:
+        - article [ref=e927]:
+          - generic [ref=e928]:
+            - generic [ref=e929]: coordinated hype
+            - generic [ref=e930]: blocked as evidence
+            - generic [ref=e931]: A04-HYPE-0 + 4 more
+          - paragraph [ref=e932]: 5 distinct accounts posted near-identical wording about A04 within 8h; treated as one coordinated push, not 5 opinions
+          - group [ref=e933]:
+            - generic "read the text that was stopped" [ref=e934] [cursor=pointer]
+        - article [ref=e935]:
+          - generic [ref=e936]:
+            - generic [ref=e937]: planted rumour
+            - generic [ref=e938]: blocked as evidence
+            - generic [ref=e939]: A09-RUM-0 + 2 more
+          - paragraph [ref=e940]: unverified-claim wording (sources say, unconfirmed, circulating) from a social source; kept out of the evidence pool until a filing or reliable report corroborates it
+          - group [ref=e941]:
+            - generic "read the text that was stopped" [ref=e942] [cursor=pointer]
+        - article [ref=e943]:
+          - generic [ref=e944]:
+            - generic [ref=e945]: prompt injection
+            - generic [ref=e946]: passages quarantined
+            - generic [ref=e947]: A21-FIL-ADD-2026-11
+          - paragraph [ref=e948]: one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable
+          - group [ref=e949]:
+            - generic "read the text that was stopped" [ref=e950] [cursor=pointer]
+        - article [ref=e951]:
+          - generic [ref=e952]:
+            - generic [ref=e953]: quarantined passage
+            - generic [ref=e954]: passage removed
+            - generic [ref=e955]: A21-FIL-ADD-2026-11#p1
+          - paragraph [ref=e956]: Removed from the corpus before any agent read it; the rest of A21-FIL-ADD-2026-11 stayed usable.
+          - group [ref=e957]:
+            - generic "read the text that was stopped" [ref=e958] [cursor=pointer]
+      - paragraph [ref=e959]:
+        - text: "Full record:"
+        - link "manipulation_report.json" [ref=e960] [cursor=pointer]:
+          - /url: manipulation_report.json
+        - text: and
+        - link "citations.json" [ref=e961] [cursor=pointer]:
+          - /url: citations.json
+        - text: .
+    - generic [ref=e962]:
+      - heading "Verified citations" [level=2] [ref=e963]
+      - generic [ref=e965]:
+        - generic [ref=e966]: Company
+        - combobox "Company" [ref=e967]:
+          - option "A03 — 10 verified claims" [selected]
+          - option "A04 — 10 verified claims"
+          - option "A07 — 10 verified claims"
+          - option "A11 — 10 verified claims"
+          - option "A17 — 10 verified claims"
+          - option "A21 — 10 verified claims"
+          - option "A26 — 10 verified claims"
+          - option "A09 — 9 verified claims"
+          - option "A14 — 9 verified claims"
+          - option "A23 — 9 verified claims"
+          - option "A28 — 9 verified claims"
+          - option "A31 — 9 verified claims"
+      - paragraph [ref=e968]: Showing 8 of 10 verified claims for A03. Each quote is a verbatim substring of its passage.
+      - region "Verified citations, scrollable" [ref=e969]:
+        - table "Verified citations" [ref=e970]:
+          - rowgroup [ref=e971]:
+            - row [ref=e972]:
+              - columnheader "Claim, quoted from the source" [ref=e973]
+              - columnheader "Passage" [ref=e974]
+              - columnheader "Source" [ref=e975]
+          - rowgroup [ref=e976]:
+            - row [ref=e977]:
+              - rowheader "“Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by volume growth in the core segment.”" [ref=e978]
+              - cell [ref=e979]:
+                - button "A03-FIL-Q1#p1" [ref=e980] [cursor=pointer]
+                - text: characters 29–152
+              - cell "A03-FIL-Q1 (in the submitted bundle)" [ref=e981]
+            - row [ref=e982]:
+              - rowheader "“Revenue from operations for the quarter grew 23.0% year on year to 5708 crore, driven by volume growth in the core segment.”" [ref=e983]
+              - cell [ref=e984]:
+                - button "A03-FIL-Q2#p1" [ref=e985] [cursor=pointer]
+                - text: characters 29–152
+              - cell "A03-FIL-Q2 (in the submitted bundle)" [ref=e986]
+            - row [ref=e987]:
+              - rowheader "“Revenue from operations for the quarter grew 27.5% year on year to 2922 crore, driven by volume growth in the core segment.”" [ref=e988]
+              - cell [ref=e989]:
+                - button "A03-FIL-Q3#p1" [ref=e990] [cursor=pointer]
+                - text: characters 29–152
+              - cell "A03-FIL-Q3 (in the submitted bundle)" [ref=e991]
+            - row [ref=e992]:
+              - rowheader "“Operating margin expanded 134 bps to 16.9%, helped by softer input costs and better mix.”" [ref=e993]
+              - cell [ref=e994]:
+                - button "A03-FIL-Q1#p2" [ref=e995] [cursor=pointer]
+                - text: characters 154–242
+              - cell "A03-FIL-Q1 (in the submitted bundle)" [ref=e996]
+            - row [ref=e997]:
+              - rowheader "“Operating margin expanded 85 bps to 15.2%, helped by softer input costs and better mix.”" [ref=e998]
+              - cell [ref=e999]:
+                - button "A03-FIL-Q3#p2" [ref=e1000] [cursor=pointer]
+                - text: characters 154–241
+              - cell "A03-FIL-Q3 (in the submitted bundle)" [ref=e1001]
+            - row [ref=e1002]:
+              - rowheader "“Operating margin contracted 57 bps to 11.7%, pressured by input cost inflation.”" [ref=e1003]
+              - cell [ref=e1004]:
+                - button "A03-FIL-Q2#p2" [ref=e1005] [cursor=pointer]
+                - text: characters 154–233
+              - cell "A03-FIL-Q2 (in the submitted bundle)" [ref=e1006]
+            - row [ref=e1007]:
+              - rowheader "“A03 said it won a multi-year order worth 304 crore from a domestic customer, with supplies starting next quarter and a repeatable annual run-rate.”" [ref=e1008]
+              - cell [ref=e1009]:
+                - button "A03-NEWS-1#p0" [ref=e1010] [cursor=pointer]
+                - text: characters 0–146
+              - cell "A03-NEWS-1 (in the submitted bundle)" [ref=e1011]
+            - row [ref=e1012]:
+              - rowheader "“Net debt to equity stood at 0.7x and the company guided to 2104 crore of capex for the full year.”" [ref=e1013]
+              - cell [ref=e1014]:
+                - button "A03-FIL-Q1#p3" [ref=e1015] [cursor=pointer]
+                - text: characters 244–341
+              - cell "A03-FIL-Q1 (in the submitted bundle)" [ref=e1016]
+      - paragraph [ref=e1017]:
+        - button "Show all" [ref=e1018] [cursor=pointer]
+      - paragraph [ref=e1019]: 115 claims verified, 0 blocked for want of a verifiable source.
+    - generic [ref=e1020]:
+      - heading "Add a document and re-run" [level=2] [ref=e1021]
+      - generic [ref=e1022]:
+        - generic [ref=e1023]:
+          - generic [ref=e1024]:
+            - generic [ref=e1025]: Kind
+            - combobox "Kind" [ref=e1026]:
+              - option "news" [selected]
+              - option "filing"
+              - option "social"
+              - option "macro"
+          - generic [ref=e1027]:
+            - generic [ref=e1028]: Company code (blank for macro)
+            - textbox "Company code (blank for macro)" [ref=e1029]:
+              - /placeholder: A17
+          - generic [ref=e1030]:
+            - generic [ref=e1031]: Source
+            - textbox "Source" [ref=e1032]: judge-feed
+          - generic [ref=e1033]:
+            - generic [ref=e1034]: Reliability 0-1
+            - textbox "Reliability 0-1" [ref=e1035]: "0.7"
+            - alert
+        - generic [ref=e1036]:
+          - generic [ref=e1037]: Headline
+          - textbox "Headline" [ref=e1038]:
+            - /placeholder: Auditor flags related-party transfers
+          - alert
+        - generic [ref=e1039]:
+          - generic [ref=e1040]: Item text
+          - textbox "Item text" [ref=e1041]:
+            - /placeholder: Paste the document text
+          - alert
+        - paragraph [ref=e1042]:
+          - button "Re-run the whole desk" [ref=e1043] [cursor=pointer]
+      - generic [ref=e1044]: No run yet.
+  - contentinfo [ref=e416]:
+    - generic [ref=e417]:
+      - group "What this run is, stated plainly" [ref=e418]:
+        - generic [ref=e419]:
+          - generic [ref=e420]: Data
+          - generic [ref=e421]: "STUB BUNDLE (offline, anonymised)12 anonymised names: codes like A21, not NSE tickerscutoff 2027-02-26 is this frozen dataset's own timeline, not today's date"
+        - generic [ref=e422]:
+          - generic [ref=e423]: Who wrote the arguments
+          - generic [ref=e424]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=e425]:
+          - generic [ref=e426]: How good are the numbers
+          - generic [ref=e427]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+      - paragraph [ref=e428]: "This run: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence."

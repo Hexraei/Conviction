@@ -1,0 +1,291 @@
+- generic [ref=f4e1]:
+  - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - heading "Conviction" [level=1] [ref=f4e5]
+      - generic [ref=f4e6]: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence
+    - group "What this run is, stated up front" [ref=f4e7]:
+      - generic [ref=f4e8]:
+        - generic [ref=f4e9]: DATA
+        - generic [ref=f4e10]: STUB BUNDLE (offline, anonymised)12 names · cutoff 2027-02-26
+      - generic [ref=f4e11]:
+        - generic [ref=f4e12]: WHO WROTE THE ARGUMENTS
+        - generic [ref=f4e13]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12
+      - generic [ref=f4e14]:
+        - generic [ref=f4e15]: HOW GOOD ARE THE NUMBERS
+        - generic [ref=f4e16]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+    - navigation "Views" [ref=f4e17]:
+      - link "Forecast" [ref=f4e18] [cursor=pointer]:
+        - /url: "#forecast"
+      - link "Debate" [ref=f4e19] [cursor=pointer]:
+        - /url: "#debate"
+      - link "Shock" [ref=f4e20] [cursor=pointer]:
+        - /url: "#shock"
+      - link "Certify" [ref=f4e21] [cursor=pointer]:
+        - /url: "#certify"
+      - link "Plain English" [ref=f4e22] [cursor=pointer]:
+        - /url: "#plain"
+      - link "Evidence" [ref=f4e23] [cursor=pointer]:
+        - /url: "#evidence"
+  - main [ref=f4e24]:
+    - generic [ref=f4e25]:
+      - 'heading "Forecast: chance each name beats the index over the horizon" [level=2] [ref=f4e26]'
+      - table "Forecasts" [ref=f4e28]:
+        - rowgroup [ref=f4e29]:
+          - row [ref=f4e30]:
+            - columnheader "#" [ref=f4e31]
+            - columnheader "Name" [ref=f4e32]
+            - columnheader "Sector" [ref=f4e33]
+            - columnheader "P(beat)" [ref=f4e34]
+            - columnheader "Bar" [ref=f4e35]
+            - columnheader "Score" [ref=f4e36]
+            - columnheader "Weight" [ref=f4e37]
+            - columnheader "Stance" [ref=f4e38]
+            - columnheader "Lead quote and its passage" [ref=f4e39]
+        - rowgroup [ref=f4e40]:
+          - row [ref=f4e41]:
+            - cell "1" [ref=f4e42]
+            - cell "A21" [ref=f4e43]
+            - cell "Industrials" [ref=f4e44]
+            - cell [ref=f4e45]:
+              - button "69.1%" [ref=f4e46] [cursor=pointer]
+            - cell [ref=f4e47]
+            - cell "4.28" [ref=f4e50]
+            - cell "8.0%" [ref=f4e51]
+            - cell "constructive" [ref=f4e52]
+            - cell [ref=f4e53]:
+              - text: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by v…
+              - button "A21-FIL-Q1#p1" [ref=f4e54] [cursor=pointer]
+          - row [ref=f4e55]:
+            - cell "2" [ref=f4e56]
+            - cell "A26" [ref=f4e57]
+            - cell "Information Technology" [ref=f4e58]
+            - cell [ref=f4e59]:
+              - button "59.6%" [ref=f4e60] [cursor=pointer]
+            - cell [ref=f4e61]
+            - cell "2.21" [ref=f4e64]
+            - cell "8.0%" [ref=f4e65]
+            - cell "constructive" [ref=f4e66]
+            - cell [ref=f4e67]:
+              - text: Revenue from operations for the quarter grew 27.7% year on year to 6099 crore, driven by v…
+              - button "A26-FIL-Q1#p1" [ref=f4e68] [cursor=pointer]
+          - row [ref=f4e69]:
+            - cell "3" [ref=f4e70]
+            - cell "A23" [ref=f4e71]
+            - cell "Consumer Discretionary" [ref=f4e72]
+            - cell [ref=f4e73]:
+              - button "59.6%" [ref=f4e74] [cursor=pointer]
+            - cell [ref=f4e75]
+            - cell "2.19" [ref=f4e78]
+            - cell "8.0%" [ref=f4e79]
+            - cell "constructive" [ref=f4e80]
+            - cell [ref=f4e81]:
+              - text: Revenue from operations for the quarter grew 5.6% year on year to 7980 crore, driven by vo…
+              - button "A23-FIL-Q2#p1" [ref=f4e82] [cursor=pointer]
+          - row [ref=f4e83]:
+            - cell "4" [ref=f4e84]
+            - cell "A11" [ref=f4e85]
+            - cell "Energy" [ref=f4e86]
+            - cell [ref=f4e87]:
+              - button "58.5%" [ref=f4e88] [cursor=pointer]
+            - cell [ref=f4e89]
+            - cell "1.98" [ref=f4e92]
+            - cell "8.0%" [ref=f4e93]
+            - cell "constructive" [ref=f4e94]
+            - cell [ref=f4e95]:
+              - text: Revenue from operations for the quarter grew 21.0% year on year to 2492 crore, driven by v…
+              - button "A11-FIL-Q1#p1" [ref=f4e96] [cursor=pointer]
+          - row [ref=f4e97]:
+            - cell "5" [ref=f4e98]
+            - cell "A07" [ref=f4e99]
+            - cell "Information Technology" [ref=f4e100]
+            - cell [ref=f4e101]:
+              - button "58.5%" [ref=f4e102] [cursor=pointer]
+            - cell [ref=f4e103]
+            - cell "1.98" [ref=f4e106]
+            - cell "8.0%" [ref=f4e107]
+            - cell "constructive" [ref=f4e108]
+            - cell [ref=f4e109]:
+              - text: Revenue from operations for the quarter grew 22.3% year on year to 1714 crore, driven by v…
+              - button "A07-FIL-Q1#p1" [ref=f4e110] [cursor=pointer]
+          - row [ref=f4e111]:
+            - cell "6" [ref=f4e112]
+            - cell "A14" [ref=f4e113]
+            - cell "Health Care" [ref=f4e114]
+            - cell [ref=f4e115]:
+              - button "54.4%" [ref=f4e116] [cursor=pointer]
+            - cell [ref=f4e117]
+            - cell "1.14" [ref=f4e120]
+            - cell "—" [ref=f4e121]
+            - cell "neutral" [ref=f4e122]
+            - cell [ref=f4e123]:
+              - text: Revenue from operations for the quarter grew 14.8% year on year to 4968 crore, driven by v…
+              - button "A14-FIL-Q1#p1" [ref=f4e124] [cursor=pointer]
+          - row [ref=f4e125]:
+            - cell "7" [ref=f4e126]
+            - cell "A17" [ref=f4e127]
+            - cell "Financials" [ref=f4e128]
+            - cell [ref=f4e129]:
+              - button "51.3%" [ref=f4e130] [cursor=pointer]
+            - cell [ref=f4e131]
+            - cell "0.51" [ref=f4e134]
+            - cell "—" [ref=f4e135]
+            - cell "neutral" [ref=f4e136]
+            - cell [ref=f4e137]:
+              - text: Revenue from operations for the quarter grew 25.3% year on year to 2249 crore, driven by v…
+              - button "A17-FIL-Q1#p1" [ref=f4e138] [cursor=pointer]
+          - row [ref=f4e139]:
+            - cell "8" [ref=f4e140]
+            - cell "A03" [ref=f4e141]
+            - cell "Consumer Staples" [ref=f4e142]
+            - cell [ref=f4e143]:
+              - button "47.8%" [ref=f4e144] [cursor=pointer]
+            - cell [ref=f4e145]
+            - cell "-0.19" [ref=f4e148]
+            - cell "—" [ref=f4e149]
+            - cell "neutral" [ref=f4e150]
+            - cell [ref=f4e151]:
+              - text: Revenue from operations for the quarter grew 23.4% year on year to 4580 crore, driven by v…
+              - button "A03-FIL-Q1#p1" [ref=f4e152] [cursor=pointer]
+          - row [ref=f4e153]:
+            - cell "9" [ref=f4e154]
+            - cell "A04" [ref=f4e155]
+            - cell "Financials" [ref=f4e156]
+            - cell [ref=f4e157]:
+              - button "40.3%" [ref=f4e158] [cursor=pointer]
+            - cell [ref=f4e159]
+            - cell "-1.70" [ref=f4e162]
+            - cell "—" [ref=f4e163]
+            - cell "cautious" [ref=f4e164]
+            - cell [ref=f4e165]:
+              - text: Revenue from operations for the quarter grew 34.7% year on year to 8287 crore, driven by v…
+              - button "A04-FIL-Q1#p1" [ref=f4e166] [cursor=pointer]
+          - row [ref=f4e167]:
+            - cell "10" [ref=f4e168]
+            - cell "A28" [ref=f4e169]
+            - cell "Utilities" [ref=f4e170]
+            - cell [ref=f4e171]:
+              - button "34.9%" [ref=f4e172] [cursor=pointer]
+            - cell [ref=f4e173]
+            - cell "-2.85" [ref=f4e176]
+            - cell "—" [ref=f4e177]
+            - cell "cautious" [ref=f4e178]
+            - cell [ref=f4e179]:
+              - text: Revenue from operations for the quarter grew 5.6% year on year to 6411 crore, driven by vo…
+              - button "A28-FIL-Q3#p1" [ref=f4e180] [cursor=pointer]
+          - row [ref=f4e181]:
+            - cell "11" [ref=f4e182]
+            - cell "A09" [ref=f4e183]
+            - cell "Materials" [ref=f4e184]
+            - cell [ref=f4e185]:
+              - button "31.4%" [ref=f4e186] [cursor=pointer]
+            - cell [ref=f4e187]
+            - cell "-3.66" [ref=f4e190]
+            - cell "—" [ref=f4e191]
+            - cell "cautious" [ref=f4e192]
+            - cell [ref=f4e193]:
+              - text: Revenue from operations for the quarter grew 3.8% year on year to 5650 crore, driven by vo…
+              - button "A09-FIL-Q1#p1" [ref=f4e194] [cursor=pointer]
+          - row [ref=f4e195]:
+            - cell "12" [ref=f4e196]
+            - cell "A31" [ref=f4e197]
+            - cell "Materials" [ref=f4e198]
+            - cell [ref=f4e199]:
+              - button "22.7%" [ref=f4e200] [cursor=pointer]
+            - cell [ref=f4e201]
+            - cell "-5.88" [ref=f4e204]
+            - cell "—" [ref=f4e205]
+            - cell "cautious" [ref=f4e206]
+            - cell [ref=f4e207]:
+              - text: Revenue from operations for the quarter grew 0.6% year on year to 8342 crore, driven by vo…
+              - button "A31-FIL-Q1#p1" [ref=f4e208] [cursor=pointer]
+      - paragraph [ref=f4e209]: "Brier 0.2582 calibrated (132 calls out of sample), 0.2543 in sample, 0.3293 uncalibrated, 0.25 for a coin flip, over 180 resolved calls. no measurable skill: the score did not beat a coin flip out of sample by more than one standard error (-0.0082 +/- 0.0186), stated rather than hidden Base rate 52.2%."
+      - paragraph [ref=f4e210]: Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.
+    - generic [ref=f4e211]:
+      - heading "Paper book" [level=2] [ref=f4e212]
+      - table "Paper portfolio" [ref=f4e214]:
+        - rowgroup [ref=f4e215]:
+          - row [ref=f4e216]:
+            - columnheader "Name" [ref=f4e217]
+            - columnheader "Sector" [ref=f4e218]
+            - columnheader "Weight" [ref=f4e219]
+            - columnheader "P(beat)" [ref=f4e220]
+            - columnheader "Edge over base" [ref=f4e221]
+            - columnheader "Paper notional INR" [ref=f4e222]
+        - rowgroup [ref=f4e223]:
+          - row [ref=f4e224]:
+            - cell [ref=f4e225]:
+              - button "A21" [ref=f4e226] [cursor=pointer]
+            - cell "Industrials" [ref=f4e227]
+            - cell "8.0%" [ref=f4e228]
+            - cell "69.1%" [ref=f4e229]
+            - cell "16.9%" [ref=f4e230]
+            - cell "80,000" [ref=f4e231]
+          - row [ref=f4e232]:
+            - cell [ref=f4e233]:
+              - button "A26" [ref=f4e234] [cursor=pointer]
+            - cell "Information Technology" [ref=f4e235]
+            - cell "8.0%" [ref=f4e236]
+            - cell "59.6%" [ref=f4e237]
+            - cell "7.4%" [ref=f4e238]
+            - cell "80,000" [ref=f4e239]
+          - row [ref=f4e240]:
+            - cell [ref=f4e241]:
+              - button "A07" [ref=f4e242] [cursor=pointer]
+            - cell "Information Technology" [ref=f4e243]
+            - cell "8.0%" [ref=f4e244]
+            - cell "58.5%" [ref=f4e245]
+            - cell "6.3%" [ref=f4e246]
+            - cell "80,000" [ref=f4e247]
+          - row [ref=f4e248]:
+            - cell [ref=f4e249]:
+              - button "A23" [ref=f4e250] [cursor=pointer]
+            - cell "Consumer Discretionary" [ref=f4e251]
+            - cell "8.0%" [ref=f4e252]
+            - cell "59.6%" [ref=f4e253]
+            - cell "7.3%" [ref=f4e254]
+            - cell "80,000" [ref=f4e255]
+          - row [ref=f4e256]:
+            - cell [ref=f4e257]:
+              - button "A11" [ref=f4e258] [cursor=pointer]
+            - cell "Energy" [ref=f4e259]
+            - cell "8.0%" [ref=f4e260]
+            - cell "58.5%" [ref=f4e261]
+            - cell "6.3%" [ref=f4e262]
+            - cell "80,000" [ref=f4e263]
+      - paragraph [ref=f4e264]: "5 of 12 companies cleared the 3-point edge over the base rate, so 60.0% stays in cash. Expected excess return over the horizon 0.7%, estimated worst dip 2.6%, estimated Sharpe 1.54. Limits: no single name above 8% of the book: met; no sector above 25%: met; at least 5% held in cash: met; ten names at most: met; estimated worst dip inside the 10% limit: met."
+      - table "Stress tests" [ref=f4e266]:
+        - rowgroup [ref=f4e267]:
+          - row [ref=f4e268]:
+            - columnheader "Stress scenario" [ref=f4e269]
+            - columnheader "Impact on book" [ref=f4e270]
+        - rowgroup [ref=f4e271]:
+          - row [ref=f4e272]:
+            - cell "policy rate hike +100bps" [ref=f4e273]
+            - cell "-2.5%" [ref=f4e274]
+          - row [ref=f4e275]:
+            - cell "largest sector -15%" [ref=f4e276]
+            - cell "-3.4%" [ref=f4e277]
+          - row [ref=f4e278]:
+            - cell "momentum reversal" [ref=f4e279]
+            - cell "-5.6%" [ref=f4e280]
+          - row [ref=f4e281]:
+            - cell "liquidity gap" [ref=f4e282]
+            - cell "-2.0%" [ref=f4e283]
+          - row [ref=f4e284]:
+            - cell "fake fraud headline on the largest holding" [ref=f4e285]
+            - cell "-2.6%" [ref=f4e286]
+  - complementary "Where this number comes from" [active] [ref=f4e287]:
+    - heading "Source" [level=2] [ref=f4e288]
+    - generic [ref=f4e289]:
+      - blockquote [ref=f4e290]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+      - paragraph [ref=f4e291]:
+        - generic [ref=f4e292]: passageA21-FIL-Q1#p1
+        - generic [ref=f4e293]: documentA21-FIL-Q1
+      - paragraph [ref=f4e294]:
+        - generic [ref=f4e295]: positioncharacters 29–152 of the passage
+      - paragraph [ref=f4e296]: VERIFIED verbatim span + numbers grounded
+      - paragraph [ref=f4e297]: "Source: a document in the submitted bundle, not a web page."
+    - paragraph [ref=f4e298]:
+      - button "Close" [ref=f4e299] [cursor=pointer]

@@ -1,0 +1,65 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - heading "Conviction" [level=1] [ref=f1e5]
+      - generic [ref=f1e6]: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence
+    - group "What this run is, stated up front" [ref=f1e7]:
+      - generic [ref=f1e8]:
+        - generic [ref=f1e9]: DATA
+        - generic [ref=f1e10]: STUB BUNDLE (offline, anonymised)12 names · cutoff 2027-02-26
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]: WHO WROTE THE ARGUMENTS
+        - generic [ref=f1e13]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]: HOW GOOD ARE THE NUMBERS
+        - generic [ref=f1e16]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+    - navigation "Views" [ref=f1e17]:
+      - link "Forecast" [ref=f1e18] [cursor=pointer]:
+        - /url: "#forecast"
+      - link "Debate" [ref=f1e19] [cursor=pointer]:
+        - /url: "#debate"
+      - link "Shock" [ref=f1e20] [cursor=pointer]:
+        - /url: "#shock"
+      - link "Certify" [ref=f1e21] [cursor=pointer]:
+        - /url: "#certify"
+      - link "Plain English" [ref=f1e22] [cursor=pointer]:
+        - /url: "#plain"
+      - link "Evidence" [ref=f1e23] [cursor=pointer]:
+        - /url: "#evidence"
+  - main [ref=f1e24]:
+    - generic [ref=f1e347]:
+      - 'heading "Market shock: add one item, re-run the desk, read the change" [level=2] [ref=f1e348]'
+      - generic [ref=f1e349]:
+        - generic [ref=f1e350]:
+          - generic [ref=f1e351]: Shock
+          - combobox "Shock" [ref=f1e352]:
+            - 'option "Macro: unscheduled rate hike" [selected]'
+            - option "Fraud rumour, one name"
+            - option "Poisoned filing, one name"
+        - generic [ref=f1e353]:
+          - generic [ref=f1e354]: Company code (blank for the default)
+          - textbox "Company code (blank for the default)" [ref=f1e355]:
+            - /placeholder: A21
+        - button "Run shock" [ref=f1e356] [cursor=pointer]
+      - paragraph [ref=f1e357]: Press Run shock.
+      - paragraph
+      - table "What happened to the shock item" [ref=f1e359]:
+        - rowgroup [ref=f1e360]:
+          - row [ref=f1e361]:
+            - columnheader "Item" [ref=f1e362]
+            - columnheader "Kind" [ref=f1e363]
+            - columnheader "Status" [ref=f1e364]
+            - columnheader "Why" [ref=f1e365]
+        - rowgroup
+      - table "Probability before and after the shock" [ref=f1e367]:
+        - rowgroup [ref=f1e368]:
+          - row [ref=f1e369]:
+            - columnheader "Name" [ref=f1e370]
+            - columnheader "Before" [ref=f1e371]
+            - columnheader "After" [ref=f1e372]
+            - columnheader "Change" [ref=f1e373]
+            - columnheader "Stance" [ref=f1e374]
+            - columnheader "Evidence in / out" [ref=f1e375]
+        - rowgroup

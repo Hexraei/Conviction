@@ -21,6 +21,10 @@ def _signed(v: float) -> str:
     return ("+" if v > 0 else "−" if v < 0 else "") + f"{abs(v) * 100:.1f}%"
 
 
+def _signed(v: float) -> str:
+    return ("+" if v > 0 else "\u2212" if v < 0 else "") + f"{abs(v) * 100:.1f}%"
+
+
 class BookWalk(unittest.TestCase):
     def setUp(self):
         with open(os.path.join(ROOT, "outputs", "live", "book_walk.json"), encoding="utf-8") as fh:
@@ -38,6 +42,16 @@ class BookWalk(unittest.TestCase):
     def test_the_windows_do_not_overlap(self):
         c = self.committed
         self.assertEqual(c["sessions"], c["windows"] * c["horizon_days"])
+
+
+    def test_the_readme_states_the_computed_figures_and_the_direction(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        c = self.committed
+        for figure in (_signed(c["book"]["return"]), _signed(c["index"]["return"])):
+            self.assertIn(figure, text)
+        word = "underperformed" if c["book"]["return"] < c["index"]["return"] else "outperformed"
+        self.assertIn(f"it {word} the index", text)
 
 
 if __name__ == "__main__":

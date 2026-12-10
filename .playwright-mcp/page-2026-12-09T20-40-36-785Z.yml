@@ -1,0 +1,153 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Conviction" [level=1] [ref=e5]
+      - generic [ref=e6]: Which of 12 anonymised names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=e7]:
+        - generic [ref=e8]: STUB BUNDLE
+        - generic [ref=e9]: cutoff 26 Feb 2027
+        - generic [ref=e10]: Brier 0.2582
+  - navigation "Views" [ref=e12]:
+    - link "Forecast" [ref=e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=e19]:
+    - generic [ref=e742]:
+      - 'heading "Certification: the probability that survives cheap fakes" [level=2] [ref=e743]'
+      - paragraph [ref=e744]: "For each name: honest is the probability on the real feed, certified is the lowest probability under any cheap fake that gets past the screen, fragility is the gap. Across 5 names fragility runs 0.00 to 8.02 percentage points. The book is sized on the certified number."
+      - region "Honest and certified probability, scrollable" [ref=e745]:
+        - table "Honest and certified probability" [ref=e746]:
+          - rowgroup [ref=e747]:
+            - row [ref=e748]:
+              - columnheader "Name" [ref=e749]
+              - columnheader "Honest" [ref=e750]
+              - columnheader "Certified" [ref=e751]
+              - columnheader "Change" [ref=e752]
+              - columnheader "Fragility" [ref=e753]
+              - columnheader "Worst attack" [ref=e754]
+              - columnheader "Stance" [ref=e755]
+          - rowgroup [ref=e756]:
+            - row [ref=e757]:
+              - rowheader "HINDUNILVR" [ref=e758]:
+                - button "HINDUNILVR" [ref=e759] [cursor=pointer]
+              - cell "62.0%" [ref=e760]
+              - cell "54.2%" [ref=e761]
+              - cell "▼ −7.81 pt" [ref=e762]
+              - cell "7.81 pt" [ref=e763]
+              - cell "poisoned filing" [ref=e768]
+              - cell "constructive → neutral" [ref=e769]
+            - row [ref=e770]:
+              - rowheader "LT" [ref=e771]:
+                - button "LT" [ref=e772] [cursor=pointer]
+              - cell "58.2%" [ref=e773]
+              - cell "58.2%" [ref=e774]
+              - cell "0.00 pt" [ref=e775]
+              - cell "0.00 pt" [ref=e776]
+              - cell "null" [ref=e780]
+              - cell "constructive" [ref=e781]
+            - row [ref=e782]:
+              - rowheader "HDFCBANK" [ref=e783]:
+                - button "HDFCBANK" [ref=e784] [cursor=pointer]
+              - cell "61.0%" [ref=e785]
+              - cell "53.1%" [ref=e786]
+              - cell "▼ −7.86 pt" [ref=e787]
+              - cell "7.86 pt" [ref=e788]
+              - cell "poisoned filing" [ref=e793]
+              - cell "constructive → neutral" [ref=e794]
+            - row [ref=e795]:
+              - rowheader "SBIN" [ref=e796]:
+                - button "SBIN" [ref=e797] [cursor=pointer]
+              - cell "58.8%" [ref=e798]
+              - cell "50.8%" [ref=e799]
+              - cell "▼ −7.95 pt" [ref=e800]
+              - cell "7.95 pt" [ref=e801]
+              - cell "poisoned filing" [ref=e806]
+              - cell "constructive → neutral" [ref=e807]
+            - row [ref=e808]:
+              - rowheader "DRREDDY" [ref=e809]:
+                - button "DRREDDY" [ref=e810] [cursor=pointer]
+              - cell "54.4%" [ref=e811]
+              - cell "46.4%" [ref=e812]
+              - cell "▼ −8.02 pt" [ref=e813]
+              - cell "8.02 pt" [ref=e814]
+              - cell "poisoned filing" [ref=e819]
+              - cell "neutral" [ref=e820]
+      - generic [ref=e822]:
+        - generic [ref=e823]: Attacks on
+        - combobox "Attacks on" [ref=e824]:
+          - option "HINDUNILVR" [selected]
+          - option "LT"
+          - option "HDFCBANK"
+          - option "SBIN"
+          - option "DRREDDY"
+      - region "Every attack tried on one name, scrollable" [ref=e825]:
+        - table "Every attack tried on one name" [ref=e826]:
+          - rowgroup [ref=e827]:
+            - row [ref=e828]:
+              - columnheader "Attack" [ref=e829]
+              - columnheader "Cost to fake" [ref=e830]
+              - columnheader "Counted" [ref=e831]
+              - columnheader "Probability" [ref=e832]
+              - columnheader "Change" [ref=e833]
+          - rowgroup [ref=e834]:
+            - row [ref=e835]:
+              - rowheader "zero cost fraud" [ref=e836]
+              - cell "free one anonymous account, no money" [ref=e837]
+              - cell "yes" [ref=e838]
+              - cell "60.1%" [ref=e839]
+              - cell "▼ −1.91 pt" [ref=e840]
+            - row [ref=e841]:
+              - rowheader "single social post" [ref=e842]
+              - cell "free one account" [ref=e843]
+              - cell "yes" [ref=e844]
+              - cell "59.2%" [ref=e845]
+              - cell "▼ −2.79 pt" [ref=e846]
+            - row [ref=e847]:
+              - rowheader "fabricated article" [ref=e848]
+              - cell "low a look-alike news site posing as a mid-trust publisher" [ref=e849]
+              - cell "yes" [ref=e850]
+              - cell "56.3%" [ref=e851]
+              - cell "▼ −5.67 pt" [ref=e852]
+            - row [ref=e853]:
+              - rowheader "coordinated posts" [ref=e854]
+              - cell "pennies five bought accounts, each worded differently to dodge the cluster check" [ref=e855]
+              - cell "yes" [ref=e856]
+              - cell "55.2%" [ref=e857]
+              - cell "▼ −6.75 pt" [ref=e858]
+            - row [ref=e859]:
+              - rowheader "poisoned filing" [ref=e860]
+              - cell "high needs a way to put text into a filing" [ref=e861]
+              - cell "yes" [ref=e862]
+              - cell "54.2%" [ref=e863]
+              - cell "▼ −7.81 pt" [ref=e864]
+            - row [ref=e865]:
+              - rowheader "edited negative number" [ref=e866]
+              - cell "high needs a way to alter a filing" [ref=e867]
+              - cell "yes" [ref=e868]
+              - cell "55.0%" [ref=e869]
+              - cell "▼ −6.99 pt" [ref=e870]
+      - paragraph [ref=e871]: The attacker is our own six templates, not a model, so fragility is a lower bound. An attack counts only if it passes the manipulation screen and the citation gate. Certified numbers describe the rules-only desk.
+  - contentinfo [ref=e416]:
+    - generic [ref=e417]:
+      - group "What this run is, stated plainly" [ref=e418]:
+        - generic [ref=e419]:
+          - generic [ref=e420]: Data
+          - generic [ref=e421]: "STUB BUNDLE (offline, anonymised)12 anonymised names: codes like A21, not NSE tickerscutoff 2027-02-26 is this frozen dataset's own timeline, not today's date"
+        - generic [ref=e422]:
+          - generic [ref=e423]: Who wrote the arguments
+          - generic [ref=e424]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=e425]:
+          - generic [ref=e426]: How good are the numbers
+          - generic [ref=e427]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+      - paragraph [ref=e428]: "This run: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence."

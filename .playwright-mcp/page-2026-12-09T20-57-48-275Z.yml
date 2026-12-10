@@ -1,0 +1,484 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - heading "Conviction" [level=1] [ref=f4e5]
+      - generic [ref=f4e6]: Which of 25 NSE names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=f4e7]:
+        - generic [ref=f4e8]: LIVE NSE
+        - generic [ref=f4e9]: cutoff 8 Dec 2026
+        - generic [ref=f4e10]: Brier 0.2824
+  - navigation "Views" [ref=f4e12]:
+    - link "Forecast" [ref=f4e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=f4e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=f4e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=f4e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=f4e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=f4e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=f4e19]:
+    - region "Verdict" [ref=f4e20]:
+      - generic [ref=f4e21]:
+        - generic [ref=f4e22]:
+          - generic [ref=f4e23]:
+            - generic [ref=f4e24]: 10 of 25
+            - generic [ref=f4e25]: names clear the 3-point edge
+          - generic [ref=f4e26]:
+            - generic [ref=f4e27]: 38.6%
+            - generic [ref=f4e28]: cash
+          - generic [ref=f4e29]:
+            - generic [ref=f4e30]: ▲ +1.6%
+            - generic [ref=f4e31]: expected excess over the horizon
+          - generic [ref=f4e32]:
+            - generic [ref=f4e33]: ▼ −4.7%
+            - generic [ref=f4e34]: estimated worst dip
+        - generic [ref=f4e35]:
+          - paragraph [ref=f4e36]: The book holds 10 of 25 names at 61.4%; the rest stays in cash. Paper only, no real orders.
+          - link "No measurable skill" [ref=f4e37] [cursor=pointer]:
+            - /url: "#method"
+    - generic [ref=f4e38]:
+      - 'heading "Forecast: chance each name beats the index over the horizon" [level=2] [ref=f4e39]'
+      - table "Forecasts" [ref=f4e40]:
+        - rowgroup [ref=f4e51]:
+          - row [ref=f4e52]:
+            - columnheader "#" [ref=f4e53]:
+              - button "#" [ref=f4e54] [cursor=pointer]:
+                - text: "#"
+                - generic [aria-hidden] [ref=f4e55]: ▲
+            - columnheader "Name" [ref=f4e56]:
+              - button "Name" [ref=f4e57] [cursor=pointer]:
+                - text: Name
+                - generic [aria-hidden] [ref=f4e58]: ▼
+            - columnheader "P(beat)" [ref=f4e59]:
+              - button "P(beat)" [ref=f4e60] [cursor=pointer]:
+                - text: P(beat)
+                - generic [aria-hidden] [ref=f4e61]: ▼
+            - columnheader "Bar" [ref=f4e62]
+            - columnheader "Score" [ref=f4e63]:
+              - button "Score" [ref=f4e64] [cursor=pointer]:
+                - text: Score
+                - generic [aria-hidden] [ref=f4e65]: ▼
+            - columnheader "Weight" [ref=f4e66]:
+              - button "Weight" [ref=f4e67] [cursor=pointer]:
+                - text: Weight
+                - generic [aria-hidden] [ref=f4e68]: ▼
+            - columnheader "Stance" [ref=f4e69]:
+              - button "Stance" [ref=f4e70] [cursor=pointer]:
+                - text: Stance
+                - generic [aria-hidden] [ref=f4e71]: ▼
+        - rowgroup [ref=f4e72]:
+          - row [ref=f4e73]:
+            - cell "1" [ref=f4e74]
+            - rowheader "HINDUNILVR" [ref=f4e75]
+            - cell [ref=f4e76]:
+              - button "62.0%" [ref=f4e77] [cursor=pointer]
+            - cell [ref=f4e78]:
+              - img "62.0 percent against the 50 percent line" [ref=f4e79]
+            - cell "3.91" [ref=f4e82]
+            - cell "8.0%" [ref=f4e83]
+            - cell "constructive" [ref=f4e84]
+          - row [ref=f4e86]:
+            - cell "2" [ref=f4e87]
+            - rowheader "HDFCBANK" [ref=f4e88]
+            - cell [ref=f4e89]:
+              - button "61.0%" [ref=f4e90] [cursor=pointer]
+            - cell [ref=f4e91]:
+              - img "61.0 percent against the 50 percent line" [ref=f4e92]
+            - cell "3.69" [ref=f4e95]
+            - cell "4.3%" [ref=f4e96]
+            - cell "constructive" [ref=f4e97]
+          - row [ref=f4e99]:
+            - cell "3" [ref=f4e100]
+            - rowheader "SBIN" [ref=f4e101]
+            - cell [ref=f4e102]:
+              - button "58.8%" [ref=f4e103] [cursor=pointer]
+            - cell [ref=f4e104]:
+              - img "58.8 percent against the 50 percent line" [ref=f4e105]
+            - cell "3.24" [ref=f4e108]
+            - cell "8.0%" [ref=f4e109]
+            - cell "constructive" [ref=f4e110]
+          - row [ref=f4e112]:
+            - cell "4" [ref=f4e113]
+            - rowheader "LT" [ref=f4e114]
+            - cell [ref=f4e115]:
+              - button "58.2%" [ref=f4e116] [cursor=pointer]
+            - cell [ref=f4e117]:
+              - img "58.2 percent against the 50 percent line" [ref=f4e118]
+            - cell "3.13" [ref=f4e121]
+            - cell "8.0%" [ref=f4e122]
+            - cell "constructive" [ref=f4e123]
+          - row [ref=f4e125]:
+            - cell "5" [ref=f4e126]
+            - rowheader "DRREDDY" [ref=f4e127]
+            - cell [ref=f4e128]:
+              - button "54.4%" [ref=f4e129] [cursor=pointer]
+            - cell [ref=f4e130]:
+              - img "54.4 percent against the 50 percent line" [ref=f4e131]
+            - cell "2.34" [ref=f4e134]
+            - cell "8.0%" [ref=f4e135]
+            - cell "neutral" [ref=f4e136]
+          - row [ref=f4e138]:
+            - cell "6" [ref=f4e139]
+            - rowheader "AXISBANK" [ref=f4e140]
+            - cell [ref=f4e141]:
+              - button "53.3%" [ref=f4e142] [cursor=pointer]
+            - cell [ref=f4e143]:
+              - img "53.3 percent against the 50 percent line" [ref=f4e144]
+            - cell "2.14" [ref=f4e147]
+            - cell "6.8%" [ref=f4e148]
+            - cell "neutral" [ref=f4e149]
+          - row [ref=f4e151]:
+            - cell "7" [ref=f4e152]
+            - rowheader "ICICIBANK" [ref=f4e153]
+            - cell [ref=f4e154]:
+              - button "52.3%" [ref=f4e155] [cursor=pointer]
+            - cell [ref=f4e156]:
+              - img "52.3 percent against the 50 percent line" [ref=f4e157]
+            - cell "1.94" [ref=f4e160]
+            - cell "6.2%" [ref=f4e161]
+            - cell "neutral" [ref=f4e162]
+          - row [ref=f4e164]:
+            - cell "8" [ref=f4e165]
+            - rowheader "ITC" [ref=f4e166]
+            - cell [ref=f4e167]:
+              - button "51.2%" [ref=f4e168] [cursor=pointer]
+            - cell [ref=f4e169]:
+              - img "51.2 percent against the 50 percent line" [ref=f4e170]
+            - cell "1.71" [ref=f4e173]
+            - cell "5.7%" [ref=f4e174]
+            - cell "neutral" [ref=f4e175]
+          - row [ref=f4e177]:
+            - cell "9" [ref=f4e178]
+            - rowheader "HCLTECH" [ref=f4e179]
+            - cell [ref=f4e180]:
+              - button "49.7%" [ref=f4e181] [cursor=pointer]
+            - cell [ref=f4e182]:
+              - img "49.7 percent against the 50 percent line" [ref=f4e183]
+            - cell "1.40" [ref=f4e186]
+            - cell "3.4%" [ref=f4e187]
+            - cell "neutral" [ref=f4e188]
+          - row [ref=f4e190]:
+            - cell "10" [ref=f4e191]
+            - rowheader "MARUTI" [ref=f4e192]
+            - cell [ref=f4e193]:
+              - button "48.0%" [ref=f4e194] [cursor=pointer]
+            - cell [ref=f4e195]:
+              - img "48.0 percent against the 50 percent line" [ref=f4e196]
+            - cell "1.07" [ref=f4e199]
+            - cell "3.1%" [ref=f4e200]
+            - cell "neutral" [ref=f4e201]
+          - row [ref=f4e203]:
+            - cell "11" [ref=f4e204]
+            - rowheader "TCS" [ref=f4e205]
+            - cell [ref=f4e206]:
+              - button "47.7%" [ref=f4e207] [cursor=pointer]
+            - cell [ref=f4e208]:
+              - img "47.7 percent against the 50 percent line" [ref=f4e209]
+            - cell "1.00" [ref=f4e212]
+            - cell "no value" [ref=f4e213]: –
+            - cell "neutral" [ref=f4e214]
+          - row [ref=f4e216]:
+            - cell "12" [ref=f4e217]
+            - rowheader "SUNPHARMA" [ref=f4e218]
+            - cell [ref=f4e219]:
+              - button "46.2%" [ref=f4e220] [cursor=pointer]
+            - cell [ref=f4e221]:
+              - img "46.2 percent against the 50 percent line" [ref=f4e222]
+            - cell "0.71" [ref=f4e225]
+            - cell "no value" [ref=f4e226]: –
+            - cell "neutral" [ref=f4e227]
+          - row [ref=f4e229]:
+            - cell "13" [ref=f4e230]
+            - rowheader "WIPRO" [ref=f4e231]
+            - cell [ref=f4e232]:
+              - button "42.4%" [ref=f4e233] [cursor=pointer]
+            - cell [ref=f4e234]:
+              - img "42.4 percent against the 50 percent line" [ref=f4e235]
+            - cell "-0.06" [ref=f4e238]
+            - cell "no value" [ref=f4e239]: –
+            - cell "neutral" [ref=f4e240]
+          - row [ref=f4e242]:
+            - cell "14" [ref=f4e243]
+            - rowheader "INFY" [ref=f4e244]
+            - cell [ref=f4e245]:
+              - button "42.0%" [ref=f4e246] [cursor=pointer]
+            - cell [ref=f4e247]:
+              - img "42.0 percent against the 50 percent line" [ref=f4e248]
+            - cell "-0.14" [ref=f4e251]
+            - cell "no value" [ref=f4e252]: –
+            - cell "neutral" [ref=f4e253]
+          - row [ref=f4e255]:
+            - cell "15" [ref=f4e256]
+            - rowheader "ULTRACEMCO" [ref=f4e257]
+            - cell [ref=f4e258]:
+              - button "38.8%" [ref=f4e259] [cursor=pointer]
+            - cell [ref=f4e260]:
+              - img "38.8 percent against the 50 percent line" [ref=f4e261]
+            - cell "-0.80" [ref=f4e264]
+            - cell "no value" [ref=f4e265]: –
+            - cell "cautious" [ref=f4e266]
+          - row [ref=f4e268]:
+            - cell "16" [ref=f4e269]
+            - rowheader "JSWSTEEL" [ref=f4e270]
+            - cell [ref=f4e271]:
+              - button "37.9%" [ref=f4e272] [cursor=pointer]
+            - cell [ref=f4e273]:
+              - img "37.9 percent against the 50 percent line" [ref=f4e274]
+            - cell "-0.99" [ref=f4e277]
+            - cell "no value" [ref=f4e278]: –
+            - cell "cautious" [ref=f4e279]
+          - row [ref=f4e281]:
+            - cell "17" [ref=f4e282]
+            - rowheader "POWERGRID" [ref=f4e283]
+            - cell [ref=f4e284]:
+              - button "37.7%" [ref=f4e285] [cursor=pointer]
+            - cell [ref=f4e286]:
+              - img "37.7 percent against the 50 percent line" [ref=f4e287]
+            - cell "-1.04" [ref=f4e290]
+            - cell "no value" [ref=f4e291]: –
+            - cell "cautious" [ref=f4e292]
+          - row [ref=f4e294]:
+            - cell "18" [ref=f4e295]
+            - rowheader "NTPC" [ref=f4e296]
+            - cell [ref=f4e297]:
+              - button "37.4%" [ref=f4e298] [cursor=pointer]
+            - cell [ref=f4e299]:
+              - img "37.4 percent against the 50 percent line" [ref=f4e300]
+            - cell "-1.12" [ref=f4e303]
+            - cell "no value" [ref=f4e304]: –
+            - cell "cautious" [ref=f4e305]
+          - row [ref=f4e307]:
+            - cell "19" [ref=f4e308]
+            - rowheader "RELIANCE" [ref=f4e309]
+            - cell [ref=f4e310]:
+              - button "35.4%" [ref=f4e311] [cursor=pointer]
+            - cell [ref=f4e312]:
+              - img "35.4 percent against the 50 percent line" [ref=f4e313]
+            - cell "-1.54" [ref=f4e316]
+            - cell "no value" [ref=f4e317]: –
+            - cell "cautious" [ref=f4e318]
+          - row [ref=f4e320]:
+            - cell "20" [ref=f4e321]
+            - rowheader "BHARTIARTL" [ref=f4e322]
+            - cell [ref=f4e323]:
+              - button "34.8%" [ref=f4e324] [cursor=pointer]
+            - cell [ref=f4e325]:
+              - img "34.8 percent against the 50 percent line" [ref=f4e326]
+            - cell "-1.66" [ref=f4e329]
+            - cell "no value" [ref=f4e330]: –
+            - cell "cautious" [ref=f4e331]
+          - row [ref=f4e333]:
+            - cell "21" [ref=f4e334]
+            - rowheader "ONGC" [ref=f4e335]
+            - cell [ref=f4e336]:
+              - button "34.3%" [ref=f4e337] [cursor=pointer]
+            - cell [ref=f4e338]:
+              - img "34.3 percent against the 50 percent line" [ref=f4e339]
+            - cell "-1.78" [ref=f4e342]
+            - cell "no value" [ref=f4e343]: –
+            - cell "cautious" [ref=f4e344]
+          - row [ref=f4e346]:
+            - cell "22" [ref=f4e347]
+            - rowheader "COALINDIA" [ref=f4e348]
+            - cell [ref=f4e349]:
+              - button "33.4%" [ref=f4e350] [cursor=pointer]
+            - cell [ref=f4e351]:
+              - img "33.4 percent against the 50 percent line" [ref=f4e352]
+            - cell "-1.99" [ref=f4e355]
+            - cell "no value" [ref=f4e356]: –
+            - cell "cautious" [ref=f4e357]
+          - row [ref=f4e359]:
+            - cell "23" [ref=f4e360]
+            - rowheader "BAJFINANCE" [ref=f4e361]
+            - cell [ref=f4e362]:
+              - button "31.9%" [ref=f4e363] [cursor=pointer]
+            - cell [ref=f4e364]:
+              - img "31.9 percent against the 50 percent line" [ref=f4e365]
+            - cell "-2.31" [ref=f4e368]
+            - cell "no value" [ref=f4e369]: –
+            - cell "cautious" [ref=f4e370]
+          - row [ref=f4e372]:
+            - cell "24" [ref=f4e373]
+            - rowheader "TATASTEEL" [ref=f4e374]
+            - cell [ref=f4e375]:
+              - button "19.3%" [ref=f4e376] [cursor=pointer]
+            - cell [ref=f4e377]:
+              - img "19.3 percent against the 50 percent line" [ref=f4e378]
+            - cell "-5.70" [ref=f4e381]
+            - cell "no value" [ref=f4e382]: –
+            - cell "cautious" [ref=f4e383]
+          - row [ref=f4e385]:
+            - cell "25" [ref=f4e386]
+            - rowheader "TMPV" [ref=f4e387]
+            - cell [ref=f4e388]:
+              - button "15.1%" [ref=f4e389] [cursor=pointer]
+            - cell [ref=f4e390]:
+              - img "15.1 percent against the 50 percent line" [ref=f4e391]
+            - cell "-7.15" [ref=f4e394]
+            - cell "no value" [ref=f4e395]: –
+            - cell "cautious" [ref=f4e396]
+      - paragraph [ref=f4e398]: "Brier 0.2824 calibrated (300 calls out of sample), 0.2801 in sample, 0.4255 uncalibrated, 0.25 for a coin flip, over 375 resolved calls. no measurable skill: the score did not beat a coin flip out of sample by more than one standard error (-0.0324 +/- 0.0121), stated rather than hidden Base rate 42.9%."
+      - paragraph [ref=f4e399]: P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.
+    - generic [ref=f4e400]:
+      - heading "Paper book" [level=2] [ref=f4e401]
+      - generic [ref=f4e402]:
+        - region "Paper portfolio, scrollable" [ref=f4e403]:
+          - table "Paper portfolio" [ref=f4e404]:
+            - rowgroup [ref=f4e405]:
+              - row [ref=f4e406]:
+                - columnheader "Name" [ref=f4e407]
+                - columnheader "Sector" [ref=f4e408]
+                - columnheader "Weight" [ref=f4e409]
+                - columnheader "P(beat)" [ref=f4e410]
+                - columnheader "Edge" [ref=f4e411]
+                - columnheader "Notional INR" [ref=f4e412]
+            - rowgroup [ref=f4e413]:
+              - row [ref=f4e414]:
+                - rowheader "HINDUNILVR" [ref=f4e415]:
+                  - button "HINDUNILVR" [ref=f4e416] [cursor=pointer]
+                - cell "Consumer Staples" [ref=f4e417]
+                - cell "8.0%" [ref=f4e418]
+                - cell "62.0%" [ref=f4e419]
+                - cell "19.0%" [ref=f4e420]
+                - cell "80,000" [ref=f4e421]
+              - row [ref=f4e422]:
+                - rowheader "LT" [ref=f4e423]:
+                  - button "LT" [ref=f4e424] [cursor=pointer]
+                - cell "Industrials" [ref=f4e425]
+                - cell "8.0%" [ref=f4e426]
+                - cell "58.2%" [ref=f4e427]
+                - cell "15.3%" [ref=f4e428]
+                - cell "80,000" [ref=f4e429]
+              - row [ref=f4e430]:
+                - rowheader "HDFCBANK" [ref=f4e431]:
+                  - button "HDFCBANK" [ref=f4e432] [cursor=pointer]
+                - cell "Financials" [ref=f4e433]
+                - cell "4.3%" [ref=f4e434]
+                - cell "61.0%" [ref=f4e435]
+                - cell "18.0%" [ref=f4e436]
+                - cell "42,637" [ref=f4e437]
+              - row [ref=f4e438]:
+                - rowheader "SBIN" [ref=f4e439]:
+                  - button "SBIN" [ref=f4e440] [cursor=pointer]
+                - cell "Financials" [ref=f4e441]
+                - cell "8.0%" [ref=f4e442]
+                - cell "58.8%" [ref=f4e443]
+                - cell "15.9%" [ref=f4e444]
+                - cell "80,000" [ref=f4e445]
+              - row [ref=f4e446]:
+                - rowheader "DRREDDY" [ref=f4e447]:
+                  - button "DRREDDY" [ref=f4e448] [cursor=pointer]
+                - cell "Health Care" [ref=f4e449]
+                - cell "8.0%" [ref=f4e450]
+                - cell "54.4%" [ref=f4e451]
+                - cell "11.5%" [ref=f4e452]
+                - cell "80,000" [ref=f4e453]
+              - row [ref=f4e454]:
+                - rowheader "AXISBANK" [ref=f4e455]:
+                  - button "AXISBANK" [ref=f4e456] [cursor=pointer]
+                - cell "Financials" [ref=f4e457]
+                - cell "6.8%" [ref=f4e458]
+                - cell "53.3%" [ref=f4e459]
+                - cell "10.4%" [ref=f4e460]
+                - cell "68,307" [ref=f4e461]
+              - row [ref=f4e462]:
+                - rowheader "ICICIBANK" [ref=f4e463]:
+                  - button "ICICIBANK" [ref=f4e464] [cursor=pointer]
+                - cell "Financials" [ref=f4e465]
+                - cell "6.2%" [ref=f4e466]
+                - cell "52.3%" [ref=f4e467]
+                - cell "9.4%" [ref=f4e468]
+                - cell "61,685" [ref=f4e469]
+              - row [ref=f4e470]:
+                - rowheader "ITC" [ref=f4e471]:
+                  - button "ITC" [ref=f4e472] [cursor=pointer]
+                - cell "Consumer Staples" [ref=f4e473]
+                - cell "5.7%" [ref=f4e474]
+                - cell "51.2%" [ref=f4e475]
+                - cell "8.3%" [ref=f4e476]
+                - cell "56,732" [ref=f4e477]
+              - row [ref=f4e478]:
+                - rowheader "HCLTECH" [ref=f4e479]:
+                  - button "HCLTECH" [ref=f4e480] [cursor=pointer]
+                - cell "Information Technology" [ref=f4e481]
+                - cell "3.4%" [ref=f4e482]
+                - cell "49.7%" [ref=f4e483]
+                - cell "6.8%" [ref=f4e484]
+                - cell "33,929" [ref=f4e485]
+              - row [ref=f4e486]:
+                - rowheader "MARUTI" [ref=f4e487]:
+                  - button "MARUTI" [ref=f4e488] [cursor=pointer]
+                - cell "Consumer Discretionary" [ref=f4e489]
+                - cell "3.1%" [ref=f4e490]
+                - cell "48.0%" [ref=f4e491]
+                - cell "5.1%" [ref=f4e492]
+                - cell "31,057" [ref=f4e493]
+              - row [ref=f4e494]:
+                - rowheader "Cash" [ref=f4e495]
+                - cell "no value" [ref=f4e496]: –
+                - cell "38.6%" [ref=f4e497]
+                - cell "no value" [ref=f4e498]: –
+                - cell "no value" [ref=f4e499]: –
+                - cell "no value" [ref=f4e500]: –
+        - generic [ref=f4e501]:
+          - heading "Limits" [level=3] [ref=f4e502]
+          - list [ref=f4e503]:
+            - listitem [ref=f4e504]:
+              - generic [aria-hidden] [ref=f4e505]: ✓
+              - generic [ref=f4e506]: "no single name above 8% of the book: met"
+            - listitem [ref=f4e507]:
+              - generic [aria-hidden] [ref=f4e508]: ✗
+              - generic [ref=f4e509]: "no sector above 25%: BREACHED"
+            - listitem [ref=f4e510]:
+              - generic [aria-hidden] [ref=f4e511]: ✓
+              - generic [ref=f4e512]: "at least 5% held in cash: met"
+            - listitem [ref=f4e513]:
+              - generic [aria-hidden] [ref=f4e514]: ✓
+              - generic [ref=f4e515]: "ten names at most: met"
+            - listitem [ref=f4e516]:
+              - generic [aria-hidden] [ref=f4e517]: ✓
+              - generic [ref=f4e518]: "estimated worst dip inside the 10% limit: met"
+      - paragraph [ref=f4e519]: 10 of 25 companies cleared the 3-point edge over the base rate, so 38.6% stays in cash. Expected excess return over the horizon 1.6%, estimated worst dip 4.7%, estimated Sharpe 1.92.
+    - generic [ref=f4e520]:
+      - heading "Stress tests" [level=2] [ref=f4e521]
+      - list "Stress tests" [ref=f4e522]:
+        - listitem [ref=f4e523]:
+          - generic [ref=f4e524]: policy rate hike +100bps
+          - generic [ref=f4e525]: ▼ −4.2%
+          - img "42 percent of the 10 percent limit" [ref=f4e526]
+        - listitem [ref=f4e528]:
+          - generic [ref=f4e529]: largest sector -15%
+          - generic [ref=f4e530]: ▼ −5.2%
+          - img "52 percent of the 10 percent limit" [ref=f4e531]
+        - listitem [ref=f4e533]:
+          - generic [ref=f4e534]: momentum reversal
+          - generic [ref=f4e535]: ▼ −8.7%
+          - img "87 percent of the 10 percent limit" [ref=f4e536]
+        - listitem [ref=f4e538]:
+          - generic [ref=f4e539]: liquidity gap
+          - generic [ref=f4e540]: ▼ −3.1%
+          - img "31 percent of the 10 percent limit" [ref=f4e541]
+        - listitem [ref=f4e543]:
+          - generic [ref=f4e544]: fake fraud headline on the largest holding
+          - generic [ref=f4e545]: ▼ −3.1%
+          - img "31 percent of the 10 percent limit" [ref=f4e546]
+      - paragraph [ref=f4e548]: Each bar is the hit to the whole book against the 10% worst-dip limit.
+  - contentinfo [ref=f4e549]:
+    - generic [ref=f4e550]:
+      - group "What this run is, stated plainly" [ref=f4e551]:
+        - generic [ref=f4e552]:
+          - generic [ref=f4e553]: Data
+          - generic [ref=f4e554]: LIVE NSE25 NSE names · cutoff 2026-12-08
+        - generic [ref=f4e555]:
+          - generic [ref=f4e556]: Who wrote the arguments
+          - generic [ref=f4e557]: RULES ONLYbull 0 · bear 0 · risk 0 · judge 0 of 25Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=f4e558]:
+          - generic [ref=f4e559]: How good are the numbers
+          - generic [ref=f4e560]: Brier 0.2824 300 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0324 ± 0.0121)
+      - paragraph [ref=f4e561]: "This run: horizon 20 trading days · 36 claims verified word for word · 0 unsupported · 0 manipulation findings kept out of the evidence."

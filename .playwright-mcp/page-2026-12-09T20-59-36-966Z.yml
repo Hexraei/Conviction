@@ -1,0 +1,166 @@
+- generic [active] [ref=f10e1]:
+  - link "Skip to content" [ref=f10e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f10e3]:
+    - generic [ref=f10e4]:
+      - heading "Conviction" [level=1] [ref=f10e5]
+      - generic [ref=f10e6]: Which of 25 NSE names beat the index over the next 20 trading days, and why.
+      - generic "What this run is" [ref=f10e7]:
+        - generic [ref=f10e8]: LIVE NSE
+        - generic [ref=f10e9]: cutoff 8 Dec 2026
+        - generic [ref=f10e10]: Brier 0.2824
+  - navigation "Views" [ref=f10e12]:
+    - link "Forecast" [ref=f10e13] [cursor=pointer]:
+      - /url: "#forecast"
+    - link "Debate" [ref=f10e14] [cursor=pointer]:
+      - /url: "#debate"
+    - link "Shock" [ref=f10e15] [cursor=pointer]:
+      - /url: "#shock"
+    - link "Certify" [ref=f10e16] [cursor=pointer]:
+      - /url: "#certify"
+    - link "Plain English" [ref=f10e17] [cursor=pointer]:
+      - /url: "#plain"
+    - link "Evidence" [ref=f10e18] [cursor=pointer]:
+      - /url: "#evidence"
+  - main [ref=f10e19]:
+    - generic [ref=f10e20]:
+      - heading "Manipulation screen" [level=2] [ref=f10e21]
+      - region "Manipulation screen, scrollable" [ref=f10e22]:
+        - table "Manipulation screen" [ref=f10e23]:
+          - rowgroup [ref=f10e24]:
+            - row [ref=f10e25]:
+              - columnheader "Finding" [ref=f10e26]
+              - columnheader "Documents" [ref=f10e27]
+              - columnheader "Action" [ref=f10e28]
+              - columnheader "Why" [ref=f10e29]
+          - rowgroup [ref=f10e30]:
+            - row [ref=f10e31]:
+              - cell "No manipulation found in this feed." [ref=f10e32]
+      - paragraph [ref=f10e33]: 36 claims verified verbatim against their passage; 0 blocked for lack of a verifiable source.
+    - generic [ref=f10e34]:
+      - heading "Verified citations" [level=2] [ref=f10e35]
+      - generic [ref=f10e37]:
+        - generic [ref=f10e38]: Company
+        - combobox "Company" [ref=f10e39]:
+          - option "BAJFINANCE — 5 verified claims" [selected]
+          - option "RELIANCE — 3 verified claims"
+          - option "ITC — 3 verified claims"
+          - option "ONGC — 2 verified claims"
+          - option "TCS — 2 verified claims"
+          - option "INFY — 2 verified claims"
+          - option "HCLTECH — 2 verified claims"
+          - option "WIPRO — 2 verified claims"
+          - option "HDFCBANK — 2 verified claims"
+          - option "ICICIBANK — 2 verified claims"
+          - option "SBIN — 2 verified claims"
+          - option "BHARTIARTL — 2 verified claims"
+          - option "MARUTI — 2 verified claims"
+          - option "DRREDDY — 1 verified claims"
+          - option "TATASTEEL — 1 verified claims"
+          - option "JSWSTEEL — 1 verified claims"
+          - option "ULTRACEMCO — 1 verified claims"
+          - option "POWERGRID — 1 verified claims"
+      - paragraph [ref=f10e40]: Showing 5 of 5 verified claims for BAJFINANCE. Each quote is a verbatim substring of its passage.
+      - region "Verified citations, scrollable" [ref=f10e41]:
+        - table "Verified citations" [ref=f10e42]:
+          - rowgroup [ref=f10e43]:
+            - row [ref=f10e44]:
+              - columnheader "Claim, quoted from the source" [ref=f10e45]
+              - columnheader "Passage" [ref=f10e46]
+              - columnheader "Source" [ref=f10e47]
+          - rowgroup [ref=f10e48]:
+            - row [ref=f10e49]:
+              - 'rowheader "“Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart - Upstox”" [ref=f10e50]'
+              - cell [ref=f10e51]:
+                - button "BAJFINANCE-NEWS-00#p0" [ref=f10e52] [cursor=pointer]
+                - text: characters 0–77
+              - cell [ref=f10e53]:
+                - link "open the source" [ref=f10e54] [cursor=pointer]:
+                  - /url: https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5
+                - text: 2026-12-10 00:45
+            - row [ref=f10e55]:
+              - rowheader "“Bajaj Finance Ltd.”" [ref=f10e56]
+              - cell [ref=f10e57]:
+                - button "BAJFINANCE-NEWS-01#p0" [ref=f10e58] [cursor=pointer]
+                - text: characters 0–18
+              - cell [ref=f10e59]:
+                - link "open the source" [ref=f10e60] [cursor=pointer]:
+                  - /url: https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5
+                - text: 2026-12-10 00:45
+            - row [ref=f10e61]:
+              - rowheader "“Share Price Today - Bajaj Finance Ltd.”" [ref=f10e62]
+              - cell [ref=f10e63]:
+                - button "BAJFINANCE-NEWS-01#p0" [ref=f10e64] [cursor=pointer]
+                - text: characters 19–57
+              - cell [ref=f10e65]:
+                - link "open the source" [ref=f10e66] [cursor=pointer]:
+                  - /url: https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5
+                - text: 2026-12-10 00:45
+            - row [ref=f10e67]:
+              - rowheader "“Stock Price Live NSE/BSE - CNBC TV18”" [ref=f10e68]
+              - cell [ref=f10e69]:
+                - button "BAJFINANCE-NEWS-01#p0" [ref=f10e70] [cursor=pointer]
+                - text: characters 58–94
+              - cell [ref=f10e71]:
+                - link "open the source" [ref=f10e72] [cursor=pointer]:
+                  - /url: https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5
+                - text: 2026-12-10 00:45
+            - row [ref=f10e73]:
+              - 'rowheader "“Buy Bajaj Finance; target of Rs 1250: Prabhudas Lilladher - Moneycontrol.com”" [ref=f10e74]'
+              - cell [ref=f10e75]:
+                - button "BAJFINANCE-NEWS-02#p0" [ref=f10e76] [cursor=pointer]
+                - text: characters 0–76
+              - cell [ref=f10e77]:
+                - link "open the source" [ref=f10e78] [cursor=pointer]:
+                  - /url: https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaFR2WkFGZk4tLVdud2MyT1BPUVdmT3oyVnVydjVTenk5S2VVRjNWeXRtYjVUSW50Ykp3Y3o4TlZVVEdLTjZhaFp6UEhmVWdkNDlITVV1R2pfZF8zNi1COXRlcEJjX0tBQm9KM2VZM1VDSE5NbnItbmxnYzB0MmdOdEJ0Zmh6MUFpZDNHU3FHZlBnZmtManYxMHROUkRUSU1JUWxtR1hYdzlnQmFTUHFSMzBSRFpveDlMSWpn?oc=5
+                - text: 2026-12-10 00:45
+      - paragraph
+      - paragraph [ref=f10e79]: 36 claims verified, 0 blocked for want of a verifiable source.
+    - generic [ref=f10e80]:
+      - heading "Add a document and re-run" [level=2] [ref=f10e81]
+      - generic [ref=f10e82]:
+        - generic [ref=f10e83]:
+          - generic [ref=f10e84]:
+            - generic [ref=f10e85]: Kind
+            - combobox "Kind" [ref=f10e86]:
+              - option "news" [selected]
+              - option "filing"
+              - option "social"
+              - option "macro"
+          - generic [ref=f10e87]:
+            - generic [ref=f10e88]: Company code (blank for macro)
+            - textbox "Company code (blank for macro)" [ref=f10e89]:
+              - /placeholder: blank for macro
+          - generic [ref=f10e90]:
+            - generic [ref=f10e91]: Source
+            - textbox "Source" [ref=f10e92]: judge-feed
+          - generic [ref=f10e93]:
+            - generic [ref=f10e94]: Reliability 0-1
+            - textbox "Reliability 0-1" [ref=f10e95]: "0.7"
+            - alert
+        - generic [ref=f10e96]:
+          - generic [ref=f10e97]: Headline
+          - textbox "Headline" [ref=f10e98]:
+            - /placeholder: Auditor flags related-party transfers
+          - alert
+        - generic [ref=f10e99]:
+          - generic [ref=f10e100]: Item text
+          - textbox "Item text" [ref=f10e101]:
+            - /placeholder: Paste the document text
+          - alert
+        - paragraph [ref=f10e102]:
+          - button "Re-run the whole desk" [ref=f10e103] [cursor=pointer]
+      - generic [ref=f10e104]: No run yet.
+  - contentinfo [ref=f10e105]:
+    - generic [ref=f10e106]:
+      - group "What this run is, stated plainly" [ref=f10e107]:
+        - generic [ref=f10e108]:
+          - generic [ref=f10e109]: Data
+          - generic [ref=f10e110]: LIVE NSE25 NSE names · cutoff 2026-12-08
+        - generic [ref=f10e111]:
+          - generic [ref=f10e112]: Who wrote the arguments
+          - generic [ref=f10e113]: RULES ONLYbull 0 · bear 0 · risk 0 · judge 0 of 25Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+        - generic [ref=f10e114]:
+          - generic [ref=f10e115]: How good are the numbers
+          - generic [ref=f10e116]: Brier 0.2824 300 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0324 ± 0.0121)
+      - paragraph [ref=f10e117]: "This run: horizon 20 trading days · 36 claims verified word for word · 0 unsupported · 0 manipulation findings kept out of the evidence."

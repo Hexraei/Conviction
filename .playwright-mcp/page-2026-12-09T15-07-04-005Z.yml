@@ -1,0 +1,107 @@
+- generic [active] [ref=f7e1]:
+  - link "Skip to content" [ref=f7e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f7e3]:
+    - generic [ref=f7e4]:
+      - heading "Conviction" [level=1] [ref=f7e5]
+      - generic [ref=f7e6]: horizon 20 trading days · 115 claims verified word for word · 0 unsupported · 4 manipulation findings kept out of the evidence
+    - group "What this run is, stated up front" [ref=f7e7]:
+      - generic [ref=f7e8]:
+        - generic [ref=f7e9]: DATA
+        - generic [ref=f7e10]: "STUB BUNDLE (offline, anonymised)12 anonymised names: codes like A21, not NSE tickerscutoff 2027-02-26 is this frozen dataset's own timeline, not today's date"
+      - generic [ref=f7e11]:
+        - generic [ref=f7e12]: WHO WROTE THE ARGUMENTS
+        - generic [ref=f7e13]: PARTLY MODELbull 6 · bear 3 · risk 6 · judge 6 of 12Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.
+      - generic [ref=f7e14]:
+        - generic [ref=f7e15]: HOW GOOD ARE THE NUMBERS
+        - generic [ref=f7e16]: Brier 0.2582 132 calls out of sample · coin 0.2500NO MEASURABLE SKILL (−0.0082 ± 0.0186)
+    - navigation "Views" [ref=f7e17]:
+      - link "Forecast" [ref=f7e18] [cursor=pointer]:
+        - /url: "#forecast"
+      - link "Debate" [ref=f7e19] [cursor=pointer]:
+        - /url: "#debate"
+      - link "Shock" [ref=f7e20] [cursor=pointer]:
+        - /url: "#shock"
+      - link "Certify" [ref=f7e21] [cursor=pointer]:
+        - /url: "#certify"
+      - link "Plain English" [ref=f7e22] [cursor=pointer]:
+        - /url: "#plain"
+      - link "Evidence" [ref=f7e23] [cursor=pointer]:
+        - /url: "#evidence"
+  - main [ref=f7e24]:
+    - generic [ref=f7e25]:
+      - heading "The debate behind one probability" [level=2] [ref=f7e26]
+      - generic [ref=f7e28]:
+        - generic [ref=f7e29]: Company
+        - combobox "Company" [ref=f7e30]:
+          - option "A21 — 69.1%" [selected]
+          - option "A26 — 59.6%"
+          - option "A23 — 59.6%"
+          - option "A11 — 58.5%"
+          - option "A07 — 58.5%"
+          - option "A14 — 54.4%"
+          - option "A17 — 51.3%"
+          - option "A03 — 47.8%"
+          - option "A04 — 40.3%"
+          - option "A28 — 34.9%"
+          - option "A09 — 31.4%"
+          - option "A31 — 22.7%"
+      - generic [ref=f7e31]:
+        - generic [ref=f7e32]: 69.1%
+        - generic [ref=f7e33]: A21 · Industrials · constructive
+        - generic [ref=f7e34]: argued by rules
+      - paragraph [ref=f7e35]: "constructive at 69.1%: bull 2.85 against bear 1.90, with the risk case discounted to 0.00. The stance band is 0.58 constructive, 0.42 cautious."
+      - generic [ref=f7e36]:
+        - generic [ref=f7e37]:
+          - heading "Bull" [level=3] [ref=f7e38]
+          - generic [ref=f7e39]:
+            - paragraph [ref=f7e40]:
+              - generic [ref=f7e41]: stanceconstructive
+              - generic [ref=f7e42]: strength2.85
+            - generic [ref=f7e43]:
+              - blockquote [ref=f7e44]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f7e45]:
+                - button "A21-FIL-Q1#p1" [ref=f7e46] [cursor=pointer]
+                - text: A21-FIL-Q1 · reliability 0.95
+            - generic [ref=f7e47]:
+              - blockquote [ref=f7e48]: Revenue from operations for the quarter grew 27.6% year on year to 7952 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f7e49]:
+                - button "A21-FIL-Q2#p1" [ref=f7e50] [cursor=pointer]
+                - text: A21-FIL-Q2 · reliability 0.95
+            - generic [ref=f7e51]:
+              - blockquote [ref=f7e52]: Revenue from operations for the quarter grew 32.1% year on year to 3957 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f7e53]:
+                - button "A21-FIL-Q3#p1" [ref=f7e54] [cursor=pointer]
+                - text: A21-FIL-Q3 · reliability 0.95
+        - generic [ref=f7e55]:
+          - heading "Bear, answering the bull" [level=3] [ref=f7e56]
+          - generic [ref=f7e57]:
+            - paragraph [ref=f7e58]:
+              - generic [ref=f7e59]: stancecautious
+              - generic [ref=f7e60]: strength1.90
+            - generic [ref=f7e61]:
+              - blockquote [ref=f7e62]: Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.
+              - paragraph [ref=f7e63]:
+                - button "A21-FIL-Q1#p2" [ref=f7e64] [cursor=pointer]
+                - text: A21-FIL-Q1 · reliability 0.95
+            - generic [ref=f7e65]:
+              - blockquote [ref=f7e66]: Operating margin contracted 101 bps to 10.6%, pressured by input cost inflation.
+              - paragraph [ref=f7e67]:
+                - button "A21-FIL-Q3#p2" [ref=f7e68] [cursor=pointer]
+                - text: A21-FIL-Q3 · reliability 0.95
+            - generic [ref=f7e69]:
+              - heading "Answering the bull the desk, from the bear's own evidence" [level=3] [ref=f7e70]
+              - blockquote [ref=f7e71]: Revenue from operations for the quarter grew 30.9% year on year to 4988 crore, driven by volume growth in the core segment.
+              - paragraph [ref=f7e72]: "Set against it, the bear's own evidence reads: \"Operating margin contracted 11 bps to 17.1%, pressured by input cost inflation.\""
+        - generic [ref=f7e73]:
+          - heading "Risk, from the price" [level=3] [ref=f7e74]
+          - generic [ref=f7e75]:
+            - paragraph [ref=f7e76]:
+              - generic [ref=f7e77]: stancecontained
+              - generic [ref=f7e78]: strength0.00
+            - paragraph [ref=f7e79]: No risk flag crossed its threshold for this company.
+            - paragraph [ref=f7e80]:
+              - generic [ref=f7e81]: 20d14.0%
+              - generic [ref=f7e82]: vol20.5%
+              - generic [ref=f7e83]: off peak0.0%
+      - paragraph [ref=f7e84]: The desk's probability and stance come from the scoring code. The judge explains them; it does not set them. Every quote is a verbatim sentence from a passage; click a passage id to see which.
