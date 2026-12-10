@@ -1,0 +1,98 @@
+"""Stored judge runs: every press is kept, and an identical press reuses the stored run.
+
+A run is stored under `<out>/runs/<run_id>.json` with the item, the model that argued it, the
+temperature, the tokens in and out, and the full answer the page rendered (the debate with the
+agents' outputs). Reading a stored run needs no key and returns exactly what was stored, so a
+judge can replay any run, and a second press with the same item against the same usable
+documents answers from the store and says so instead of calling the model again.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+
+from . import judge
+from .adapter import load_dataset
+
+
+def cache_key(item: dict, dataset: str, prior_items: list[dict]) -> str:
+    """The item plus the sorted ids of every document the desk would read with it."""
+    ids = {d.doc_id for d in load_dataset(dataset).docs()}
+    # an earlier press of this same item is not new evidence: pressing twice must hit the store
+    ids.update(json.dumps(p, sort_keys=True) for p in prior_items if p != item)
+    raw = json.dumps({"item": item, "docs": sorted(ids)}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _dir(out_dir: str) -> str:
+    return os.path.join(out_dir, "runs")
+
+
+def _read(path: str) -> dict | None:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def find(out_dir: str, key: str) -> dict | None:
+    return _read(os.path.join(_dir(out_dir), key[:16] + ".json"))
+
+
+def get(out_dir: str, run_id: str) -> dict | None:
+    """A stored run by id; the id is hex only, so it cannot name another path."""
+    ok = run_id.isalnum() and len(run_id) == 16
+    return _read(os.path.join(_dir(out_dir), run_id + ".json")) if ok else None
+
+
+def store(out_dir: str, key: str, item: dict, body: dict) -> dict:
+    live = body.get("live") or {}
+    record = {
+        "run_id": key[:16],
+        "cache_key": key,
+        "stored_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "item": item,
+        "model": live.get("model"),
+        "temperature": live.get("temperature"),
+        "tokens_in": live.get("tokens_in"),
+        "tokens_out": live.get("tokens_out"),
+        "model_called": bool(live.get("model_called")),
+        "body": body,
+    }
+    os.makedirs(_dir(out_dir), exist_ok=True)
+    with open(os.path.join(_dir(out_dir), record["run_id"] + ".json"), "w", encoding="utf-8") as fh:
+        json.dump(record, fh, ensure_ascii=False, indent=2)
+    return record
+
+
+def listing(out_dir: str) -> list[dict]:
+    rows = []
+    d = _dir(out_dir)
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        r = _read(os.path.join(d, name))
+        if r:
+            rows.append({k: r.get(k) for k in ("run_id", "stored_at", "model", "temperature",
+                                                "tokens_in", "tokens_out", "model_called")}
+                        | {"title": (r.get("item") or {}).get("title")})
+    return rows
+
+
+def run_item(payload, dataset, feed_path, out_dir, certificate, publish):
+    """One press: the stored run when the evidence is identical, else a fresh run, stored."""
+    item = payload if isinstance(payload, dict) else {}
+    key = cache_key(item, dataset, judge.read_feed(feed_path))
+    hit = find(out_dir, key)
+    if hit:
+        return "200 OK", dict(hit["body"], reused=True, run_id=hit["run_id"],
+                              reused_note="Same item and same usable documents as run "
+                              + hit["run_id"] + ": the stored run is shown, "
+                              "the model was not called again.")
+    status, body = judge.add(dataset, payload, feed_path, out_dir, certificate, publish)
+    if status.startswith("200"):
+        record = store(out_dir, key, body.get("item") or item, body)
+        body["run_id"], body["reused"] = record["run_id"], False
+    return status, body

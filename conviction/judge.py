@@ -135,6 +135,25 @@ def _desk(dataset: str, out_dir: str, feed: str, code: list[str] | None) -> dict
     return out
 
 
+def live_block(run: dict, called: bool) -> dict:
+    """What a live press used, read from the run's own model block. Without a key the desk
+    argues by rules and says so instead of failing."""
+    from .llm_client import settings
+
+    cfg, used = settings(), run.get("model") or {}
+    ok = called and bool(used.get("calls_ok"))
+    return {
+        "model_called": ok,
+        "model": cfg["model"] if ok else None,
+        "temperature": cfg["temperature"] if ok else None,
+        "max_tokens": cfg["max_tokens"],
+        "tokens_in": used.get("tokens_in", 0) if ok else 0,
+        "tokens_out": used.get("tokens_out", 0) if ok else 0,
+        "note": "" if ok else "No model answered this press (no key set, or no company in the "
+                "item): the rule-based agents argued it. Stored runs replay with no key.",
+    }
+
+
 def debate(run: dict, code: list[str] | None) -> dict | None:
     """The three cases and the judge line for the company the item is about."""
     if not code:
@@ -212,6 +231,7 @@ def add(
             # what the desk read from the file and what it had to compute, so the job record
             # says which it was rather than leaving a reader to assume
             "cache": doccache.report(),
+            "live": live_block(run, bool(focus(item)) and model_configured()),
         }
     )
     return "200 OK", body
