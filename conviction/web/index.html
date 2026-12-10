@@ -796,6 +796,10 @@
   .page ul.plain li b { font-weight:600; }
   @media (max-width: 900px) { .steps4 { grid-template-columns:1fr 1fr; gap:20px 24px; } }
   @media (max-width: 560px) { .steps4 { grid-template-columns:1fr; } #sec-how ul.plain li { grid-template-columns:1fr; gap:2px; } }
+  .aboutnav { display:flex; gap:24px; flex-wrap:wrap; margin:0 0 18px; font-size:14px; }
+  .aboutnav a { color:var(--muted); text-decoration:none; padding:4px 0; border-bottom:2px solid transparent; }
+  .aboutnav a:hover { color:var(--ink); }
+  .aboutnav a[aria-current] { color:var(--ink); font-weight:600; border-bottom-color:var(--ink); }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -836,6 +840,7 @@
       <a href="#plain" data-view="plain">Plain English</a>
       <a href="#evidence" data-view="evidence">Evidence</a>
       <a href="#manipulation" data-view="manipulation">Manipulation</a>
+      <a href="#how" data-view="how">About</a>
     </nav>
     <div class="tools">
       <button class="act" type="button" id="retry" hidden>Retry</button>
@@ -1128,6 +1133,7 @@
   </section>
   <section id="sec-how" data-tab="how" class="page" aria-labelledby="how-h">
     <h2 id="how-h">How Conviction works</h2>
+    <p class="aboutnav" aria-label="About pages"><a href="#how" aria-current="page">How it works</a><a href="#data">Data sources and limits</a><a href="#help">Help and accessibility</a></p>
     <p class="lede">Conviction reads news, filings and prices for <span data-fill="names">25</span> large Indian companies and says, for each, how likely it is to beat the NIFTY 50 over the next <span data-fill="horizon">20</span> trading days. It shows its working, and it refuses to print anything it cannot quote.</p>
     <ol class="steps4" aria-label="The four stages">
       <li><b>Documents in</b><span>Filings from the exchange, news headlines and market prices are pulled and screened before any agent reads them.</span></li>
@@ -1154,6 +1160,7 @@
 
   <section id="sec-data" data-tab="data" class="page" aria-labelledby="data-h">
     <h2 id="data-h">Data sources and limits</h2>
+    <p class="aboutnav" aria-label="About pages"><a href="#how">How it works</a><a href="#data" aria-current="page">Data sources and limits</a><a href="#help">Help and accessibility</a></p>
     <p class="lede">Everything on this page comes from three public sources, pulled once and committed. The page never fetches data while you look at it.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Data sources, scrollable">
     <table aria-label="Data sources"><thead><tr><th scope="col">Source</th><th scope="col">What it gives the desk</th><th scope="col">How it is used</th></tr></thead><tbody>
@@ -1175,6 +1182,7 @@
 
   <section id="sec-help" data-tab="help" class="page" aria-labelledby="help-h">
     <h2 id="help-h">Help and accessibility</h2>
+    <p class="aboutnav" aria-label="About pages"><a href="#how">How it works</a><a href="#data">Data sources and limits</a><a href="#help" aria-current="page">Help and accessibility</a></p>
     <p class="lede">How to get around, and what the page does to stay usable for everyone.</p>
     <h3>Getting started</h3>
     <p><button class="act" type="button" data-tour="start">Take the guided tour</button></p>

@@ -970,7 +970,7 @@ const VIEWS = ["home", "forecast", "debate", "shock", "certify", "plain", "evide
 function showView(view, only) {
   if (!VIEWS.includes(view)) view = "forecast";
   document.querySelectorAll("#tabs a").forEach(a => {
-    if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.dataset.view === view || (a.dataset.view === "how" && (view === "data" || view === "help"))) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   document.querySelectorAll("main > section").forEach(el => {
     el.style.display = el.dataset.tab === view && (!only || el.id === only) ? "" : "none";
