@@ -15,13 +15,15 @@ import wsgi  # noqa: E402
 
 class StaticAssets(unittest.TestCase):
     def test_library_and_fonts_are_served(self):
-        for path in ("/vendor/echarts.js", "/charts.js", "/fonts/fraunces.woff2", "/fonts/jetbrains-mono.woff2"):
+        served = ("/vendor/echarts.js", "/charts.js", "/fonts/fraunces.woff2")
+        for path in served + ("/fonts/jetbrains-mono.woff2",):
             status, body = call("GET", path)
             self.assertTrue(status.startswith("200"), path)
             self.assertGreater(len(body), 1000, path)
 
     def test_nothing_else_in_the_web_folder_is_reachable(self):
-        for path in ("/vendor/ECHARTS-LICENSE.txt", "/fonts/", "/../wsgi.py", "/vendor/echarts-entry.js.map"):
+        refused = ("/vendor/ECHARTS-LICENSE.txt", "/fonts/", "/../wsgi.py")
+        for path in refused + ("/vendor/echarts-entry.js.map",):
             status, _ = call("GET", path)
             self.assertTrue(status.startswith("404"), path)
 

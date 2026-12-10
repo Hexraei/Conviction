@@ -219,7 +219,8 @@ def export(outputs: dict, out_dir: str, site_dir: str) -> str:
                 payload = fh.read()
             with open(os.path.join(site_dir, name), "w", encoding="utf-8") as fh:
                 fh.write(payload)
-    shutil.copytree(os.path.join(HERE, "web", "fonts"), os.path.join(site_dir, "fonts"), dirs_exist_ok=True)
+    fonts = os.path.join(HERE, "web", "fonts")
+    shutil.copytree(fonts, os.path.join(site_dir, "fonts"), dirs_exist_ok=True)
     with open(os.path.join(site_dir, ".nojekyll"), "w", encoding="utf-8") as fh:
         fh.write("")
     return path
