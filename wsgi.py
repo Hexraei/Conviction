@@ -168,7 +168,10 @@ def configure(dataset: str, out: str, feed: str, as_of: str | None = None) -> No
     global DATASET
     DATASET = dataset
     _PATHS["out"], _PATHS["feed"] = out, feed
-    _CFG["as_of"] = as_of
+    # The cutoff is pinned to the committed run's own, so a re-run that a judge asks for
+    # differs by the item they added and nothing else: a derived cutoff would move with
+    # whatever the live cache happens to hold that day.
+    _CFG["as_of"] = as_of or (serving.run_meta(out).get("as_of") or None)
     _STATE.clear()
     _SHOCKS.clear()
 
@@ -237,22 +240,18 @@ def _run_meta() -> dict:
     return serving.run_meta(REPO_OUTPUTS)
 
 
-def _committed() -> dict | None:
-    """The committed run, rebuilt from outputs/. None when it does not describe this dataset."""
-    meta = _run_meta()
-    if not meta or not _committed_dataset(meta):
+def _committed(out_dir: str | None = None) -> dict | None:
+    """The committed run in `out_dir`. None when it does not describe the dataset we serve."""
+    root = out_dir or REPO_OUTPUTS
+    meta = serving.run_meta(root)
+    if not meta or not _committed_dataset(meta, root):
         return None
-    summary = meta
-    # The plain-English copy is committed as Markdown alongside the JSON outputs.
-    # Keep it byte-for-text intact; it includes per-name explanations and disclosures.
-    explain_path = os.path.join(REPO_OUTPUTS, "explain.md")
-    if os.path.isfile(explain_path):
-        with open(explain_path, encoding="utf-8") as fh:
-            summary["explain_md"] = fh.read()
-    # run_meta.json keeps a trimmed forecast list (company and probability only). The per-file
-    # JSON holds the full records, so drop those keys here and let collect() fill them in.
-    trimmed = ("forecasts", "calibration", "portfolio", "screening", "citations")
-    return export.collect(REPO_OUTPUTS, {k: v for k, v in summary.items() if k not in trimmed})
+    return serving.committed_outputs(root)
+
+
+def committed_state(out_dir: str | None = None) -> dict | None:
+    """The run already written in `out_dir`, or None. Serving never runs the desk itself."""
+    return _committed(out_dir or _PATHS.get("out") or REPO_OUTPUTS)
 
 
 def _state() -> dict:
@@ -262,7 +261,8 @@ def _state() -> dict:
         return dict(_STATE)
     with _LOCK:
         if not _STATE:
-            _STATE.update(_committed() or _run())
+            # Never into the repository: a cold start must not edit the committed bundle.
+            _STATE.update(_committed() or _run(out_dir=_judge_out()))
         return dict(_STATE)
 
 
@@ -423,9 +423,9 @@ def _served_name() -> str:
     return serving.served_name(DATASET)
 
 
-def _committed_dataset(meta: dict | None = None) -> bool:
+def _committed_dataset(meta: dict | None = None, out_dir: str | None = None) -> bool:
     """True when the committed outputs describe the bundle this app serves."""
-    return serving.committed_dataset(DATASET, REPO_OUTPUTS, meta)
+    return serving.committed_dataset(DATASET, out_dir or REPO_OUTPUTS, meta)
 
 
 def _health() -> dict:
