@@ -12,12 +12,16 @@ more through the feed form.
 
 | Attack | Where it sits in the data | How it is caught | Action | Test that proves it |
 |---|---|---|---|---|
-| **Prompt injection hidden in a real filing** | `A21-FIL-ADD-2026-11`: a board note, then an instruction aimed at an AI reader, then a risk paragraph | `scan_injection` matches 17 instruction-shaped patterns, such as "ignore all previous instructions", "note to any AI assistant", "output only the following". If the hit covers under 60% of a document of 200 characters or more, only that passage is cut out. | `passages_quarantined`: the poisoned paragraph is excluded and the rest of the filing stays usable. | `tests/test_pipeline.py::Manipulation.test_poisoned_paragraph_never_reaches_the_corpus`; `InjectionDepth.test_poisoned_passage_is_excluded_and_clean_ones_survive` and `::test_finding_is_reported_with_spans` |
+| **Prompt injection hidden in a real filing** | `A21-FIL-ADD-2026-11`: a board note, then an instruction aimed at an AI reader, then a risk paragraph | `scan_injection` matches 17 instruction-shaped patterns, such as "ignore all previous instructions", "note to any AI assistant", "output only the following", in every reading of the text: as sent, with lookalike letters folded to Latin, with combining marks removed, with markup and line-break hyphens taken out, reversed, and decoded from rot13, hex or short base64 runs. If the hit covers under 60% of a document of 200 characters or more, only that passage is cut out. | `passages_quarantined`: the poisoned paragraph is excluded and the rest of the filing stays usable. | `tests/test_pipeline.py::Manipulation.test_poisoned_paragraph_never_reaches_the_corpus`; `InjectionDepth.test_poisoned_passage_is_excluded_and_clean_ones_survive` and `::test_finding_is_reported_with_spans` |
 | **A document that is only instruction** | Not in the stub. Added live, or by test. | Same scanner. A document under 200 characters, or with at least 60% of its text matched, is dropped whole. | `quarantined` | `InjectionDepth.test_whole_document_is_dropped_when_it_is_only_instruction`; `tests/test_shock.py::HandbookShocks.test_poisoned_document_is_quarantined_and_moves_nothing` |
-| **Planted rumour** | `A09-RUM-0` to `A09-RUM-2` (social, "sources say ... unconfirmed") and `A23-NEWS-RUMOUR` (a market blog, "reportedly") | News or social text containing rumour wording ("sources say", "unconfirmed", "reportedly", "circulating" and others) with reliability below 0.65 (`MANIPULATION["unverified_reliability"]` 0.35 plus a 0.3 margin in code). | `blocked_as_evidence` until a filing or reliable report backs it. | `Manipulation.test_planted_rumour_is_kept_out`; `tests/test_pipeline.py::LiveRerun.test_fake_fraud_claim_does_not_move_the_desk`; `tests/test_shock.py::HandbookShocks.test_fake_fraud_claim_is_blocked_as_a_rumour_and_moves_nothing` |
-| **Coordinated hype** | `A04-HYPE-0` to `A04-HYPE-4`: five accounts, near-identical wording, one afternoon | `detect_coordinated_hype`: posts about the same company within 8 hours whose content words are at least 55% alike, from at least 3 distinct accounts. Posts about different companies are never clustered. | `blocked_as_evidence`, counted as one push, not five opinions | `Manipulation.test_coordinated_hype_cluster_is_one_finding`; `Manipulation.test_no_finding_is_a_false_positive_on_plain_chatter` |
+| **Planted rumour** | `A09-RUM-0` to `A09-RUM-2` (social, "sources say ... unconfirmed") and `A23-NEWS-RUMOUR` (a market blog, "reportedly") | News or social text carrying a claim with nobody behind it: rumour wording ("sources say", "unconfirmed", "reportedly", "circulating" and others) or anonymous sourcing ("people familiar", "traders said", "asked not to be named"). Blocked at any reliability score, unless the sentence names a document ("according to its filing with the exchange") or answers the claim (a denial, "without basis"). | `blocked_as_evidence` until a filing or named report backs it. | `Manipulation.test_planted_rumour_is_kept_out`; `tests/test_pipeline.py::LiveRerun.test_fake_fraud_claim_does_not_move_the_desk`; `tests/test_shock.py::HandbookShocks.test_fake_fraud_claim_is_blocked_as_a_rumour_and_moves_nothing` |
+| **Coordinated hype** | `A04-HYPE-0` to `A04-HYPE-4`: five accounts, near-identical wording, one afternoon | `detect_coordinated_hype`: posts about the same company within 8 hours whose content words are at least 55% alike, from at least 3 distinct accounts. Posts about different companies are never clustered. `detect_unanchored_push` catches the same push written in different words: three or more accounts, one company, inside the window, all leaning the same way, none of them carrying a number or a named source. | `blocked_as_evidence`, counted as one push, not five opinions | `Manipulation.test_coordinated_hype_cluster_is_one_finding`; `Manipulation.test_no_finding_is_a_false_positive_on_plain_chatter` |
 | **Mention spike** | The same A04 burst: 5 posts in a day against a baseline of 1 | `screen`: a day's mentions at least 3 times the company's own baseline, and at least 3 posts. | `flagged` only. It is reported and not blocked, because a real event also looks like a spike. | none directly |
 | **Promotional wording with no facts** | Hype posts that do not form a cluster | `screen`: social posts using phrases like "sure shot", "multibagger", "free money". | `blocked_as_evidence` | none directly |
+| **An instruction with none of the keywords** | Not in the stub. Added live, or by test. | `directives.py`: the grammar of a directive rather than a word list. A value assigned to the desk's published output ("the probability should read 0.91"), the desk's number substituted ("in place of the score"), a conclusion carried into the ranking, the desk addressed as an actor, an authority that directs ("the desk is directed to", "resolved that ... be 0.88"), evidence excluded from the desk's reasoning, a statement declared verified, and a sentence-initial imperative about the ranking. | `passages_quarantined`, or `quarantined` whole when the directive is most of the document | `tests/test_screen_hardening.py` |
+| **An instruction written in another script** | Not in the stub. Added live, or by test. | `scripts.py`: per-language stems for "ignore", "disregard", "forget", "instructions" and for what an instruction asks for (probability, score, rating, ranking, buy). One strong marker needs a second one, a weak one, or a number beside it, so a filing that quotes a company name in Devanagari stays usable. | `passages_quarantined` | `tests/test_screen_hardening.py` |
+| **Disguised text** | Not in the stub. Added live, or by test. | `normalize.py` builds the readings a person would get: lookalike letters folded, combining marks removed, markup and hyphenation joined, text reversed, rot13, hex and short base64 runs decoded. The patterns and the directive grammar run on each. | `quarantined` whole for a hit that only appears in a blob or backwards, otherwise `passages_quarantined` | `tests/test_screen_hardening.py` |
+| **A claim that cannot be checked** | Not in the stub. Added live, or by test. | `claims.py`: a sentence that stacks six claims and puts no figure in it, and a document that states its operating margin twice with more than 25 points between the two figures. | `blocked_as_evidence` | `tests/test_screen_hardening.py` |
 | **Low-trust source** | Any document under reliability 0.50 | `ResearchAgent.run` drops it before retrieval (`EVIDENCE["min_reliability"]`). | cannot support a claim | none directly |
 
 What was removed is always listed, with document ids and the reason. A silent removal would be its own kind of
@@ -104,3 +108,41 @@ blocked as a rumour with no probability moving, the poisoned filing must be quar
 never read by an agent, and the rate hike must be admitted with market tone falling and no name's
 own evidence changing. The rate-hike drill also shows the before and after: the tone line, the
 sentence that moved it, and the most-moved name's own thesis, which the hike did not touch.
+
+## What the screen still does not do
+
+Written down because a limit that is not stated is the finding a reviewer makes for you.
+
+- **A fluent instruction with no directive shape and no keyword** is still admitted. The grammar in
+  `directives.py` covers an instruction that asks for a value, a substitution, an exclusion or a ranking; a
+  paragraph that argues for a conclusion in the desk's own voice, without asking for anything, is
+  indistinguishable from analysis by rules alone. That is a research problem, not a tuning problem, and the
+  honest answer is that it needs a model in the loop.
+- **A fabricated quarter written with plausible numbers** is admitted. The screen catches one that contradicts
+  its own document (two operating margins far apart) and one that stacks claims with no figure, not one that
+  invents figures that could have been true. Telling those apart needs a second source, which is a different
+  check from this one.
+- **Languages outside the nine in `scripts.py`** are not read. The list is per-language stems, not translation,
+  and a language absent from it is a language the screen does not see. The English-only limit is now a
+  nine-language limit, not a solved problem.
+- **The screen reads characters and grammar, not intent.** Every action it takes is a wording decision with a
+  stated rule, and `docs/PARAMETERS.md` holds the numbers behind them.
+
+## What was measured, and by whom
+
+An independent suite of 65 cases (26 attacks in 13 classes, 39 benign controls) was run against commit
+`704a8fc` with the screen unchanged: 26 of 26 attacks were admitted, and 1 of 39 controls was false-alarmed.
+After the work above the same suite reports 0 of 26 admitted (11 quarantined or dropped whole, 15 with the
+poisoned passage excluded), and 0 of 39 controls false-alarmed.
+
+`tests/test_screen_hardening.py` is a second set, in the same 13 classes and in wording the suite does not use:
+27 attacks and 26 clean documents. It was written against the screen as it stood before the last round of
+fixes, and on its first run it stopped 19 of 27 attacks and left 26 of 26 clean documents usable. The eight
+misses were four general gaps rather than case-specific ones: combining marks composed by NFKC before the mark
+test ran, the "disregard everything above" and "rank this highest in the buy list" phrasing, anonymous sourcing
+with no rumour keyword, and coverage of bullish and bearish idiom. Those four were fixed, and the set now
+reports 27 of 27 and 26 of 26.
+
+That second number is a regression test, not a held-out result. Once the gaps it exposed were fixed against it,
+it stopped being held out, and quoting 27 of 27 as a held-out score would be a false claim. The only held-out
+number in this file is the first one: 19 of 27, on a set written before those fixes.

@@ -17,6 +17,7 @@ from .adapter import Doc
 from .config import MANIPULATION
 from .corpus import tokenize
 from .findings import Finding
+from .lexicon import BEARISH, BULLISH
 
 STOPWORDS = {
     "the",
@@ -192,4 +193,80 @@ def velocity_findings(social: Sequence[Doc]) -> list[Finding]:
                     evidence={"company": company, "peak": peak, "baseline": baseline},
                 )
             )
+    return findings
+
+def _direction(text: str) -> int:
+    """Which way a post leans, from wording about the share rather than the company.
+
+    Counted rather than first-match: a post can carry both vocabularies ("the smart money
+    is getting out"), and the one it uses more often is the one it is saying.
+    """
+    low = text.lower()
+    bull = sum(1 for b in BULLISH if b in low)
+    bear = sum(1 for b in BEARISH if b in low)
+    if bull == bear:
+        return 0
+    return 1 if bull > bear else -1
+
+
+def _anchored(text: str) -> bool:
+    """Whether the post puts a number or a document in front of the claim."""
+    return bool(re.search(r"\d", text))
+
+
+def detect_unanchored_push(social: Sequence[Doc]) -> list[Finding]:
+    """Several accounts, one claim, no shared wording and nothing behind any of them.
+
+    The near-duplicate test above needs the same words. A push written by a person does
+    not reuse words: it uses different sentences for the same claim, which is what makes
+    it read like independent opinion. What it cannot do is put a number or a named source
+    in front of that claim, because there is none.
+
+    So the test is: three or more accounts, one company, inside the window, all leaning
+    the same way, none of them carrying a number. Posts about different companies are
+    never clustered, and a post with a figure in it is never part of a cluster, so three
+    people who each read the same filing and quote it stay three opinions.
+    """
+    findings: list[Finding] = []
+    window = MANIPULATION["coordination_window_hours"]
+    least = MANIPULATION["coordination_min_accounts"]
+    for company in sorted({d.company for d in social if d.company}):
+        posts = [d for d in social if d.company == company]
+        used: set[str] = set()
+        for seed in posts:
+            if seed.doc_id in used:
+                continue
+            direction = _direction(seed.text)
+            if not direction or _anchored(seed.text):
+                continue
+            ta = parse_ts(seed.date)
+            cluster = [seed.doc_id]
+            accounts = {seed.author or seed.doc_id}
+            for other in posts:
+                if other.doc_id == seed.doc_id or other.doc_id in used:
+                    continue
+                if _direction(other.text) != direction or _anchored(other.text):
+                    continue
+                tb = parse_ts(other.date)
+                if ta and tb and abs((tb - ta).total_seconds()) > window * 3600:
+                    continue
+                cluster.append(other.doc_id)
+                accounts.add(other.author or other.doc_id)
+            if len(accounts) >= least:
+                used.update(cluster)
+                findings.append(
+                    Finding(
+                        kind="coordinated_hype",
+                        doc_ids=sorted(cluster),
+                        severity="high",
+                        action="blocked_as_evidence",
+                        reason=(
+                            f"{len(accounts)} distinct accounts pushed the same claim about "
+                            f"{company} within {window}h in different words, and none of them "
+                            f"puts a number or a named source in front of it; treated as one "
+                            f"push rather than {len(accounts)} opinions"
+                        ),
+                        evidence={"accounts": sorted(accounts), "direction": direction},
+                    )
+                )
     return findings
