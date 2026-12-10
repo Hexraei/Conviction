@@ -78,7 +78,9 @@ def run_item(
     desk clean and again with the item in the feed, so the answer carries the screening
     verdict on the item, every company's probability before and after, the claims that
     entered or left, and the bound. It runs rules-only by design, which is what makes the
-    answer identical on every host and short enough to wait for in front of a judge.
+    answer identical on every host. It is not quick: a full pass over a few thousand
+    documents takes minutes on a small instance, so the page starts it as a background job
+    and polls it, rather than holding a request open for a judge to wait on.
     """
     from . import shock
 
