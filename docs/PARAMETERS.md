@@ -41,8 +41,9 @@ what makes two runs comparable.
 
 ### Calibration numbers and the interpreter
 
-The Brier figures quoted in the README and stored in `outputs/forecast.json` (0.2543 calibrated,
-0.3293 uncalibrated, 180 resolved calls) were computed on Python 3.10.12. The same tree on Python
+The stub panel's Brier figures, stored in `outputs/forecast.json` (0.2543 calibrated in sample,
+0.3293 uncalibrated, 180 resolved calls), were computed on Python 3.10.12. The README's headline
+figures are the live run's, in `outputs/live/forecast.json`. The same tree on Python
 3.12.3 gives 0.2538 and 0.3298: a 0.0007 difference between interpreters, with the same conclusion,
 since neither beats a coin flip by more than one standard error on this history. The number is
 stated with the interpreter that produced it so it can be reproduced rather than argued about.
