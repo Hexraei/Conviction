@@ -108,7 +108,7 @@ RANK = {
     "General Updates": 9,
 }
 
-CAP_PER_COMPANY = 6  # what keeps the corpus small and a cold run inside its budget
+CAP_PER_COMPANY = 200  # every material announcement a name files in the window, in practice
 MAX_TEXT_CHARS = 3_800  # per document, after the PDF is read
 PDF_PAGES = 3
 LETTERHEAD = re.compile(r"\b(?:sub|subject|ref)\s*[:\-]\s*", re.I)
@@ -218,6 +218,59 @@ def _is_boilerplate(sentence: str) -> bool:
     return len(re.findall(r"\b(?:revenue|profit|margin|order|demand|growth|debt|capex)\b", sentence, re.I)) == 0
 
 
+# A meeting schedule, an order book or a shareholding pattern comes out of pdftotext as
+# one long line of dates and numbers. It is verbatim in the filing and useless as a claim,
+# so a sentence carrying three or more dates is treated as a table row.
+_DATE_TOKEN = re.compile(
+    r"\b\d{1,2}[:.]\d{2}\s*(?:a\.?m|p\.?m)\b|\b\d{1,2}:\d{2}\b"
+    r"|\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"
+    r"|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}\b|\b(?:19|20)\d{2}\b",
+    re.I,
+)
+
+
+IDENTITY = re.compile(
+    r"corporate identity (?:no|number)|\bcin\b|registered office|regd\. office|"
+    r"\b\d{6}\b.*\b(?:mumbai|delhi|chennai|kolkata|bengaluru|pune|hyderabad)\b",
+    re.I,
+)
+
+
+def _is_table(sentence: str) -> bool:
+    """Three dates in one sentence means a schedule or a table, not a statement."""
+    return len(_DATE_TOKEN.findall(sentence)) >= 3
+
+
+# Audit-report recitals, regulation references and signature blocks. A statutory auditor
+# opening says "We have audited the accompanying standalone financial results ... in
+# accordance with the Standards on Auditing ... Regulation 33 of the SEBI (Listing
+# Obligations and Disclosure Requirements) Regulations, 2015". It is verbatim filing text
+# and it says nothing about the company, so it is dropped unless the same sentence also
+# carries a business quantity.
+RECITAL = re.compile(
+    r"we have audited|we conducted our audit|in our opinion and to the best of our|"
+    r"independent auditor|auditor'?s? report|standards on auditing|"
+    r"regulation \d+|listing obligations and disclosure requirements|sebi \(lodr\)|"
+    r"read with regulation|referred to in (?:section|regulation)|"
+    r"as required under (?:section|regulation)|pursuant to (?:section|regulation)|"
+    r"in terms of regulation|prepared in accordance with|"
+    r"the accompanying (?:standalone|consolidated|statement|financial)|"
+    r"for and on behalf of the board|chartered accountants|firm'?s? registration|"
+    r"membership no|\budin\b|\bsd/-|place\s*:|date\s*:|table of contents|annexure",
+    re.I,
+)
+BUSINESS_NUM = re.compile(
+    r"\d+(?:[.,]\d+)?\s*(?:%|per ?cent|percent|crore|\bcr\b|lakh|million|billion|\bbn\b|"
+    r"\bmn\b|bps|basis points|times|\bx\b)|(?:rs\.?|inr|\u20b9)\s?\d",
+    re.I,
+)
+
+
+def _is_recital(sentence: str) -> bool:
+    """A sentence that only names a regulation or an audit procedure is not evidence."""
+    return bool(RECITAL.search(sentence)) and not BUSINESS_NUM.search(sentence)
+
+
 def _is_claim(sentence: str) -> bool:
     """A sentence the desk can quote as a claim, rather than a heading or a table stub.
 
@@ -225,9 +278,14 @@ def _is_claim(sentence: str) -> bool:
     both useless in front of a judge: the first is a heading, the second a table row that
     pdftotext ran together. A claim needs enough words to say something.
     """
-    if _is_boilerplate(sentence):
+    if _is_boilerplate(sentence) or _is_table(sentence) or _is_recital(sentence):
         return False
-    return len(sentence) >= 40 and len(sentence.split()) >= 6
+    if IDENTITY.match(sentence):  # the registered-office block, not a statement
+        return False
+    if len(sentence) < 40 or len(sentence.split()) < 6:
+        return False
+    words = [w for w in re.findall(r"[A-Za-z]{4,}", sentence)]
+    return len(words) >= 4
 
 
 def _clean_pdf(text: str) -> str:
@@ -298,6 +356,8 @@ def _record(row: dict, symbol: str, name: str, with_pdf: bool) -> dict | None:
     )
     body = summary if summary and summary != subject else ""
     extracted = pdf_text(url) if with_pdf else ""
+    if with_pdf and not extracted and not body:
+        return None  # a PDF that is all letterhead and recital is not a document
     parts = [opening]
     if body:
         parts.append(body)
@@ -359,7 +419,7 @@ def pull(symbol: str, as_of: date, days: int, cap: int, with_pdf: bool) -> list[
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="pull NSE corporate announcements into filings")
     parser.add_argument("--as-of", default=None, help="last day to include, YYYY-MM-DD")
-    parser.add_argument("--days", type=int, default=120, help="how far back to ask, in days")
+    parser.add_argument("--days", type=int, default=365, help="how far back to ask, in days")
     parser.add_argument("--cap", type=int, default=CAP_PER_COMPANY, help="documents per company")
     parser.add_argument("--symbols", default=None, help="comma-separated tickers")
     parser.add_argument("--no-pdf", action="store_true", help="summaries only, no PDF fetch")
@@ -383,7 +443,7 @@ def main(argv: list[str] | None = None) -> int:
     started = time.time()
     records: list[dict] = []
     failed: dict[str, str] = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {
             pool.submit(pull, symbol, as_of, args.days, args.cap, not args.no_pdf): symbol
             for symbol in symbols

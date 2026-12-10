@@ -60,7 +60,7 @@ def load_feed(path: str | None) -> list[Doc]:
 
 
 def _admit_documents(docs: Sequence[Doc]) -> tuple[list[Doc], int, int]:
-    """Keep at most `max_docs_per_company` documents per company, in corpus order.
+    """Keep at most `max_docs_per_company` documents per company, news before filings.
 
     The cap is applied where documents are admitted rather than deeper in the desk,
     so the limit in `config.BUDGET` is one the run obeys and the count of what was
@@ -74,7 +74,16 @@ def _admit_documents(docs: Sequence[Doc]) -> tuple[list[Doc], int, int]:
     # company-less bucket (macro) to the cap on its own, and the item the judge added was
     # the one being dropped, so a macro shock moved nothing at all: the page said the item
     # was in the corpus while no agent could read it.
-    ordered = sorted(docs, key=lambda d: 0 if d.extra.get("injected_at_runtime") else 1)
+    # Filings arrive by the hundred per company now, so corpus order alone would let the
+    # cap fill with filings and drop every headline. News and macro are admitted first,
+    # which leaves the mix the run had before the filings went deep.
+    ordered = sorted(
+        docs,
+        key=lambda d: (
+            0 if d.extra.get("injected_at_runtime") else 1,
+            0 if getattr(d, "kind", None) in ("news", "macro") else 1,
+        ),
+    )
     keep = set()
     for doc in ordered:
         key = getattr(doc, "company", None) or "-"

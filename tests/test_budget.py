@@ -11,6 +11,7 @@ import unittest
 
 import offline  # noqa: F401 - clears any real key before anything else
 
+from conviction.adapter import Doc  # noqa: F401
 from conviction import pipeline
 from conviction.config import BUDGET
 
@@ -47,6 +48,40 @@ class BudgetEnforcement(unittest.TestCase):
         self.assertLess(out["budget"]["documents_admitted"], out["dataset"]["documents"])
         # the run still completes: a cap is a limit, not a failure
         self.assertEqual(len(out["forecasts"]), out["dataset"]["companies"])
+
+    def test_news_is_admitted_before_filings(self):
+        """A twelve-month filings window must not fill the cap and drop every headline."""
+        docs = [
+            Doc(
+                doc_id=f"F{i}",
+                date="2026-01-01",
+                kind="filing",
+                source="NSE corporate announcements",
+                title="filing",
+                text="Revenue grew 12% on the year.",
+                reliability=0.95,
+                company="AAA",
+            )
+            for i in range(20)
+        ] + [
+            Doc(
+                doc_id=f"N{i}",
+                date="2026-01-02",
+                kind="news",
+                source="Google News RSS",
+                title="news",
+                text="Broker raises target price.",
+                reliability=0.6,
+                company="AAA",
+            )
+            for i in range(5)
+        ]
+        BUDGET["max_docs_per_company"] = 6
+        admitted, dropped, _cap = pipeline._admit_documents(docs)
+        kinds = [d.kind for d in admitted]
+        self.assertEqual(kinds.count("news"), 5)
+        self.assertEqual(kinds.count("filing"), 1)
+        self.assertEqual(dropped, 19)
 
 
 if __name__ == "__main__":

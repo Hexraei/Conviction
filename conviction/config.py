@@ -35,7 +35,7 @@ EVIDENCE: dict[str, Any] = {
 BUDGET: dict[str, Any] = {
     "max_evidence_cards": 24,
     "max_llm_tokens": 60000,
-    "max_docs_per_company": 12,
+    "max_docs_per_company": 60,
 }
 
 MANIPULATION: dict[str, Any] = {

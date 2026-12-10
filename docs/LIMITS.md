@@ -27,7 +27,7 @@ Held in `conviction/config.py`, `BUDGET`.
 
 | Cap | Value | Constant | Enforced in | Why this value | What fails if it changes |
 |---|---|---|---|---|---|
-| Documents per company | 12 | `config.BUDGET["max_docs_per_company"]` | `conviction/pipeline.py`, `_admit_documents` | A big document set for one company cannot crowd out the others. The dropped count is reported in `run_meta.json`. | `test_docs`; `tests/test_budget.py::test_document_cap_is_enforced_per_company` |
+| Documents per company | 60 | `config.BUDGET["max_docs_per_company"]` | `conviction/pipeline.py`, `_admit_documents` | A big document set for one company cannot crowd out the others. News and macro are admitted before filings, so a deep filings window cannot drop every headline. The dropped count is reported in `run_meta.json`. | `test_docs`; `tests/test_budget.py::test_document_cap_is_enforced_per_company` |
 | Evidence cards per company | 24 | `config.BUDGET["max_evidence_cards"]` | `conviction/agents.py`, `ResearchAgent.run` | Bounds what the judge reads for one company. | `test_docs`. No behaviour test. |
 | Token budget per run | 60,000 | `config.BUDGET["max_llm_tokens"]` | `conviction/pipeline.py`, `run`, via `TokenLedger.can_spend` | Bounds the cost of a run. When it is spent the run stops and names the company it stopped at. | `test_docs`; `tests/test_budget.py::test_token_budget_stops_the_run_and_says_where` and `::test_default_budget_is_not_exhausted_by_the_demo_run` |
 
