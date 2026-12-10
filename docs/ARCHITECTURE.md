@@ -83,10 +83,11 @@ Live pulls are cached on disk with their URL and fetch time, so a rerun is free 
 ## Forecast and portfolio, briefly
 
 The score blends 20-day and 60-day momentum, strength against the index, volatility, drawdown, volume trend and
-screened sentiment. A Platt scaling turns the score into a probability, fitted walk-forward on the visible history only
-(180 resolved calls). The portfolio sizes by edge over the base rate, then applies the caps in `config.py`: 8% per
-name, 25% per sector, 5% cash, and a 10% estimated-drawdown trigger. Five stress scenarios are reported. The numbers
-and the commands that reproduce them are in [`PROOF.md`](PROOF.md).
+screened sentiment. A Platt scaling turns the score into a probability, fitted walk-forward on the visible history only:
+180 resolved calls on the stub panel, and 375 observations with 300 out-of-sample calls on the committed live run
+(`outputs/live/forecast.json`). The portfolio sizes by edge over the base rate, then applies the caps in `config.py`:
+8% per name, 25% per sector, 5% cash, and a 10% estimated-drawdown trigger. Five stress scenarios are reported. The
+stub numbers and the commands that reproduce them are in [`PROOF.md`](PROOF.md).
 
 ## Known limits
 
