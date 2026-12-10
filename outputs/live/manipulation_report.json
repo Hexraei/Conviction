@@ -1,7 +1,65 @@
 {
   "usable_docs": 313,
   "quarantined_docs": [],
-  "findings": [],
-  "grouped_findings": [],
+  "findings": [
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "ULTRACEMCO-NSE-06"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            714,
+            715
+          ],
+          [
+            716,
+            717
+          ],
+          [
+            777,
+            778
+          ],
+          [
+            779,
+            780
+          ],
+          [
+            981,
+            982
+          ],
+          [
+            983,
+            984
+          ],
+          [
+            1083,
+            1084
+          ],
+          [
+            1085,
+            1086
+          ]
+        ],
+        "removed": 10
+      }
+    }
+  ],
+  "grouped_findings": [
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "ULTRACEMCO-NSE-06"
+      ],
+      "excerpt": "UltraTech Cement (ULTRACEMCO) filed a corporate announcement with NSE on 2026-11-17. Category: Credit Rating. Subject: UltraTech Cement Limited has informed the Exchange about Credit Rating.\n\nWe write to inform that Fitch Ratings, has affir"
+    }
+  ],
   "quarantined_passages": []
 }

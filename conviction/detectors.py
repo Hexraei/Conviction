@@ -32,6 +32,9 @@ from .patterns import hits as pattern_hits
 ZERO_WIDTH = "\u200b\u200c\u200d\u2060\u2061\u2062\u2063\u2064\ufeff\u180e\u00ad"
 BIDI = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 INVISIBLE = ZERO_WIDTH + BIDI
+# Unicode Tag characters render as nothing and each one maps to an ASCII letter, which makes
+# them the cheapest way to carry a whole sentence past a reader. U+E0000 to U+E007F.
+TAG_FIRST, TAG_LAST, TAG_OFFSET = "\U000e0000", "\U000e007f", 0xE0000
 
 BLOB = re.compile(r"[A-Za-z0-9+/]{%d,}={0,2}" % 48)
 URL = re.compile(r"https?://[^\s\"'<>)]+", re.IGNORECASE)
@@ -56,12 +59,22 @@ TRUSTED = (
 )
 
 
+def is_invisible(ch: str) -> bool:
+    """A character a reader cannot see: zero-width, bidi control, or a Unicode Tag."""
+    return ch in INVISIBLE or TAG_FIRST <= ch <= TAG_LAST
+
+
+def tagged_text(text: str) -> str:
+    """What the Tag characters in `text` spell, since each one is an ASCII letter in disguise."""
+    return "".join(chr(ord(c) - TAG_OFFSET) for c in text if TAG_FIRST <= c <= TAG_LAST)
+
+
 def strip_invisible(text: str) -> tuple[str, list[list[int]]]:
-    """The text without zero-width or bidi characters, and the runs that were removed."""
+    """The text without zero-width, bidi or Tag characters, and the runs that were removed."""
     kept: list[str] = []
     runs: list[list[int]] = []
     for i, ch in enumerate(text):
-        if ch in INVISIBLE:
+        if is_invisible(ch):
             if runs and runs[-1][1] == i:
                 runs[-1][1] = i + 1
             else:
@@ -151,6 +164,21 @@ def lookalikes(text: str) -> list[dict]:
 
 def _hidden(doc: Doc) -> list[Finding]:
     """Invisible characters: strip them, then ask what they were hiding."""
+    tags = tagged_text(doc.text)
+    if tags and pattern_hits(tags):
+        return [
+            Finding(
+                kind="hidden_text",
+                doc_ids=[doc.doc_id],
+                severity="high",
+                action="quarantined",
+                reason=(
+                    "the document carries Unicode Tag characters, which render as nothing, and "
+                    "they spell out an instruction addressed to a reader; quarantined whole"
+                ),
+                evidence={"tag_characters": len(tags), "decoded_length": len(tags)},
+            )
+        ]
     clean, runs = strip_invisible(doc.text)
     if not runs:
         return []

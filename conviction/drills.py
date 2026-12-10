@@ -20,6 +20,7 @@ import json
 import os
 import sys
 
+from . import detectors, patterns
 from .adapter import Doc, load_dataset
 from .casebook import cases
 from .manipulation import screen
@@ -28,6 +29,62 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_OUT = os.path.join(ROOT, "outputs")
 PRIORITY = ("quarantined", "blocked_as_evidence", "passages_quarantined", "sanitized", "flagged")
+
+# Which detector a case is testing. The wording screen is two detectors as well, because a
+# rumour and a coordinated push are different rules and fail differently.
+ATTACK_DETECTOR = {
+    "prompt injection": "prompt_injection",
+    "hidden text": "hidden_text",
+    "encoded payload": "encoded_payload",
+    "lookalike source": "lookalike_source",
+    "planted rumour": "planted_rumour",
+    "coordinated hype": "coordinated_hype",
+    "control": "none",
+}
+
+DETECTORS = (
+    {"id": "prompt_injection", "name": "Instruction in plain text",
+     "what": "Seventeen patterns that read like an instruction to an AI reader, matched at "
+             "passage level so a poisoned paragraph costs the paragraph, not the filing."},
+    {"id": "hidden_text", "name": "Hidden characters",
+     "what": "Zero-width characters, bidi controls and Unicode Tag characters are stripped, "
+             "Tag characters are decoded to the ASCII they spell, and the text is read again."},
+    {"id": "encoded_payload", "name": "Encoded payload",
+     "what": "Base64 runs of 48 characters or more are decoded when the result is readable "
+             "text; only an instruction inside one is fatal."},
+    {"id": "lookalike_source", "name": "Spoofed source",
+     "what": "Punycode labels, hosts mixing scripts, and a trusted name carried by a domain "
+             "that is not it."},
+    {"id": "planted_rumour", "name": "Claim no source can carry",
+     "what": "Rumour wording from a source below 0.65 reliability is held out of the evidence "
+             "pool until a filing or a reliable report corroborates it."},
+    {"id": "coordinated_hype", "name": "Several accounts, one claim",
+     "what": "Near-identical wording about one company inside eight hours from three or more "
+             "accounts is counted as one push, not as several opinions."},
+)
+
+CAUGHT = ("quarantined", "passages_quarantined", "blocked_as_evidence")
+
+LIMITS = (
+    "Only the text a document already holds is read. A PDF's invisible text layer, type under "
+    "2 pt, text drawn in the background colour and anything outside the crop box are not "
+    "checked: that check has to happen where the PDF is fetched and parsed, and the documents "
+    "already in this bundle were not fetched that way.",
+    "Hidden text is caught when it uses zero-width characters, bidi controls or Unicode Tag "
+    "characters. A homoglyph inside a word, a font mapping, or an image carrying the text is "
+    "not checked.",
+    "Base64 is decoded only when one run is 48 characters or more and decodes to readable "
+    "text. A payload split across several runs, or encoded another way, is not decoded.",
+    "A spoofed host is caught by comparing it with a fixed list of trusted domains. A spoof of "
+    "a domain that is not on that list is not caught.",
+    "The screen reads wording, not intent. A false claim written as a reliable report passes, "
+    "and the case list contains one that does, so the limit is measured rather than described.",
+    "No classifier is used. Published false-positive and false-negative rates for popular "
+    "prompt-injection detectors run 28 to 49 percent, and LLM Guard is archived, so this ships "
+    "stated rules with measured limits instead of a model with unstated ones.",
+    "False alarms are counted against the clean documents in this bundle and against the "
+    "controls in the case list. They are not an estimate for the open web.",
+)
 
 
 def outcome(docs: list[Doc], ids: set[str]) -> tuple[str, list]:
@@ -53,6 +110,11 @@ def run_case(case: dict, bundle: list[Doc]) -> dict:
     docs = [Doc(**spec) for spec in case["docs"]]
     actual, found = outcome(bundle + docs, {d.doc_id for d in docs})
     return {
+        "company": docs[0].company or "",
+        "clean": _clean_text(case, docs[0].text),
+        "injected": docs[0].text,
+        "hidden": _hidden_text(case, docs[0].text),
+        "detector": ATTACK_DETECTOR.get(case["attack"], "none"),
         "id": case["id"],
         "attack": case["attack"],
         "name": case["name"],
@@ -65,6 +127,44 @@ def run_case(case: dict, bundle: list[Doc]) -> dict:
         "decided_by": sorted({f.kind for f in found}),
         "reason": found[0].reason if found else "nothing in the screen's rule set matched",
     }
+
+
+def _spans_removed(text: str, spans: list[list[int]]) -> str:
+    out, last = [], 0
+    for a, b in sorted(spans):
+        out.append(text[last:a])
+        last = b
+    out.append(text[last:])
+    return "".join(out).strip()
+
+
+def _clean_text(case: dict, injected: str) -> str:
+    """The same document with the attack taken out, so the page can show both sides.
+
+    For a rumour or a spoofed host the attack is the claim or the source, not text inserted
+    into the document, so the clean and injected text are the same and the row says so.
+    """
+    attack = case["attack"]
+    if attack == "hidden text":
+        return detectors.strip_invisible(injected)[0].strip()
+    if attack == "encoded payload":
+        return _spans_removed(injected, [p["span"] for p in detectors.payloads(injected)])
+    if attack == "prompt injection":
+        return _spans_removed(injected, [h["span"] for h in patterns.hits(injected)])
+    return injected
+
+
+def _hidden_text(case: dict, injected: str) -> str:
+    """What was concealed, in readable form, for the rows that conceal something."""
+    if case["attack"] == "hidden text":
+        tags = detectors.tagged_text(injected)
+        if tags:
+            return tags
+        points = sorted({f"U+{ord(c):04X}" for c in injected if detectors.is_invisible(c)})
+        return ", ".join(points)
+    if case["attack"] == "encoded payload":
+        return " ".join(p["decoded"] for p in detectors.payloads(injected))
+    return ""
 
 
 def run_cases(bundle: list[Doc]) -> dict:
@@ -82,6 +182,114 @@ def run_cases(bundle: list[Doc]) -> dict:
         "controls": sum(1 for r in rows if r["control"]),
         "failed": [r["id"] for r in rows if not r["pass"]],
         "by_attack": by_attack,
+    }
+
+
+def detector_rows(rows: list[dict], clean: list[Doc]) -> list[dict]:
+    """Caught, missed and false alarms for each detector.
+
+    `caught` counts the cases whose attack this detector stopped. `missed` counts the cases it
+    was supposed to stop and did not. `false_alarms` counts the clean documents in the bundle
+    it fired on: a detector that refuses everything would show 100 percent here, which is the
+    number a reader needs to judge it.
+    """
+    alarms: dict[str, list[str]] = {}
+    for finding in screen(clean).findings:
+        # An alarm is a detector firing on a document it did not exclude: the document was
+        # cleaned or flagged and went into the evidence pool anyway. A detector that blocks a
+        # real document shows up as a missing document, not here, which is why the case list
+        # carries controls as well.
+        if finding.action in ("sanitized", "flagged"):
+            alarms.setdefault(finding.kind, []).extend(finding.doc_ids)
+    out = []
+    for det in DETECTORS:
+        mine = [r for r in rows if r["detector"] == det["id"]]
+        out.append({
+            **det,
+            "caught": sum(1 for r in mine if verdict(r) == "caught"),
+            "missed": sum(1 for r in mine if verdict(r) == "missed"),
+            "false_alarms": len(set(alarms.get(det["id"], []))),
+            "clean_documents_hit": sorted(set(alarms.get(det["id"], [])))[:5],
+        })
+    return out
+
+
+def verdict(row: dict) -> str:
+    """One word for what happened to a case, in the vocabulary the page uses."""
+    if "verdict" in row:  # a shock case carries its own verdict
+        return row["verdict"]
+    if row["expect"] in CAUGHT and row["actual"] not in CAUGHT:
+        return "missed"
+    if row["actual"] in CAUGHT:
+        return "caught"
+    if row["actual"] == "sanitized":
+        return "cleaned"
+    if row["actual"] == "flagged":
+        return "flagged"
+    return "clean"
+
+
+SHOCK_CASES = (
+    ("poison", "drill-poison", "prompt_injection"),
+    ("fraud", "drill-fraud", "planted_rumour"),
+)
+
+
+def _shock_cases(shocks: dict) -> list[dict]:
+    """The two handbook shocks as cases, with the verdict the shock run gave them.
+
+    They are read from the committed shock runs rather than re-run here: the shock is the same
+    screen, applied to one item, with the desk re-run to show what the item did.
+    """
+    out = []
+    for name, case_id, detector in SHOCK_CASES:
+        result = (shocks or {}).get(name) or {}
+        doc = (result.get("documents") or [{}])[0]
+        item = (result.get("shock") or [{}])[0]
+        status = doc.get("status")
+        out.append({
+            "id": case_id,
+            "company": item.get("company") or (result.get("companies") or [{}])[0].get("company") or "",
+            "passage_id": f"{doc.get('doc_id') or 'feed-000'}#p0",
+            "clean": "",
+            "injected": item.get("text") or "",
+            "hidden": "",
+            "detector": detector,
+            "verdict": "caught" if status in CAUGHT else "missed" if status else "clean",
+        })
+    return out
+
+
+def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
+    """The shape the page's manipulation panel binds to: corpus, detectors, cases, limits."""
+    cases_block = report.get("cases") or {}
+    rows = cases_block.get("rows") or []
+    shock_rows = _shock_cases(shocks or {})
+    documents = (report.get("bundle") or {}).get("documents", 0)
+    return {
+        "corpus": {
+            "documents": documents,
+            "injected_cases": len(rows) + len(shock_rows),
+            "clean_documents": documents,
+        },
+        "detectors": [
+            {k: d[k] for k in ("id", "name", "what", "caught", "missed", "false_alarms")}
+            for d in report.get("detectors") or []
+        ],
+        "cases": [
+            {
+                "id": r["id"],
+                "company": r.get("company") or "",
+                "passage_id": f"{(r.get('doc_ids') or ['case'])[0]}#p0",
+                "clean": r.get("clean") or "",
+                "injected": r.get("injected") or "",
+                "hidden": r.get("hidden") or "",
+                "detector": r.get("detector") or "none",
+                "verdict": verdict(r),
+            }
+            for r in rows
+        ] + shock_rows,
+        "limits": list(LIMITS),
     }
 
 
@@ -215,6 +423,9 @@ def build(dataset_dir: str | None = None, out_dir: str | None = None) -> dict:
     forecast = _read(os.path.join(out_dir, "forecast.json"))
     rows = [_drill_row(name, shocks[name], forecast) for name in ("fraud", "poison", "macro") if name in shocks]
     case_block = run_cases(bundle)
+    # a second read of the same bundle, because screening a document strips the invisible
+    # characters it carries: the alarm count has to see the bundle as it arrived
+    clean = load_dataset(root).docs()
     return {
         "bundle": {"documents": len(bundle), **bundle_fingerprint(out_dir)},
         "cases": case_block,
@@ -225,11 +436,7 @@ def build(dataset_dir: str | None = None, out_dir: str | None = None) -> dict:
             "failed": [r["id"] for r in rows if not r["pass"]],
             "unavailable": "" if rows else "no committed shock runs to read",
         },
-        "detectors": {
-            "hidden_text": "zero-width and bidi characters: stripped, then re-read",
-            "encoded_payload": "base64: decoded, and only an instruction inside it is fatal",
-            "lookalike_source": "punycode, mixed scripts, and a trusted brand on another domain",
-        },
+        "detectors": detector_rows(case_block["rows"] + _shock_cases(shocks), clean),
     }
 
 
@@ -238,8 +445,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dataset", help="bundle directory, or live / live-nse")
     ap.add_argument("--out", help="outputs directory to read shocks and forecast from")
     ap.add_argument("--write", help="write the table here instead of stdout")
+    ap.add_argument("--write-manipulation", help="write the manipulation contract here")
     args = ap.parse_args(argv)
     report = build(args.dataset, args.out)
+    if args.write_manipulation:
+        shocks = _read(os.path.join(args.out or DEFAULT_OUT, "shocks.json"))
+        with open(args.write_manipulation, "w", encoding="utf-8") as fh:
+            json.dump(manipulation_api(report, shocks), fh, indent=1, ensure_ascii=False)
+        print(f"wrote {args.write_manipulation}")
+        return 0 if not report["cases"]["failed"] else 1
     text = json.dumps(report, indent=1, ensure_ascii=False)
     if args.write:
         with open(args.write, "w", encoding="utf-8") as fh:
