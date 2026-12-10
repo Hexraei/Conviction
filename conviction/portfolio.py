@@ -251,3 +251,90 @@ def _fraud_case(holdings: Sequence[dict]) -> dict[str, float]:
         return {}
     top = max(holdings, key=lambda h: h["weight"])
     return {h["company"]: (-0.25 if h is top else -0.02) for h in holdings}
+
+
+EXIT_DRAWDOWN = 0.20  # a held name this far below its own high leaves the book
+
+
+def _series(prices: Sequence) -> list[tuple[str, float]]:
+    """Date and close for each row, oldest first, for a price series of any shape."""
+    rows = [(r.date, r.close) for r in prices if getattr(r, "close", 0)]
+    return sorted(rows)
+
+
+def exit_rule(holdings: Sequence[dict], prices: dict, as_of: str) -> dict:
+    """Which held names would leave the book, on their own price, and why.
+
+    The drawdown limit in `build` is an estimate about the book before it is held. This is
+    the other half: a name already held that has fallen `EXIT_DRAWDOWN` below its own high
+    over the visible window is out at the next rebalance, because the desk's own risk story
+    for that name has stopped being true. It reports; it does not resize anything yet.
+    """
+    exits = []
+    for h in holdings:
+        rows = [(d, c) for d, c in _series(prices.get(h["company"]) or []) if d <= as_of]
+        if len(rows) < 2:
+            continue
+        peak = max(c for _d, c in rows)
+        last = rows[-1][1]
+        fall = (peak - last) / peak if peak else 0.0
+        if fall >= EXIT_DRAWDOWN:
+            exits.append(
+                {
+                    "company": h["company"],
+                    "drawdown_from_peak": round(fall, 4),
+                    "peak": round(peak, 2),
+                    "last": round(last, 2),
+                    "reason": f"{fall:.1%} below its own high over the visible window",
+                }
+            )
+    return {
+        "threshold": EXIT_DRAWDOWN,
+        "rule": "a held name EXIT_DRAWDOWN or more below its own high leaves at the next "
+        "rebalance",
+        "checked": len(holdings),
+        "exits": exits,
+    }
+
+
+def drawdown_backtest(
+    holdings: Sequence[dict], prices: dict, as_of: str, horizon: int = 20, lookback: int = 252
+) -> dict:
+    """What the book's own drawdown actually was, next to the estimate the page states.
+
+    The estimate in `build` is horizon volatility times 1.6, a stated heuristic. This walks
+    the same weights over the visible history in steps of `horizon` sessions and measures the
+    realised peak-to-trough of the resulting curve, so a reader can see whether the heuristic
+    is doing its job instead of taking its word for it. The weights are today's, applied
+    backwards, which is a real limitation: this measures the sizing, not a strategy's record.
+    """
+    series = {h["company"]: dict(_series(prices.get(h["company"]) or [])) for h in holdings}
+    if not holdings or any(not s for s in series.values()):
+        return {"available": False, "why": "a held name has no price history to walk"}
+    dates = sorted(set.intersection(*(set(s) for s in series.values())))
+    dates = [d for d in dates if d <= as_of][-(lookback + horizon):]
+    steps: list[float] = []
+    for i in range(0, max(len(dates) - horizon, 0), horizon):
+        start, end = dates[i], dates[i + horizon]
+        move = sum(
+            h["weight"] * (series[h["company"]][end] / series[h["company"]][start] - 1.0)
+            for h in holdings
+            if series[h["company"]].get(start)
+        )
+        steps.append(move)
+    if not steps:
+        return {"available": False, "why": "not enough shared history to walk the book"}
+    curve, peak, worst = 1.0, 1.0, 0.0
+    for move in steps:
+        curve *= 1.0 + move
+        peak = max(peak, curve)
+        worst = min(worst, curve / peak - 1.0)
+    return {
+        "available": True,
+        "steps": len(steps),
+        "sessions_per_step": horizon,
+        "realised_max_drawdown": round(-worst, 4),
+        "worst_step": round(min(steps), 4),
+        "best_step": round(max(steps), 4),
+        "sizing_only": "today's weights applied backwards over the visible history",
+    }

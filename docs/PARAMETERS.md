@@ -59,6 +59,8 @@ stated with the interpreter that produced it so it can be reproduced rather than
 | 0.60 | `risk_scale_on_breach` | How much of the book survives a drawdown breach. |
 | 10 | `max_names` | Position count cap, so the book stays explainable line by line. |
 | 0.85 | `gross_target` | Invested fraction before caps bite. |
+| 0.20 | `EXIT_DRAWDOWN` | A held name this far below its own high over the visible window leaves the book at the next rebalance. Reported in `portfolio.json` -> `exit_rule`; it resizes nothing until the desk decides it does, because every book number is quoted downstream. |
+| 20 sessions | `drawdown_backtest` step | The book's realised peak-to-trough, walked over the visible history in steps of the forecast horizon, so the stated estimate (horizon vol x 1.6) can be read against what actually happened. The weights are today's applied backwards: this measures the sizing, not a strategy's record. |
 | 0.35 | `CORRELATION` | Stated pairwise correlation assumption for a single-market book. Deliberately conservative: it makes the estimated worst dip larger than an independence assumption would. |
 | 0.30 / vol | risk-parity sizing | Position size scales with edge and inversely with realised volatility, so a volatile name gets a smaller position for the same conviction. |
 | 0.005 | minimum weight | Positions below half a percent are dropped as noise rather than shown as holdings. |
