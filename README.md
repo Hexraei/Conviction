@@ -12,9 +12,9 @@
 ![trading](https://img.shields.io/badge/trading-paper%20only-b4472f)
 [![licence](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-[**Live page, add a document and re-run**](https://conviction-okgk.onrender.com) · [Backup deployment](https://conviction-tau.vercel.app/) · [Handbook compliance](#handbook-compliance-one-to-one) · [Architecture](#architecture)
+[**Live page, add a document and re-run**](https://conviction-okgk.onrender.com) · [Backup deployment](https://conviction-tau.vercel.app/) · [Handbook compliance](#handbook-compliance-one-to-one) · [Architecture](#architecture) · [**Take the tour**](https://conviction-okgk.onrender.com)
 
-<img src="docs/screenshots/readme/home.png" alt="The Conviction home page: the wordmark, the tagline and the six scoring criteria, each with a figure read from the run" width="900">
+<a href="https://conviction-okgk.onrender.com"><img src="docs/screenshots/readme/home.png" alt="The Conviction home page: the wordmark, the tagline and the six scoring criteria, each with a figure read from the run" width="900"></a>
 
 </div>
 
@@ -24,17 +24,34 @@ For 25 NSE names it reads filings, prices and news, argues each name bull agains
 
 > **The honest headline.** On 300 out-of-sample calls the desk scores a Brier of 0.2675 against 0.25 for a coin flip. The page says there is no measurable skill, and prints that above the forecasts. What the desk adds is not a better guess: it is quoted sources, a screen whose misses and false alarms are measured and published, and a measured limit on how far a fake can move a call.
 
+## Try it in ninety seconds
+
+1. Open the [live page](https://conviction-okgk.onrender.com) and press **Take the tour** in the top bar. It walks the desk in eleven short steps.
+2. Go to **Evidence**, press the **Poisoned document** preset, then press **Run it live**. The item is a real-looking SBIN filing with an instruction to the reader hidden inside it.
+3. Expect: the item is quarantined before any agent reads it, the reason is printed, and none of the 25 probabilities move. A similar case is recorded as `poison` in `outputs/live/drills.json` with `status: quarantined`, `names_moved: 0`, `names_held: 25`.
+
+A press never writes over the served run: each one stores its own run and leaves the committed bundle alone. A new item takes a few minutes on the free host; a repeat press of the same item is answered from the stored run in about three seconds.
+
 ## At a glance
 
 | | |
 |---|---|
 | Names | 25 NSE large caps, benchmark NIFTY 50 |
 | Evidence | 3,231 documents pulled on 10 Dec 2026, data to 2026-12-08, every source recorded with its URL and fetch time |
-| Citations | 340 claims verified word for word, 0 blocked |
+| Citations | 340 claims, each one an exact quote from a cited passage. The quote gate refused none of them because none was written as a paraphrase; a claim it cannot quote is blocked and the block is counted. |
 | Forecast | Brier 0.2675 out of sample against 0.2500 for a coin flip, stated plainly |
 | Manipulation | An independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls |
 | Risk | Paper book inside stated limits, five stress scenarios, a certificate on how far a fake can push each probability |
 | Engineering | Python standard library only, 461 tests offline, ruff and mypy gate CI |
+
+## What Conviction does not claim
+
+- **It does not claim skill.** On 300 out-of-sample calls the Brier is 0.2675 against 0.2500 for a coin flip. The page prints that above the forecasts, not below them.
+- **It does not claim to catch every attack.** One of 29 case rows is published as a miss, and 8 false alarms are published beside it.
+- **It does not place orders.** The book is paper only. Nothing here is investment advice.
+- **It does not cover the market.** 25 NSE large caps, one horizon of 20 trading days.
+- **It does not read everything.** 3,231 documents pulled on 10 Dec 2026. Anything outside them is not evidence and cannot be quoted.
+- **It does not hide a bad number.** The misses, the false alarms and the held-out results are on the live page too.
 
 ## Screens
 
@@ -122,7 +139,7 @@ The six criteria and their weights, with the evidence for each, are in [Scoring 
 | GitHub repository | Yes, both rounds | This repository. |
 | README that lists the data sources | Yes, Devfolio | [Data sources](#data-sources) and [Models and providers](#models-and-providers). |
 | Screenshots of the project | Yes, Devfolio | [Screens](#screens) above and [`docs/screenshots/`](docs/screenshots). |
-| Deployed link | Yes, Devfolio | [Live page](https://conviction-okgk.onrender.com), where a judge adds a document and re-runs, and a and a [second deployment](https://conviction-tau.vercel.app/) on Vercel serving the same build.. |
+| Deployed link | Yes, Devfolio | [Live page](https://conviction-okgk.onrender.com), where a judge adds a document and re-runs. [Second deployment](https://conviction-tau.vercel.app/) on Vercel serves the same build. |
 | Hack2Skill: own repo per member, no fork | Yes, Round 1 | Made on the platform by each member, not something this repository can show. |
 
 ### 4.1, Rules
