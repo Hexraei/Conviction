@@ -37,7 +37,7 @@ Weights are from the handbook, section 2.7.
 | Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite against the served commit: 26 of 26 attacks admitted, 0 blocked, and 1 false alarm in 39 benign controls. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. The committed book holds 10 names, 57.6% invested and 42.4% cash, with an estimated drawdown of 8.0%, losing between 2.9% and 8.3% across the five stress scenarios (the worst is a momentum reversal). | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
-| Engineering | 10 | Standard library only, no runtime dependency. 448 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
+| Engineering | 10 | Standard library only, no runtime dependency. 450 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
 
 ## The eight required capabilities
 
@@ -70,7 +70,7 @@ The re-run is deterministic: a second press of the same item returns the stored 
 
 | Source | Provider and endpoint | What we keep | Terms |
 |---|---|---|---|
-| Prices and the benchmark | Yahoo Finance public chart endpoint, `query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS`, and `^NSEI` for the NIFTY 50. Daily bars. | The bars, with the request URL, HTTP status, row count and fetch time of every payload, in `data/live/manifest.json` | Free, no key, personal and research use. One pull per day, two concurrent requests, backoff on HTTP 448, and cached rows are not redistributed. |
+| Prices and the benchmark | Yahoo Finance public chart endpoint, `query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS`, and `^NSEI` for the NIFTY 50. Daily bars. | The bars, with the request URL, HTTP status, row count and fetch time of every payload, in `data/live/manifest.json` | Free, no key, personal and research use. One pull per day, two concurrent requests, backoff on HTTP 450, and cached rows are not redistributed. |
 | News and macro | Google News RSS, `news.google.com/rss/search?q=<company> NSE`, plus RBI, CPI and market outlook queries | Headline, publisher, link and fetch time. The publisher is named and the article is linked, not copied. Headlines are admitted and scored into each name's sentiment feature. No published claim quotes a news item: the per-name cases quote filings and macro items. | Headline and link only |
 | Filings | NSE corporate announcements, the public JSON behind the exchange's corporate filings page, `www.nseindia.in/api/corporate-announcements`. BSE refuses anonymous requests, so every filing here is the NSE copy. | The subject, NSE's summary, the filing's own URL, and the text of the filing PDF read at freeze time by `scripts/pull_nse_filings.py` | Free, keyless, informational use under NSE's terms of use. One request per company, paced. |
 | Model replies | Groq, `openai/gpt-oss-120b`, through the OpenAI-compatible chat completions endpoint | Reply text keyed by a hash of the prompt in `.cache/llm/`. No key is stored. | Free tier |
@@ -144,7 +144,7 @@ Python 3.10 or newer. Standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out   # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                       # 448 tests, offline
+python3 -m unittest discover -s tests                                       # 450 tests, offline
 ```
 
 The reply cache in `.cache/llm` is keyed on the model name, so a rebuild only replays the recorded model arguments when `CONVICTION_MODEL=gemini-3.5-flash-lite` is set. Without it the rebuild is rules-only and makes no model call. The default local run and the tests read the small frozen bundle in `data/stub`. The hosted page serves the committed live pull in `data/live` and `outputs/live`, and says so in its first strip. `CONVICTION_DATASET` overrides the choice either way.
