@@ -12,7 +12,7 @@
 ![trading](https://img.shields.io/badge/trading-paper%20only-b4472f)
 [![licence](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-[**Live page, add a document and re-run**](https://conviction-okgk.onrender.com) · [Static snapshot](https://conviction-tau.vercel.app/) · [Handbook compliance](#handbook-compliance-one-to-one) · [Architecture](#architecture)
+[**Live page, add a document and re-run**](https://conviction-okgk.onrender.com) · [Backup deployment](https://conviction-tau.vercel.app/) · [Handbook compliance](#handbook-compliance-one-to-one) · [Architecture](#architecture)
 
 <img src="docs/screenshots/readme/home.png" alt="The Conviction home page: the wordmark, the tagline and the six scoring criteria, each with a figure read from the run" width="900">
 
@@ -122,7 +122,7 @@ The six criteria and their weights, with the evidence for each, are in [Scoring 
 | GitHub repository | Yes, both rounds | This repository. |
 | README that lists the data sources | Yes, Devfolio | [Data sources](#data-sources) and [Models and providers](#models-and-providers). |
 | Screenshots of the project | Yes, Devfolio | [Screens](#screens) above and [`docs/screenshots/`](docs/screenshots). |
-| Deployed link | Yes, Devfolio | [Live page](https://conviction-okgk.onrender.com), where a judge adds a document and re-runs, and a [static snapshot](https://conviction-tau.vercel.app/). |
+| Deployed link | Yes, Devfolio | [Live page](https://conviction-okgk.onrender.com), where a judge adds a document and re-runs, and a and a [second deployment](https://conviction-tau.vercel.app/) on Vercel serving the same build.. |
 | Hack2Skill: own repo per member, no fork | Yes, Round 1 | Made on the platform by each member, not something this repository can show. |
 
 ### 4.1, Rules
