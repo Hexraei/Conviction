@@ -2,7 +2,8 @@
 
 An autonomous research desk for Indian equities. For 25 NSE names it reads filings, prices and news, argues each name bull against bear, and publishes a probability that the stock beats the NIFTY 50 over the next 20 trading days. It will not publish a claim it cannot quote word for word from the document it cites.
 
-- Live page: https://conviction-tau.vercel.app/
+- Live page, where a judge adds a document and re-runs: https://conviction-okgk.onrender.com
+- Static snapshot of the same run, no re-run: https://conviction-tau.vercel.app/
 - Repository: https://github.com/Hexraei/conviction
 - promptwaves entry, problem statement "Signal in the noise", team Olympus
 
@@ -51,7 +52,7 @@ Numbered as the handbook numbers them, section 2.5.
 
 ## Live judging: add a document and re-run
 
-The Shock tab has a form for one item: kind, company, source, reliability, headline and text. Three one-click presets fill it for the handbook's own Market Shock events, a rate hike, a false fraud claim and a poisoned document. Submitting posts to `/api/feed`, and the desk re-runs the whole analysis with that item in the feed. The answer is the report the tab renders:
+The Shock tab has a form for one item: kind, company, source, reliability, headline and text. Three one-click presets fill it for the handbook's own Market Shock events, a rate hike, a false fraud claim and a poisoned document. Submitting posts to `/api/feed` on the live page (`conviction-okgk.onrender.com`), and the desk re-runs the whole analysis with that item in the feed. The answer is the report the tab renders:
 
 - the screening verdict on the item, and the reason when it was held out;
 - every name's probability before and after, with the direction of the change;
