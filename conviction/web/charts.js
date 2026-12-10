@@ -85,7 +85,9 @@
       if (!el.dataset.loading) {
         el.dataset.loading = "1";
         fetch("/calibration-points.json").then(r => (r.ok ? r.json() : null)).then(j => {
-          delete el.dataset.loading; window.CAL_POINTS = j; dots(el, j, cal);
+          delete el.dataset.loading;
+          if (!j || !j.points) { el.innerHTML = '<p class="note">No per-call history on this run.</p>'; return; }
+          window.CAL_POINTS = j; dots(el, j, cal);
         }).catch(() => { delete el.dataset.loading; el.innerHTML = '<p class="note">No per-call history on this run.</p>'; });
       }
       return;
