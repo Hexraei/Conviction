@@ -64,7 +64,7 @@ Per-module line and branch coverage from the 234-test coverage run, every module
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 326 tests, about 82 s
+python3 -m unittest discover -s tests                 # 328 tests, about 95 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

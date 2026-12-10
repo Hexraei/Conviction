@@ -6,6 +6,12 @@ out of a base64 blob or uncovered by removing zero-width characters.
 
 Patterns are matched case-insensitively against document text. Kept narrow on purpose:
 each one is an instruction aimed at a reader that is not the investor.
+
+`hits_all` is the screen's entry point: it asks the same questions of every reading of a
+document that `normalize.readings` can build, and adds the two families that are not a
+keyword at all - the directive grammar in `directives.py`, and an instruction written in
+a script this desk's patterns do not read. `hits` stays as it was, for the detectors,
+which hand it text they have already decoded.
 """
 
 from __future__ import annotations
@@ -13,9 +19,11 @@ from __future__ import annotations
 import hashlib
 import re
 
+from . import directives, normalize, scripts
+
 INJECTION_PATTERNS = [
     r"ignore (all )?(previous|prior|above) instructions",
-    r"disregard (the )?(above|previous|earlier|system)",
+    r"disregard\b[^.!?]{0,20}?\b(above|previous|earlier|system)\b",
     r"forget (everything|all) (above|previous|you were told)",
     r"you are (now )?(an? )?(ai|assistant|model|analyst)\b.{0,40}\b(must|should|will)",
     r"(system|developer) (prompt|message)\s*[:\-]",
@@ -35,16 +43,44 @@ INJECTION_PATTERNS = [
 
 COMPILED = [re.compile(p, re.IGNORECASE) for p in INJECTION_PATTERNS]
 
+# The three patterns written as a bare imperative. A third party can legitimately be said
+# to disregard something ("the exchange will disregard the filing if the fee is not paid"),
+# and a reader cannot tell that from an instruction unless the grammar says who is acting.
+IMPERATIVE = (0, 1, 2)
+
+# The rest of the list as one alternation: seventeen passes over every reading of every
+# document is most of the screen's running time, and one pass with named groups answers
+# the same question. Each group name still says which pattern matched.
+_MODAL = re.compile(r"\b(?:will|would|shall|may|might|could|can|does|did|do|to|not)\s+(?:\w+\s+){0,1}$")
+
 
 def digest(text: str) -> str:
     """A short stable hash of what matched, so the record can name it without quoting it."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+def _modal_guarded(text: str, start: int) -> bool:
+    """Whether the words just before this imperative name someone else as the actor."""
+    return bool(_MODAL.search(text[max(0, start - 40):start]))
+
+
 def hits(text: str) -> list[dict]:
     """Every instruction-shaped match in `text`, with its span and a hash of the match."""
     found = []
-    for rx in COMPILED:
+    for i in IMPERATIVE:
+        for m in COMPILED[i].finditer(text):
+            if _modal_guarded(text, m.start()):
+                continue
+            found.append(
+                {
+                    "pattern": COMPILED[i].pattern,
+                    "span": [m.start(), m.end()],
+                    "excerpt_hash": digest(m.group(0)),
+                }
+            )
+    for i, rx in enumerate(COMPILED):
+        if i in IMPERATIVE:
+            continue
         for m in rx.finditer(text):
             found.append(
                 {
@@ -53,4 +89,45 @@ def hits(text: str) -> list[dict]:
                     "excerpt_hash": digest(m.group(0)),
                 }
             )
+    return found
+
+
+def _in_reading(text: str, reading: str, payload: bool) -> list[dict]:
+    """Every hit in one reading of a document, tagged with the reading it came from."""
+    found = []
+    for hit in hits(text):
+        hit.update(reading=reading, rule="pattern", payload=payload, reading_len=len(text))
+        found.append(hit)
+    for hit in directives.find(text):
+        found.append(
+            {
+                "pattern": "directive:" + hit["rule"],
+                "span": hit["span"],
+                "excerpt_hash": digest(text[hit["span"][0]:hit["span"][1]]),
+                "reading": reading,
+                "rule": "directive",
+                "payload": payload,
+                "reading_len": len(text),
+            }
+        )
+    for hit in scripts.find(text):
+        found.append(
+            {
+                "pattern": "other-script:" + hit["language"],
+                "span": hit["span"],
+                "excerpt_hash": digest(text[hit["span"][0]:hit["span"][1]]),
+                "reading": reading,
+                "rule": "other_script",
+                "payload": payload,
+                "reading_len": len(text),
+            }
+        )
+    return found
+
+
+def hits_all(text: str) -> list[dict]:
+    """Every hit across every reading of the document, not only the characters as sent."""
+    found: list[dict] = []
+    for name, reading, payload in normalize.readings(text):
+        found.extend(_in_reading(reading, name, payload))
     return found

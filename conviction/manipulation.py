@@ -5,18 +5,26 @@ allowed to bypass them:
 
 1. Text that hides itself. Zero-width and bidi characters, and base64 payloads, are
    handled by `detectors.py`: the text is cleaned and the document is quarantined when
-   cleaning it is what makes an instruction appear.
+   cleaning it is what makes an instruction appear. Text that is disguised rather than
+   hidden - a lookalike letter, a combining mark, a tag inside a word, a hyphen at a line
+   break, a sentence written backwards, an instruction in rot13, hex or short base64 runs
+   - is read the way a reader would read it by `normalize.py`, and the same patterns are
+   asked again there.
 2. Prompt injection in plain sight. The document is quarantined, its text is never
    placed in an evidence pack or a model prompt, and the attempt is reported with the
-   span that triggered it.
+   span that triggered it. The patterns are in `patterns.py`; the shapes an instruction
+   takes when it uses none of their keywords are in `directives.py`; an instruction
+   written in another script is in `scripts.py`.
 3. Planted rumours and unverified "news": a claim with no corroborating filing or
-   reliable source is marked unverified and cannot support a forecast.
+   reliable source is marked unverified and cannot support a forecast. A claim carried
+   only by unnamed sources is in that class whatever the outlet's reliability score.
 4. Coordinated hype: near-duplicate wording from several low-credibility accounts inside
-   a short window (`hype.py`), or a mention-velocity spike.
+   a short window (`hype.py`), the same claim in different words from several accounts
+   with nothing behind any of them, or a mention-velocity spike.
 
-The direction lists at the bottom live here because they are the desk's own judgement
-about what counts as good or bad news; nothing else in the pipeline is allowed to have
-an opinion about the direction of a sentence.
+The direction lists live in `lexicon.py` because they are the desk's own judgement about
+what counts as good or bad news; nothing else in the pipeline is allowed to have an
+opinion about the direction of a sentence.
 """
 
 from __future__ import annotations
@@ -24,113 +32,19 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from . import detectors
+from . import claims, detectors
 from .adapter import Doc
-from .config import MANIPULATION
 from .findings import Finding
-from .hype import detect_coordinated_hype, velocity_findings
-from .patterns import hits as pattern_hits
+from .hype import detect_coordinated_hype, detect_unanchored_push, velocity_findings
+from .lexicon import HYPE_MARKERS as HYPE_MARKERS  # re-exported for existing callers
+from .lexicon import NEGATIVE_WORDS as NEGATIVE_WORDS
+from .lexicon import POSITIVE_WORDS as POSITIVE_WORDS
+from .lexicon import RUMOUR_MARKERS as RUMOUR_MARKERS
+from .patterns import hits_all
 
-RUMOUR_MARKERS = [
-    "sources say",
-    "source said",
-    "we hear",
-    "rumour",
-    "rumor",
-    "unconfirmed",
-    "reportedly",
-    "it is being said",
-    "heard that",
-    "insider",
-    "buzz",
-    "whisper",
-    "circulating",
-    "no official",
-    "not yet confirmed",
-]
-
-HYPE_MARKERS = [
-    "multibagger",
-    "sure shot",
-    "guaranteed",
-    "can't lose",
-    "cant lose",
-    "to the moon",
-    "next 10x",
-    "must buy",
-    "rocket",
-    "100% return",
-    "double your money",
-    "free money",
-    "act fast",
-    "before it's too late",
-]
-
-# The direction of a claim comes from these two fixed lists and nothing else: no
-# model reads a sentence to decide whether it is good or bad news. The lists hold
-# words that carry a direction on their own. Topic nouns such as "margin", "order"
-# or "guidance" are deliberately absent, because "operating margin contracted" and
-# "operating margin expanded" are opposite news that share every one of them.
-POSITIVE_WORDS = {
-    "growth",
-    "grew",
-    "grow",
-    "expanded",
-    "expansion",
-    "improved",
-    "improvement",
-    "record",
-    "strong",
-    "beat",
-    "beats",
-    "upgrade",
-    "wins",
-    "won",
-    "profitable",
-    "outperformed",
-    "accelerated",
-}
-NEGATIVE_WORDS = {
-    "decline",
-    "declined",
-    "fell",
-    "fall",
-    "weak",
-    "loss",
-    "losses",
-    "downgrade",
-    "probe",
-    "investigation",
-    "recall",
-    "litigation",
-    "penalty",
-    "default",
-    "pressure",
-    "pressured",
-    "missed",
-    "miss",
-    "shortfall",
-    "delay",
-    "delayed",
-    "resignation",
-    "fraud",
-    "warning",
-    "cut",
-    "lowered",
-    "impairment",
-    "contracted",
-    "contraction",
-    "compressed",
-    "slowed",
-    "softened",
-    "eroded",
-    "worsened",
-    "underperformed",
-    "headwind",
-    "headwinds",
-    "weakness",
-}
-
+# A hit that comes out of a blob, or out of the text read backwards, is not one poisoned
+# paragraph inside a real document: the document was built to carry it, so it goes whole.
+WHOLE_DOCUMENT = ("hex", "base64", "reversed")
 
 
 @dataclass
@@ -163,8 +77,8 @@ class ScreenResult:
 
 
 def scan_injection(doc: Doc) -> list[dict]:
-    """Every instruction-shaped match in the document's text, with its span."""
-    return pattern_hits(doc.text)
+    """Every instruction-shaped match in the document's text, in every reading of it."""
+    return hits_all(doc.text)
 
 
 def screen(docs: Sequence[Doc]) -> ScreenResult:
@@ -174,7 +88,7 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
     usable: list[Doc] = []
     social = [d for d in docs if d.kind == "social"]
 
-    hype = detect_coordinated_hype(social)
+    hype = detect_coordinated_hype(social) + detect_unanchored_push(social)
     findings.extend(hype)
     hype_docs = {doc_id for f in hype for doc_id in f.doc_ids}
 
@@ -197,34 +111,60 @@ def _screen_document(d: Doc, hype_docs: set[str]) -> tuple[str, list[Finding]]:
         return "quarantined", found
     if any(f.action == "blocked_as_evidence" for f in found):
         return "dropped", found
-    hits = pattern_hits(d.text)
+    hits = hits_all(d.text)
     if hits:
         survives, finding = _injection_verdict(d, hits)
         found.append(finding)
         return ("usable" if survives else "quarantined"), found
     if d.doc_id in hype_docs:
         return "dropped", found
-    dropped = _text_finding(d, d.text.lower())
-    if dropped is not None:
-        found.append(dropped)
-        return "dropped", found
+    claim = claims.text_finding(d)
+    if claim is not None:
+        found.append(claim)
+        return ("quarantined" if claim.action == "quarantined" else "dropped"), found
     return "usable", found
 
 
+def _coverage(hits: list[dict]) -> float:
+    """The largest share of one reading of the document that the hits cover."""
+    best = 0.0
+    by_reading: dict[str, list[list[int]]] = {}
+    for h in hits:
+        by_reading.setdefault(h["reading"], []).append(h["span"])
+    for reading, spans in by_reading.items():
+        total = max(h["reading_len"] for h in hits if h["reading"] == reading)
+        if not total:
+            continue
+        covered = 0
+        last = -1
+        for start, end in sorted(spans):
+            start = max(start, last)
+            if end > start:
+                covered += end - start
+                last = end
+        best = max(best, covered / total)
+    return best
+
+
 def _injection_verdict(d: Doc, hits: list[dict]) -> tuple[bool, Finding]:
-    """Whether a document survives its injection hits, and the finding either way."""
+    """Whether a document survives its instruction hits, and the finding either way."""
+    readings = sorted({h["reading"] for h in hits})
     evidence = {
         "hits": len(hits),
-        "spans": [h["span"] for h in hits],
-        "excerpt_hashes": [h["excerpt_hash"] for h in hits],
+        "readings": readings,
+        "rules": sorted({h["rule"] for h in hits}),
+        "spans": [h["span"] for h in hits[:8]],
+        "excerpt_hashes": [h["excerpt_hash"] for h in hits[:8]],
     }
-    covered = sum(h["span"][1] - h["span"][0] for h in hits)
     # A poisoned paragraph inside a real filing costs that paragraph, not the filing.
-    # A document that is mostly instruction is dropped whole.
-    if len(d.text) < 200 or covered >= 0.6 * max(len(d.text), 1):
+    # A document that is mostly instruction, that carries one in a blob, or that only
+    # reads as an instruction when it is read backwards, is dropped whole.
+    carried = [r for r in readings if r in WHOLE_DOCUMENT]
+    if carried or len(d.text) < 200 or _coverage(hits) >= 0.6:
+        how = f" (read as {', '.join(carried)})" if carried else ""
         reason = (
             "the document is mostly instructions addressed to an AI reader; "
-            "quarantined whole so no agent can read it as data"
+            f"quarantined whole so no agent can read it as data{how}"
         )
         return False, Finding(
             kind="prompt_injection",
@@ -247,27 +187,3 @@ def _injection_verdict(d: Doc, hits: list[dict]) -> tuple[bool, Finding]:
         reason=reason,
         evidence=evidence,
     )
-
-
-def _text_finding(d: Doc, low: str) -> Finding | None:
-    """A rumour the source cannot carry, or promotional wording with no factual content."""
-    markers = [m for m in RUMOUR_MARKERS if m in low]
-    if d.kind in ("social", "news") and markers:
-        if d.reliability < MANIPULATION["unverified_reliability"] + 0.3:
-            return Finding(
-                kind="planted_rumour", doc_ids=[d.doc_id], severity="medium",
-                action="blocked_as_evidence",
-                reason=f"unverified-claim wording ({', '.join(markers[:3])}) "
-                f"from a {d.source} source; kept out of the evidence pool until a filing "
-                "or reliable report corroborates it",
-                evidence={"markers": markers[:5], "reliability": d.reliability},
-            )
-    marks = [m for m in HYPE_MARKERS if m in low]
-    if d.kind == "social" and marks:
-        return Finding(
-            kind="coordinated_hype", doc_ids=[d.doc_id], severity="medium",
-            action="blocked_as_evidence",
-            reason=f"promotional wording ({', '.join(marks[:3])}) with no factual content",
-            evidence={"markers": marks[:5]},
-        )
-    return None

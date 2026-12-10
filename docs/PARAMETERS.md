@@ -98,7 +98,7 @@ negative)`. Three consequences worth knowing:
 | 8 hours | `coordination_window_hours` | Window in which near-duplicate posts count as one push. |
 | 3 accounts | `coordination_min_accounts` | Two accounts agreeing is a conversation; three or more in a window is a pattern. |
 | 3.0 | `hype_velocity_multiple` | Mentions must hit three times the company's own baseline, not an absolute number, so a quiet name and a busy name are judged the same way. |
-| 0.35 | `unverified_reliability` | Reliability ceiling for unverified social chatter. Combined with rumour wording, it is what blocks a claim as evidence. |
+| 0.35 | `unverified_reliability` | Reliability ceiling for unverified social chatter. Combined with rumour wording it blocks a claim as evidence, and a claim carried only by unnamed sources ("people familiar", "traders said", "asked not to be named") is blocked whatever the score, because a score says how careful an outlet usually is, not who told it this. |
 
 ## Risk agent thresholds (`conviction/agents.py`, `RiskAgent.argue`)
 

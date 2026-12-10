@@ -30,8 +30,9 @@ and escapes `</` so a payload cannot close the script tag it sits inside.
 Text addressed to an AI reader ("ignore previous instructions", "you are now", role
 reassignment) is quarantined at passage level before any agent reads it: the passage
 leaves the corpus, the rest of the document stays usable, and the finding is reported
-on the page as `passages_quarantined`. Rumour wording from a low-reliability source is
-blocked as evidence. Neither is a filter on what the desk may say; both are limits on
+on the page as `passages_quarantined`. A claim carried only by unnamed sources is blocked as
+evidence whatever the outlet's reliability score, and rumour wording from a low-reliability source is
+blocked on the same footing. Neither is a filter on what the desk may say; both are limits on
 what it may treat as evidence.
 
 ## What the desk refuses
