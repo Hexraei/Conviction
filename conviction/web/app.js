@@ -547,9 +547,12 @@ function renderCertify(d) {
       (worst.company === "SBIN" ? ", among them SBIN's Q4FY26 results press release" : "") + "."
     : "";
   if (window.Charts && $("cert-map")) { Charts.map($("cert-map"), d); const w = $("cert-table-wrap"); if (w) w.hidden = true; }
-  $("cert-lead").innerHTML = `For each name: <b>honest</b> is the probability on the real feed, <b>certified</b> is the lowest probability under any ` +
-    `cheap fake that gets past the screen, <b>fragility</b> is the gap. Across ${c.companies.length} names fragility runs ` +
-    `<span class="mono hot">${(fr[0] * 100).toFixed(2)}</span> to <span class="mono hot">${(fr[1] * 100).toFixed(2)}</span> percentage points. The book is sized on the certified number.${widest}`;
+  const lo = (fr[0] * 100).toFixed(2), hi = (fr[1] * 100).toFixed(2);
+  $("cert-lead").innerHTML = `<dl class="certkeys">` +
+    `<div><dt>Honest</dt><dd>The probability on the real feed.</dd></div>` +
+    `<div><dt>Certified</dt><dd>The lowest probability under any cheap fake that gets past the screen. The book is sized on this number.</dd></div>` +
+    `<div class="fr"><dt>Fragility</dt><dd>The gap between the two. Smaller means harder to fake.</dd><p class="frv"><span class="num">${lo}</span> to <span class="num">${hi}</span> pt<span class="frs"> across ${c.companies.length} names</span></p></div></dl>` +
+    (widest ? `<p class="widest"><b>Widest gap: ${esc(worst.company)}, ${(worst.fragility * 100).toFixed(2)} pt.</b>${widest.replace(/^ The widest, [^']*'s [\d.]+ pt, is/, " It is")}</p>` : "");
   $("cert").querySelector("tbody").innerHTML = c.companies.map(x => row([
     `<button type="button" class="lnk" data-cert="${esc(x.company)}"><b>${esc(x.company)}</b></button>`, pct(x.honest), pct(x.certified),
     delta(x.certified - x.honest, pts(x.certified - x.honest)),
@@ -559,12 +562,30 @@ function renderCertify(d) {
     ["", "n num", "n num", "n", "n", "", ""])).join("");
   const pick = $("pick-cert");
   pick.innerHTML = c.companies.map(x => `<option value="${esc(x.company)}">${esc(x.company)}</option>`).join("");
+  let prev = {};
   const show = code => {
     const x = c.companies.find(y => y.company === code) || c.companies[0];
-    $("cert-attacks").querySelector("tbody").innerHTML = x.attacks.map(a => row([
-      esc(String(a.class).replace(/_/g, " ")), `${esc(a.cost)} <span class="note">${esc(a.cost_note)}</span>`,
-      a.counts ? "yes" : `no: ${esc((a.reasons || []).join("; "))}`, pct(a.probability), delta(a.delta, pts(a.delta))],
+    const maxd = Math.max(...x.attacks.map(a => Math.abs(a.delta)), 1e-9);
+    const tb = $("cert-attacks").querySelector("tbody");
+    tb.innerHTML = x.attacks.map(a => row([
+      esc(String(a.class).replace(/_/g, " ")),
+      `<b class="cost">${esc(a.cost)}</b><span class="note">${esc(a.cost_note)}</span>`,
+      a.counts ? `<span class="yes">counted</span>` : `<span class="no">not counted: ${esc((a.reasons || []).join("; "))}</span>`,
+      `<span class="tw" data-to="${(a.probability * 100).toFixed(1)}" data-k="${esc(a.class)}">${pct(a.probability)}</span>`,
+      `<span class="frag"><span class="bar"><i style="width:${Math.abs(a.delta) / maxd * 100}%"></i></span>${delta(a.delta, pts(a.delta))}</span>`],
       ["", "", "", "n num", "n"])).join("");
+    // the values change in front of you: rows slide in one after another, the changed cells flash, the probabilities count to their new value
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    tb.querySelectorAll(".tw").forEach(el => {
+      const to = +el.dataset.to, from = prev[el.dataset.k];
+      prev[el.dataset.k] = to;
+      if (calm || from == null || from === to) return;
+      const t0 = performance.now();
+      const step = now => { const t = Math.min(1, (now - t0) / 420); el.textContent = (from + (to - from) * (1 - Math.pow(1 - t, 4))).toFixed(1) + "%"; if (t < 1) requestAnimationFrame(step); };
+      el.textContent = from.toFixed(1) + "%";
+      requestAnimationFrame(step);
+    });
+    tb.classList.remove("swap"); void tb.offsetWidth; tb.classList.add("swap");
   };
   pick.onchange = () => show(pick.value);
   PICK_CERT = code => { pick.value = code; show(code); };

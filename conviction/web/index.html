@@ -636,6 +636,30 @@
   #debate-title, #sec-shock .shead h2, #sec-certify > h2:first-child, #sec-explain > h2:first-child, #sec-manipulation > h2:first-child,
   #manip-h, .page > h2:first-child { font:600 clamp(34px,4.2vw,56px)/1.08 var(--serif); letter-spacing:-.015em; margin:0 0 14px; max-width:20ch; }
   #sec-shock .shead .lede, .dhead .lede { font-size:18px; line-height:27px; }
+  /* certification: three terms to hold on to, the map, then every attack on one name */
+  .certkeys { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; margin:8px 0 0; border-top:2px solid var(--ink); }
+  .certkeys > div { padding:20px 28px 20px 0; } .certkeys > div + div { padding-left:28px; border-left:1px solid var(--hair); }
+  .certkeys dt { font:600 26px/32px var(--serif); margin:0 0 6px; } .certkeys dd { margin:0; font-size:16px; line-height:24px; color:var(--muted); }
+  .certkeys .frv { margin:12px 0 0; font:600 18px/24px var(--sans); } .certkeys .frv .num { font:600 28px/32px var(--serif); color:var(--down); } .certkeys .frs { font-weight:400; color:var(--muted); font-size:15px; }
+  .widest { margin:12px 0 0; padding:12px 0 12px 16px; border-left:3px solid var(--down); max-width:90ch; font-size:16px; line-height:25px; }
+  .widest b { display:block; font-size:18px; margin-bottom:2px; }
+  .atkhead { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin:40px 0 8px; padding-top:20px; border-top:2px solid var(--ink); }
+  .atkhead h3 { margin:0; font:600 26px/32px var(--serif); } .atkhead .ctl { margin:0; }
+  #cert-attacks .cost { display:block; font:600 15px/20px var(--sans); } #cert-attacks td .note { display:block; font-size:14px; line-height:20px; }
+  #cert-attacks tbody th { font:600 17px/24px var(--sans); text-transform:capitalize; }
+  #cert-attacks td.n.num { font:600 20px/26px var(--sans); }
+  #cert-attacks .yes, #cert-attacks .no { display:inline-flex; align-items:baseline; gap:8px; font-size:15px; }
+  #cert-attacks .yes::before, #cert-attacks .no::before { content:""; width:8px; height:8px; background:var(--accent); flex:none; }
+  #cert-attacks .no::before { background:none; border:1.5px solid var(--muted); box-sizing:border-box; }
+  #cert-attacks .frag .bar { width:80px; } #cert-attacks .frag { gap:12px; }
+  #cert-attacks tbody tr { transition:background 120ms var(--ease); } #cert-attacks tbody tr:hover { background:var(--hair); }
+  @keyframes rowin { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  @keyframes flash { from { background:var(--mark); } to { background:transparent; } }
+  .swap tr { animation:rowin 360ms var(--ease) both; }
+  .swap tr:nth-child(2) { animation-delay:60ms; } .swap tr:nth-child(3) { animation-delay:120ms; } .swap tr:nth-child(4) { animation-delay:180ms; } .swap tr:nth-child(5) { animation-delay:240ms; } .swap tr:nth-child(6) { animation-delay:300ms; }
+  .swap td.n { animation:flash 1100ms ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .swap tr, .swap td.n { animation:none; } }
+  @media (max-width: 900px) { .certkeys { grid-template-columns:1fr; } .certkeys > div, .certkeys > div + div { padding:16px 0; border-left:0; border-top:1px solid var(--hair); } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -826,13 +850,13 @@
 
   <section id="sec-certify" data-tab="certify">
     <h2>Certification</h2>
-    <p class="lede">The probability that survives cheap fakes. Fragility is how far a bought post or a doctored document could move a name; a small number means the call is hard to fake.</p>
-    <p id="cert-lead"></p>
+    <p class="lede">The probability that survives cheap fakes: how far could a bought post or a doctored document move each name?</p>
+    <div id="cert-lead"></div>
     <div class="cert-map" id="cert-map"></div>
     <div class="scroll" id="cert-table-wrap" tabindex="0" role="region" aria-label="Honest and certified probability, scrollable">
     <table id="cert" class="wraptable" aria-label="Honest and certified probability"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Change</th><th scope="col" class="n">Fragility</th><th scope="col">Worst attack</th><th scope="col">Stance</th></tr></thead><tbody></tbody></table>
     </div>
-    <div class="ctl" style="margin-top:16px"><div><label for="pick-cert">Attacks on</label><select id="pick-cert"></select></div></div>
+    <div class="atkhead"><h3>Every attack tried on one name</h3><div class="ctl"><div><label for="pick-cert">Attacks on</label><select id="pick-cert"></select></div></div></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Every attack tried on one name, scrollable">
     <table id="cert-attacks" class="wraptable" aria-label="Every attack tried on one name"><thead><tr><th scope="col">Attack</th><th scope="col">Cost to fake</th><th scope="col">Counted</th><th scope="col" class="n">Probability</th><th scope="col" class="n">Change</th></tr></thead><tbody></tbody></table>
     </div>
