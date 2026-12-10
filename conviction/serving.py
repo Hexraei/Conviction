@@ -75,3 +75,15 @@ def committed_dataset(dataset: str, out_dir: str, meta: dict | None = None) -> b
     meta = run_meta(out_dir) if meta is None else meta
     served = served_name(dataset)
     return bool(served) and served == ran_name(meta)
+
+
+def health(dataset: str, out_dir: str, has_committed_live: bool) -> dict:
+    """Labels and booleans only: no server path leaves this process."""
+    live = served_name(dataset) == "live-nse"
+    committed = committed_dataset(dataset, out_dir)
+    return {
+        "ok": True,
+        "dataset": "live" if live else "committed stub" if committed else "custom",
+        "committed_run_available": committed,
+        "committed_live_bundle": has_committed_live,  # what the repo carries
+    }

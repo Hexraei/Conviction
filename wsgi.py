@@ -18,11 +18,10 @@ import os
 import re
 import shutil
 import tempfile
-import threading
 import time
 from urllib.parse import urlsplit
 
-from conviction import drills, export, inputs, judge, pipeline, report, serving
+from conviction import drills, export, inputs, judge, pipeline, report, rerun, serving
 from conviction.live import DIR_ENV
 from conviction.shock import ShockError
 
@@ -74,7 +73,7 @@ _PATHS: dict[str, str] = {}
 _SHOCKS: dict = {}
 _DRILLS: dict = {}
 _CFG: dict = {"as_of": None}
-_LOCK = threading.Lock()  # one run at a time: runs share the feed file, _STATE and os.environ
+_LOCK = rerun.RUN_LOCK  # one run at a time: runs share the feed file, _STATE and os.environ
 MAX_SHOCK_CACHE = 32
 COMPANY_CODE = re.compile(r"[A-Z0-9]{1,12}")
 JSON = "application/json"
@@ -429,14 +428,11 @@ def _committed_dataset(meta: dict | None = None) -> bool:
 
 def _health() -> dict:
     """Labels and booleans only: no server path leaves this process."""
-    live = _served_name() == "live-nse"
-    committed = _committed_dataset()
-    return {
-        "ok": True,
-        "dataset": "live" if live else "committed stub" if committed else "custom",
-        "committed_run_available": committed,
-        "committed_live_bundle": bool(_committed_live()),  # what the repo carries
-    }
+    return serving.health(DATASET, REPO_OUTPUTS, bool(_committed_live()))
+
+
+_RERUN = {"json": _json, "read_json": _read_json, "dataset": DATASET, "feed": _feed_path,
+          "out": _judge_out, "publish": _publish, "certificate": lambda: EXTRAS.get("certificate")}
 
 
 def _dispatch(environ: dict, start_response):
@@ -465,9 +461,11 @@ def _dispatch(environ: dict, start_response):
                          {"error": "no manipulation results published"})
         return _cached(start_response, environ, body, JSON)
     if method == "GET" and path == "/api/drills":
-        table = drills.served(DATASET, REPO_OUTPUTS, _DRILLS)
-        body = json.dumps(table, ensure_ascii=False).encode()
+        body = json.dumps(drills.served(DATASET, REPO_OUTPUTS, _DRILLS),
+                          ensure_ascii=False).encode()
         return _cached(start_response, environ, body, JSON)
+    if path.startswith("/api/rerun"):
+        return rerun.route(method, path, environ, start_response, _RERUN)
     if method == "GET" and path == "/api/health":
         return _json(start_response, "200 OK", _health())
     if method == "GET" and path == "/api/outputs":
