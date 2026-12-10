@@ -30,19 +30,23 @@ def _run(payload, dataset, feed_path, out_dir, certificate, publish):
 
 
 def too_many(client: str, payload, dataset: str, out_dir: str) -> str | None:
-    """None when the press may run, else why not. A press that the store can answer costs
-    nothing against the global cap, so only a press that would call the model is counted."""
+    """None when the press may run, else why not. The cheap per-client check runs first, before
+    any dataset work. A press the store can answer costs nothing against the global cap, so only
+    a press that would call the model is counted there."""
     now = time.monotonic()
+    with _GUARD:
+        for key in [k for k, v in _HITS.items() if not v or now - v[-1] >= WINDOW]:
+            del _HITS[key]  # expired clients only, so the table cannot grow without bound
+        mine = [t for t in _HITS.get(client, []) if now - t < WINDOW]
+        if len(mine) >= PRESS_PER_CLIENT:
+            return "too many presses from this address, wait a minute"
+        _HITS[client] = mine + [now]
     item = payload if isinstance(payload, dict) else {}
     cached = runs.find(out_dir, runs.cache_key(item, dataset))
     with _GUARD:
-        mine = [t for t in _HITS.get(client, []) if now - t < WINDOW]
         _SPENT[:] = [t for t in _SPENT if now - t < WINDOW]
-        if len(mine) >= PRESS_PER_CLIENT:
-            return "too many presses from this address, wait a minute"
         if not cached and len(_SPENT) >= PRESS_GLOBAL:
             return "the desk is busy: 3 new presses a minute across all visitors, try again shortly"
-        _HITS[client] = mine + [now]
         if not cached:
             _SPENT.append(now)
     return None

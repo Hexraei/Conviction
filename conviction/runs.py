@@ -9,9 +9,11 @@ documents answers from the store and says so instead of calling the model again.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import os
+import tempfile
 import time
 
 from . import judge
@@ -23,6 +25,12 @@ from .adapter import load_dataset
 PROMPT_VERSION = "debate-v2"
 
 
+@functools.lru_cache(maxsize=4)
+def _doc_ids(dataset: str) -> list[str]:
+    """The dataset's document ids, read once per process: the committed bundle does not change."""
+    return sorted(d.doc_id for d in load_dataset(dataset).docs())
+
+
 def cache_key(item: dict, dataset: str) -> str:
     """The item, the sorted ids of the dataset's documents, and the prompt and model version.
 
@@ -32,7 +40,7 @@ def cache_key(item: dict, dataset: str) -> str:
     from .llm_client import settings
 
     cfg = settings()
-    ids = sorted(d.doc_id for d in load_dataset(dataset).docs())
+    ids = _doc_ids(dataset)
     version = f"{PROMPT_VERSION}|{cfg['model']}|{cfg['temperature']}"
     raw = json.dumps({"item": item, "docs": ids, "version": version},
                      sort_keys=True, ensure_ascii=False)
@@ -103,7 +111,13 @@ def run_item(payload, dataset, feed_path, out_dir, certificate, publish):
                               reused_note="Same item, documents, prompt and model as run "
                               + hit["run_id"] + ": the stored run is shown, "
                               "the model was not called again.")
-    status, body = judge.add(dataset, payload, feed_path, out_dir, certificate, publish)
+    # Every press runs on its own empty feed, so the evidence it reads is the committed bundle
+    # plus this one item. That is what makes the key above cover the whole input, and it keeps a
+    # press from appending to, or being changed by, the feed other visitors share.
+    with tempfile.TemporaryDirectory(prefix="conviction-press-") as tmp:
+        own_feed = os.path.join(tmp, "feed.jsonl")
+        open(own_feed, "w", encoding="utf-8").close()
+        status, body = judge.add(dataset, payload, own_feed, out_dir, certificate, publish)
     if status.startswith("200"):
         record = store(out_dir, key, body.get("item") or item, body)
         body["run_id"], body["reused"] = record["run_id"], False

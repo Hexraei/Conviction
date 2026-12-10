@@ -401,7 +401,7 @@ def _feed(payload: object, start_response):
     """POST /api/feed: validate, append, and answer with what the item did to the desk."""
     with _LOCK:
         status, body = judge.add(
-            DATASET, payload, _feed_path(), _judge_out(), EXTRAS.get("certificate"), _publish
+            DATASET, payload, _feed_path(), _judge_out(), EXTRAS.get("certificate"), None
         )
     return _json(start_response, status, body)
 
@@ -410,7 +410,7 @@ def _replay(payload: object, start_response):
     """POST /api/feed/replay: the same answer again from the items, on any instance."""
     with _LOCK:
         status, body = judge.replay(
-            DATASET, payload, _feed_path(), _judge_out(), EXTRAS.get("certificate"), _publish
+            DATASET, payload, _feed_path(), _judge_out(), EXTRAS.get("certificate"), None
         )
     return _json(start_response, status, body)
 
