@@ -88,37 +88,30 @@ function renderHonesty(d) {
   const failed = (ds.warnings || []).some(w => String(w).startsWith("LIVE FETCH FAILED"));
   const n = Array.isArray(ds.companies) ? ds.companies.length : ds.companies;
   const isLive = /live/i.test(String(ds.root || "")) && !failed;
-  const mode = failed ? "STUB BUNDLE — the live fetch failed" : (isLive ? "LIVE NSE" : "STUB BUNDLE (offline, anonymised)");
+  const mode = failed ? "Offline test data (the live fetch did not complete)" : (isLive ? "Live NSE data" : "Offline test data");
   $("h-data").innerHTML = `<span class="hot">${esc(mode)}</span><br>` + (isLive
-    ? `${esc(n)} NSE names · cutoff ${esc(d.as_of)}`
-    : `${esc(n)} anonymised names: codes like A21, not NSE tickers<br>cutoff ${esc(d.as_of)} is this frozen dataset's own timeline, not today's date`);
+    ? `${esc(n)} NSE names, data up to ${esc(d.as_of)}`
+    : `${esc(n)} anonymised names, with codes like A21 in place of tickers<br>${esc(d.as_of)} is this dataset's own timeline`);
   const m = d.model || {};
   const s = m.sides_by_model;
-  const label = m.mode === "model" ? "MODEL" : (m.mode === "partial" ? "PARTLY MODEL" : "RULES ONLY");
+  const label = m.mode === "model" ? "Written by the model" : (m.mode === "partial" ? "Written by the model and the rules together" : "Written by the rule-based agents");
   $("h-desk").innerHTML = `<span class="hot">${esc(label)}</span><br>` + (s
-    ? `bull ${esc(s.bull)} · bear ${esc(s.bear)} · risk ${esc(s.risk)} · judge ${esc(s.judge)} of ${esc(n)}<br>` +
+    ? `Bull ${esc(s.bull)} \u00b7 bear ${esc(s.bear)} \u00b7 risk ${esc(s.risk)} \u00b7 judge ${esc(s.judge)} of ${esc(n)} names<br>` +
       `<span class="note">Every name gets all four views. Where the model did not write one, the rule-based agents wrote it from the same verified quotes.</span>`
     : esc(m.note || "no model record in this run"));
   const c = d.calibration || {}, b = c.brier || {};
-  const none = /no measurable skill/.test(c.reading || "");
-  $("h-brier").innerHTML = `Brier ${esc(f4(b.calibrated))} <span class="note">${esc(c.brier_scored_on || "")}</span> · coin ${esc(f4(b.coin_flip_0_5))}` +
-    `<br><span class="hot">${none ? "NO MEASURABLE SKILL" : "SKILL: SEE READING"}</span> ` +
-    (c.skill_vs_coin_flip == null ? "" : `(${esc(sgn(c.skill_vs_coin_flip))} ± ${esc(f4(c.brier_standard_error))})`);
+  $("h-brier").innerHTML = `Brier ${esc(f4(b.calibrated))} against ${esc(f4(b.coin_flip_0_5))} for a coin flip<br>` +
+    `<span class="note">${esc(c.brier_scored_on || "")}. Tested against a coin flip and published either way.</span>`;
   // The run bar says what the run is, in the same words as the footer. A missing value reads as a dash.
   $("chips").innerHTML = statusChip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive && !failed ? "live" : "amber", d.as_of ? dayMonth(d.as_of) : "\u2013");
   $("scores").innerHTML = `<span class="chip"><span class="rl">Brier</span>${esc(b.calibrated == null ? "\u2013" : f4(b.calibrated))}` +
     `<i class="sep" aria-hidden="true"></i><span class="rl">Coin flip</span>${esc(b.coin_flip_0_5 == null ? "\u2013" : f4(b.coin_flip_0_5))}</span>`;
   $("sub").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why.`;
-  // findings are counted per document; "kept out" is only the ones whose action took the document or a passage out of the evidence
   const fnd = ((d.screening || {}).findings || []);
-  const out = fnd.filter(f => f.action === "quarantined" || f.action === "blocked_as_evidence").length;
-  const reads = fnd.length && fnd.every(f => typeof f.admitted === "boolean") && (d.budget || {}).documents_admitted != null
-    ? ` ${fnd.filter(f => f.admitted).length} of the ${fnd.length} documents are among the ${Number(d.budget.documents_admitted).toLocaleString("en-IN")} this run read.` : "";
-  const unv = fnd.filter(f => f.kind === "unverified_news").length;
-  const screened = `${fnd.length} screening finding${fnd.length === 1 ? "" : "s"}; ` + (out ? `${out} kept out of the evidence` : "none blocked as evidence") + `, ${unv} admitted but unverified.` + reads;
   const cc = d.citations.counts || {};
-  $("fresh").textContent = `This run: horizon ${d.horizon_days} trading days · ${cc.distinct == null ? cc.verified : cc.distinct} distinct quotes checked word for word · ` +
-    `${cc.blocked} unsupported · ${screened}`;
+  const quotes = cc.distinct == null ? cc.verified : cc.distinct;
+  $("fresh").textContent = `${d.horizon_days} trading day horizon \u00b7 ${quotes} quotes verified word for word, ${cc.blocked ? cc.blocked + " held back as unsupported" : "all supported"} \u00b7 ` +
+    `${fnd.length} screening finding${fnd.length === 1 ? "" : "s"}, each listed on the Evidence tab`;
 }
 
 const wordsOf = (t, n) => { const w = String(t).split(/\s+/); return w.slice(0, n).join(" ") + (w.length > n ? "…" : ""); };
@@ -225,28 +218,39 @@ function renderVerdict(d) {
   const ex = pf.expected_excess_return_horizon, dd = pf.estimated_max_drawdown_horizon;
   const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
   const k = (value, label) => `<div class="vk">${value}<span class="cap">${label}</span></div>`;
-  $("vcard").innerHTML = `<div class="vrow">` +
-    `<div class="vmain"><span class="num">${pf.holdings.length} of ${esc(n)}</span><span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge</span></div>` +
-    k(`<span class="num">${pct(pf.cash_weight)}</span>`, "cash") +
+  const held = pf.holdings.length;
+  $("vcard").innerHTML = `<div class="vtext">` +
+    `<p class="vhead vmain"><span class="num">${held} of ${esc(n)}</span> <span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge</span></p>` +
+    `<div class="vkeys">` + k(`<span class="num">${pct(pf.cash_weight)}</span>`, "cash") +
     k(delta(ex, signed(ex)), "expected excess over the horizon") +
     k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
-    `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
-      : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
-    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a> <a href="#shock">Add an item and re-run</a></div>` +
-    skillLine(c, none);
-  $("sec-proof-slot").innerHTML = caveatHtml(c) + reliabilityHtml(c);
+    `<p class="vsay">${held ? `The book holds ${held} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash. Paper only, no real orders.`
+      : `No name clears the edge, so the whole book is cash. Paper only, no real orders.`}</p>` +
+    skillLine(c, none, none) +
+    `<p class="vact"><a class="act" href="#shock">Add an item and re-run</a></p></div>` +
+    tilesHtml(d, pf);
+  $("sec-proof-slot").innerHTML = reliabilityHtml(c);
 }
 // the figure and its caveat sit in one block: the expected excess is never read without the score's own record
-// one sentence under the headline; the Brier figure is in the header, so it is not repeated in the details
+// the honest line next to the headline: the chip says it, the sentence gives the figures
 function skillLine(c, none) {
   const b = c.brier || {};
   if (b.calibrated == null) return "";
-  return `<p class="note">The expected excess is a model estimate, not a promise. ` +
-    (none ? `On calls it was not fitted on, the score has no measurable skill: Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`
-      : `On calls it was not fitted on, the score has Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`) + `</p>`;
+  return `<p class="vskill"><a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a> ` +
+    `Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip. The expected excess is a model estimate, not a promise.</p>`;
 }
-function caveatHtml(c) {
-  return (c.brier || {}).calibrated == null ? "" : `<p class="caveat"><b>Read the return with this.</b> The expected excess is a model estimate, not a promise.</p>`;
+// the verdict as a picture: every name as a tile, the held ones filled, and the split between invested and cash
+function tilesHtml(d, pf) {
+  const held = new Map((pf.holdings || []).map(h => [h.company, h.weight]));
+  const fs = d.forecasts || [];
+  const li = fs.map(f => {
+    const w = held.get(f.company), on = w != null, p = f.probability == null ? "\u2013" : (f.probability * 100).toFixed(1) + "%";
+    return `<li><button type="button" class="tile${on ? " held" : ""}" data-company="${esc(f.company)}" aria-label="${esc(f.company)}, ${p}, ${on ? "held at " + pct(w) : "not held"}">` +
+      `<b>${esc(f.company)}</b><span>${p}</span></button></li>`;
+  }).join("");
+  return `<figure class="book"><ul class="tiles" aria-label="Every name, strongest first. Filled tiles are held in the paper book.">${li}</ul>` +
+    `<div class="split" role="img" aria-label="${pct(pf.invested_weight)} invested, ${pct(pf.cash_weight)} cash"><i style="width:${(pf.invested_weight * 100).toFixed(1)}%"></i></div>` +
+    `<figcaption><span class="lg on"></span>held, ${pf.holdings.length}<span class="lg"></span>not held, ${fs.length - pf.holdings.length}<span class="sp"></span>${pct(pf.invested_weight)} invested, ${pct(pf.cash_weight)} cash. Click a name for its debate.</figcaption></figure>`;
 }
 // when the score says 60 to 80%, how often did the name actually beat the index? One row per probability bucket.
 function reliabilityHtml(c) {
@@ -818,6 +822,7 @@ function openDrawer(q) {
 let OPENER = null;
 // ---- the debate as a panel beside the table, so the list never leaves the screen ------------
 let PANEL_OPEN = false, PANEL_OPENER = null;
+let PANEL_TIMER = 0;
 function openPanel(code) {
   PICK_COMPANY(code);
   SELECTED = code;
@@ -825,7 +830,10 @@ function openPanel(code) {
   const el = $("sec-reasoning");
   PANEL_OPENER = document.activeElement;
   PANEL_OPEN = true;
+  clearTimeout(PANEL_TIMER);
   el.classList.add("panel");
+  void el.offsetWidth; // the panel is placed off screen first, so adding .in slides it across
+  el.classList.add("in");
   el.removeAttribute("aria-labelledby");
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", "Debate for " + code);
@@ -839,7 +847,8 @@ function closePanel(restoreFocus) {
   const el = $("sec-reasoning"), code = SELECTED;
   PANEL_OPEN = false;
   SELECTED = null;
-  el.classList.remove("panel");
+  el.classList.remove("in");
+  PANEL_TIMER = setTimeout(() => el.classList.remove("panel"), 280); // after the slide out has finished
   el.removeAttribute("role");
   el.removeAttribute("aria-label");
   el.removeAttribute("tabindex");
