@@ -2245,8 +2245,19 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"L&T Wins (Significant*) Order for its Transportation Infrastructure business has won significant order for Mumbai ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "LT trailed the NIFTY 50 by 2.6 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-LT#rel_strength_20",
+              "doc_id": "PRICE-LT",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: LT trailed the NIFTY 50 by 2.6 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "L&T Wins (Significant*) Order for its Transportation Infrastructure business has won significant order for Mumbai metro railway project.",
@@ -2453,8 +2464,19 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"- Among the top 25 global pharmaceutical companies with combined revenue of US$ 12.4 billion ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "SUNPHARMA trailed the NIFTY 50 by 0.4 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-SUNPHARMA#rel_strength_20",
+              "doc_id": "PRICE-SUNPHARMA",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: SUNPHARMA trailed the NIFTY 50 by 0.4 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "- Among the top 25 global pharmaceutical companies with combined revenue of US$ 12.4 billion 1 - A leading player in Established Brands/Branded Generics - A more Innovative Medicines focused company with 27% revenue share - A top 3 company in global Women’s Health, creating a commercial platform for future growth - The 7th Largest global biosimilar player - A company with presence in 150 countries, with 18 large markets, each generating over US$ 100",
@@ -3083,8 +3105,19 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"Such risks and uncertainties include, but are not limited to, risks and uncertainties regarding fluctuations ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "WIPRO trailed the NIFTY 50 by 1.4 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-WIPRO#rel_strength_20",
+              "doc_id": "PRICE-WIPRO",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: WIPRO trailed the NIFTY 50 by 1.4 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "Such risks and uncertainties include, but are not limited to, risks and uncertainties regarding fluctuations in our earnings, revenue and profits, our ability to generate and manage growth, complete proposed corporate actions, intense competition in IT services, our ability to maintain our cost advantage, wage increases in India, our ability to attract and retain highly skilled professionals, time and cost overruns on fixed-price, fixed-time frame contracts, client concentration, restrictions on immigration, our ability to manage our international operations, reduced demand for technology in our key focus areas, disruptions in telecommunication networks, our ability to successfully complete and integrate potential acquisitions, liability for damages on our service contracts, the success of the companies in which we m",
@@ -3308,8 +3341,19 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"As India’s steel demand continues to grow alongside infrastructure development, urbanisation and manufacturing expansion, the ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "JSWSTEEL trailed the NIFTY 50 by 3.9 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-JSWSTEEL#rel_strength_20",
+              "doc_id": "PRICE-JSWSTEEL",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: JSWSTEEL trailed the NIFTY 50 by 3.9 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "As India’s steel demand continues to grow alongside infrastructure development, urbanisation and manufacturing expansion, the project will play an important role in supporting the nation’s industrial ambitions.",
@@ -3516,8 +3560,19 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"- Leadership position in cement industry - Strong geographical diversification with pan-India presence - Growth ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "ULTRACEMCO trailed the NIFTY 50 by 4.8 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-ULTRACEMCO#rel_strength_20",
+              "doc_id": "PRICE-ULTRACEMCO",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: ULTRACEMCO trailed the NIFTY 50 by 4.8 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "- Leadership position in cement industry - Strong geographical diversification with pan-India presence - Growth to continue outperforming industry even as pricing environment likely to remain subdued - Increasing cost efficiencies to support profitability; absolute EBITDA to grow - Successful track record provides visibility for turnaround of acquired assets - Foray into wires and cables credit neutral over near-term, could enhance product diversification in long-term - Credit profile to remain strong despite sizeable expansions",
@@ -3751,9 +3806,19 @@
               "topic": "order book",
               "source_url": "https://nsearchives.nseindia.in/corporate/kavinavora_31032026130600_RIL_SE_31032026.pdf",
               "reliability": 0.95
+            },
+            {
+              "quote": "RELIANCE trailed the NIFTY 50 by 3.1 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-RELIANCE#rel_strength_20",
+              "doc_id": "PRICE-RELIANCE",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
             }
           ],
-          "text": "The Company has received an order dated March 30, 2026 (“Order”) from the Assistant Commissioner of State Tax, Junagadh, levying on the Company a penalty of Rs. [RELIANCE-NSE-39#p1]",
+          "text": "The Company has received an order dated March 30, 2026 (“Order”) from the Assistant Commissioner of State Tax, Junagadh, levying on the Company a penalty of Rs. [RELIANCE-NSE-39#p1] Price record: RELIANCE trailed the NIFTY 50 by 3.1 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "o RRVL revenue increased by 11.8% Y-o-Y, led by broad-based growth across consumption baskets, deeper penetration into under-served markets, and scaling of India's widest hyper-local delivery network.",
@@ -3959,8 +4024,29 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"Growth Visibility, Resilient Earnings, Strategic Expansion\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "POWERGRID closed 10.2% below its 120-day high on 2026-12-08.",
+              "passage_id": "PRICE-POWERGRID#drawdown_120",
+              "doc_id": "PRICE-POWERGRID",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            },
+            {
+              "quote": "POWERGRID trailed the NIFTY 50 by 2.6 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-POWERGRID#rel_strength_20",
+              "doc_id": "PRICE-POWERGRID",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: POWERGRID closed 10.2% below its 120-day high on 2026-12-08. POWERGRID trailed the NIFTY 50 by 2.6 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "Growth Visibility, Resilient Earnings, Strategic Expansion",
@@ -4176,8 +4262,19 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"management and my colleagues for their guidance and support over the years and wish Bajaj ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "BAJFINANCE trailed the NIFTY 50 by 4.3 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-BAJFINANCE#rel_strength_20",
+              "doc_id": "PRICE-BAJFINANCE",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: BAJFINANCE trailed the NIFTY 50 by 4.3 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "management and my colleagues for their guidance and support over the years and wish Bajaj Finance Limited continued growth and success.",
@@ -4364,8 +4461,29 @@
         "bear": {
           "stance": "cautious",
           "strength": 0.0,
-          "claims": [],
-          "text": "Screened and rejected: \"During FY’26, revenue from new well gas stood at ₹ 6,678 crore delivering an additional ...\" carries no directional claim.",
+          "claims": [
+            {
+              "quote": "ONGC closed 10.8% below its 120-day high on 2026-12-08.",
+              "passage_id": "PRICE-ONGC#drawdown_120",
+              "doc_id": "PRICE-ONGC",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            },
+            {
+              "quote": "ONGC trailed the NIFTY 50 by 6.5 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-ONGC#rel_strength_20",
+              "doc_id": "PRICE-ONGC",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            }
+          ],
+          "text": "Price record: ONGC closed 10.8% below its 120-day high on 2026-12-08. ONGC trailed the NIFTY 50 by 6.5 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "",
@@ -4590,9 +4708,29 @@
               "topic": "revenue growth",
               "source_url": "https://nsearchives.nseindia.in/corporate/NTPC_27022026183102_20260227STEX_INTIMATION_INCOMETAX.pdf",
               "reliability": 0.95
+            },
+            {
+              "quote": "NTPC closed 12.1% below its 120-day high on 2026-12-08.",
+              "passage_id": "PRICE-NTPC#drawdown_120",
+              "doc_id": "PRICE-NTPC",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            },
+            {
+              "quote": "NTPC trailed the NIFTY 50 by 3.9 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-NTPC#rel_strength_20",
+              "doc_id": "PRICE-NTPC",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
             }
           ],
-          "text": "State under which Order No Order date Passing Authority Financial Year Name and details of the action taken Tax Interest Penalty Total Remarks communication committed notice is passed received Sec 74 of CGST Additional Corporation will file an Act 2017 and Commisisioner CGST Reversal of ITC in respect of credit notes whereas Demand for Tax, applicable Interest and appeal before 1st Appellate 27.02.2026: [NTPC-NSE-39#p4]",
+          "text": "State under which Order No Order date Passing Authority Financial Year Name and details of the action taken Tax Interest Penalty Total Remarks communication committed notice is passed received Sec 74 of CGST Additional Corporation will file an Act 2017 and Commisisioner CGST Reversal of ITC in respect of credit notes whereas Demand for Tax, applicable Interest and appeal before 1st Appellate 27.02.2026: [NTPC-NSE-39#p4] Price record: NTPC closed 12.1% below its 120-day high on 2026-12-08. NTPC trailed the NIFTY 50 by 3.9 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "With the addition of this capacity, the total installed capacity of the NGEL Group will increase to 8347.78 MW.",
@@ -4826,9 +4964,29 @@
               "topic": "order book",
               "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_28032026210731_signedloa.pdf",
               "reliability": 0.95
+            },
+            {
+              "quote": "COALINDIA closed 14.2% below its 120-day high on 2026-12-08.",
+              "passage_id": "PRICE-COALINDIA#drawdown_120",
+              "doc_id": "PRICE-COALINDIA",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            },
+            {
+              "quote": "COALINDIA trailed the NIFTY 50 by 5.8 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-COALINDIA#rel_strength_20",
+              "doc_id": "PRICE-COALINDIA",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
             }
           ],
-          "text": "if yes, nature of interest and details thereof; 9 e) whether the - order(s)/contract(s) would fall within related party transactions? [COALINDIA-NSE-17#p4] Whether the order(s)/contract(s) would fall No. [COALINDIA-NSE-47#p5]",
+          "text": "if yes, nature of interest and details thereof; 9 e) whether the - order(s)/contract(s) would fall within related party transactions? [COALINDIA-NSE-17#p4] Whether the order(s)/contract(s) would fall No. [COALINDIA-NSE-47#p5] Price record: COALINDIA closed 14.2% below its 120-day high on 2026-12-08. COALINDIA trailed the NIFTY 50 by 5.8 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "DEC'25 PERIOD LAST % GROWTH PERIOD LAST % GROWTH",
@@ -5081,9 +5239,19 @@
               "topic": "risks",
               "source_url": "https://nsearchives.nseindia.in/corporate/BHARTIARTL_20022026174551_BhartiAirtel-Reg30PR_sgd.pdf",
               "reliability": 0.95
+            },
+            {
+              "quote": "BHARTIARTL trailed the NIFTY 50 by 7.1 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-BHARTIARTL#rel_strength_20",
+              "doc_id": "PRICE-BHARTIARTL",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
             }
           ],
-          "text": "The maximum financial impact of the aforesaid order is to the extent of the penalty Action(s) taken by listed company 7. [BHARTIARTL-NSE-06#p6] At the same time, the threat landscape is evolving at machine speed, with nation state and financially-motivated attackers increasingly leveraging AI to probe, target, and weaponize vulnerabilities in minutes. [BHARTIARTL-NSE-38#p7]",
+          "text": "The maximum financial impact of the aforesaid order is to the extent of the penalty Action(s) taken by listed company 7. [BHARTIARTL-NSE-06#p6] At the same time, the threat landscape is evolving at machine speed, with nation state and financially-motivated attackers increasingly leveraging AI to probe, target, and weaponize vulnerabilities in minutes. [BHARTIARTL-NSE-38#p7] Price record: BHARTIARTL trailed the NIFTY 50 by 7.1 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "Africa maintained its trajectory of solid performance with constant currency revenue growth of 5.8%.",
@@ -5326,9 +5494,29 @@
               "topic": "risks",
               "source_url": "https://nsearchives.nseindia.in/corporate/SAKSHIKAPUR_25122025230148_TataSteel.pdf",
               "reliability": 0.95
+            },
+            {
+              "quote": "TATASTEEL closed 17.4% below its 120-day high on 2026-12-08.",
+              "passage_id": "PRICE-TATASTEEL#drawdown_120",
+              "doc_id": "PRICE-TATASTEEL",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            },
+            {
+              "quote": "TATASTEEL trailed the NIFTY 50 by 14.7 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-TATASTEEL#rel_strength_20",
+              "doc_id": "PRICE-TATASTEEL",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
             }
           ],
-          "text": "Details of the litigation are provided in the table below: [TATASTEEL-NSE-13#p1]",
+          "text": "Details of the litigation are provided in the table below: [TATASTEEL-NSE-13#p1] Price record: TATASTEEL closed 17.4% below its 120-day high on 2026-12-08. TATASTEEL trailed the NIFTY 50 by 14.7 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "Sizable growth investments will keep Tata Steel's debt elevated.",
@@ -5595,9 +5783,29 @@
               "topic": "balance sheet",
               "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_05022026160855_NSEBSEINVESTORPRESENTATION.pdf",
               "reliability": 0.95
+            },
+            {
+              "quote": "TMPV closed 33.4% below its 120-day high on 2026-12-08.",
+              "passage_id": "PRICE-TMPV#drawdown_120",
+              "doc_id": "PRICE-TMPV",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
+            },
+            {
+              "quote": "TMPV trailed the NIFTY 50 by 13.8 percentage points over the 20 trading days to 2026-12-08.",
+              "passage_id": "PRICE-TMPV#rel_strength_20",
+              "doc_id": "PRICE-TMPV",
+              "topic": "price",
+              "source_url": null,
+              "reliability": null,
+              "source_kind": "price_record",
+              "source": "Price record"
             }
           ],
-          "text": "And we ended up at the better end of our cash guidance, with full year cash loss just over GBP2.2 billion versus a minus GBP2.2 billion to minus GBP2.5 billion range. [TMPV-NSE-33#p23] • Free cash flow is defined as net cash generated from operating activities (including repurchase financing) less net cash used in automotive investing activities, including realised profit/ loss on sale of mutual funds and excluding investments in consolidated entities, M&A linked asset purchases and movements in financial investments, and after net finance expenses (including interest on leases) and fees paid • Presentation format: The financial data provided represent the details on consolidated segment level. [TMPV-NSE-47#p8] • Free cash flow is defined as net cash generated from operating activities less net cash used Accounting Standards in automotive investing activities, including realised profit/ loss on sale of mutual funds and • Financials (other than JLR) contained in the presentation are as per IndAS excluding investments in consolidated entities, M&A linked asset purchases and • Results of Jaguar Land Rover Automotive plc are presented under IFRS as movements in financial investments, and after net finance expenses (including interest on adopted for use in the UK. [TMPV-NSE-11#p12]",
+          "text": "And we ended up at the better end of our cash guidance, with full year cash loss just over GBP2.2 billion versus a minus GBP2.2 billion to minus GBP2.5 billion range. [TMPV-NSE-33#p23] • Free cash flow is defined as net cash generated from operating activities (including repurchase financing) less net cash used in automotive investing activities, including realised profit/ loss on sale of mutual funds and excluding investments in consolidated entities, M&A linked asset purchases and movements in financial investments, and after net finance expenses (including interest on leases) and fees paid • Presentation format: The financial data provided represent the details on consolidated segment level. [TMPV-NSE-47#p8] • Free cash flow is defined as net cash generated from operating activities less net cash used Accounting Standards in automotive investing activities, including realised profit/ loss on sale of mutual funds and • Financials (other than JLR) contained in the presentation are as per IndAS excluding investments in consolidated entities, M&A linked asset purchases and • Results of Jaguar Land Rover Automotive plc are presented under IFRS as movements in financial investments, and after net finance expenses (including interest on adopted for use in the UK. [TMPV-NSE-11#p12] Price record: TMPV closed 33.4% below its 120-day high on 2026-12-08. TMPV trailed the NIFTY 50 by 13.8 percentage points over the 20 trading days to 2026-12-08.",
           "argued_by": "rules",
           "answers": {
             "target": "Domestic business continues to witness robust demand, and we will accelerate growth through exciting launches and innovations.",

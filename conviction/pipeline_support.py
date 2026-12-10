@@ -14,9 +14,12 @@ from .agents import (
 )
 from .config import STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .forecast import index_label
+from .price_bear import add_to_bear
 
 
-def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]) -> dict:
+def _reasoning(
+    forecast: dict, pack: EvidencePack, arguments: Sequence[Argument], as_of: str = ""
+) -> dict:
     """The debate behind one company's probability, with every claim traceable.
 
     Each side lists the claims it actually argued from, as the exact quote and the
@@ -53,6 +56,8 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
 
     bull, bear = side("bull"), side("bear")
     bear["answers"] = _rebuttal(bull, bear, pack.stats)
+    # the price record is added after the rebuttal, so what the bear answers is unchanged
+    bear = add_to_bear(bear, pack.company, pack.stats.to_dict(), as_of)
     risk_argument = next((a for a in arguments if a.agent == "risk"), None)
     points = []
     if risk_argument and risk_argument.text.startswith("Risk flags: "):

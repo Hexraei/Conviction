@@ -50,6 +50,11 @@ function reg(q) { REG.push(q); return REG.length - 1; }
 function claimHtml(claim) {
   const source = safeUrl(claim.source_url)
     ? ` <a href="${safeUrl(claim.source_url)}" target="_blank" rel="noopener">source</a>` : "";
+  if (claim.source_kind === "price_record") {
+    return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
+           `<p class="note"><span class="pill">price record</span> <button type="button" class="lnk mono" data-q="${reg(claim)}">${esc(claim.passage_id)}</button> ` +
+           `from the committed prices, not a document</p></div>`;
+  }
   return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
          `<p class="note"><button type="button" class="lnk mono" data-q="${reg(claim)}">${esc(claim.passage_id)}</button> ` +
          `verified quote from ${esc(claim.doc_id)}${/#p(\d+)$/.test(claim.passage_id || "") ? `, passage ${esc(claim.passage_id.match(/#p(\d+)$/)[1])}` : ""}${source}</p></div>`;
@@ -285,7 +290,7 @@ function renderReasoning(data) {
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
       $("meta-" + key).innerHTML = (claims.length
-        ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>evidence</b>${claims.length} quote${claims.length === 1 ? "" : "s"}</span></span>`
+        ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>evidence</b>${claims.filter(c => c.source_kind !== "price_record").length} quote${claims.filter(c => c.source_kind !== "price_record").length === 1 ? "" : "s"}${claims.some(c => c.source_kind === "price_record") ? `, ${claims.filter(c => c.source_kind === "price_record").length} from the price record` : ""}</span></span>`
         : `<span class="kv"><span><b>stance</b>no case</span></span>`) + by(side);
       if (!claims.length) {
         const rejected = /^Screened and rejected/.test(side && side.text || "") ? `<p class="note">${esc(side.text)}</p>` : "";
@@ -638,6 +643,17 @@ let SHOW_ALL = false;
 
 // ---- the drawer: one click from any number to the sentence behind it -----------------
 function openDrawer(q) {
+  if (q.source_kind === "price_record") {
+    $("drawer-body").innerHTML = `<blockquote>${esc(q.quote)}</blockquote>` +
+      `<p class="kv"><span><b>record</b>${esc(q.passage_id)}</span><span><b>kind</b>price record, not a document</span></p>` +
+      `<p>This sentence is written from the committed price history for ${esc(String(q.doc_id || "").replace("PRICE-", ""))}, and recomputing it from those prices gives the same sentence. It was never read from a filing or a news item, so it has no passage in the document corpus.</p>`;
+    OPENER = document.activeElement;
+    setBackgroundInert(true);
+    $("scrim").hidden = false;
+    $("drawer").hidden = false;
+    $("drawer").focus();
+    return;
+  }
   const all = (DATA.citations || {}).verified || [];
   const hit = all.find(c => c.passage_id === q.passage_id && c.quote === q.quote) || all.find(c => c.passage_id === q.passage_id);
   const span = hit && hit.span ? `characters ${esc(hit.span[0])}–${esc(hit.span[1])} of the passage` : "span not recorded for this quote";
