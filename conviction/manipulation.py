@@ -29,6 +29,7 @@ opinion about the direction of a sentence.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -91,7 +92,21 @@ _SCREEN_MEMO: dict[tuple, tuple[str, list[Finding]]] = {}
 
 
 def _memo_key(d: Doc) -> tuple:
-    return (d.doc_id, d.kind, d.source, round(float(d.reliability), 6), d.company or "", d.text)
+    """Everything the document's verdict can depend on, including its screen-time extra.
+
+    The extra matters: a shock or a drill annotates the document it adds (injection spans,
+    hidden characters removed) and the same text screens differently with and without those
+    annotations, so the key carries them too.
+    """
+    return (
+        d.doc_id,
+        d.kind,
+        d.source,
+        round(float(d.reliability), 6),
+        d.company or "",
+        d.text,
+        json.dumps(d.extra, sort_keys=True, default=str),
+    )
 
 
 def clear_screen_memo() -> None:
@@ -115,6 +130,13 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
         cached = _SCREEN_MEMO.get(key) if key is not None else None
         if cached is not None:
             fate, doc_findings = cached
+            # Screening records where the instruction-shaped spans sit on the document, and
+            # the corpus reads that annotation when it chunks. Reusing a verdict has to put
+            # the annotation back, or the passage the screen excluded comes back as evidence.
+            for f in doc_findings:
+                spans = (f.evidence or {}).get("spans")
+                if f.kind == "prompt_injection" and spans:
+                    d.extra["injection_spans"] = [tuple(s) for s in spans]
         else:
             fate, doc_findings = _screen_document(d, hype_docs)
             if key is not None:

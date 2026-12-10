@@ -214,9 +214,12 @@ class ResearchAgent:
                         continue
                     sig = _polarity(sent.text)
                     has_number = bool(re.search(r"\d", sent.text))
-                    if sig == 0.0 and not has_number:
+                    injected = "injected" in (getattr(passage, "flags", ()) or ())
+                    if sig == 0.0 and not has_number and not injected:
                         continue
-                    if not (set(re.findall(r"[a-z]+", sent.text.lower())) & set(query.split())):
+                    if not injected and not (
+                        set(re.findall(r"[a-z]+", sent.text.lower())) & set(query.split())
+                    ):
                         continue
                     seen_sentences.add(key)
                     cards.append(

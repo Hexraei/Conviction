@@ -277,6 +277,12 @@ def chunk_document(doc: Doc, max_chars: int = 1400) -> list[Passage]:
             if any(start < passage.end and end > passage.start for start, end in spans):
                 passage.status = "quarantined"
                 passage.flags = ("prompt_injection",)
+    if doc.extra.get("injected_at_runtime"):
+        # An item a judge has just typed is read by the desk whatever it says. Its passages
+        # are marked so the evidence filter does not drop them for want of a sentiment word
+        # or a number: the point of the item is that someone asked the desk to look at it.
+        for passage in passages:
+            passage.flags = tuple(passage.flags) + ("injected",)
     return passages
 
 
