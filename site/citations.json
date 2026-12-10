@@ -1,6 +1,8 @@
 {
   "counts": {
     "verified": 340,
+    "distinct": 316,
+    "duplicates_collapsed": 24,
     "blocked": 0
   },
   "verified": [
@@ -839,26 +841,6 @@
       "doc_terms": []
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-08",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
       "claim_id": "C-ONGC-NSE-22#p16-09",
       "text": "PARIVARTAN SCORE (Transition) [Based on quantitative parameters only) FACTORS 2025 OUT OF 100 Audit & Financial Reporting G 11.36 33 Board Independence & Diversity G 9.09 Stakeholders Engagement, Ownership & Control G 6.82 Health & Safety S 6.56 Air Emissions E 6.56 Note: Rating Sensitiveness refers to factors that could have the potential to Weightage: 12.3% impact the ESG profile of the entity.",
       "doc_id": "ONGC-NSE-22",
@@ -1207,44 +1189,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-11",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-12",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
-    },
-    {
       "claim_id": "C-COALINDIA-NSE-45#p9-14",
       "text": "f Nature of consideration - whether Cash Consideration cash consideration or share swap 30% Equity and details of the same (equity infusion of ₹ 3,132.96 Crore) 70% Debt g Cost of subscription / price at 50,000 equity share of ₹ 10 each which the shares are subscribed (Initial Capital)",
       "doc_id": "COALINDIA-NSE-45",
@@ -1546,26 +1490,6 @@
         "wins",
         "strong",
         "increased"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-09",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
       ]
     },
     {
@@ -1872,44 +1796,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-05",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-06",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
-    },
-    {
       "claim_id": "C-HCLTECH-NSE-24#p4-02",
       "text": "HCLTech doubles down on India as a strategic growth market",
       "doc_id": "HCLTECH-NSE-24",
@@ -2078,44 +1964,6 @@
         "loss",
         "loss"
       ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-03",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-04",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
     },
     {
       "claim_id": "C-WIPRO-NSE-26#p10-01",
@@ -2632,44 +2480,6 @@
         "probe",
         "probe"
       ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-06",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-07",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
     },
     {
       "claim_id": "C-HDFCBANK-NSE-50#p14-11",
@@ -3884,26 +3694,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-07",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
       "claim_id": "C-BAJFINANCE-NSE-18#p4-09",
       "text": "Disclosures in the format pursuant to the SEBI circular dated 15 October 2025, as amended, for fund raising by issuances of Debt Securities by Large Entities.",
       "doc_id": "BAJFINANCE-NSE-18",
@@ -4114,26 +3904,6 @@
         "fall",
         "slump",
         "slump"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-07",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
       ]
     },
     {
@@ -4423,26 +4193,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-07",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
       "claim_id": "C-HINDUNILVR-NSE-13#p1-09",
       "text": "12th February 2026, has approved the following: (a) Acquisition of the balance stake of 49% in Zywie for cash consideration of INR 824 Crores (Indian Rupees Eight Hundred Twenty Four Crores), in accordance with the terms and conditions of the SSSPA ; (b) the sale of Company’s entire 19.8% shareholding in Nutritionalab.",
       "doc_id": "HINDUNILVR-NSE-13",
@@ -4664,44 +4414,6 @@
         "growth",
         "profit"
       ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-07",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-08",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
     },
     {
       "claim_id": "C-LT-NSE-41#p8-09",
@@ -5678,44 +5390,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-07",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-08",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
-    },
-    {
       "claim_id": "C-MARUTI-NSE-40#p16-14",
       "text": "Current assets lnventories 113.t47 69.088 Financial assets Trade receivables s3.360 6s.349 Cash and cash equivalents 633 r.802 Other bank balances l5.l3l 3.684 Other financial assets 3.3 l8 28.638 Other current assets 48.838 32,865 II Total current assets 389,1 t2 28s,234",
       "doc_id": "MARUTI-NSE-40",
@@ -6099,44 +5773,6 @@
         "increase",
         "loss"
       ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-10",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-11",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
     },
     {
       "claim_id": "C-SUNPHARMA-NSE-26#p13-00",
@@ -7016,44 +6652,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-09",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-10",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
-    },
-    {
       "claim_id": "C-TATASTEEL-NSE-12#p8-18",
       "text": "Consequently, we expect Tata Steel's adjusted debt to increase to INR1,100 billion in fiscal 2028 (ending March 31)--about INR350 billion higher than our previous forecast.",
       "doc_id": "TATASTEEL-NSE-12",
@@ -7190,8 +6788,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Since 2000, India’s economy has maintained robust growth averaging over 6% annually, with further strong growth expected to continue.",
       "span": [
-        1880,
-        2013
+        1882,
+        2015
       ],
       "kind": "number",
       "verified": true,
@@ -7217,8 +6815,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Steel demand has also expanded significantly, making India one of the few growth markets in the global steel industry.",
       "span": [
-        2014,
-        2132
+        2016,
+        2134
       ],
       "kind": "statement",
       "verified": true,
@@ -7244,8 +6842,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Government steel policies continue to support the growth of domestic steelmakers.",
       "span": [
-        2133,
-        2214
+        2135,
+        2216
       ],
       "kind": "statement",
       "verified": true,
@@ -7271,8 +6869,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "The credit ratings reflect JSW’s strong profitability backed by efficient production processes, solid domestic business foundation, and favorable domestic business environment with high growth potential.",
       "span": [
-        2215,
-        2418
+        2217,
+        2420
       ],
       "kind": "statement",
       "verified": true,
@@ -7298,8 +6896,8 @@
       "passage_id": "JSWSTEEL-NSE-04#p6",
       "quote": "Despite the persistent uncertainties surrounding the global economic environment, the economy of India, which is in its demographic dividend phase, is expected to maintain firm growth against the backdrop of the domestic demanddriven economic structure and the economic policy initiatives under the Modi administration.",
       "span": [
-        2206,
-        2525
+        2211,
+        2531
       ],
       "kind": "statement",
       "verified": true,
@@ -7325,8 +6923,8 @@
       "passage_id": "JSWSTEEL-NSE-04#p6",
       "quote": "Steel demand comes from a broad range of sectors, particularly infrastructure projects such as railway, bridge and energy facility construction, and is likely to expand in proportion to economic growth over the medium to long term.",
       "span": [
-        2526,
-        2757
+        2532,
+        2763
       ],
       "kind": "statement",
       "verified": true,
@@ -7420,8 +7018,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Rationale (1) JSW Steel Limited (JSW) is one of India’s largest steel manufacturers, operating six steel plants at home and one in the United States, and ranking among the world’s top producers of crude steel.",
       "span": [
-        1102,
-        1311
+        1104,
+        1313
       ],
       "kind": "number",
       "verified": true,
@@ -7600,8 +7198,8 @@
       "passage_id": "JSWSTEEL-NSE-06#p14",
       "quote": "Leverage to Improve: We expect JSWS's EBITDA net leverage, including proportionate consolidation of JKSL, to reduce to 2.6x in FY26 and 2.1x in FY27 (FY25: 4.0x).",
       "span": [
-        3642,
-        3804
+        3643,
+        3805
       ],
       "kind": "number",
       "verified": true,
@@ -7923,26 +7521,6 @@
       ]
     },
     {
-      "claim_id": "C-MACRO-2-01#p0-09",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
       "claim_id": "C-ULTRACEMCO-NSE-54#p8-10",
       "text": "Rohit Agarwal, Chartered appointment) Accountant, has around 21 years of post- qualification experience across mining, metals, power, and manufacturing sectors in finance, internal audit, risk management, forensics, ethics and governance functions.",
       "doc_id": "ULTRACEMCO-NSE-54",
@@ -8194,44 +7772,6 @@
         "approved",
         "approved"
       ]
-    },
-    {
-      "claim_id": "C-MACRO-2-01#p0-09",
-      "text": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "doc_id": "MACRO-2-01",
-      "passage_id": "MACRO-2-01#p0",
-      "quote": "Nifty 2027 Outlook: Will Benchmark Index Cross 29,000?",
-      "span": [
-        0,
-        54
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZFAzZG9saXc0RFNtUmFlbDd6U2RPOWpJODRzRV9waTZ3WEMwTXIzemdfSU11M3MtSWxPVXI1em8xYzd3ZFJKWDlmRS1xOG1udkxzNDRicGR5MjluSE03a2FCcjF1TmIzbk5YSFlQY0p3aVBKZHRyYTRzRm9WMURxUGFRTXJsRFZHTjEyZ0NLelMtX2lzbS1tamRnNkJOQXlfTFVlSmMwc1VfbkFiTjNGYmZPaTZKdUJzNFhzNmRNM0dQQTduUVNnbjNFMVZUbUxtVld0aVZ6S1ZyMW9JWFFKM0lqbVHSAewBQVVfeXFMTjVmRWR0cnlfQ3lqZ3hkX0k5YjZHb2I3dlUtZTE0QXVNcXJsNHhCMnozUGMtWW9zOWpoXzM5czZYMmZscVdidlgxcWxmSHFzZVNFX2lZVzB6U21MRmJmWExKckFDY1gxYnpiRENUdnFBeG5sRWdXbElrV0hsMnRHNmtjd29WQXpKNDU4dmVjNUs5TWZCYURvY0lpc3hhcklEMVZmUnBzRENqMjdxUlVPTXJnckI4ZjByZ2VHMXgtQU9uTzZTRlhiMEEtLUxaeTVDY0NXWWx5ZVNGMkZXczh6TG0zcHpLelFRYzkybEY?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.5,
-      "doc_terms": [
-        "profit"
-      ]
-    },
-    {
-      "claim_id": "C-MACRO-2-02#p0-10",
-      "text": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "doc_id": "MACRO-2-02",
-      "passage_id": "MACRO-2-02#p0",
-      "quote": "Stock market outlook today, 9 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint.",
-      "span": [
-        0,
-        128
-      ],
-      "kind": "number",
-      "verified": true,
-      "check": "verbatim span + numbers grounded",
-      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOGVqTDRFVFJYQTlCQzNEbVFGN0M4UTN3N2FLVEg1QjEta3c0ajllMmR4aURMQzhkNDJqanQ0THpHbms4eDNuUWV3eWQ5VUUweUJfa2ZkSEFMNnEydUMtaFFkR0w3RV9vUTNLSVVWb3FLdkdnaDJRZkRycGZ3cmZRWmxMeTVyWjJEbDZDN0xnTVF3Vmh6V20tNUtjeVJ0ZFhRNXlHdEhXZk5uWV90T3doZ01NOF9xQlk0MGNvYmNhSElER05kS0FPRE5xSFRmVWtHTklJMEZHdkNlcDRZVnNyUWJ0TjZXbzVEeGYwMHNOc05NTG84OC1zb1VnTXpUUW1UdTNnRzd4YlRtZ9IBjwJBVV95cUxNQzdGVjFPUFNDcWFMYTNJNElmLW5MTWRqNkhLbTU0bThGbG5CVWJGOTB0TElDa2xmWE42LVUzNUNJYVUyRGNGVFdmdVJYcC1VNGU5cWtOUV93NGxPZWtLc2lLcExNaDdpRXNyazJQOWw3WFZrWkxtV3Y1X3l3WkpzZzlyMWp2WkZoUllFbmdSSGVyUVhKc2VLM3JwSTlIWUV4dUx0WWxJbTdIckQ2QlhuZFM2OHNUbEExcklBYUtnTURXZF9aMERpVl9UWXA2LW05bjJNbFhBWDA1UVlkV1V6TXhFaTd1RmhYbUMybV9sSTQwUzhZTUg2SXl4eG5fSWhfSEd4R3p4dm51YzlYYkdv?oc=5",
-      "fetched_at": "2026-12-10T00:45:37+05:30",
-      "doc_signal": 0.0,
-      "doc_terms": []
     },
     {
       "claim_id": "C-POWERGRID-NSE-35#p4-00",

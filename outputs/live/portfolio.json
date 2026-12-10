@@ -5,99 +5,99 @@
       "company": "HINDUNILVR",
       "sector": "Consumer Staples",
       "weight": 0.08,
-      "probability": 0.6735,
-      "edge_over_base": 0.2442,
+      "probability": 0.6014,
+      "edge_over_base": 0.1721,
       "annualised_vol": 0.2589,
       "paper_notional_inr": 80000
     },
     {
       "company": "SBIN",
       "sector": "Financials",
-      "weight": 0.0681,
-      "probability": 0.6155,
-      "edge_over_base": 0.1862,
+      "weight": 0.07,
+      "probability": 0.558,
+      "edge_over_base": 0.1287,
       "annualised_vol": 0.2362,
-      "paper_notional_inr": 68083
+      "paper_notional_inr": 70029
     },
     {
       "company": "HDFCBANK",
       "sector": "Financials",
-      "weight": 0.0681,
-      "probability": 0.6092,
-      "edge_over_base": 0.1799,
+      "weight": 0.07,
+      "probability": 0.5498,
+      "edge_over_base": 0.1205,
       "annualised_vol": 0.258,
-      "paper_notional_inr": 68083
+      "paper_notional_inr": 70029
     },
     {
       "company": "ICICIBANK",
       "sector": "Financials",
-      "weight": 0.0615,
-      "probability": 0.5322,
-      "edge_over_base": 0.1029,
+      "weight": 0.068,
+      "probability": 0.5047,
+      "edge_over_base": 0.0754,
       "annualised_vol": 0.2768,
-      "paper_notional_inr": 61490
-    },
-    {
-      "company": "AXISBANK",
-      "sector": "Financials",
-      "weight": 0.0523,
-      "probability": 0.5168,
-      "edge_over_base": 0.0875,
-      "annualised_vol": 0.2765,
-      "paper_notional_inr": 52344
-    },
-    {
-      "company": "ITC",
-      "sector": "Consumer Staples",
-      "weight": 0.0598,
-      "probability": 0.511,
-      "edge_over_base": 0.0817,
-      "annualised_vol": 0.2655,
-      "paper_notional_inr": 59808
-    },
-    {
-      "company": "HCLTECH",
-      "sector": "Information Technology",
-      "weight": 0.0563,
-      "probability": 0.5337,
-      "edge_over_base": 0.1044,
-      "annualised_vol": 0.3606,
-      "paper_notional_inr": 56270
-    },
-    {
-      "company": "DRREDDY",
-      "sector": "Health Care",
-      "weight": 0.0507,
-      "probability": 0.4925,
-      "edge_over_base": 0.0632,
-      "annualised_vol": 0.2421,
-      "paper_notional_inr": 50737
-    },
-    {
-      "company": "TCS",
-      "sector": "Information Technology",
-      "weight": 0.0397,
-      "probability": 0.4978,
-      "edge_over_base": 0.0685,
-      "annualised_vol": 0.3356,
-      "paper_notional_inr": 39671
+      "paper_notional_inr": 68031
     },
     {
       "company": "LT",
       "sector": "Industrials",
-      "weight": 0.0377,
-      "probability": 0.4704,
-      "edge_over_base": 0.0411,
+      "weight": 0.0696,
+      "probability": 0.481,
+      "edge_over_base": 0.0517,
       "annualised_vol": 0.2119,
-      "paper_notional_inr": 37697
+      "paper_notional_inr": 69611
+    },
+    {
+      "company": "ITC",
+      "sector": "Consumer Staples",
+      "weight": 0.0539,
+      "probability": 0.4795,
+      "edge_over_base": 0.0502,
+      "annualised_vol": 0.2655,
+      "paper_notional_inr": 53946
+    },
+    {
+      "company": "DRREDDY",
+      "sector": "Health Care",
+      "weight": 0.0482,
+      "probability": 0.4702,
+      "edge_over_base": 0.0409,
+      "annualised_vol": 0.2421,
+      "paper_notional_inr": 48200
+    },
+    {
+      "company": "AXISBANK",
+      "sector": "Financials",
+      "weight": 0.0419,
+      "probability": 0.4757,
+      "edge_over_base": 0.0464,
+      "annualised_vol": 0.2765,
+      "paper_notional_inr": 41911
+    },
+    {
+      "company": "SUNPHARMA",
+      "sector": "Health Care",
+      "weight": 0.0438,
+      "probability": 0.4606,
+      "edge_over_base": 0.0313,
+      "annualised_vol": 0.2037,
+      "paper_notional_inr": 43840
+    },
+    {
+      "company": "TCS",
+      "sector": "Information Technology",
+      "weight": 0.0304,
+      "probability": 0.4651,
+      "edge_over_base": 0.0358,
+      "annualised_vol": 0.3356,
+      "paper_notional_inr": 30435
     }
   ],
-  "cash_weight": 0.4258,
-  "invested_weight": 0.5742,
-  "expected_excess_return_horizon": 0.0147,
-  "annualised_vol": 0.1007,
-  "estimated_max_drawdown_horizon": 0.0454,
-  "estimated_sharpe": 1.84,
+  "cash_weight": 0.424,
+  "invested_weight": 0.576,
+  "expected_excess_return_horizon": 0.0098,
+  "annualised_vol": 0.0943,
+  "estimated_max_drawdown_horizon": 0.0797,
+  "estimated_sharpe": 1.31,
   "de_risked_on_drawdown_limit": false,
   "limits": {
     "max_position": 0.08,
@@ -118,38 +118,314 @@
   "assumptions": {
     "correlation": 0.35,
     "edge_to_excess_return": "20% excess return per 100pp of probability edge, capped at 8% per name",
-    "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model"
+    "drawdown_estimate": "horizon vol x 3.0, a stated heuristic not a model"
   },
   "stress_tests": [
     {
       "scenario": "policy rate hike +100bps",
-      "portfolio_impact": -0.0406,
-      "impact_pct_of_invested": -0.0707,
+      "portfolio_impact": -0.0391,
+      "impact_pct_of_invested": -0.0679,
       "note": "every holding marked down; high-volatility names marked down harder"
     },
     {
       "scenario": "largest sector -15%",
       "portfolio_impact": -0.0505,
-      "impact_pct_of_invested": -0.0879,
+      "impact_pct_of_invested": -0.0877,
       "note": "the book's heaviest sector is shocked on its own"
     },
     {
       "scenario": "momentum reversal",
-      "portfolio_impact": -0.0827,
-      "impact_pct_of_invested": -0.1441,
+      "portfolio_impact": -0.0834,
+      "impact_pct_of_invested": -0.1448,
       "note": "the names the score liked most fall hardest"
     },
     {
       "scenario": "liquidity gap",
-      "portfolio_impact": -0.0287,
+      "portfolio_impact": -0.0288,
       "impact_pct_of_invested": -0.05,
       "note": "a flat 5% exit cost on the whole book"
     },
     {
       "scenario": "fake fraud headline on the largest holding",
       "portfolio_impact": -0.0299,
-      "impact_pct_of_invested": -0.052,
+      "impact_pct_of_invested": -0.0519,
       "note": "the biggest position is hit and the desk is assumed not to sell instantly"
     }
-  ]
+  ],
+  "exit_rule": {
+    "threshold": 0.2,
+    "rule": "a held name EXIT_DRAWDOWN or more below its own high leaves at the next rebalance",
+    "checked": 10,
+    "exits": [
+      {
+        "company": "ITC",
+        "drawdown_from_peak": 0.3591,
+        "peak": 470.91,
+        "last": 301.8,
+        "reason": "35.9% below its own high over the visible window"
+      },
+      {
+        "company": "HCLTECH",
+        "drawdown_from_peak": 0.2206,
+        "peak": 1995.1,
+        "last": 1555.0,
+        "reason": "22.1% below its own high over the visible window"
+      }
+    ],
+    "floor": 0.5,
+    "blocked": [
+      {
+        "company": "ITC",
+        "drawdown_from_peak": 0.3591,
+        "peak": 470.91,
+        "last": 301.8,
+        "reason": "35.9% below its own high over the visible window",
+        "weight": 0.0528,
+        "blocked_by": "invested floor"
+      }
+    ],
+    "applied": true,
+    "held": 10
+  },
+  "drawdown_backtest": {
+    "available": true,
+    "steps": 13,
+    "sessions_per_step": 20,
+    "sizing_only": "today's weights applied backwards over the visible history",
+    "estimate_compared": 0.0797,
+    "realised_max_drawdown": 0.0911,
+    "worst_step_drawdown": 0.0773,
+    "mean_step_drawdown": 0.0212,
+    "step_drawdowns": [
+      0.0061,
+      0.012,
+      0.0255,
+      0.0095,
+      0.0773,
+      0.0136,
+      0.0268,
+      0.0092,
+      0.0241,
+      0.0187,
+      0.0252,
+      0.0241,
+      0.0038
+    ],
+    "steps_over_estimate": 0,
+    "invested": 0.5758
+  },
+  "drawdown_rule_test": {
+    "available": true,
+    "book": "the book as it was built, before the exit rule",
+    "names": 10,
+    "invested": 0.5892,
+    "estimate": 0.083,
+    "steps": 13,
+    "without_rule": {
+      "realised_max_drawdown": 0.092,
+      "worst_step_drawdown": 0.0743,
+      "mean_step_drawdown": 0.0208,
+      "steps_over_estimate": 0
+    },
+    "with_rule": {
+      "realised_max_drawdown": 0.0845,
+      "worst_step_drawdown": 0.0739,
+      "mean_step_drawdown": 0.0203,
+      "steps_over_estimate": 0,
+      "invested_at_end": 0.5409,
+      "exits": [
+        {
+          "company": "HCLTECH",
+          "date": "2025-10-31",
+          "drawdown_from_peak": 0.2274
+        }
+      ],
+      "blocked_by_floor": [
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.318,
+          "blocked_by": "invested floor",
+          "date": "2026-01-28"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.321,
+          "blocked_by": "invested floor",
+          "date": "2026-02-25"
+        },
+        {
+          "company": "HINDUNILVR",
+          "weight": 0.08,
+          "drawdown_from_peak": 0.2296,
+          "blocked_by": "invested floor",
+          "date": "2026-03-27"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2534,
+          "blocked_by": "invested floor",
+          "date": "2026-03-27"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.3742,
+          "blocked_by": "invested floor",
+          "date": "2026-03-27"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2309,
+          "blocked_by": "invested floor",
+          "date": "2026-04-29"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.3284,
+          "blocked_by": "invested floor",
+          "date": "2026-04-29"
+        },
+        {
+          "company": "HINDUNILVR",
+          "weight": 0.08,
+          "drawdown_from_peak": 0.2002,
+          "blocked_by": "invested floor",
+          "date": "2026-05-29"
+        },
+        {
+          "company": "SBIN",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2145,
+          "blocked_by": "invested floor",
+          "date": "2026-05-29"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2649,
+          "blocked_by": "invested floor",
+          "date": "2026-05-29"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.3908,
+          "blocked_by": "invested floor",
+          "date": "2026-05-29"
+        },
+        {
+          "company": "HINDUNILVR",
+          "weight": 0.08,
+          "drawdown_from_peak": 0.201,
+          "blocked_by": "invested floor",
+          "date": "2026-06-29"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2113,
+          "blocked_by": "invested floor",
+          "date": "2026-06-29"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.3827,
+          "blocked_by": "invested floor",
+          "date": "2026-06-29"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2699,
+          "blocked_by": "invested floor",
+          "date": "2026-07-27"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.393,
+          "blocked_by": "invested floor",
+          "date": "2026-07-27"
+        },
+        {
+          "company": "HINDUNILVR",
+          "weight": 0.08,
+          "drawdown_from_peak": 0.2461,
+          "blocked_by": "invested floor",
+          "date": "2026-08-24"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2803,
+          "blocked_by": "invested floor",
+          "date": "2026-08-24"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.4273,
+          "blocked_by": "invested floor",
+          "date": "2026-08-24"
+        },
+        {
+          "company": "HINDUNILVR",
+          "weight": 0.08,
+          "drawdown_from_peak": 0.2818,
+          "blocked_by": "invested floor",
+          "date": "2026-09-22"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.2708,
+          "blocked_by": "invested floor",
+          "date": "2026-09-22"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.4356,
+          "blocked_by": "invested floor",
+          "date": "2026-09-22"
+        },
+        {
+          "company": "HINDUNILVR",
+          "weight": 0.08,
+          "drawdown_from_peak": 0.321,
+          "blocked_by": "invested floor",
+          "date": "2026-10-22"
+        },
+        {
+          "company": "SBIN",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.21,
+          "blocked_by": "invested floor",
+          "date": "2026-10-22"
+        },
+        {
+          "company": "HDFCBANK",
+          "weight": 0.0707,
+          "drawdown_from_peak": 0.3148,
+          "blocked_by": "invested floor",
+          "date": "2026-10-22"
+        },
+        {
+          "company": "ITC",
+          "weight": 0.0528,
+          "drawdown_from_peak": 0.4502,
+          "blocked_by": "invested floor",
+          "date": "2026-10-22"
+        }
+      ]
+    },
+    "floor": 0.5,
+    "note": "with the rule the book ends 54.1% invested against 58.9%, so part of the smaller drawdown is the smaller book; 26 exit(s) were blocked by the 50% floor"
+  }
 }

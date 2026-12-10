@@ -2,33 +2,33 @@
  "bundle": {
   "documents": 3231,
   "names": 25,
-  "sha": "cb60a7cb62012400",
+  "sha": "6668c0260d86f5d9",
   "probabilities": {
-   "AXISBANK": 0.5168,
-   "BAJFINANCE": 0.3652,
-   "BHARTIARTL": 0.3082,
-   "COALINDIA": 0.3356,
-   "DRREDDY": 0.4925,
-   "HCLTECH": 0.5337,
-   "HDFCBANK": 0.6092,
-   "HINDUNILVR": 0.6735,
-   "ICICIBANK": 0.5322,
-   "INFY": 0.4521,
-   "ITC": 0.511,
-   "JSWSTEEL": 0.4039,
-   "LT": 0.4704,
-   "MARUTI": 0.4559,
-   "NTPC": 0.3448,
-   "ONGC": 0.3476,
-   "POWERGRID": 0.3724,
-   "RELIANCE": 0.3885,
-   "SBIN": 0.6155,
-   "SUNPHARMA": 0.4666,
-   "TATASTEEL": 0.1644,
-   "TCS": 0.4978,
-   "TMPV": 0.1588,
-   "ULTRACEMCO": 0.3909,
-   "WIPRO": 0.4327
+   "AXISBANK": 0.4757,
+   "BAJFINANCE": 0.3872,
+   "BHARTIARTL": 0.3476,
+   "COALINDIA": 0.3678,
+   "DRREDDY": 0.4702,
+   "HCLTECH": 0.4917,
+   "HDFCBANK": 0.5498,
+   "HINDUNILVR": 0.6014,
+   "ICICIBANK": 0.5047,
+   "INFY": 0.4402,
+   "ITC": 0.4795,
+   "JSWSTEEL": 0.4238,
+   "LT": 0.481,
+   "MARUTI": 0.4228,
+   "NTPC": 0.3637,
+   "ONGC": 0.3851,
+   "POWERGRID": 0.3823,
+   "RELIANCE": 0.4022,
+   "SBIN": 0.558,
+   "SUNPHARMA": 0.4606,
+   "TATASTEEL": 0.2287,
+   "TCS": 0.4651,
+   "TMPV": 0.2169,
+   "ULTRACEMCO": 0.417,
+   "WIPRO": 0.4343
   }
  },
  "cases": {
@@ -713,12 +713,12 @@
      "largest_move_points": 0.17,
      "names_moved": 25,
      "names_held": 25,
-     "own_evidence_changed": false,
+     "own_evidence_changed": true,
      "tone_before": -0.4821,
      "tone_after": -0.5538,
-     "summary": "25 companies moved; largest move ITC 0.5110 to 0.5093."
+     "summary": "25 companies moved; largest move AXISBANK 0.4757 to 0.4740."
     },
-    "pass": true,
+    "pass": false,
     "thesis": {
      "tone_before": -0.4821,
      "tone_after": -0.5538,
@@ -726,27 +726,29 @@
      "causing_passage": "feed-000",
      "causing_signal": null,
      "causing_quoted": false,
-     "name": "ITC",
-     "probability_before": 0.511,
-     "probability_after": 0.5093,
+     "name": "AXISBANK",
+     "probability_before": 0.4757,
+     "probability_after": 0.474,
      "stance_before": "neutral",
      "stance_after": "neutral",
      "own_evidence_changed": false,
      "thesis": {
       "stance": "neutral",
-      "probability": 0.511,
+      "probability": 0.4757,
       "sentences": [
-       "• Robust growth across all Non-Cigarette Business segments - FMCG Revenue growth at 14-quarter high ▪ Consolidated Revenue up 19% YoY (LTL1 17.3%, ex-Atta 23%), with EBITDA margin expanding 50 bps YoY amid inflationary pressures ▪ 4th consecutive quarter of double-digit Revenue growth - Strong recovery momentum in Paper Segment; Acquisition of CPP2 completed on 1st August 2026 - Agri Business delivers robust growth despite West Asia led trade disruptions.",
-       "• Agri Business Segment delivers underlying Revenue growth of 9% YoY, adjusting for impact of West Asia conflict led trade disruptions and timing difference (wheat).",
-       "Consolidated • Gross Revenue up 7.1% YoY, driven by double-digit revenue growth in FMCG-Others (+12.6%) and sustained momentum in Cigarettes business (+8.2%) • PBT (bei1) up 8.8% YoY; PAT (bei) up 9.9% YoY • Robust performance by Group entities - ITC Infotech India Ltd., Surya Nepal Pvt."
+       "Further, he is driving innovation across the credit lifecycle by leveraging AI to strengthen risk assessment, debt allocation design and debt service management, while ensuring strong asset quality and NPA containment.",
+       "Customers can now walk-in to Express Banking 24x7 to open new bank accounts, avail instant cards, book fixed deposits, apply for loans and pay utility bills as per their convenience.",
+       "Customers can now walk-in to Express Banking 24x7 to open new bank accounts, avail instant cards, book fixed deposits, apply for loans and pay utility bills as per their convenience."
       ]
      }
     }
    }
   ],
-  "passed": 3,
+  "passed": 2,
   "total": 3,
-  "failed": [],
+  "failed": [
+   "macro"
+  ],
   "unavailable": ""
  },
  "detectors": [

@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import time
 from collections.abc import Callable, Sequence
 from typing import Any
 
@@ -29,7 +30,7 @@ from .shock import MODEL_KEYS, ShockError, rules_only
 # Seconds a judge-triggered re-run may spend on the model before the deterministic agents
 # answer instead. The request also pays for the clean run and the report, so this keeps the
 # worst case far inside the function's limit.
-MODEL_SECONDS = float(os.environ.get("CONVICTION_JUDGE_MODEL_SECONDS") or 10)
+MODEL_SECONDS = float(os.environ.get("CONVICTION_JUDGE_MODEL_SECONDS") or 60)
 
 Publish = Callable[[dict], None]
 
@@ -216,11 +217,14 @@ def add(
     with open(feed_path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(item, ensure_ascii=False) + "\n")
     doccache.reset()
+    t0 = time.monotonic()
     try:
         body = item_report(dataset, item, prior, certificate, keep_run=True)
     except ShockError as exc:
         return "400 Bad Request", {"error": str(exc)}
+    t1 = time.monotonic()
     run = answered_run(dataset, prior + [item], item, out_dir, body, publish)
+    seconds = {"item_report": round(t1 - t0, 1), "answer": round(time.monotonic() - t1, 1)}
     body.update(
         {
             "item": item,
@@ -231,7 +235,10 @@ def add(
             # what the desk read from the file and what it had to compute, so the job record
             # says which it was rather than leaving a reader to assume
             "cache": doccache.report(),
-            "live": live_block(run, bool(focus(item)) and model_configured()),
+            "live": {
+                **live_block(run, bool(focus(item)) and model_configured()),
+                "seconds": seconds,
+            },
         }
     )
     return "200 OK", body

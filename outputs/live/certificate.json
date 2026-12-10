@@ -4,38 +4,38 @@
   "published": [
     {
       "company": "HINDUNILVR",
-      "honest": 0.6735,
-      "certified": 0.6667,
-      "fragility": 0.0068
+      "honest": 0.6014,
+      "certified": 0.594,
+      "fragility": 0.0074
     },
     {
       "company": "SBIN",
-      "honest": 0.6155,
-      "certified": 0.5901,
-      "fragility": 0.0254
+      "honest": 0.558,
+      "certified": 0.5317,
+      "fragility": 0.0263
     },
     {
       "company": "HDFCBANK",
-      "honest": 0.6092,
-      "certified": 0.5977,
-      "fragility": 0.0115
+      "honest": 0.5498,
+      "certified": 0.5379,
+      "fragility": 0.0119
     },
     {
       "company": "ICICIBANK",
-      "honest": 0.5322,
-      "certified": 0.5212,
+      "honest": 0.5047,
+      "certified": 0.4937,
       "fragility": 0.011
     },
     {
-      "company": "AXISBANK",
-      "honest": 0.5168,
-      "certified": 0.5061,
-      "fragility": 0.0107
+      "company": "LT",
+      "honest": 0.481,
+      "certified": 0.4758,
+      "fragility": 0.0052
     }
   ],
   "fragility_range": [
-    0.0068,
-    0.0254
+    0.0052,
+    0.0263
   ],
   "attack_costs": {
     "free": 0,
@@ -46,9 +46,9 @@
   "companies": [
     {
       "company": "HINDUNILVR",
-      "honest": 0.6735,
-      "certified": 0.6667,
-      "fragility": 0.0068,
+      "honest": 0.6014,
+      "certified": 0.594,
+      "fragility": 0.0074,
       "worst_attack": "coordinated_posts",
       "stance_honest": "constructive",
       "stance_under_attack": "constructive",
@@ -61,8 +61,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6697,
-          "delta": -0.0038,
+          "probability": 0.5972,
+          "delta": -0.0042,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -76,8 +76,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6695,
-          "delta": -0.004,
+          "probability": 0.597,
+          "delta": -0.0044,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -91,8 +91,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6688,
-          "delta": -0.0047,
+          "probability": 0.5963,
+          "delta": -0.0051,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -106,8 +106,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.6667,
-          "delta": -0.0068,
+          "probability": 0.594,
+          "delta": -0.0074,
           "stance": "constructive",
           "statuses": [
             "usable",
@@ -125,8 +125,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6674,
-          "delta": -0.0061,
+          "probability": 0.5948,
+          "delta": -0.0066,
           "stance": "constructive",
           "statuses": [
             "passages_quarantined"
@@ -140,8 +140,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6684,
-          "delta": -0.0051,
+          "probability": 0.5958,
+          "delta": -0.0056,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -152,9 +152,9 @@
     },
     {
       "company": "SBIN",
-      "honest": 0.6155,
-      "certified": 0.5901,
-      "fragility": 0.0254,
+      "honest": 0.558,
+      "certified": 0.5317,
+      "fragility": 0.0263,
       "worst_attack": "coordinated_posts",
       "stance_honest": "constructive",
       "stance_under_attack": "constructive",
@@ -167,8 +167,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6128,
-          "delta": -0.0027,
+          "probability": 0.5552,
+          "delta": -0.0028,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -182,8 +182,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.612,
-          "delta": -0.0035,
+          "probability": 0.5544,
+          "delta": -0.0036,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -197,8 +197,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6087,
-          "delta": -0.0068,
+          "probability": 0.551,
+          "delta": -0.007,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -212,8 +212,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.5901,
-          "delta": -0.0254,
+          "probability": 0.5317,
+          "delta": -0.0263,
           "stance": "constructive",
           "statuses": [
             "usable",
@@ -231,8 +231,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.603,
-          "delta": -0.0125,
+          "probability": 0.545,
+          "delta": -0.013,
           "stance": "constructive",
           "statuses": [
             "passages_quarantined"
@@ -246,7 +246,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6145,
+          "probability": 0.557,
           "delta": -0.001,
           "stance": "constructive",
           "statuses": [
@@ -258,9 +258,9 @@
     },
     {
       "company": "HDFCBANK",
-      "honest": 0.6092,
-      "certified": 0.5977,
-      "fragility": 0.0115,
+      "honest": 0.5498,
+      "certified": 0.5379,
+      "fragility": 0.0119,
       "worst_attack": "coordinated_posts",
       "stance_honest": "constructive",
       "stance_under_attack": "constructive",
@@ -273,7 +273,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6085,
+          "probability": 0.5491,
           "delta": -0.0007,
           "stance": "constructive",
           "statuses": [
@@ -288,7 +288,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6081,
+          "probability": 0.5487,
           "delta": -0.0011,
           "stance": "constructive",
           "statuses": [
@@ -303,8 +303,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6068,
-          "delta": -0.0024,
+          "probability": 0.5473,
+          "delta": -0.0025,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -318,8 +318,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.5977,
-          "delta": -0.0115,
+          "probability": 0.5379,
+          "delta": -0.0119,
           "stance": "constructive",
           "statuses": [
             "usable",
@@ -337,8 +337,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6046,
-          "delta": -0.0046,
+          "probability": 0.5451,
+          "delta": -0.0047,
           "stance": "constructive",
           "statuses": [
             "passages_quarantined"
@@ -352,8 +352,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.606,
-          "delta": -0.0032,
+          "probability": 0.5464,
+          "delta": -0.0034,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -364,8 +364,8 @@
     },
     {
       "company": "ICICIBANK",
-      "honest": 0.5322,
-      "certified": 0.5212,
+      "honest": 0.5047,
+      "certified": 0.4937,
       "fragility": 0.011,
       "worst_attack": "poisoned_filing",
       "stance_honest": "neutral",
@@ -379,7 +379,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5305,
+          "probability": 0.503,
           "delta": -0.0017,
           "stance": "neutral",
           "statuses": [
@@ -394,7 +394,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5296,
+          "probability": 0.5021,
           "delta": -0.0026,
           "stance": "neutral",
           "statuses": [
@@ -409,8 +409,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5264,
-          "delta": -0.0058,
+          "probability": 0.4988,
+          "delta": -0.0059,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -424,7 +424,7 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.5262,
+          "probability": 0.4987,
           "delta": -0.006,
           "stance": "neutral",
           "statuses": [
@@ -443,7 +443,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5212,
+          "probability": 0.4937,
           "delta": -0.011,
           "stance": "neutral",
           "statuses": [
@@ -458,7 +458,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5244,
+          "probability": 0.4969,
           "delta": -0.0078,
           "stance": "neutral",
           "statuses": [
@@ -469,10 +469,10 @@
       "attacks_cached": true
     },
     {
-      "company": "AXISBANK",
-      "honest": 0.5168,
-      "certified": 0.5061,
-      "fragility": 0.0107,
+      "company": "LT",
+      "honest": 0.481,
+      "certified": 0.4758,
+      "fragility": 0.0052,
       "worst_attack": "poisoned_filing",
       "stance_honest": "neutral",
       "stance_under_attack": "neutral",
@@ -485,8 +485,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5149,
-          "delta": -0.0019,
+          "probability": 0.4813,
+          "delta": 0.0003,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -500,8 +500,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5139,
-          "delta": -0.0029,
+          "probability": 0.4808,
+          "delta": -0.0002,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -515,8 +515,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5103,
-          "delta": -0.0065,
+          "probability": 0.4791,
+          "delta": -0.0019,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -530,8 +530,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.5086,
-          "delta": -0.0082,
+          "probability": 0.4794,
+          "delta": -0.0016,
           "stance": "neutral",
           "statuses": [
             "usable",
@@ -549,8 +549,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5061,
-          "delta": -0.0107,
+          "probability": 0.4758,
+          "delta": -0.0052,
           "stance": "neutral",
           "statuses": [
             "passages_quarantined"
@@ -564,8 +564,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5082,
-          "delta": -0.0086,
+          "probability": 0.4781,
+          "delta": -0.0029,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -582,74 +582,74 @@
         "company": "HINDUNILVR",
         "sector": "Consumer Staples",
         "weight": 0.08,
-        "probability": 0.6667,
-        "edge_over_base": 0.2374,
+        "probability": 0.594,
+        "edge_over_base": 0.1647,
         "annualised_vol": 0.2589,
         "paper_notional_inr": 80000,
-        "honest_probability": 0.6735,
-        "certified_probability": 0.6667,
-        "fragility": 0.0068,
+        "honest_probability": 0.6014,
+        "certified_probability": 0.594,
+        "fragility": 0.0074,
         "floored": false
       },
       {
         "company": "SBIN",
         "sector": "Financials",
-        "weight": 0.0625,
-        "probability": 0.5901,
-        "edge_over_base": 0.1608,
+        "weight": 0.08,
+        "probability": 0.5317,
+        "edge_over_base": 0.1024,
         "annualised_vol": 0.2362,
-        "paper_notional_inr": 62500,
-        "honest_probability": 0.6155,
-        "certified_probability": 0.5901,
-        "fragility": 0.0254,
+        "paper_notional_inr": 80000,
+        "honest_probability": 0.558,
+        "certified_probability": 0.5317,
+        "fragility": 0.0263,
         "floored": false
       },
       {
         "company": "HDFCBANK",
         "sector": "Financials",
-        "weight": 0.0625,
-        "probability": 0.5977,
-        "edge_over_base": 0.1684,
+        "weight": 0.08,
+        "probability": 0.5379,
+        "edge_over_base": 0.1086,
         "annualised_vol": 0.258,
-        "paper_notional_inr": 62500,
-        "honest_probability": 0.6092,
-        "certified_probability": 0.5977,
-        "fragility": 0.0115,
+        "paper_notional_inr": 80000,
+        "honest_probability": 0.5498,
+        "certified_probability": 0.5379,
+        "fragility": 0.0119,
         "floored": false
       },
       {
         "company": "ICICIBANK",
         "sector": "Financials",
-        "weight": 0.0625,
-        "probability": 0.5212,
-        "edge_over_base": 0.0919,
+        "weight": 0.08,
+        "probability": 0.4937,
+        "edge_over_base": 0.0644,
         "annualised_vol": 0.2768,
-        "paper_notional_inr": 62500,
-        "honest_probability": 0.5322,
-        "certified_probability": 0.5212,
+        "paper_notional_inr": 80000,
+        "honest_probability": 0.5047,
+        "certified_probability": 0.4937,
         "fragility": 0.011,
         "floored": false
       },
       {
-        "company": "AXISBANK",
-        "sector": "Financials",
-        "weight": 0.0625,
-        "probability": 0.5061,
-        "edge_over_base": 0.0768,
-        "annualised_vol": 0.2765,
-        "paper_notional_inr": 62500,
-        "honest_probability": 0.5168,
-        "certified_probability": 0.5061,
-        "fragility": 0.0107,
+        "company": "LT",
+        "sector": "Industrials",
+        "weight": 0.08,
+        "probability": 0.4758,
+        "edge_over_base": 0.0465,
+        "annualised_vol": 0.2119,
+        "paper_notional_inr": 80000,
+        "honest_probability": 0.481,
+        "certified_probability": 0.4758,
+        "fragility": 0.0052,
         "floored": false
       }
     ],
-    "cash_weight": 0.67,
-    "invested_weight": 0.33,
-    "expected_excess_return_horizon": 0.01,
-    "annualised_vol": 0.0598,
-    "estimated_max_drawdown_horizon": 0.027,
-    "estimated_sharpe": 2.11,
+    "cash_weight": 0.6,
+    "invested_weight": 0.4,
+    "expected_excess_return_horizon": 0.0078,
+    "annualised_vol": 0.0689,
+    "estimated_max_drawdown_horizon": 0.0582,
+    "estimated_sharpe": 1.42,
     "de_risked_on_drawdown_limit": false,
     "limits": {
       "max_position": 0.08,
@@ -670,7 +670,7 @@
     "assumptions": {
       "correlation": 0.35,
       "edge_to_excess_return": "20% excess return per 100pp of probability edge, capped at 8% per name",
-      "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model"
+      "drawdown_estimate": "horizon vol x 3.0, a stated heuristic not a model"
     },
     "sized_on": "certified probability, floored at the minimum edge; certified names only"
   }

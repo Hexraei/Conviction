@@ -477,6 +477,14 @@ def _debate(
         if getattr(model, "key_rejected", False):
             out["stop"] = f"key refused by the provider: {model.last_error}"
         elif out["argued_by"][company] == "rules":
+            # a side the model declined to argue is a result, not a dead provider: only a
+            # provider that stopped answering, twice running, ends the run
+            if not any(
+                (not r.ok) and (r.note or "").startswith("provider unavailable")
+                for r in result["records"]
+            ):
+                failures = 0
+                continue
             failures += 1
             if failures >= 2:
                 out["stop"] = (

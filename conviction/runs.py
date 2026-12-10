@@ -20,7 +20,7 @@ from .adapter import load_dataset
 
 # RULE: bump this whenever the prompt text changes. The key does not hash the prompt, so an edit
 # under the same version would serve a stored run argued from the old prompt.
-PROMPT_VERSION = "debate-v1"
+PROMPT_VERSION = "debate-v2"
 
 
 def cache_key(item: dict, dataset: str) -> str:

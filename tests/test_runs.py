@@ -12,7 +12,7 @@ import offline  # noqa: F401 - clears any real key before anything else
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from conviction import runs  # noqa: E402
+from conviction import rerun, runs  # noqa: E402
 
 ITEM = {
     "kind": "news",
@@ -76,6 +76,40 @@ class StoredRuns(unittest.TestCase):
         other = dict(ITEM, title="order loss", text="A07 said it lost an order worth 400 crore.")
         _, two = runs.run_item(other, "data/stub", self.feed, self.tmp, None, None)
         self.assertNotEqual(one["run_id"], two["run_id"])
+
+
+class Presses(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.feed = os.path.join(self.tmp, "feed.jsonl")
+        open(self.feed, "w").close()
+        rerun._HITS.clear()
+        rerun._SPENT.clear()
+
+    def start(self, n, client="c"):
+        item = dict(ITEM, title=f"order {n}", text=f"A07 won order number {n} worth 900 crore.")
+        return rerun.start(item, "data/stub", self.feed, self.tmp, None, None, client)[0]
+
+    def test_a_press_never_publishes_over_the_served_output(self):
+        calls = []
+        real = rerun.runs.run_item
+        rerun.runs.run_item = lambda *a: calls.append(a[-1]) or real(*a)
+        self.addCleanup(setattr, rerun.runs, "run_item", real)
+        rerun._run(dict(ITEM), "data/stub", self.feed, self.tmp, None,
+                   lambda out: calls.append("PUBLISHED"))
+        self.assertTrue(calls)
+        self.assertNotIn("PUBLISHED", calls)
+        self.assertTrue(all(c is None for c in calls))
+
+    def test_a_fourth_new_press_in_a_minute_is_refused_whoever_asks(self):
+        codes = [self.start(i, client=f"c{i}") for i in range(4)]
+        self.assertEqual([c[:3] for c in codes], ["202", "202", "202", "429"])
+
+    def test_a_press_the_store_can_answer_costs_nothing(self):
+        runs.run_item(dict(ITEM), "data/stub", self.feed, self.tmp, None, None)
+        again = [rerun.start(dict(ITEM), "data/stub", self.feed, self.tmp, None, None, "c")[0]
+                 for _ in range(5)]
+        self.assertTrue(all(a.startswith("202") for a in again))
 
 
 if __name__ == "__main__":

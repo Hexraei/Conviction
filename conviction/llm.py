@@ -74,6 +74,14 @@ ROLE_TASK = {
     "change your mind.",
 }
 
+# Said once, on a bear case that came back with nothing. A bullish book is exactly when the
+# other side matters most, and an empty bear case there reads as neutral when it is one-sided.
+BEAR_PUSH = (
+    "Argue the strongest case against holding, from these same cards. A set of bullish cards "
+    "is exactly when this matters most: valuation, expectations already priced in and "
+    "crowding are all readable from bullish evidence. Do not return an empty claims list."
+)
+
 JUDGE_SYSTEM = (
     "You are the judge on an equity research desk. You are given one company's evidence cards and "
     "the bull, bear and risk cases already argued from them. Answer with JSON only, three short "
@@ -247,6 +255,18 @@ def model_argument(
         record.note = parsed["error"]
         return fallback.argue(pack), record, []
     accepted, blocked = verify_model_claims(parsed["claims"], pack)
+    if role == "bear" and not accepted:
+        # one more ask, with the side's purpose spelled out; the run never asks twice
+        pushed = (extra + "\n\n" + BEAR_PUSH) if extra else BEAR_PUSH
+        retry = provider.complete(ROLE_SYSTEM, evidence_prompt(pack, role, pushed))
+        if retry is not None:
+            record.tokens_in += retry.tokens_in
+            record.tokens_out += retry.tokens_out
+            again = parse_reply(retry.text)
+            if not again["error"]:
+                retry_accepted, retry_blocked = verify_model_claims(again["claims"], pack)
+                if retry_accepted:
+                    accepted, blocked = retry_accepted, retry_blocked
     accepted = accepted[:max_claims]
     if role == "risk":
         # the risk case is measured price behaviour, so the model may phrase it but

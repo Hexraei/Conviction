@@ -1,0 +1,1 @@
+{"text": "{\n  \"claims\": [],\n  \"argument\": \"The price closed at 2253.3 with a 20\u2011day momentum of 0.1276 and a 60\u2011day momentum of 0.138, indicating continued upward pressure. None of the provided evidence cards mention price performance, so they do not explain this market behavior.\"\n}", "tokens_in": 1303, "tokens_out": 326, "model": "openai/gpt-oss-120b"}

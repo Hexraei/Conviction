@@ -9,7 +9,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0326,
+      "smallest_p_today": 0.0279,
       "published": [],
       "verdict": "no name can be certified at alpha 0.05: nothing published"
     },
@@ -19,7 +19,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0326,
+      "smallest_p_today": 0.0279,
       "published": [],
       "verdict": "no name can be certified at alpha 0.1: nothing published"
     },
@@ -29,7 +29,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0326,
+      "smallest_p_today": 0.0279,
       "published": [],
       "verdict": "no name can be certified at alpha 0.2: nothing published"
     },
@@ -39,7 +39,7 @@
       "names_tested": 25,
       "calibration_non_winners": 214,
       "smallest_possible_p": 0.0047,
-      "smallest_p_today": 0.0326,
+      "smallest_p_today": 0.0279,
       "published": [],
       "verdict": "no name can be certified at alpha 0.3: nothing published"
     }
@@ -64,18 +64,18 @@
     "0.2": {
       "dates_tested": 12,
       "calls_tested": 300,
-      "dates_published": 0,
-      "names_published": 0,
-      "false_published": 0,
-      "realised_fdr": 0.0
+      "dates_published": 1,
+      "names_published": 3,
+      "false_published": 2,
+      "realised_fdr": 0.05555555555555555
     },
     "0.3": {
       "dates_tested": 12,
       "calls_tested": 300,
-      "dates_published": 1,
-      "names_published": 2,
-      "false_published": 1,
-      "realised_fdr": 0.041666666666666664
+      "dates_published": 2,
+      "names_published": 5,
+      "false_published": 4,
+      "realised_fdr": 0.13888888888888887
     }
   },
   "smallest_alpha_that_can_publish_a_single_name": 0.1163

@@ -1,0 +1,1 @@
+{"text": "{\n  \"claims\": [\n    {\n      \"card_id\": \"DRREDDY-NSE-16#p14-00\",\n      \"quote\": \"The business delivered a resilient performance in Q3FY26, reporting a 4.4% revenue growth and steady profitability, despite product-specific headwinds.\"\n    },\n    {\n      \"card", "tokens_in": 1132, "tokens_out": 700, "model": "openai/gpt-oss-120b"}

@@ -1,0 +1,1 @@
+{"text": "{\"claims\": [], \"argument\": \"The price has fallen, with a 20\u2011day momentum of -0.0222 and a 60\u2011day momentum of -0.0694, indicating weakening market sentiment. The provided evidence cards contain no information about the stock's price performance, so they fail to address this decline.\"}", "tokens_in": 1265, "tokens_out": 268, "model": "openai/gpt-oss-120b"}

@@ -7,65 +7,65 @@ Horizon: 20 trading days after the dataset cutoff (2026-12-08).
 ## The paper portfolio
 
 **HINDUNILVR** (Consumer Staples), about 8.0% of the paper book.
-In plain words: the desk gives HINDUNILVR about a 67% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "Revenue Growth 10%, Underlying Volume Growth 5%, EBITDA Growth 8%" (HINDUNILVR-NSE-43#p5).
+In plain words: the desk gives HINDUNILVR about a 60% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "HUL to invest up to ₹2,000 Crore in capacity expansion for Premium Categories investment of up to ₹2,000 crore to expand manufacturing capacity in fast-growing premium categories across Beauty & Wellbeing and Home Care liquids." (HINDUNILVR-NSE-19#p4).
 Price context: +12.8% over the last month, 26% annualised volatility, 0.0% below its recent peak.
 
-**SBIN** (Financials), about 6.8% of the paper book.
-In plain words: the desk gives SBIN about a 62% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+**SBIN** (Financials), about 7.0% of the paper book.
+In plain words: the desk gives SBIN about a 56% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "SME Advances grew by 21.02% YoY followed by Agri Advances growth of 16.56% YoY and Retail Personal Advances growth of 14.95%." (SBIN-NSE-18#p7).
 Price context: +10.3% over the last month, 24% annualised volatility, 3.6% below its recent peak.
 
-**HDFCBANK** (Financials), about 6.8% of the paper book.
-In plain words: the desk gives HDFCBANK about a 61% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+**HDFCBANK** (Financials), about 7.0% of the paper book.
+In plain words: the desk gives HDFCBANK about a 55% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "The growth rate is better than the system growth rate yet again." (HDFCBANK-NSE-41#p13).
 Price context: +10.5% over the last month, 26% annualised volatility, 0.4% below its recent peak.
 
-**ICICIBANK** (Financials), about 6.2% of the paper book.
-In plain words: the desk gives ICICIBANK about a 53% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+**ICICIBANK** (Financials), about 6.8% of the paper book.
+In plain words: the desk gives ICICIBANK about a 50% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "While the Bank is in litigation (including writ petition) on similar issue raised in orders/SCNs in the past, since the aggregate/cumulative amount involved in the above crosses the materiality threshold, this matter is being reported." (ICICIBANK-NSE-06#p2).
 Price context: +6.1% over the last month, 28% annualised volatility, 1.1% below its recent peak.
 
-**AXISBANK** (Financials), about 5.2% of the paper book.
-In plain words: the desk gives AXISBANK about a 52% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "QoQ YoY As on As on As on Key figures (₹ billion) Growth Growth" (AXISBANK-NSE-48#p1).
-Price context: +7.9% over the last month, 28% annualised volatility, 1.9% below its recent peak.
-
-**ITC** (Consumer Staples), about 6.0% of the paper book.
-In plain words: the desk gives ITC about a 51% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "• Robust growth across all Non-Cigarette Business segments - FMCG Revenue growth at 14-quarter high ▪ Consolidated Revenue up 19% YoY (LTL1 17.3%, ex-Atta 23%), with EBITDA margin expanding 50 bps YoY amid inflationary pressures ▪ 4th consecutive quarter of double-digit Revenue growth - Strong recovery momentum in Paper Segment; Acquisition of CPP2 completed on 1st August 2026 - Agri Business delivers robust growth despite West Asia led trade disruptions." (ITC-NSE-43#p6).
-Price context: +6.6% over the last month, 27% annualised volatility, 2.8% below its recent peak.
-
-**HCLTECH** (Information Technology), about 5.6% of the paper book.
-In plain words: the desk gives HCLTECH about a 53% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "HCLTech doubles down on India as a strategic growth market" (HCLTECH-NSE-24#p4).
-Price context: +8.0% over the last month, 36% annualised volatility, 0.0% below its recent peak.
-
-**DRREDDY** (Health Care), about 5.1% of the paper book.
-In plain words: the desk gives DRREDDY about a 49% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "The performance reported this quarter was largely attributable to the double-digit growth delivered by our underlying base businesses, excluding Lenalidomide, aided by favourable forex." (DRREDDY-NSE-16#p14).
-Price context: +5.4% over the last month, 24% annualised volatility, 0.0% below its recent peak.
-
-**TCS** (Information Technology), about 4.0% of the paper book.
-In plain words: the desk gives TCS about a 50% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
-Main reason, from the dataset: "Growth by Markets Geography Composition (%) Q-o-Q Y-o-Y Q3 FY25 Q2 FY26 Q3 FY26 CC Growth (%) CC Growth (%) Americas Europe" (TCS-NSE-15#p13).
-Price context: +6.8% over the last month, 34% annualised volatility, 0.0% below its recent peak.
-
-**LT** (Industrials), about 3.8% of the paper book.
-In plain words: the desk gives LT about a 47% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+**LT** (Industrials), about 7.0% of the paper book.
+In plain words: the desk gives LT about a 48% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
 Main reason, from the dataset: "L&T Wins (Significant*) Order for its Transportation Infrastructure business has won significant order for Mumbai metro railway project." (LT-NSE-05#p7).
 Price context: +1.0% over the last month, 21% annualised volatility, 1.3% below its recent peak.
 
-Cash left over: 42.6%. Estimated worst dip over the horizon if things go badly: about 4.5% of the paper book.
+**ITC** (Consumer Staples), about 5.4% of the paper book.
+In plain words: the desk gives ITC about a 48% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "• Robust growth across all Non-Cigarette Business segments - FMCG Revenue growth at 14-quarter high ▪ Consolidated Revenue up 19% YoY (LTL1 17.3%, ex-Atta 23%), with EBITDA margin expanding 50 bps YoY amid inflationary pressures ▪ 4th consecutive quarter of double-digit Revenue growth - Strong recovery momentum in Paper Segment; Acquisition of CPP2 completed on 1st August 2026 - Agri Business delivers robust growth despite West Asia led trade disruptions." (ITC-NSE-43#p6).
+Price context: +6.6% over the last month, 27% annualised volatility, 2.8% below its recent peak.
+
+**DRREDDY** (Health Care), about 4.8% of the paper book.
+In plain words: the desk gives DRREDDY about a 47% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "The performance reported this quarter was largely attributable to the double-digit growth delivered by our underlying base businesses, excluding Lenalidomide, aided by favourable forex." (DRREDDY-NSE-16#p14).
+Price context: +5.4% over the last month, 24% annualised volatility, 0.0% below its recent peak.
+
+**AXISBANK** (Financials), about 4.2% of the paper book.
+In plain words: the desk gives AXISBANK about a 48% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "Further, he is driving innovation across the credit lifecycle by leveraging AI to strengthen risk assessment, debt allocation design and debt service management, while ensuring strong asset quality and NPA containment." (AXISBANK-NSE-11#p13).
+Price context: +7.9% over the last month, 28% annualised volatility, 1.9% below its recent peak.
+
+**SUNPHARMA** (Health Care), about 4.4% of the paper book.
+In plain words: the desk gives SUNPHARMA about a 46% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "So the key difference as we see is the relative high level of growth for Sun and no growth for Organon." (SUNPHARMA-NSE-27#p16).
+Price context: +3.2% over the last month, 20% annualised volatility, 4.0% below its recent peak.
+
+**TCS** (Information Technology), about 3.0% of the paper book.
+In plain words: the desk gives TCS about a 47% chance of doing better than the overall market over the next 20 trading days. That is a lean, not a certainty.
+Main reason, from the dataset: "In constant currency, our revenue grew 0.8% sequentially." (TCS-NSE-24#p15).
+Price context: +6.8% over the last month, 34% annualised volatility, 0.0% below its recent peak.
+
+Cash left over: 42.4%. Estimated worst dip over the horizon if things go badly: about 8.0% of the paper book.
 
 ## Names the desk looked at and passed on
 
-- SUNPHARMA (Health Care): 47% to beat the market. Not held.
-- MARUTI (Consumer Discretionary): 46% to beat the market. Not held.
-- INFY (Information Technology): 45% to beat the market. Not held.
+- HCLTECH (Information Technology): 49% to beat the market. Not held.
+- INFY (Information Technology): 44% to beat the market. Not held.
 - WIPRO (Information Technology): 43% to beat the market. Not held.
-- JSWSTEEL (Materials): 40% to beat the market. Not held.
-- ULTRACEMCO (Materials): 39% to beat the market. Not held.
+- JSWSTEEL (Materials): 42% to beat the market. Not held.
+- MARUTI (Consumer Discretionary): 42% to beat the market. Not held.
+- ULTRACEMCO (Materials): 42% to beat the market. Not held.
 
 ## The macro backdrop the desk read
 
