@@ -81,6 +81,24 @@ def scan_injection(doc: Doc) -> list[dict]:
     return hits_all(doc.text)
 
 
+# Screening a document is deterministic and depends only on the document itself, so a
+# judge's re-run does not need to screen the whole bundle again: it screens the item that
+# was added and reuses the verdicts it already reached. The memo is keyed on the document's
+# own identity and text, so a changed document is screened again, and only non-social
+# documents are cached because a social document's fate also depends on the run's other
+# social documents (coordinated hype and posting velocity are judged across them).
+_SCREEN_MEMO: dict[tuple, tuple[str, list[Finding]]] = {}
+
+
+def _memo_key(d: Doc) -> tuple:
+    return (d.doc_id, d.kind, d.source, round(float(d.reliability), 6), d.company or "", d.text)
+
+
+def clear_screen_memo() -> None:
+    """Forget the cached verdicts. Tests and a changed bundle call this."""
+    _SCREEN_MEMO.clear()
+
+
 def screen(docs: Sequence[Doc]) -> ScreenResult:
     """Classify every document before it can become evidence."""
     findings: list[Finding] = []
@@ -93,7 +111,14 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
     hype_docs = {doc_id for f in hype for doc_id in f.doc_ids}
 
     for d in docs:
-        fate, doc_findings = _screen_document(d, hype_docs)
+        key = _memo_key(d) if d.kind != "social" else None
+        cached = _SCREEN_MEMO.get(key) if key is not None else None
+        if cached is not None:
+            fate, doc_findings = cached
+        else:
+            fate, doc_findings = _screen_document(d, hype_docs)
+            if key is not None:
+                _SCREEN_MEMO[key] = (fate, doc_findings)
         findings.extend(doc_findings)
         if fate == "quarantined":
             quarantined.append(d)
