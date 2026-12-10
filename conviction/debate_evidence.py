@@ -141,5 +141,38 @@ def case_sentence(picks, cards, side: str) -> str:
     return ""
 
 
+# A filing is mostly compliance: the auditor's opening, the regulation it is filed under,
+# the listing obligation, the signature block. Those sentences quote cleanly, carry a
+# sentiment score like any other, and argue nothing about the business, so they are kept
+# out of the argument pool rather than becoming a side's case.
+BOILERPLATE = (
+    "we have audited",
+    "we conducted our audit",
+    "basis for opinion",
+    "in our opinion",
+    "the accompanying standalone",
+    "the accompanying statement",
+    "in accordance with the standards on auditing",
+    "institute of chartered accountants",
+    "regulation 33",
+    "regulation 52",
+    "regulation 63",
+    "sebi (listing obligations",
+    "listing obligations and disclosure requirements",
+    "for and on behalf of the board",
+    "registered office",
+    "cin:",
+    "table of contents",
+    "annexure",
+    "this is to inform you that the company has submitted",
+)
+
+
+def is_boilerplate(quote: str) -> bool:
+    """Whether a sentence is filing furniture rather than a statement about the business."""
+    low = " ".join(quote.lower().split())
+    return any(marker in low for marker in BOILERPLATE)
+
+
 NO_BULL_CASE = "No positive evidence survived screening for this name."
 NO_BEAR_CASE = "No negative evidence survived screening for this name."

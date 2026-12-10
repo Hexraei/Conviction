@@ -10,6 +10,7 @@ from .adapter import Doc
 from .agents import (
     Argument,
     EvidencePack,
+    _pct0,
 )
 from .config import STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .forecast import index_label
@@ -128,7 +129,7 @@ def _rebuttal(bull: dict, bear: dict, stats=None) -> dict:
             "text": (
                 "No quoted counter survived screening for this name, so the bear answers "
                 f"from the price: {stats.vol_60:.0%} volatility annualised and "
-                f"{stats.drawdown_120:.0%} off its 120-day peak."
+                f"{_pct0(stats.drawdown_120)} off its 120-day peak."
             ),
         }
     return {

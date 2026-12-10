@@ -22,6 +22,7 @@ from .debate_evidence import (
     NO_BULL_CASE,
     case_sentence,
     evidence_weight,
+    is_boilerplate,
     split_by_side,
 )
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
@@ -99,6 +100,11 @@ class EvidencePack:
 
 def _pct(a: float, b: float) -> float:
     return (a / b - 1.0) if b else 0.0
+
+
+def _pct0(value: float) -> str:
+    """A whole-percent label that never prints "-0%": a hair under zero is zero."""
+    return f"{(0.0 if abs(value) < 0.005 else value):.0%}"
 
 
 def price_stats(rows: Sequence[PriceRow], index: Sequence[PriceRow]) -> PriceStats:
@@ -319,7 +325,7 @@ class BullAgent:
     name = "bull"
 
     def argue(self, pack: EvidencePack) -> Argument:
-        picks = [c for c in pack.cards if c.signal > 0][:3]
+        picks = [c for c in pack.cards if c.signal > 0 and not is_boilerplate(c.quote)][:3]
         if not picks:
             # No filing-language case, so argue from the statements the bundle does hold.
             held, _against_cards = split_by_side(pack.cards, pack.company)
@@ -340,7 +346,7 @@ class BearAgent:
     name = "bear"
 
     def argue(self, pack: EvidencePack) -> Argument:
-        picks = [c for c in pack.cards if c.signal < 0][:3]
+        picks = [c for c in pack.cards if c.signal < 0 and not is_boilerplate(c.quote)][:3]
         if not picks:
             _for_bull, held = split_by_side(pack.cards, pack.company)
             return Argument(
@@ -367,7 +373,7 @@ class RiskAgent:
         if s.vol_60 > 0.45:
             points.append(f"realised volatility of {s.vol_60:.0%} annualised")
         if s.drawdown_120 < -0.20:
-            points.append(f"{s.drawdown_120:.0%} off its 120-day peak")
+            points.append(f"{_pct0(s.drawdown_120)} off its 120-day peak")
         if s.volume_trend < -0.25:
             points.append(
                 f"traded volume down {abs(s.volume_trend):.0%} against its 60-day average"
