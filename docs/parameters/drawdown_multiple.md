@@ -12,4 +12,4 @@ Estimated worst dip = horizon volatility times this number.
 
 ## Why this value
 
-A labelled heuristic, not a model, and 1.6 was too small: on the committed live data the worst 20-session dip actually taken was 1.85 times what 1.6 estimates. At 3.0 the same book estimates 8.61% against a worst step of 8.49%. It is fitted on 13 overlapping windows of one history, so it is a floor rather than a forecast, and every run prints the realised dip beside it.
+A labelled heuristic, not a model, and 1.6 was too small: on the committed live data the worst 20-session dip actually taken is 1.82 times what 1.6 estimates, 7.73% against 4.25%. At 3.0 the same book estimates 7.97% and its worst realised step is 7.73%, which is 2.91 times its horizon volatility of 2.66%, and 0 of the 13 steps went deeper. It is fitted on 13 overlapping windows of one history, so it is a floor rather than a forecast, and every run prints the realised dip beside it.
