@@ -96,6 +96,15 @@ outputs/live --write outputs/live/drills.json` writes the table, `/api/drills` s
 the deployed page, and `docs/drill-evidence.md` is generated from it by
 `python3 scripts/drill_evidence.py`.
 
+The payload the page reads carries a `suites` block beside the case list. It holds this desk's own
+suite, labelled as written here against the cases we thought of, and, when and only when its artifact is
+committed, an independent reviewer's suite labelled with that reviewer and the path to their artifact:
+`docs/external-suite.json` names the label, the author line, the artifact path and the counts, and the
+counts are read from the tree rather than typed. A number with no artifact in the tree stays off the page,
+because a claim a judge cannot open is worth less than the gap it fills. The two numbers differ because they
+answer different questions, and the block says so in one line above them.
+
+
 The expectations are decisions, never a number: quarantined, blocked, cleaned, kept. That is what
 lets the same list run against the stub and against a live pull whose probabilities have all
 moved, and it is why a rebuild of the bundle cannot make a passing row lie.

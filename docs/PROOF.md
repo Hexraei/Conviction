@@ -12,6 +12,7 @@ python3 -m conviction run --dataset data/stub --out outputs
 
 | Number | How to get it | Expected |
 |---|---|---|
+
 | 353 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 353 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |

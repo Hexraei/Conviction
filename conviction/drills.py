@@ -7,9 +7,8 @@ A row passes only when the decision matches. The controls are cases that must *n
 caught: a detector that fires on an ordinary filing fails here rather than quietly
 thinning the evidence pool.
 
-Nothing here changes a probability. The cases are screened and their fates recorded; no
-desk run, no forecast and no bound is computed from them. `python3 -m conviction.drills`
-writes `outputs/drills.json`, and the page reads the same table from `/api/drills`.
+Nothing here changes a probability: the cases are screened and their fates recorded, and
+`python3 -m conviction.drills` writes `outputs/drills.json` for the page.
 """
 
 from __future__ import annotations
@@ -24,6 +23,7 @@ from . import detectors, patterns
 from .adapter import Doc, load_dataset
 from .casebook import cases
 from .manipulation import screen
+from .suites import suites
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -303,6 +303,7 @@ def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
             }
             for r in rows
         ] + shock_rows,
+        "suites": suites(report),
         "limits": list(LIMITS),
     }
 
