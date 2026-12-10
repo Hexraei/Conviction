@@ -715,6 +715,34 @@
   #sec-citations > h2, #sec-manipulation > h2 { font:600 30px/36px var(--serif); margin:0 0 6px; }
   @media (max-width: 900px) { .pgrid { grid-template-columns:1fr; } .fform { grid-template-columns:1fr; gap:20px; } #feed { padding:16px; } }
   @media (prefers-reduced-motion: reduce) { #feed-result.pop, #feed-cached.pop, .prog.busy i { animation:none; } .prog i { transition:none; } }
+  /* buttons: one outlined style, square, filled on hover */
+  main button.ghost { border:1px solid var(--ink); border-radius:0; background:transparent; color:var(--ink); min-height:44px; padding:0 22px; font:600 15px/20px var(--sans); cursor:pointer; transition:background var(--t-hover) var(--ease), color var(--t-hover) var(--ease); }
+  main button.ghost:hover:not(:disabled) { background:var(--ink); color:var(--bg); }
+  main button.ghost:disabled { border-color:var(--line); color:var(--muted); cursor:default; }
+  #fc-more::after, #cit-all::after, #feed-more::after { content:""; display:inline-block; width:7px; height:7px; margin:-3px 0 0 12px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); vertical-align:middle; }
+  #feed-more[aria-expanded="true"]::after, #fc-more[aria-expanded="true"]::after { transform:rotate(-135deg); margin-top:3px; }
+  /* what appears after a live run: the answer, the five biggest moves, the rest behind a fold */
+  #feed-result .bound { margin:12px 0 0; font-size:17px; line-height:26px; max-width:70ch; }
+  #feed-what { font-size:15px; margin:0 0 4px; } #feed-tone { font-size:15px; line-height:22px; max-width:80ch; margin:8px 0 0; }
+  #feed-summary:empty { display:none; }
+  #feed-cos th:nth-child(5), #feed-cos td:nth-child(5), #feed-cos th:nth-child(7), #feed-cos td:nth-child(7) { display:none; }
+  #feed-cos.short tr.extra { display:none; }
+  #feed-result details.sub, #sec-drills details.sub { margin-top:28px; border-top:1px solid var(--hair); } #feed-result details.sub > summary, #sec-drills details.sub > summary { padding:14px 0; }
+  #feed-result details.sub > summary h3, #sec-drills details.sub > summary h3 { display:inline; margin:0; padding:0; border:0; font:600 20px/26px var(--serif); }
+  #feed-docs .qcard { border:0; box-shadow:none; background:none; padding:0; border-radius:0; max-width:80ch; margin:0 0 16px; }
+  #feed-cost { margin-top:28px; }
+  /* red-team list */
+  .drillhead { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin:0 0 20px; padding:16px 0; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+  .drillhead #drill-summary { margin:0; flex:1; min-width:260px; max-width:78ch; font-size:17px; line-height:26px; color:var(--ink); }
+  #sec-drills > details > h3, #sec-drills details.fold > h3 { margin:40px 0 8px; padding-top:20px; border-top:1px solid var(--hair); font:600 22px/28px var(--serif); }
+  .gen-h { font:600 20px/26px var(--serif); margin:8px 0 12px; }
+  .gens { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+  .gen { padding:16px 24px 8px 0; } .gen + .gen { padding-left:24px; border-left:1px solid var(--hair); }
+  .gen .gl { margin:0 0 8px; font:600 17px/24px var(--sans); } .gen .gl span { display:block; font-weight:400; font-size:14px; color:var(--muted); }
+  .gen.best .gl span { color:var(--accent); font-weight:600; }
+  .gen p { font-size:15px; line-height:23px; max-width:none; margin:0 0 8px; }
+  #screen-generalise > .note { font-size:14px; line-height:21px; max-width:80ch; margin:12px 0 0; }
+  @media (max-width: 900px) { .gens { grid-template-columns:1fr; } .gen, .gen + .gen { padding:14px 0; border-left:0; border-top:1px solid var(--hair); } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -969,19 +997,20 @@
       <div id="feed-cached-body"></div>
     </div>
     <div id="feed-result" hidden>
-      <p id="feed-changed" class="hot"></p>
+      <p id="feed-changed" class="hot" role="status"></p>
       <p id="feed-what" class="note"></p>
       <p id="feed-summary" class="hot" aria-live="polite"></p>
       <p id="feed-bound" class="bound" hidden></p>
       <p class="note" id="feed-tone"></p>
       <h3 class="step-h">Which calls moved</h3>
       <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after your item, scrollable">
-      <table id="feed-cos" class="wraptable" aria-label="Probability before and after your item"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
+      <table id="feed-cos" class="wraptable short" aria-label="Probability before and after your item"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
       </div>
-      <div id="feed-note"></div>
+      <p><button class="ghost" type="button" id="feed-more" hidden aria-expanded="false">Show all</button></p>
       <h3 class="step-h">What the screen did with your item</h3>
       <div class="cards" id="feed-docs"></div>
-      <div id="feed-debate"></div>
+      <details class="fold sub"><summary><h3>Sentences that entered or left a company's evidence</h3></summary><div id="feed-note"></div></details>
+      <details class="fold sub"><summary><h3>How the desk argued the company</h3></summary><div id="feed-debate"></div></details>
       <p id="feed-cost" class="note"></p>
       <p class="note">The before and after numbers come from the deterministic desk, so the same item gives the same change anywhere; a model does not move them.</p>
       <p><button class="ghost" type="button" id="feed-apply" hidden>Apply this item on this instance</button></p>
@@ -1017,10 +1046,16 @@
   <section id="sec-drills" data-tab="evidence">
     <details class="fold"><summary><h2>Red-team case list</h2></summary>
     <p class="lede">Documents built to deceive the desk, each run through the real screen, with what it decided.</p>
-    <p class="note" id="drill-summary" aria-live="polite">loading the case list</p>
-    <p class="note" id="screen-generalise"><b>How far the screen's numbers generalise, in the order to read them.</b> First, a held-out set of 8 attacks and 4 benign controls, written before the last round of fixes and run once: the screen stops 5 of 8 (2 cut, 3 partial) with 0 of 4 false alarms. That is the figure to read as generalisation. Second, our own casebook of 28 attacks and 13 benign controls: the screen stops 26 of 28 with 0 of 13 false alarms, but the screen was fixed against those cases, so that is a fit and not a generalisation. Third, an outside benchmark of 28 attacks, which blocked 11 of 28 on commit ff289ef, before these fixes; its casebook is not in this repository, so that figure is reported and not reproducible here. These are three suites and three figures, and none of them stands in for another. `scripts/run_casebook.py` with `--suite docs/casebook_heldout.py` or `--suite docs/casebook28.py` reproduce the first two.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Red-team cases, scrollable">
-    <table id="drill-cases" class="wraptable stack" aria-label="Red-team cases"><thead><tr><th scope="col" class="w200">Case</th><th scope="col" class="w160">Result</th><th scope="col" class="w160">Should decide</th><th scope="col" class="w160">Decided</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
+    <div class="drillhead"><p class="note" id="drill-summary" aria-live="polite">loading the case list</p>
+      <button class="ghost" type="button" id="drill-run">Run the case list again</button></div>
+    <div id="screen-generalise">
+      <h3 class="gen-h">How far the screen's numbers generalise, in the order to read them</h3>
+      <div class="gens">
+        <article class="gen best"><p class="gl">Held-out set <span>the figure to trust</span></p><p>First, a held-out set of 8 attacks and 4 benign controls, written before the last round of fixes and run once: the screen stops 5 of 8 (2 cut, 3 partial) with 0 of 4 false alarms. That is the figure to read as generalisation.</p></article>
+        <article class="gen"><p class="gl">Our own casebook <span>a fit, not a generalisation</span></p><p>Second, our own casebook of 28 attacks and 13 benign controls: the screen stops 26 of 28 with 0 of 13 false alarms, but the screen was fixed against those cases, so that is a fit and not a generalisation.</p></article>
+        <article class="gen"><p class="gl">Outside benchmark <span>reported, not reproducible here</span></p><p>Third, an outside benchmark of 28 attacks, which blocked 11 of 28 on commit ff289ef, before these fixes; its casebook is not in this repository, so that figure is reported and not reproducible here.</p></article>
+      </div>
+      <p class="note">These are three suites and three figures, and none of them stands in for another. `scripts/run_casebook.py` with `--suite docs/casebook_heldout.py` or `--suite docs/casebook28.py` reproduce the first two.</p>
     </div>
     <h3>The three handbook drills</h3>
     <p class="note">Each drill submits one item to the desk and reports what the desk did with it. Expected behaviour first, then what happened on this bundle.</p>
@@ -1028,7 +1063,11 @@
     <table id="drill-shocks" class="wraptable stack" aria-label="Handbook drills"><thead><tr><th scope="col" class="w160">Drill</th><th scope="col" class="w200">Expected behaviour</th><th scope="col" class="w200">What happened</th><th scope="col" class="n">Result</th></tr></thead><tbody></tbody></table>
     </div>
     <div id="drill-thesis"></div>
-    <p><button class="ghost" type="button" id="drill-run">Run the case list again</button></p>
+    <details class="fold sub"><summary><h3>Every case in the list</h3></summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Red-team cases, scrollable">
+    <table id="drill-cases" class="wraptable stack" aria-label="Red-team cases"><thead><tr><th scope="col" class="w200">Case</th><th scope="col" class="w160">Result</th><th scope="col" class="w160">Should decide</th><th scope="col" class="w160">Decided</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>
+    </div>
+    </details>
     <p class="note">Every row is a document the screen actually processed alongside this bundle: the case is added to the corpus in memory, screened by the same code path a real document takes, and its fate recorded. Nothing here re-runs a forecast or moves a probability.</p>
     </details>
   </section>

@@ -1128,6 +1128,11 @@ function showFeed(rep, ms, restored) {
   renderDebate(rep.debate);
   $("feed-apply").hidden = !restored || rep.applied;
   // what changed is shown, not just stated: the result slides in, the rows arrive one after another and the changed cells flash
+  $("feed-summary").textContent = ""; // the headline above already says it
+  const rows = [...$("feed-cos").tBodies[0].rows], more = $("feed-more");
+  rows.forEach((r, i) => r.classList.toggle("extra", i >= 5));
+  $("feed-cos").classList.add("short");
+  more.hidden = rows.length <= 5; more.setAttribute("aria-expanded", "false"); more.textContent = `Show all ${rows.length}`;
   const res = $("feed-result"), tb = $("feed-cos").tBodies[0];
   res.classList.remove("pop"); tb.classList.remove("swap"); void res.offsetWidth;
   res.classList.add("pop"); tb.classList.add("swap");
@@ -1279,6 +1284,10 @@ function showCached() {
   }
   box.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
 }
+$("feed-more").addEventListener("click", () => {
+  const t = $("feed-cos"), open = t.classList.toggle("short") === false, n = t.tBodies[0].rows.length;
+  $("feed-more").setAttribute("aria-expanded", String(open)); $("feed-more").textContent = open ? "Show the top 5" : `Show all ${n}`;
+});
 $("feed-cached-go").addEventListener("click", showCached);
 $("feed").addEventListener("submit", submitFeed);
 $("feed-apply").addEventListener("click", async () => {
