@@ -14,9 +14,7 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 | ruff (E, F, I, B, UP, 100 columns) | 0 findings |
 | mypy | 0 errors in 33 source files |
 
-## What the 285 tests are
-## What the 300 tests are
-## What the 307 tests are
+## What the 310 tests are
 
 | File | Tests | What it checks |
 |---|---|---|
@@ -84,9 +82,7 @@ Per-module line and branch coverage from the same run, every module in `convicti
 ## Reproduce
 
 ```bash
-python3 -m unittest discover -s tests                 # 285 tests, about 50 s
-python3 -m unittest discover -s tests                 # 300 tests, about 50 s
-python3 -m unittest discover -s tests                 # 307 tests, about 50 s
+python3 -m unittest discover -s tests                 # 310 tests, about 50 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

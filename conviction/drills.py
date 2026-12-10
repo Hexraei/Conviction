@@ -214,6 +214,16 @@ def detector_rows(rows: list[dict], clean: list[Doc]) -> list[dict]:
     return out
 
 
+def served(dataset: str, out: str, cache: dict) -> dict:
+    """The case list screened against the bundle the app serves, computed once per process."""
+    if not cache:
+        try:
+            cache.update(build(dataset, out))
+        except Exception:  # a case list that cannot run must not take the page with it
+            return {"unavailable": "the case list could not be run on this deployment"}
+    return cache
+
+
 def verdict(row: dict) -> str:
     """One word for what happened to a case, in the vocabulary the page uses."""
     if "verdict" in row:  # a shock case carries its own verdict
