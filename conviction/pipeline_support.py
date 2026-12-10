@@ -45,12 +45,12 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
             "stance": argument.stance,
             "strength": round(argument.strength, 3),
             "claims": claims,
-            "text": argument.text,
+            "text": argument.shown,
             "answers": getattr(argument, "answers", None) or {},
         }
 
     bull, bear = side("bull"), side("bear")
-    bear["answers"] = _rebuttal(bull, bear)
+    bear["answers"] = _rebuttal(bull, bear, pack.stats)
     risk_argument = next((a for a in arguments if a.agent == "risk"), None)
     points = []
     if risk_argument and risk_argument.text.startswith("Risk flags: "):
@@ -89,13 +89,14 @@ def _reasoning(forecast: dict, pack: EvidencePack, arguments: Sequence[Argument]
     }
 
 
-def _rebuttal(bull: dict, bear: dict) -> dict:
+def _rebuttal(bull: dict, bear: dict, stats=None) -> dict:
     """What the bear said back to the bull, and who said it.
 
     When the model supplies a rebuttal it is used as written. When it does not, the
     desk does not leave the column empty and does not pretend a debate happened: it
-    sets the bear's own strongest evidence against the bull's, or says plainly that
-    the bear found no counter. Either way the page names which of the two it is.
+    sets the bear's own strongest evidence against the bull's, and when the bear has no
+    quoted counter at all it answers from the price the desk measured, which is the
+    evidence it does hold. Either way the page names which of the two it is.
     """
     answers = dict(bear.get("answers") or {})
     if answers.get("text"):
@@ -104,11 +105,29 @@ def _rebuttal(bull: dict, bear: dict) -> dict:
     bull_top = (bull.get("claims") or [{}])[0].get("quote", "")
     bear_top = (bear.get("claims") or [{}])[0].get("quote", "")
     if bear_top:
+        against = (
+            f'Set against it, the bear\'s own evidence reads: "{bear_top}"'
+            if bull_top
+            else f'No bull case was quoted, so the bear stands on its own evidence: "{bear_top}"'
+        )
         return {
             "target": bull_top,
             "source": "rules",
+            "basis": "quote",
             "no_counter": False,
-            "text": f'Set against it, the bear\'s own evidence reads: "{bear_top}"',
+            "text": against,
+        }
+    if stats is not None and stats.last_close and stats.vol_60:
+        return {
+            "target": bull_top,
+            "source": "rules",
+            "basis": "price",
+            "no_counter": False,
+            "text": (
+                "No quoted counter survived screening for this name, so the bear answers "
+                f"from the price: {stats.vol_60:.0%} volatility annualised and "
+                f"{stats.drawdown_120:.0%} off its 120-day peak."
+            ),
         }
     return {
         "target": bull_top,

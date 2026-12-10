@@ -215,16 +215,22 @@ class CachedReplies(unittest.TestCase):
                 os.environ["CONVICTION_CACHE_DIR"] = ""
 
 
-class NoCaseStillNamesItsEvidence(unittest.TestCase):
-    """A side with no directional case quotes what it screened, and moves no number.
+class NoFilingCaseStillArguesFromTheEvidence(unittest.TestCase):
+    """A side with no directional case argues from the statements the desk does hold.
 
     On a live pull the desk reads headlines, and a headline rarely carries the positive or
-    negative wording the polarity check looks for. Both sides then report no_case, which is
-    honest but leaves a reader unable to see that the desk did read anything. The quotes
-    are shown; the stance and the strength are untouched, so the probability cannot move.
+    negative wording the polarity check looks for. Both sides used to report no_case, which
+    was honest but left a reader unable to see that the desk had read anything. Now each
+    side quotes the statement that reads its way and the other side has to answer it, while
+    `text` (which the model is prompted with, and which is its cache key) and the strength
+    the judge weighs stay exactly where they were.
     """
 
-    def _pack_with(self, signals):
+    def _pack_with(self, signals, quotes=None):
+        quotes = quotes or [
+            "Shares jump 4% after the order win",
+            "Stock slips 2% as the chief executive resigns",
+        ]
         cards = [
             EvidenceCard(
                 card_id=f"p-{i:02d}",
@@ -235,7 +241,7 @@ class NoCaseStillNamesItsEvidence(unittest.TestCase):
                 source="BusinessLine",
                 kind="news",
                 reliability=0.9,
-                quote=f"Headline number {i}",
+                quote=quotes[i % len(quotes)],
                 span=(0, 10),
                 signal=signal,
                 topic="headlines",
@@ -244,26 +250,36 @@ class NoCaseStillNamesItsEvidence(unittest.TestCase):
         ]
         return EvidencePack("HDFCBANK", "Financials", PriceStats(), cards=cards)
 
-    def test_a_neutral_pack_is_quoted_by_both_sides(self):
+    def test_a_neutral_pack_is_argued_from_both_sides(self):
         pack = self._pack_with([0.0, 0.0])
         bull = BullAgent().argue(pack)
         bear = BearAgent().argue(pack)
-        for argument in (bull, bear):
-            self.assertEqual(argument.stance, "no_case")
-            self.assertEqual(argument.strength, 0.0)
-            self.assertEqual(argument.card_ids, [])
-            shown = argument.to_dict()["text"]
-            self.assertIn('"Headline number 0"', shown)
-            self.assertIn("[HDFCBANK-NEWS-03#p0]", shown)
-            self.assertIn("The verified statements it screened:", shown)
-            # the prompt-facing text is unchanged, so the model cache key cannot move
-            self.assertNotIn("verified statements", argument.text)
+        self.assertEqual(bull.stance, "constructive")
+        self.assertEqual(bear.stance, "cautious")
+        self.assertEqual(bull.card_ids, ["p-00"])
+        self.assertEqual(bear.card_ids, ["p-01"])
+        # each side is scored on the evidence it stands on, not on a zero
+        self.assertAlmostEqual(bull.strength, 0.9)
+        self.assertAlmostEqual(bear.strength, 0.9)
+        # the prompt-facing text is unchanged, so the model cache key cannot move
+        self.assertEqual(bull.text, "No positive evidence survived screening for this name.")
+        self.assertEqual(bear.text, "No negative evidence survived screening for this name.")
+        self.assertIn('"Shares jump 4% after the order win"', bull.shown)
+        self.assertIn("[HDFCBANK-NEWS-03#p0]", bull.shown)
+        self.assertIn('"Stock slips 2% as the chief executive resigns"', bear.shown)
+        self.assertNotIn("Shares jump", bear.shown)
 
     def test_an_empty_pack_keeps_the_bare_sentence(self):
-        bull = BullAgent().argue(self._pack_with([]))
-        bare = "No positive evidence survived screening for this name."
-        self.assertEqual(bull.to_dict()["text"], bare)
-        self.assertEqual(bull.stance, "no_case")
+        pack = self._pack_with([])
+        for agent, stance, sentence in (
+            (BullAgent(), "constructive", "No positive evidence survived screening for this name."),
+            (BearAgent(), "cautious", "No negative evidence survived screening for this name."),
+        ):
+            argument = agent.argue(pack)
+            self.assertEqual(argument.to_dict()["text"], sentence)
+            self.assertEqual(argument.stance, stance)
+            self.assertEqual(argument.card_ids, [])
+            self.assertEqual(argument.strength, 0.0)
 
     def test_a_signed_pack_still_argues_from_its_own_side(self):
         pack = self._pack_with([0.6, -0.4])
@@ -271,4 +287,10 @@ class NoCaseStillNamesItsEvidence(unittest.TestCase):
         bear = BearAgent().argue(pack)
         self.assertEqual(bull.stance, "constructive")
         self.assertEqual(bear.stance, "cautious")
+        self.assertEqual(bull.card_ids, ["p-00"])
+        self.assertEqual(bear.card_ids, ["p-01"])
         self.assertNotIn("verified statements", bull.text)
+
+
+if __name__ == "__main__":
+    unittest.main()

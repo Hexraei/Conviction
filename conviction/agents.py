@@ -17,6 +17,13 @@ from functools import lru_cache
 from .adapter import DataAdapter, PriceRow
 from .config import BUDGET, EVIDENCE, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, split_sentences
+from .debate_evidence import (
+    NO_BEAR_CASE,
+    NO_BULL_CASE,
+    case_sentence,
+    evidence_weight,
+    split_by_side,
+)
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
 from .providers import TokenLedger
 
@@ -28,7 +35,6 @@ TOPIC_QUERIES = [
     ("risks", "risk factors litigation probe recall"),
     ("balance sheet", "debt leverage cash flow"),
 ]
-
 
 @dataclass
 class EvidenceCard:
@@ -278,8 +284,13 @@ class Argument:
     # of `text` so the model prompt and its cache key do not move
     cited: str = ""
 
+    @property
+    def shown(self) -> str:
+        """What a reader sees: the argument, plus the sentence naming the evidence it used."""
+        return f"{self.text} {self.cited}".strip() if self.cited else self.text
+
     def to_dict(self) -> dict:
-        shown = f"{self.text} {self.cited}".strip() if self.cited else self.text
+        shown = self.shown
         out = {
             "agent": self.agent,
             "stance": self.stance,
@@ -292,41 +303,21 @@ class Argument:
         return out
 
 
-def _cited(cards, limit: int = 2) -> str:
-    """The verified sentences a side was handed, quoted with their passage ids.
-
-    Used only when a side found no directional case: the panel then shows the evidence it
-    actually screened instead of a bare sentence, and the reader can see that the quotes
-    carry no positive or negative wording rather than taking the desk's word for it.
-    """
-    return " ".join(f'"{c.quote}" [{c.passage_id}]' for c in cards[:limit])
-
-
-def _screened(cards) -> str:
-    """What a side with no case screened, when the desk verified anything at all.
-
-    The stance stays no_case and the strength stays 0.0, so nothing downstream moves: the
-    probability is set by the scoring code, not by how much a side has to say. Only the
-    sentence a reader sees gains the quotes.
-    """
-    if not cards:
-        return ""
-    return f"The verified statements it screened: {_cited(cards)}"
-
-
 class BullAgent:
     name = "bull"
 
     def argue(self, pack: EvidencePack) -> Argument:
         picks = [c for c in pack.cards if c.signal > 0][:3]
         if not picks:
+            # No filing-language case, so argue from the statements the bundle does hold.
+            held, _against_cards = split_by_side(pack.cards, pack.company)
             return Argument(
                 self.name,
-                "no_case",
-                "No positive evidence survived screening for this name.",
-                [],
-                0.0,
-                cited=_screened(pack.cards),
+                "constructive",
+                NO_BULL_CASE,
+                [c.card_id for c in held],
+                evidence_weight(held),
+                cited=case_sentence(held, pack.cards, "for"),
             )
         text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         strength = sum(c.signal * c.reliability for c in picks)
@@ -339,13 +330,14 @@ class BearAgent:
     def argue(self, pack: EvidencePack) -> Argument:
         picks = [c for c in pack.cards if c.signal < 0][:3]
         if not picks:
+            _for_bull, held = split_by_side(pack.cards, pack.company)
             return Argument(
                 self.name,
-                "no_case",
-                "No negative evidence survived screening for this name.",
-                [],
-                0.0,
-                cited=_screened(pack.cards),
+                "cautious",
+                NO_BEAR_CASE,
+                [c.card_id for c in held],
+                evidence_weight(held),
+                cited=case_sentence(held, pack.cards, "against"),
             )
         text = " ".join(f"{c.quote} [{c.passage_id}]" for c in picks)
         strength = sum(-c.signal * c.reliability for c in picks)
@@ -447,7 +439,7 @@ class JudgeAgent:
             )
         dissent = []
         if bear and bear.card_ids:
-            dissent.append({"view": "bear case", "text": bear.text, "card_ids": bear.card_ids})
+            dissent.append({"view": "bear case", "text": bear.shown, "card_ids": bear.card_ids})
         if risk and risk.text and risk.stance != "contained":
             dissent.append({"view": "risk case", "text": risk.text, "card_ids": []})
         return Thesis(
