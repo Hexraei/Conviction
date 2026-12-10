@@ -72,7 +72,7 @@ function render(d, dc) {
   // the case list the Evidence tab reports: one payload, so the two tabs give the same numbers
   const extra = cs.filter(x => /^drill-/.test(String(x.id))).length;
   const caseLine = dc && Number.isFinite(Number(dc.total)) && cs.length === Number(dc.total) + extra
-    ? `The ${n(dc.total)} test cases pass or fail on the Evidence tab; ${n(dc.controls)} of them are controls the screen must leave alone` +
+    ? `Our own case list has ${n(dc.total)} cases (the Evidence tab scores them); ${n(dc.controls)} of those are controls the screen must leave alone. An independent attack suite, with its own controls, is a separate set and is not counted here` +
       `${extra ? `, and the ${n(extra)} handbook drills are run here too, which makes ${n(cs.length)} rows` : ""}. `
     : "";
   const dets = d.detectors.map(x => `<tr><td><b>${esc(x.name || x.id)}</b><small>${esc(x.what)}</small></td>` +

@@ -183,8 +183,8 @@ def _inline_script(html: str, data: dict) -> str:
     module = ' type="module"'
     for name, kind in (
         ("theme.js", ""),
-        ("vendor/echarts.js", ""),
-        ("charts.js", ""),
+        ("vendor/echarts.js", " defer"),
+        ("charts.js", " defer"),
         ("manipulation.js", module),
         ("ui.js", module),
     ):
@@ -192,7 +192,8 @@ def _inline_script(html: str, data: dict) -> str:
         path = os.path.join(HERE, "web", name)
         if tag in html and os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
-                html = html.replace(tag, f"<script{kind}>\n{fh.read()}\n</script>", 1)
+                inline_kind = "" if kind == " defer" else kind  # an inline script runs in place
+                html = html.replace(tag, f"<script{inline_kind}>\n{fh.read()}\n</script>", 1)
     return html
 
 

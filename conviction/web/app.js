@@ -578,7 +578,7 @@ function renderDrills(d) {
   renderDrillThesis(dr.rows);
   const tail = (c.failed || []).length ? ` Failing: ${c.failed.join(", ")}.` : "";
   $("drill-summary").textContent =
-    `${c.passed} of ${c.total} cases pass on this bundle, ${c.controls} of them controls that must not be caught; ` +
+    `${c.passed} of ${c.total} cases in our own case list pass on this bundle, ${c.controls} of them controls that must not be caught (an independent suite is a separate set); ` +
     `${dr.passed} of ${dr.total} handbook drills behave as expected. ` +
     `Screened against ${b.documents} documents and ${b.names} names.${tail}`;
 }
