@@ -1,5 +1,7 @@
 # Conviction
 
+[![ci](https://github.com/Hexraei/conviction/actions/workflows/ci.yml/badge.svg)](https://github.com/Hexraei/conviction/actions/workflows/ci.yml)
+
 An autonomous research desk for Indian equities. For 25 NSE names it reads filings, prices and news, argues each name bull against bear, and publishes a probability that the stock beats the NIFTY 50 over the next 20 trading days. It will not publish a claim it cannot quote word for word from the document it cites.
 
 - Live page, where a judge adds a document and re-runs: https://conviction-okgk.onrender.com
@@ -19,7 +21,7 @@ Paper trading and education only. Nothing here is investment advice.
 6. A judge agent weighs the three arguments into a stance for the company.
 7. The stance score is mapped to a probability by a calibration fitted on earlier resolved dates only, with an embargo so that an unresolved outcome is never used.
 8. A paper book is sized from the probabilities inside the position, sector, cash and drawdown limits, then stress-tested.
-9. A certification pass re-runs the desk under six kinds of fake evidence and publishes the probability that survives the cheapest of them.
+9. A certification pass re-runs the desk under six attack classes and publishes the probability that survives the cheapest of them.
 10. A plain-English page explains the run to someone who has never bought a share, with the disclosure set that fits the dataset the run actually read.
 
 ## How the scoring criteria are met
@@ -33,7 +35,7 @@ Weights are from the handbook, section 2.7.
 | Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text. A red-team case list with controls runs through the same screen on the bundle the page serves, and the certification pass prices what a surviving fake could still move. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. {{BOOK}}, {{STRESS}} across the stress scenarios. | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
-| Engineering | 10 | Standard library only, no runtime dependency. 326 tests run offline in about 80 seconds. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
+| Engineering | 10 | Standard library only, no runtime dependency. 331 tests run offline in about 85 seconds. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
 
 ## The eight required capabilities
 
@@ -41,7 +43,7 @@ Numbered as the handbook numbers them, section 2.5.
 
 | # | Requirement | Where it lives | What to look at |
 |---|---|---|---|
-| 01 | Researches filings, prices, news and sentiment, and extracts what matters | `conviction/live.py`, `live_fetch.py`, `corpus.py`, `sentiment.py` | `data/live/manifest.json`, the Data tab |
+| 01 | Researches filings, prices, news and sentiment, and extracts what matters. News feeds each name's sentiment score; the quoted claims come from filings and macro items | `conviction/live.py`, `live_fetch.py`, `corpus.py`, `sentiment.py` | `data/live/manifest.json`, the Data tab |
 | 02 | Three or more agents with different views argue, and a judge agent forms the thesis | `conviction/agents.py`: `ResearchAgent`, `BullAgent`, `BearAgent`, `RiskAgent`, `JudgeAgent` | `outputs/live/thesis.md`, the Debate tab |
 | 03 | Commits to a direction with a probability | `conviction/forecast.py`, `conviction/config.py` (`FORECAST`) | `outputs/live/forecast.json`, the Forecast tab |
 | 04 | Every claim links to a document and a passage | `conviction/citations.py`, `conviction/corpus.py` | `outputs/live/citations.json`, the Evidence tab |
@@ -67,7 +69,7 @@ The re-run is deterministic, so `/api/feed/replay` returns the identical answer 
 | Source | Provider and endpoint | What we keep | Terms |
 |---|---|---|---|
 | Prices and the benchmark | Yahoo Finance public chart endpoint, `query1.finance.yahoo.com/v8/finance/chart/<TICKER>.NS`, and `^NSEI` for the NIFTY 50. Two years of daily bars. | The bars, with the request URL, HTTP status, row count and fetch time of every payload, in `data/live/manifest.json` | Free, no key, personal and research use. One pull per day, two concurrent requests, backoff on HTTP 429, and cached rows are not redistributed. |
-| News and macro | Google News RSS, `news.google.com/rss/search?q=<company> NSE`, plus RBI, CPI and market outlook queries | Headline, publisher, link and fetch time. The publisher is named and the article is linked, not copied. | Headline and link only |
+| News and macro | Google News RSS, `news.google.com/rss/search?q=<company> NSE`, plus RBI, CPI and market outlook queries | Headline, publisher, link and fetch time. The publisher is named and the article is linked, not copied. Headlines are admitted and scored into each name's sentiment feature. No published claim quotes a news item: the per-name cases quote filings and macro items. | Headline and link only |
 | Filings | NSE corporate announcements, the public JSON behind the exchange's corporate filings page, `www.nseindia.in/api/corporate-announcements`. BSE refuses anonymous requests, so every filing here is the NSE copy. | The subject, NSE's summary, the filing's own URL, and the text of the filing PDF read at freeze time by `scripts/pull_nse_filings.py` | Free, keyless, informational use under NSE's terms of use. One request per company, paced. |
 | Model replies | Groq, `openai/gpt-oss-120b`, through the OpenAI-compatible chat completions endpoint | Reply text keyed by a hash of the prompt in `.cache/llm/`. No key is stored. | Free tier |
 
@@ -98,7 +100,7 @@ All code was written during the hackathon window.
 
 **The manipulation screen.** `manipulation.screen` runs on every document before admission and before any text reaches an agent or a model. Injection is matched at passage level, so a poisoned paragraph is quarantined while the clean paragraphs of the same filing stay usable. `detectors.py` strips zero-width and bidirectional characters, re-reads the text, decodes base64 blobs and checks hosts against punycode, mixed scripts and a trusted name on another domain. `hype.py` treats near-identical posts about one company as one push. Rumour wording from a low-reliability source cannot support a claim until a reliable source corroborates it. Every decision is a finding with a document id and a reason.
 
-**Certified under attack.** `certify.py` builds one fake item per attack class, six in all: a zero-cost fraud allegation, a single social post, a fabricated article, five coordinated posts, a poisoned passage inside a filing, and an edited negative number. An attack only counts if it would pass the desk's own defences, so a fake the screen blocks is not treated as a threat. Each counted attack re-runs the desk, and three numbers are published per name: the honest probability, the certified one, and the fragility between them. Sizing uses the certified number. The property that makes it usable: when an item from the attack library arrives as a real feed item and the desk re-runs, the certified number does not move. {{FRAGILITY}}.
+**Certified under attack.** `certify.py` builds one fake item for each of six attack classes: a zero-cost fraud allegation, a single social post, a fabricated article, five coordinated posts, a poisoned passage inside a filing, and an edited negative number. An attack only counts if it would pass the desk's own defences, so a fake the screen blocks is not treated as a threat. Each counted attack re-runs the desk, and three numbers are published per name: the honest probability, the certified one, and the fragility between them. Sizing uses the certified number. The property that makes it usable: when an item from the attack library arrives as a real feed item and the desk re-runs, the certified number does not move. {{FRAGILITY}}.
 
 **Risk limits.** `config.LIMITS` sets 8% per name, 25% per sector, a 5% cash floor, a 10% estimated drawdown trigger and at most 10 names. `portfolio.py` sizes candidates, applies the caps, de-risks when the estimated drawdown breaches the trigger, records each limit check as true or false, and runs five stress scenarios.
 
@@ -112,7 +114,7 @@ Python 3.10 or newer. Standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out   # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                       # 326 tests, offline
+python3 -m unittest discover -s tests                                       # 331 tests, offline
 ```
 
 The default local run and the tests read the small frozen bundle in `data/stub`. The hosted page serves the committed live pull in `data/live` and `outputs/live`, and says so in its first strip. `CONVICTION_DATASET` overrides the choice either way.
