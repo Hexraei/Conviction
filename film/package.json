@@ -1,0 +1,27 @@
+{
+  "name": "conviction-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node gen-data.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "build": "remotion bundle",
+    "render": "remotion render Launch out/conviction-launch.mp4 --codec h264 --muted",
+    "stills": "node stills.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.3",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3"
+  }
+}
