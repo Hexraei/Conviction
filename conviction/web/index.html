@@ -565,9 +565,15 @@
       </div>
       <div><label for="f-title">Headline</label><input id="f-title" name="title" size="60" placeholder="Auditor flags related-party transfers"><p class="err" id="e-title" role="alert"></p></div>
       <div style="margin-top:12px"><label for="f-text">Item text</label><textarea id="f-text" name="text" placeholder="Paste the document text"></textarea><p class="err" id="e-text" role="alert"></p></div>
-      <p><button class="act" type="submit" id="feed-go">Re-run the desk with this item</button></p>
+      <p><button class="act" type="submit" id="feed-go">Run it live</button>
+        <button class="ghost" type="button" id="feed-cached-go">Show the cached answer</button></p>
       <p class="note" id="feed-wait"></p>
     </form>
+    <div id="feed-cached" hidden aria-live="polite">
+      <p><span class="pill">Cached answer, not a new run</span> <span id="feed-cached-when"></span></p>
+      <p class="note" id="feed-cached-note"></p>
+      <div id="feed-cached-body"></div>
+    </div>
     <div id="feed-result" hidden>
       <p id="feed-changed" class="hot"></p>
       <p id="feed-what" class="note"></p>

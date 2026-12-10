@@ -8,7 +8,7 @@ The test counts and wall time below were measured on this tree on 10 December 20
 |---|---|
 
 
-| Tests discovered and run | 422 |
+| Tests discovered and run | 424 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 87.2 s |
 | Line and branch coverage of `conviction/` and `wsgi.py` | 81.15% (3392 statements, 565 missed; 1054 branches), measured on the 234-test suite before the live-path tests were added and not re-measured since. CI fails under 79 |
@@ -68,7 +68,7 @@ Per-module line and branch coverage from the 234-test coverage run, every module
 ```bash
 
 
-python3 -m unittest discover -s tests                 # 422 tests, about 82 s
+python3 -m unittest discover -s tests                 # 424 tests, about 82 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

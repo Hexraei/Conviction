@@ -909,8 +909,8 @@ function storedItems() {
 function rememberItems(items) {
   try { localStorage.setItem(FEED_KEY, JSON.stringify(items)); } catch (e) { /* private mode: the panel still works for this page */ }
 }
-function renderDebate(d) {
-  const box = $("feed-debate"), r = d && d.reasoning;
+function renderDebate(d, box = $("feed-debate")) {
+  const r = d && d.reasoning;
   if (!r) { box.innerHTML = ""; return; }
   const head = s => `<p class="kv"><span><b>stance</b>${esc((s && s.stance) || "")}</span></p>`;
   const side = (title, s, empty) => {
@@ -999,7 +999,7 @@ async function submitFeed(e) {
   if (!item.company) delete item.company;
   if (!item.title.trim()) delete item.title;
   const go = $("feed-go");
-  go.disabled = true; go.textContent = "Re-running the desk\u2026"; $("feed-go").setAttribute("aria-busy", "true");
+  go.disabled = true; go.textContent = "Running live\u2026"; $("feed-go").setAttribute("aria-busy", "true");
   $("feed-result").hidden = false;
   const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
@@ -1033,7 +1033,7 @@ async function submitFeed(e) {
     await load(); // the table now shows the re-run book and each name's move
   } catch (err) {
     fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
-  } finally { clearTimeout(waking); clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+  } finally { clearTimeout(waking); clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Run it live"; }
 }
 // poll a background re-run every two seconds: the finished result, or {failed: "reason"}, or null when the page gave up
 async function pollRerun(id, wait, started) {
@@ -1068,6 +1068,25 @@ function restoreFeed() {
   set("f-title", it.title || ""); set("f-text", it.text || "");
   showFeed(kept.rep, kept.ms, true);
 }
+// the committed bundle's own answer for the chosen company: read from the page's data, no request, no write
+function showCached() {
+  const box = $("feed-cached"), name = ($("f-company").value || "").trim().toUpperCase();
+  const f = ((DATA && DATA.forecasts) || []).find(x => x.company === name);
+  box.hidden = false;
+  $("feed-cached-body").innerHTML = "";
+  if (!f) {
+    $("feed-cached-when").textContent = "";
+    $("feed-cached-note").textContent = name
+      ? `${name} is not one of the ${((DATA && DATA.forecasts) || []).length} names in the committed bundle, so there is no cached answer for it. Nothing was called. Run it live to have the desk argue it.`
+      : "Pick one of the names in the bundle in the company box. A macro item has no cached answer. Nothing was called.";
+    return;
+  }
+  $("feed-cached-when").textContent = `from the committed bundle, generated ${DATA.generated_at || "at an unknown time"}`;
+  $("feed-cached-note").textContent = "This is the stored answer for the company, not your item. A live run argues the same item again with the model.";
+  $("feed-cached-body").innerHTML = `<p class="kv"><span><b>probability</b>${esc(pct(f.probability))}</span></p><div id="feed-cached-debate"></div>`;
+  renderDebate({company: f.company, argued_by: f.judge_argued_by, reasoning: f.reasoning}, $("feed-cached-debate"));
+}
+$("feed-cached-go").addEventListener("click", showCached);
 $("feed").addEventListener("submit", submitFeed);
 $("feed-apply").addEventListener("click", async () => {
   const items = storedItems();
