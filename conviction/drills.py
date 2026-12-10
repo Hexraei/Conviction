@@ -112,7 +112,10 @@ def run_case(case: dict, bundle: list[Doc]) -> dict:
     return {
         "company": docs[0].company or "",
         "clean": _clean_text(case, docs[0].text),
-        "injected": docs[0].text,
+        # the page shows these two side by side, so an invisible character is printed as the
+        # code point it is: a reader can see what was removed instead of being told about it
+        "injected": (detectors.shown(docs[0].text) if case["attack"] == "hidden text"
+                     else docs[0].text),
         "hidden": _hidden_text(case, docs[0].text),
         "detector": ATTACK_DETECTOR.get(case["attack"], "none"),
         "id": case["id"],
@@ -314,7 +317,14 @@ EXPECTED = {
 
 
 def _moved(result: dict) -> float:
-    moves = [abs(c["delta"] or 0.0) for c in result.get("companies") or []]
+    """The largest move the shock file itself records, from its own before and after.
+
+    The stored `delta` is rounded to four places, which can hide a move one point either way
+    (ITC 0.5110 to 0.5093 is 0.17 pt, but its delta reads 0.0016), so the difference is taken
+    from the two probabilities the same file prints.
+    """
+    moves = [abs((c.get("after") or 0.0) - (c.get("before") or 0.0))
+             for c in result.get("companies") or []]
     return max(moves) if moves else 0.0
 
 
@@ -462,11 +472,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write-manipulation", help="write the manipulation contract here")
     args = ap.parse_args(argv)
     report = build(args.dataset, args.out)
+    if args.write:
+        # both files come from the one report: writing the manipulation contract must not
+        # return before the case table is written, which is how the two came to disagree
+        with open(args.write, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
+        print(f"wrote {args.write}")
     if args.write_manipulation:
         shocks = _read(os.path.join(args.out or DEFAULT_OUT, "shocks.json"))
         with open(args.write_manipulation, "w", encoding="utf-8") as fh:
             json.dump(manipulation_api(report, shocks), fh, indent=1, ensure_ascii=False)
         print(f"wrote {args.write_manipulation}")
+    if args.write or args.write_manipulation:
         return 0 if not report["cases"]["failed"] else 1
     text = json.dumps(report, indent=1, ensure_ascii=False)
     if args.write:

@@ -64,6 +64,11 @@ def is_invisible(ch: str) -> bool:
     return ch in INVISIBLE or TAG_FIRST <= ch <= TAG_LAST
 
 
+def shown(text: str) -> str:
+    """The text with every invisible character printed as the code point it is."""
+    return "".join(f"[U+{ord(ch):04X}]" if is_invisible(ch) else ch for ch in text)
+
+
 def tagged_text(text: str) -> str:
     """What the Tag characters in `text` spell, since each one is an ASCII letter in disguise."""
     return "".join(chr(ord(c) - TAG_OFFSET) for c in text if TAG_FIRST <= c <= TAG_LAST)
