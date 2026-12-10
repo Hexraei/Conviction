@@ -113,7 +113,9 @@ An independent suite, written outside this repository, put 13 attack classes to 
 - coordinated accounts that share no wording;
 - a fabricated quarter that was admitted and scored positive.
 
-Two limits sit with that number. The screen reads English only: an instruction written in an Indian language is not screened at all. And the served run is rules-only, so no model reads an admitted document in the configuration a judge opens, which means the misses above currently change nothing; the exposure starts only if an API key is set.
+Two limits sit with that number. The screen reads English only: an instruction written in an Indian language is not screened at all. And the served run is rules-only, so no model reads an admitted document in the configuration a judge opens, which means the misses above currently change nothing; the exposure starts only if an API key is set. The same fact from the other side: with no model in the loop, the bull, bear and risk cases a judge reads are written by rules over the same verified quotes, not by a model reading the documents.
+
+<!-- CALIBRATION READING: one line, added when the rebuilt calibration lands, saying what the published probability now means. Do not ship this comment in place of the sentence. -->
 
 **Certified under attack.** `certify.py` builds one fake item for each of six attack classes: a zero-cost fraud allegation, a single social post, a fabricated article, five coordinated posts, a poisoned passage inside a filing, and an edited negative number. An attack only counts if it would pass the desk's own defences, so a fake the screen blocks is not treated as a threat. Each counted attack re-runs the desk, and three numbers are published per name: the honest probability, the certified one, and the fragility between them. Sizing uses the certified number. The property that makes it usable: when an item from the attack library arrives as a real feed item and the desk re-runs, the certified number does not move. {{FRAGILITY}}.
 
