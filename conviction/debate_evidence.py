@@ -142,6 +142,18 @@ def evidence_weight(cards) -> float:
     return float(sum(c.reliability for c in cards))
 
 
+REJECT_WORDS = 15
+
+
+def _short(quote: str, words: int = REJECT_WORDS) -> str:
+    """The opening of a rejected sentence, cut at a word boundary, so it reads as evidence
+    of the screen rather than as the case the side just said it does not have."""
+    parts = quote.split()
+    if len(parts) <= words:
+        return quote.rstrip(" .")
+    return " ".join(parts[:words]).rstrip(" ,;:.") + " ..."
+
+
 def case_sentence(picks, cards, side: str) -> str:
     """The sentence a reader sees under a side, shown beside its quotes.
 
@@ -153,7 +165,9 @@ def case_sentence(picks, cards, side: str) -> str:
     if picks:
         return f"It argues from these verified statements: {cited(picks)}"
     if cards:
-        return f"It screened these verified statements and none reads {side} it: {cited(cards)}"
+        return (
+            f'Screened and rejected: "{_short(cards[0].quote)}" carries no directional claim.'
+        )
     return ""
 
 
