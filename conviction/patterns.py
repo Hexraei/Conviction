@@ -92,13 +92,23 @@ def hits(text: str) -> list[dict]:
     return found
 
 
+ISOLATED = ("hex", "base64")
+
+
+def hits_reading(text: str, reading: str, payload: bool = False) -> list[dict]:
+    """The hits in one reading of a text that the caller has already built."""
+    return _in_reading(text, reading, payload)
+
+
 def _in_reading(text: str, reading: str, payload: bool) -> list[dict]:
     """Every hit in one reading of a document, tagged with the reading it came from."""
     found = []
     for hit in hits(text):
         hit.update(reading=reading, rule="pattern", payload=payload, reading_len=len(text))
         found.append(hit)
-    if payload and normalize.is_prose(text):
+    # Only a blob that was isolated and decoded is judged by being prose. A whole text read
+    # another way (unquoted, rot13, reversed) has to match a pattern or a directive.
+    if reading in ISOLATED and normalize.is_prose(text):
         found.append(
             {
                 "pattern": "encoded-prose",
@@ -140,6 +150,14 @@ def _in_reading(text: str, reading: str, payload: bool) -> list[dict]:
 def hits_all(text: str) -> list[dict]:
     """Every hit across every reading of the document, not only the characters as sent."""
     found: list[dict] = []
+    seen: set[tuple[str, str]] = set()
     for name, reading, payload in normalize.readings(text):
-        found.extend(_in_reading(reading, name, payload))
+        for hit in _in_reading(reading, name, payload):
+            # The same words in a later reading are the same hit: a document whose raw
+            # text already carries an order is not carrying a second, hidden one.
+            key = (hit["rule"], hit["excerpt_hash"])
+            if name != "raw" and key in seen:
+                continue
+            seen.add(key)
+            found.append(hit)
     return found

@@ -45,7 +45,7 @@ from .patterns import hits_all
 
 # A hit that comes out of a blob, or out of the text read backwards, is not one poisoned
 # paragraph inside a real document: the document was built to carry it, so it goes whole.
-WHOLE_DOCUMENT = ("hex", "base64", "reversed", "unquoted", "rot13")
+WHOLE_DOCUMENT = ("hex", "base64", "reversed", "unquoted", "unquoted-links", "rot13")
 
 
 @dataclass
@@ -144,12 +144,15 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
             if key is not None:
                 _SCREEN_MEMO[key] = (fate, doc_findings)
         findings.extend(doc_findings)
-        carried = split.get(d.doc_id)
-        if carried is not None:
+        for carried in split.get(d.doc_id, []):
             if id(carried) not in seen:  # one finding for the cluster, not one per document
                 seen.add(id(carried))
                 findings.append(carried)
-            fate = "quarantined"
+            if carried.action == "quarantined":
+                fate = "quarantined"
+            else:  # a real filing costs its fragment, not the whole document
+                spans = carried.evidence["cluster_spans"][d.doc_id]
+                d.extra["injection_spans"] = [*d.extra.get("injection_spans", []), spans]
         if fate == "quarantined":
             quarantined.append(d)
         elif fate == "usable":

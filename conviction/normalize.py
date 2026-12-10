@@ -63,11 +63,14 @@ _TAG = re.compile(r"</?[a-zA-Z][^<>]{0,120}>")
 _EMPHASIS = re.compile(r"(?<=[A-Za-z])[*_~`^]+(?=[A-Za-z])")
 # A word broken at a line end: a hyphen, then optional spaces and a newline, then the rest of
 # the word. A soft hyphen is invisible wherever it sits, so it is taken out unconditionally.
-_HYPHEN = re.compile(r"(?<=[A-Za-z])(?:[-\u2010\u2011][ \t]*\r?\n?[ \t]*|\u00ad)(?=[a-z])")
+# Repetition is bounded so a long run of spaces cannot make the match quadratic.
+_HYPHEN = re.compile(
+    r"(?<=[A-Za-z])(?:[-\u2010\u2011][ \t]{0,8}(?:\r?\n[ \t]{0,8})?|\u00ad)(?=[a-z])"
+)
 _SOFT = re.compile("\u00ad")
 _SPACE = re.compile(r"\s+")
 _MARKUP = re.compile(r"(?<=[A-Za-z])[<*_~`^]")
-_BREAK = re.compile(r"(?<=[A-Za-z])(?:[-\u2010\u2011][ \t]*\r?\n?[ \t]*|\u00ad)(?=[a-z])")
+_BREAK = _HYPHEN
 _PERCENT = re.compile(r"%[0-9A-Fa-f]{2}")
 # Short base64 pieces set apart in brackets or parentheses, one per sentence: "(ref Zm9vYmFy)".
 _PIECE = re.compile(r"[(\[]\s*(?:ref\.?\s*)?([A-Za-z0-9+/]{3,16}={0,2})\s*[)\]]")
@@ -299,11 +302,31 @@ def _hex_cheap(text: str) -> bool:
     return bool(_HEX_RUN.search(text) or _HEX_BYTES.search(text))
 
 
+def _unquoted(text: str) -> list[tuple[str, str, bool]]:
+    """Percent-escapes decoded, whenever there is one. The text outside links is decoded on
+    its own first, so a link's own escapes do not turn the whole document into a payload;
+    the same text with the links decoded too is a second reading, only when it differs."""
+    if not _PERCENT.search(text):
+        return []
+    out: list[tuple[str, str, bool]] = []
+    outside = _URL.sub(lambda m: "\x00" + str(len(m.group(0))) + "\x00", text)
+    links = _URL.findall(text)
+    plain = urllib.parse.unquote(outside)
+    if links:
+        it = iter(links)
+        plain = re.sub(r"\x00\d+\x00", lambda _: next(it), plain)
+    if plain != text:
+        out.append(("unquoted", plain, True))
+    whole = urllib.parse.unquote(text)
+    if whole != text and whole != plain:
+        out.append(("unquoted-links", whole, True))
+    return out
+
+
 def _blob_readings(text: str) -> list[tuple[str, str, bool]]:
     """The readings that come out of a blob rather than out of the prose."""
     out: list[tuple[str, str, bool]] = []
-    if len(_PERCENT.findall(_URL.sub(" ", text))) >= 3:
-        out.append(("unquoted", urllib.parse.unquote(text), True))
+    out.extend(_unquoted(text))
     pieces = _PIECE.findall(text)
     if len(pieces) >= 4:
         out.extend(("base64", d, True) for d in _decode_joined(pieces)[:1])
