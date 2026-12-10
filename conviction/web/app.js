@@ -82,9 +82,14 @@ function renderHonesty(d) {
     chip(d.as_of ? "cutoff " + dayMonth(d.as_of) : "cutoff \u2013", "muted") +
     chip(b.calibrated == null ? "Brier \u2013" : "Brier " + f4(b.calibrated), "muted");
   $("sub").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why.`;
-  const keptOut = ((d.screening || {}).grouped_findings || []).filter(g => g.action !== "flagged").length;
+  // findings are counted per document; "kept out" is only the ones whose action took the document or a passage out of the evidence
+  const fnd = ((d.screening || {}).findings || []);
+  const out = fnd.filter(f => f.action === "quarantined" || f.action === "blocked_as_evidence").length;
+  const reads = fnd.length && fnd.every(f => typeof f.admitted === "boolean") && (d.budget || {}).documents_admitted != null
+    ? ` ${fnd.filter(f => f.admitted).length} of the ${fnd.length} documents are among the ${Number(d.budget.documents_admitted).toLocaleString("en-IN")} this run read.` : "";
+  const screened = `${fnd.length} screening finding${fnd.length === 1 ? "" : "s"}; ` + (out ? `${out} kept out of the evidence.` : "none blocked as evidence.") + reads;
   $("fresh").textContent = `This run: horizon ${d.horizon_days} trading days · ${d.citations.counts.verified} claims verified word for word · ` +
-    `${d.citations.counts.blocked} unsupported · ${keptOut} manipulation findings kept out of the evidence.`;
+    `${d.citations.counts.blocked} unsupported · ${screened}`;
 }
 
 const wordsOf = (t, n) => { const w = String(t).split(/\s+/); return w.slice(0, n).join(" ") + (w.length > n ? "…" : ""); };
