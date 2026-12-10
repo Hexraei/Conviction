@@ -115,6 +115,22 @@ def _best(scored: list[tuple[int, int, EvidenceCard]], limit: int = 2) -> list:
     return [card for _named, _score, card in scored[:limit]]
 
 
+def reads_for(quote: str) -> bool:
+    """Whether a sentence says something that reads for holding the name.
+
+    A number is neutral: a results table whose every figure is up is not a bear case, and
+    a list of flat figures is not a bull case. The sentence has to carry directional
+    wording (or a move with a direction in it), the same market-report vocabulary
+    `split_by_side` uses, and it never sets a probability.
+    """
+    return bool(_tokens(quote) & HEADLINE_UP) or bool(_UP_NUMBER.search(quote))
+
+
+def reads_against(quote: str) -> bool:
+    """Whether a sentence says something that reads against holding the name."""
+    return bool(_tokens(quote) & HEADLINE_DOWN) or bool(_DOWN_NUMBER.search(quote))
+
+
 def evidence_weight(cards) -> float:
     """How much verified material a side stands on: the reliabilities it quotes.
 

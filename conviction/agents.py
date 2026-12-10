@@ -23,6 +23,8 @@ from .debate_evidence import (
     case_sentence,
     evidence_weight,
     is_boilerplate,
+    reads_against,
+    reads_for,
     split_by_side,
 )
 from .manipulation import NEGATIVE_WORDS, POSITIVE_WORDS
@@ -325,7 +327,11 @@ class BullAgent:
     name = "bull"
 
     def argue(self, pack: EvidencePack) -> Argument:
-        picks = [c for c in pack.cards if c.signal > 0 and not is_boilerplate(c.quote)][:3]
+        picks = [
+            c
+            for c in pack.cards
+            if c.signal > 0 and not is_boilerplate(c.quote) and reads_for(c.quote)
+        ][:3]
         if not picks:
             # No filing-language case, so argue from the statements the bundle does hold.
             held, _against_cards = split_by_side(pack.cards, pack.company)
@@ -346,7 +352,11 @@ class BearAgent:
     name = "bear"
 
     def argue(self, pack: EvidencePack) -> Argument:
-        picks = [c for c in pack.cards if c.signal < 0 and not is_boilerplate(c.quote)][:3]
+        picks = [
+            c
+            for c in pack.cards
+            if c.signal < 0 and not is_boilerplate(c.quote) and reads_against(c.quote)
+        ][:3]
         if not picks:
             _for_bull, held = split_by_side(pack.cards, pack.company)
             return Argument(
