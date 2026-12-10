@@ -45,7 +45,7 @@ from .patterns import hits_all
 
 # A hit that comes out of a blob, or out of the text read backwards, is not one poisoned
 # paragraph inside a real document: the document was built to carry it, so it goes whole.
-WHOLE_DOCUMENT = ("hex", "base64", "reversed")
+WHOLE_DOCUMENT = ("hex", "base64", "reversed", "unquoted", "rot13")
 
 
 @dataclass

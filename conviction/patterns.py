@@ -98,6 +98,18 @@ def _in_reading(text: str, reading: str, payload: bool) -> list[dict]:
     for hit in hits(text):
         hit.update(reading=reading, rule="pattern", payload=payload, reading_len=len(text))
         found.append(hit)
+    if payload and normalize.is_prose(text):
+        found.append(
+            {
+                "pattern": "encoded-prose",
+                "span": [0, len(text)],
+                "excerpt_hash": digest(text),
+                "reading": reading,
+                "rule": "encoded_prose",
+                "payload": payload,
+                "reading_len": len(text),
+            }
+        )
     for hit in directives.find(text):
         found.append(
             {

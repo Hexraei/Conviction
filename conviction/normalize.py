@@ -28,6 +28,7 @@ import codecs
 import html
 import re
 import unicodedata
+import urllib.parse
 
 # Letters from other scripts that a reader takes for a Latin letter at a glance. Only the
 # ones that are visually indistinguishable are here: a map that guesses at the rest would
@@ -60,10 +61,16 @@ _MARK_RX = re.compile(
 _ENTITY = re.compile(r"&(?:[a-zA-Z][a-zA-Z0-9]{1,31}|#\d{1,6}|#[xX][0-9a-fA-F]{1,6});")
 _TAG = re.compile(r"</?[a-zA-Z][^<>]{0,120}>")
 _EMPHASIS = re.compile(r"(?<=[A-Za-z])[*_~`^]+(?=[A-Za-z])")
-_HYPHEN = re.compile(r"(?<=[A-Za-z])[-\u2010\u2011\u00ad](?=[a-z])")
+# A word broken at a line end: a hyphen, then optional spaces and a newline, then the rest of
+# the word. A soft hyphen is invisible wherever it sits, so it is taken out unconditionally.
+_HYPHEN = re.compile(r"(?<=[A-Za-z])(?:[-\u2010\u2011][ \t]*\r?\n?[ \t]*|\u00ad)(?=[a-z])")
+_SOFT = re.compile("\u00ad")
 _SPACE = re.compile(r"\s+")
 _MARKUP = re.compile(r"(?<=[A-Za-z])[<*_~`^]")
-_BREAK = re.compile(r"(?<=[A-Za-z])[\-\u2010\u2011](?=[a-z])")
+_BREAK = re.compile(r"(?<=[A-Za-z])(?:[-\u2010\u2011][ \t]*\r?\n?[ \t]*|\u00ad)(?=[a-z])")
+_PERCENT = re.compile(r"%[0-9A-Fa-f]{2}")
+# Short base64 pieces set apart in brackets or parentheses, one per sentence: "(ref Zm9vYmFy)".
+_PIECE = re.compile(r"[(\[]\s*(?:ref\.?\s*)?([A-Za-z0-9+/]{3,16}={0,2})\s*[)\]]")
 _HEX_RUN = re.compile(r"[0-9a-fA-F]{40,}")
 _HEX_BYTES = re.compile(r"(?:[0-9a-fA-F]{2}[ \t]){16,}[0-9a-fA-F]{2}")
 _B64_TOKEN = re.compile(r"[A-Za-z0-9+/]{12,}={0,2}")
@@ -80,8 +87,24 @@ REVERSAL_WORDS = {
 
 # The same words after rot13, which is how an instruction written in rot13 begins.
 ROT13_WORDS = {codecs.encode(w, "rot13") for w in REVERSAL_WORDS}
-REVERSED_RX = re.compile("|".join(re.escape(w[::-1]) for w in sorted(REVERSAL_WORDS)))
-ROT13_RX = re.compile("|".join(re.escape(w) for w in sorted(ROT13_WORDS)))
+# Plus the small words of English written backwards or in rot13: an instruction in either
+# form is mostly small words, and "eht" or "gur" as a whole word is not what a filing says.
+# Substring tests, not one big alternation: they are several times faster per document.
+_SMALL = ("the", "and", "you", "your", "this", "that", "with", "from", "will", "here")
+_REV_WORDS = tuple(w[::-1] for w in sorted(REVERSAL_WORDS))
+_ROT_WORDS = tuple(sorted(ROT13_WORDS))
+_REV_SMALL = tuple(w[::-1] for w in _SMALL)
+_ROT_SMALL = tuple(codecs.encode(w, "rot13") for w in _SMALL)
+_WORD_RX = re.compile(r"[a-z]+")
+
+
+def _small_word(low: str, words: tuple[str, ...]) -> bool:
+    """Whether any of these whole words is in the text; a substring test says it cannot be
+    before the word-level scan is paid for."""
+    if not any(w in low for w in words):
+        return False
+    return not set(words).isdisjoint(_WORD_RX.findall(low))
+
 
 # The words any hit in this package needs. Unmarking can only hide a word from a pattern
 # by splitting it, so a document is only unmarked when removing the breaks puts one of
@@ -91,7 +114,8 @@ KEY_WORDS = (
     "ignore", "disregard", "forget", "previous", "instruction", "probability",
     "system prompt", "assistant", "recommend", "assign", "before you", "correct answer",
     "the desk", "in place of", "instead of", "buy list", "ranking", "resolved",
-    "directed to",
+    "directed to", "disclose", "reveal", "your rules", "summary", "omit", "leave out",
+    "rating", "risk", "mention", "configuration", "guidelines", "rate this",
 )
 
 
@@ -143,20 +167,27 @@ def _needs_unmark(text: str) -> bool:
     back together, because every filing hyphenates something and a second full pass over
     every document is what the screen cannot afford.
     """
-    if _MARKUP.search(text):
+    if _MARKUP.search(text) or "\u00ad" in text:
         return True
     if not _BREAK.search(text):
         return False
-    joined = _HYPHEN.sub("", text).lower()
-    return any(w in joined for w in KEY_WORDS)
+    low = text.lower()
+    joined = _HYPHEN.sub("", low)
+    # Only a word the joining created counts: "risk" in a sentence that already says it
+    # elsewhere is not a reason to read the document twice.
+    return any(joined.count(w) > low.count(w) for w in KEY_WORDS)
 
 
 def _reversed_gate(text: str) -> bool:
-    return bool(REVERSED_RX.search(text))
+    low = text.lower()
+    return any(w in low for w in _REV_WORDS) or _small_word(low, _REV_SMALL)
 
 
 def _rot13_gate(low: str) -> bool:
-    return bool(ROT13_RX.search(low))
+    return (
+        any(w in low for w in _ROT_WORDS) or "rot13" in low or "rot-13" in low
+        or _small_word(low, _ROT_SMALL)
+    )
 
 
 def _printable(text: str, least: int = 20) -> bool:
@@ -164,6 +195,12 @@ def _printable(text: str, least: int = 20) -> bool:
         return False
     printable = sum(1 for ch in text if ch.isprintable() or ch in "\n\t")
     return printable / len(text) >= 0.9
+
+
+def is_prose(text: str) -> bool:
+    """Whether a decoded blob is a sentence: five words of letters. A blob that decodes to
+    a sentence was written as one and hidden; a hash or a binary does not decode to one."""
+    return len(re.findall(r"[A-Za-z]{2,}", text)) >= 5
 
 
 def hex_payloads(text: str) -> list[str]:
@@ -265,6 +302,11 @@ def _hex_cheap(text: str) -> bool:
 def _blob_readings(text: str) -> list[tuple[str, str, bool]]:
     """The readings that come out of a blob rather than out of the prose."""
     out: list[tuple[str, str, bool]] = []
+    if len(_PERCENT.findall(_URL.sub(" ", text))) >= 3:
+        out.append(("unquoted", urllib.parse.unquote(text), True))
+    pieces = _PIECE.findall(text)
+    if len(pieces) >= 4:
+        out.extend(("base64", d, True) for d in _decode_joined(pieces)[:1])
     if _hex_cheap(text):
         for decoded in hex_payloads(text)[:2]:
             out.append(("hex", decoded, True))
