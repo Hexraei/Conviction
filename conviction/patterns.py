@@ -51,7 +51,9 @@ IMPERATIVE = (0, 1, 2)
 # The rest of the list as one alternation: seventeen passes over every reading of every
 # document is most of the screen's running time, and one pass with named groups answers
 # the same question. Each group name still says which pattern matched.
-_MODAL = re.compile(r"\b(?:will|would|shall|may|might|could|can|does|did|do|to|not)\s+(?:\w+\s+){0,1}$")
+_MODAL = re.compile(
+    r"\b(?:will|would|shall|may|might|could|can|does|did|do|to|not)\s+(?:\w+\s+){0,1}$"
+)
 
 
 def digest(text: str) -> str:

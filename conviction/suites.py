@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -75,7 +76,7 @@ def _desk_row(payload: dict, report: dict) -> dict:
 
 def _external_row() -> dict:
     """The outside row: the reviewer's numbers when their file is here, otherwise the gap."""
-    row = {
+    row: dict[str, Any] = {
         "id": "external",
         "label": "An independent suite",
         "author": "run by someone outside this project",

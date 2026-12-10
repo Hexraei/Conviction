@@ -26,7 +26,8 @@ def _keys(node):
 class ScreenSuites(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open(os.path.join(ROOT, "outputs", "live", "screen_suites.json"), encoding="utf-8") as fh:
+        path = os.path.join(ROOT, "outputs", "live", "screen_suites.json")
+        with open(path, encoding="utf-8") as fh:
             cls.doc = json.load(fh)
 
     def test_numbers_equal_a_fresh_run(self):

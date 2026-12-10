@@ -57,8 +57,8 @@ class BoundedTest(unittest.TestCase):
     def test_long_runs_of_spaces_and_hyphens_are_read_in_linear_time(self):
         import time
 
-        from conviction.manipulation import screen
         from conviction.adapter import Doc
+        from conviction.manipulation import screen
 
         for body in ("a" + "- " * 50000, "ab-" + " " * 100000 + "cd", "x-" + " \t" * 60000 + "y",
                      "a-" + "\n" * 100000 + "b"):

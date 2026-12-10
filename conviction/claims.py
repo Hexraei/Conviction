@@ -21,7 +21,6 @@ not detectable here, only a fabricated quarter that contradicts the document aro
 from __future__ import annotations
 
 import re
-
 from collections.abc import Sequence
 
 from .adapter import Doc

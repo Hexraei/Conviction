@@ -8,8 +8,8 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
 
+from . import claims, llm, sentiment
 from . import explain as explain_mod
-from . import llm, sentiment
 from . import select as select_mod
 from .adapter import Doc, load_dataset
 from .agents import (
@@ -24,7 +24,6 @@ from .citations import Claim, verify_all
 from .config import BUDGET, FORECAST, LIMITS, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
-from . import claims
 from .manipulation import screen
 from .montecarlo import monte_carlo
 from .pipeline_support import _caught, _diff, _model_block, _reasoning, _thesis_markdown

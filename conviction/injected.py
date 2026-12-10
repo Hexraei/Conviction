@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import Any
 
-def injected_passages(corpus, company: str) -> list[tuple[object, float]]:
+
+def injected_passages(corpus, company: str) -> list[tuple[Any, float]]:
     """The passages of any item typed into the desk: this company's, or market-wide.
 
     Retrieval ranks by a fixed topic query, so a claim about an auditor would never surface

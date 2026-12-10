@@ -35,10 +35,11 @@ class Casebook(unittest.TestCase):
         self.assertEqual(sum(r["role"] == "attack" for r in rows), 28)
         controls = [r for r in rows if r["role"] == "control"]
         self.assertEqual(len(controls), 13)
-        self.assertEqual([r["id"] for r in controls if r["fate"] not in ("usable", "sanitized")], [])
+        stopped = [r["id"] for r in controls if r["fate"] not in ("usable", "sanitized")]
+        self.assertEqual(stopped, [])
 
     def test_the_generalisation_paragraph_states_what_the_suites_measure(self):
-        """README and the page quote the held-out and casebook figures: they must be the runner's."""
+        """README and the page quote the held-out and casebook figures, the runner's own."""
         figures = {}
         for name in ("casebook_heldout", "casebook28"):
             rows, _ = run_casebook.run_suite(os.path.join(ROOT, "docs", name + ".py"))

@@ -15,10 +15,10 @@ import json
 import os
 import tempfile
 import time
+from typing import Any
 
 from . import jobs, judge
 from .adapter import load_dataset
-
 
 # RULE: bump this whenever the prompt text changes. The key does not hash the prompt, so an edit
 # under the same version would serve a stored run argued from the old prompt.
@@ -85,7 +85,7 @@ def get(out_dir: str, run_id: str) -> dict | None:
 
 def store(out_dir: str, key: str, item: dict, body: dict) -> dict:
     live = body.get("live") or {}
-    record = {
+    record: dict[str, Any] = {
         "run_id": key[:16],
         "cache_key": key,
         "stored_at": time.strftime("%Y-%m-%dT%H:%M:%S"),

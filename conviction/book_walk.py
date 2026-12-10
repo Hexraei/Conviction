@@ -86,7 +86,7 @@ def walk_book(adapter, corpus, companies: Sequence[str], as_of: str, horizon: in
     lag = -(-horizon // step)
     history: list[list[tuple[float, int]]] = []
     plan: list[tuple[str, dict]] = []
-    for t, date in enumerate(dates):
+    for _t, date in enumerate(dates):
         sent = sentiment_by_company(corpus, date)
         feats = {c: f for c in companies if (f := features_at(adapter, sent, c, date))}
         if len(feats) < 4:

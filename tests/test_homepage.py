@@ -1,4 +1,4 @@
-"""The homepage is the default view at the root, in front of the existing tabs, and it types no figure."""
+"""The homepage is the default view at the root, ahead of the tabs, and it types no figure."""
 
 from __future__ import annotations
 
@@ -49,7 +49,9 @@ class Homepage(unittest.TestCase):
     def test_six_criteria_link_to_tabs_that_exist(self):
         block = PAGE[PAGE.index('id="crit"'):PAGE.index("What you can run")]
         crits = re.findall(r'data-crit="(\w+)"', block)
-        self.assertEqual(crits, ["forecast", "citations", "manipulation", "risk", "ux", "engineering"])
+        self.assertEqual(
+            crits, ["forecast", "citations", "manipulation", "risk", "ux", "engineering"]
+        )
         for href in re.findall(r'class="proof" href="#(\w+)"', PAGE):
             self.assertIn(href, TABS + ("how", "data", "help"))
 
@@ -60,7 +62,10 @@ class Homepage(unittest.TestCase):
         self.assertEqual(re.findall(r"\d", visible), [])
 
     def test_the_wordmark_and_motion_rules(self):
-        self.assertRegex(PAGE, r"\.wordmark \{[^}]*font:400 clamp\(64px,13vw,168px\)/\.85 \"Archivo Black\"")
+        self.assertRegex(
+            PAGE,
+            r"\.wordmark \{[^}]*font:400 clamp\(64px,13vw,168px\)/\.85 \"Archivo Black\"",
+        )
         self.assertIn("animation:shimmer 1.6s linear infinite", PAGE)
         for banned in ("IntersectionObserver", "typewriter", "confetti", "parallax", "spring"):
             self.assertNotIn(banned, HOME_JS + PAGE)

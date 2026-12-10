@@ -98,7 +98,7 @@ def _carriers(parts: list[tuple[Doc, int, str]]):
             if name not in ("raw", "reversed") and all(c.get(name) is None for c in cache):
                 continue
             texts = [f if name == "reversed" else _reading(c, name, f)
-                     for c, (_, _, f) in zip(cache, parts)]
+                     for c, (_, _, f) in zip(cache, parts, strict=False)]
             found = _hit_in(texts, sep, name)
             if found is not None:
                 return found[0], name, found[1]

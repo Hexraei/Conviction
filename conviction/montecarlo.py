@@ -30,7 +30,7 @@ def book_returns(holdings: Sequence[dict], prices: dict, as_of: str, lookback: i
     rets = [
         sum(h["weight"] * (series[h["company"]][d1] / series[h["company"]][d0] - 1.0)
             for h in holdings)
-        for d0, d1 in zip(dates, dates[1:])
+        for d0, d1 in zip(dates, dates[1:], strict=False)
     ]
     return rets, dates[1:]
 

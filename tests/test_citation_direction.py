@@ -9,8 +9,13 @@ from unittest import mock
 import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction.adapter import Doc
-from conviction.citations import DIRECTION_REASON, Claim, direction_conflict, entailment_blocks
-from conviction.citations import verify
+from conviction.citations import (
+    DIRECTION_REASON,
+    Claim,
+    direction_conflict,
+    entailment_blocks,
+    verify,
+)
 from conviction.corpus import Corpus, chunk_document
 from conviction.llm import verify_model_claims
 
