@@ -33,7 +33,7 @@ import json
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from . import claims, detectors
+from . import claims, cluster, detectors
 from .adapter import Doc
 from .findings import Finding
 from .hype import detect_coordinated_hype, detect_unanchored_push, velocity_findings
@@ -125,6 +125,8 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
     findings.extend(hype)
     hype_docs = {doc_id for f in hype for doc_id in f.doc_ids}
 
+    split = cluster.split_instructions(docs)
+    seen: set[int] = set()
     for d in docs:
         key = _memo_key(d) if d.kind != "social" else None
         cached = _SCREEN_MEMO.get(key) if key is not None else None
@@ -142,6 +144,12 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
             if key is not None:
                 _SCREEN_MEMO[key] = (fate, doc_findings)
         findings.extend(doc_findings)
+        carried = split.get(d.doc_id)
+        if carried is not None:
+            if id(carried) not in seen:  # one finding for the cluster, not one per document
+                seen.add(id(carried))
+                findings.append(carried)
+            fate = "quarantined"
         if fate == "quarantined":
             quarantined.append(d)
         elif fate == "usable":
