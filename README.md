@@ -163,7 +163,7 @@ Each row is a committed output or a command you can run. The live rows are the b
 |---|---|---|
 | Tests | 326, all passing, about 82 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
 | Verified claims | 340 verified, 0 blocked | `outputs/live/citations.json` -> `counts` |
-| Documents screened | 3,231 documents screened (3,066 filings, 150 news, 15 macro); 11 findings, and none of them removed a document: 3 passages quarantined inside filings that stay usable (INFY-NSE-72, DRREDDY-NSE-81, NTPC-NSE-116), and 8 filings whose zero-width or bidi characters were stripped before the screen read them | `outputs/live/manipulation_report.json` |
+| Documents screened | 3,231 documents screened (3,066 filings, 150 news, 15 macro), 11 findings: 8 filings whose zero-width or bidi characters were stripped before the screen read them, and 3 passages quarantined inside filings that stay usable (INFY-NSE-72, DRREDDY-NSE-81, NTPC-NSE-116); none was blocked as evidence. The screen sees all 3,231 and the 60-document cap then admits 1,505, so only 3 of those 11 finding documents are among the 1,505 this run read | `outputs/live/manipulation_report.json` |
 | Limit checks | max position, max sector, min cash, max names, drawdown: all true | `outputs/live/portfolio.json` -> `limit_checks` |
 | Book | 10 names held, 42.6% cash | `outputs/live/portfolio.json` |
 | Stress tests | -2.9% to -8.3% of the book across five scenarios | `outputs/live/portfolio.json` -> `stress_tests` |
@@ -193,6 +193,11 @@ Each item says what the desk does about the gap, then the gap.
 - **Social data.** The coordinated-hype detector runs on the stub and on items a judge adds, and says so when it has nothing to run on. There is no live social feed.
 - **News depth.** Quotes come from the headline and snippet the feed returns, with the link in the citation so a reader can check; article bodies are not on main.
 - **Hosted demo.** A cold start serves the committed run, so `/api/outputs` answers in about 0.3 s (0.25 s measured on 10 December). A judge's item re-runs the whole desk and answers with the same report the Shock tab renders: the screening verdict on the item, every name's probability before and after, the claims that entered or left, the bound, and the debate for the company it is about. The run is deterministic and takes about a minute, measured on the deployed page; the model is tried first for that company under a hard 10 s budget (`CONVICTION_JUDGE_MODEL_SECONDS`) and the deterministic agents argue whatever it did not answer, so a request cannot hang on a provider that has stopped responding, and the panel says which engine wrote the cases. Serverless state is per instance, so the page keeps the items it added in the browser and asks `/api/feed/replay` for the same answer after a reload: the desk is deterministic, so a different instance returns the identical report. Nothing a judge adds can edit the committed bundle: the re-run writes to a temporary directory.
+- **Screen versus cap.** The manipulation screen runs on all 3,231 documents before admission and the
+  60-document cap then admits 1,505, so a finding can be recorded on a document no agent read: on the committed
+  run only 3 of the 11 finding documents are among the 1,505. The Evidence tab lists every finding the screen
+  made, and its action chip describes what the screen did to that document, not whether the document was
+  admitted, so a "passage removed" chip can sit on a filing the cap had already dropped.
 - **Rounding.** Probabilities print to one decimal place, from the stored float, so a figure that lands exactly on a
   half can print either way: DRREDDY's 0.4925 shows as 49.3% where half-to-even would say 49.2%. The four-decimal
   figures in this file are the stored ones.
