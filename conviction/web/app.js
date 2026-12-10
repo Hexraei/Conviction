@@ -885,9 +885,9 @@ async function submitFeed(e) {
     } else if (!r.ok || !body || body.error || !body.job_id) {
       fail("The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r.status}).`)); return;
     } else {
-      body = await pollRerun(body.job_id, wait, started);
+      body = await pollRerun(body.job_id, wait, started, renderPartial);
       if (!body) return;
-      if (body.failed) { fail(`The re-run failed: ${body.failed} Press the button to run it again; your item is still in the form.`); return; }
+      if (body.failed) { renderPartial([]); fail(`The re-run failed: ${body.failed} Press the button to run it again; your item is still in the form.`); return; }
     }
     rememberItems(body.items || []);
     showFeed(body, Date.now() - started, false);
@@ -896,7 +896,17 @@ async function submitFeed(e) {
   } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
 }
 // poll a background re-run every two seconds: the finished result, or {failed: "reason"}, or null when the page gave up
-async function pollRerun(id, wait, started) {
+// the names finished so far, as they arrive; the run is not over and these are not final until the job says done
+function renderPartial(list) {
+  const box = $("feed-partial");
+  if (!list || !list.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = `<p class="note"><b>${list.length}</b> name${list.length === 1 ? "" : "s"} finished so far. The run is not over, so these are not final.</p>` +
+    `<div class="scroll" tabindex="0" role="region" aria-label="Names finished so far, scrollable"><table aria-label="Names finished so far"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Stance</th></tr></thead><tbody>` +
+    list.map(x => `<tr><td><b>${esc(x.company)}</b></td><td class="n num">${pct(x.before)}</td><td class="n num">${pct(x.after)}</td>` +
+      `<td class="n">${delta(x.after - x.before, pts(x.after - x.before))}</td><td>${esc(x.stance || "")}</td></tr>`).join("") + `</tbody></table></div>`;
+}
+async function pollRerun(id, wait, started, onPartial) {
   const WORDS = {queued: "Waiting for the desk", running: "Still working"};
   let bad = 0;
   while (Date.now() - started < 15 * 60 * 1000) {
@@ -905,8 +915,9 @@ async function pollRerun(id, wait, started) {
     try { const r = await fetch("/api/rerun/" + encodeURIComponent(id)); j = r.ok ? await r.json() : null; } catch (e) { j = null; }
     if (!j) { if (++bad >= 5) return {failed: "The page lost touch with the desk."}; continue; }
     bad = 0;
-    if (j.status === "done" && j.result) return j.result;
-    if (j.status === "failed") return {failed: String(j.error || "the desk gave no reason.")};
+    if (onPartial && Array.isArray(j.partial)) onPartial(j.partial);
+    if (j.status === "done" && j.result) { if (onPartial) onPartial([]); return j.result; }
+    if (j.status === "failed") { if (onPartial) onPartial([]); return {failed: String(j.error || "the desk gave no reason.")}; }
     wait(WORDS[j.status] || "Still working");
   }
   return {failed: "It ran longer than fifteen minutes, so the page stopped waiting."};
