@@ -105,6 +105,9 @@ def hosted_extras(out_dir: str) -> dict:
     points = _read(out_dir, "calibration_points.json")  # the walk-forward calls behind the dot plot
     if points:
         extras["calibration_points"] = points
+    walk = _read(out_dir, "book_walk.json")  # the paper book walked forward on committed data
+    if walk:
+        extras["book_walk"] = walk
     return extras
 
 

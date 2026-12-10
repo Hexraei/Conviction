@@ -10,6 +10,7 @@ const pct = v => (v*100).toFixed(1) + "%";
 const f2 = v => (v == null ? "" : Number(v).toFixed(2));
 const f4 = v => (v == null ? "" : Number(v).toFixed(4));
 const pts = v => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v * 100).toFixed(2) + " pt";
+const signedPct = v => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v * 100).toFixed(1) + "%";
 const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(4);
 // Every value rendered below comes from a document or a feed item, which means a
 // stranger may have written it. Nothing reaches the DOM as markup except through
@@ -305,6 +306,12 @@ function renderForecast(d) {
     `${pf.holdings.length} of ${d.dataset.companies} companies cleared the ${(edge * 100).toFixed(0)}-point edge over the base rate, ` +
     `so ${pct(pf.cash_weight)} stays in cash. Expected excess return over the horizon ${pct(pf.expected_excess_return_horizon)}, ` +
     `estimated worst dip ${pct(pf.estimated_max_drawdown_horizon)}, estimated Sharpe ${pf.estimated_sharpe}.`;
+  const w = d.book_walk;
+  $("pfwalk").textContent = !w || !w.windows ? "" :
+    `Walked forward on the calibration's own dates, ${w.windows} non-overlapping ${w.horizon_days}-session windows from ${dayMonth(w.first_date)} to ${dayMonth(w.last_date)}, ` +
+    `with each window's book built only from what was known at its start, the book returned ${signedPct(w.book.return)} against ${signedPct(w.index.return)} for the ${w.index_name}: ` +
+    `it ${w.book.return < w.index.return ? "underperformed" : "outperformed"} the index. Sharpe ${String(w.book.sharpe).replace("-", "\u2212")} against ${String(w.index.sharpe).replace("-", "\u2212")}, maximum drawdown ${pct(w.book.max_drawdown)} against ${pct(w.index.max_drawdown)}. ` +
+    `This uses the rule-based score, not the model's arguments, charges no costs and covers ${w.sessions} sessions, a short record.`;
   const cap = (pf.limits || {}).max_drawdown || 0.1;
   $("st").innerHTML = pf.stress_tests.map(s => {
     const v = s.portfolio_impact;

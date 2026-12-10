@@ -1,0 +1,19 @@
+{
+  "windows": 6,
+  "first_date": "2026-05-18",
+  "last_date": "2026-11-09",
+  "horizon_days": 20,
+  "sessions": 120,
+  "book": {
+    "return": -0.022,
+    "sharpe": -0.61,
+    "max_drawdown": 0.1026
+  },
+  "index": {
+    "return": 0.059,
+    "sharpe": 1.02,
+    "max_drawdown": 0.1026
+  },
+  "index_name": "NIFTY 50",
+  "as_of": "2026-12-08"
+}
