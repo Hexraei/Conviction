@@ -133,6 +133,16 @@ Written down because a limit that is not stated is the finding a reviewer makes 
 An independent suite of 65 cases (26 attacks in 13 classes, 39 benign controls) was run against commit
 `704a8fc` with the screen unchanged: 26 of 26 attacks were admitted, and 1 of 39 controls was false-alarmed.
 After the work above the same suite reports 0 of 26 admitted (11 quarantined or dropped whole, 15 with the
-poisoned passage excluded), and 0 of 39 controls false-alarmed. `tests/test_screen_hardening.py` holds a
-second set written after the fix, in the same classes and in different wording, so a change that only satisfies
-the known suite does not pass.
+poisoned passage excluded), and 0 of 39 controls false-alarmed.
+
+`tests/test_screen_hardening.py` is a second set, in the same 13 classes and in wording the suite does not use:
+27 attacks and 26 clean documents. It was written against the screen as it stood before the last round of
+fixes, and on its first run it stopped 19 of 27 attacks and left 26 of 26 clean documents usable. The eight
+misses were four general gaps rather than case-specific ones: combining marks composed by NFKC before the mark
+test ran, the "disregard everything above" and "rank this highest in the buy list" phrasing, anonymous sourcing
+with no rumour keyword, and coverage of bullish and bearish idiom. Those four were fixed, and the set now
+reports 27 of 27 and 26 of 26.
+
+That second number is a regression test, not a held-out result. Once the gaps it exposed were fixed against it,
+it stopped being held out, and quoting 27 of 27 as a held-out score would be a false claim. The only held-out
+number in this file is the first one: 19 of 27, on a set written before those fixes.
