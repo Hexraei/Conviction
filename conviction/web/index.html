@@ -125,6 +125,8 @@
   button.act[disabled] { opacity:.6; cursor:default; }
   button.ghost { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:7px 14px; min-height:36px; font:600 13px/20px var(--sans); }
   button.ghost:hover { border-color:var(--accent); color:var(--accent); }
+  button.listen { margin:0 0 8px; }
+  .listen-note { margin:0 0 8px; }
   button.ghost[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
   .sortsel { display:none; }
   /* D. paper book, E. stress band */
@@ -403,7 +405,7 @@
   </div>
   <section id="sec-verdict" data-tab="forecast" aria-label="Verdict">
     <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
-    <p class="note" id="strip-note">The screen reads English only: a planted instruction written in an Indian language is not screened at all. The screen's measured misses, and the rest of its limits, are on the Data and limits tab.</p>
+    <p class="note" id="strip-note">The screen's measured misses, and the rest of its limits, are on the Data and limits tab.</p>
     <div class="vcard" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
     <div class="certcard" id="certcard" aria-live="polite"></div>
     <div class="hero-chart" id="hero-chart" aria-live="polite"></div>
@@ -432,6 +434,7 @@
       <div><h3>Limits</h3><ul class="checks" id="limits"></ul></div>
     </div>
     <p class="note" id="pfnote"></p>
+    <p class="note" id="pfmc" hidden></p>
     <p class="note" id="pfwalk"></p>
   </section>
 
@@ -448,6 +451,7 @@
     <p class="lede">A bull, a bear and a risk reader each argue from quoted sentences. Pick a company to see what each side found, and how the judge settled the stance.</p>
     <div class="ctl"><div><label for="pick-company">Company</label><select id="pick-company"></select></div></div>
     <div class="verdict" id="verdict"></div>
+    <p class="note" id="band-line" hidden></p>
     <div class="empty" id="debate-empty" role="status" hidden></div>
     <div class="debate">
       <div class="side" id="card-bull"><h3>Bull</h3><div class="meta" id="meta-bull"></div><div id="side-bull"></div></div>
@@ -638,7 +642,6 @@
       <li>Only part of what was pulled is read. A cap on documents per company keeps a run fast, and the page states how many were admitted and how many were dropped.</li>
       <li>When the desk argues with rules instead of a language model, the run summary at the foot of every page says so.</li>
       <li>The screen reads wording, not intent. A false claim written like a reliable report can pass. The Manipulation tab lists its limits in full.</li>
-      <li>The screen reads English only. An instruction written in an Indian language, Hindi or Tamil for instance, is not screened at all, so a planted instruction in one passes the screen untouched.</li>
       <li>The cutoff date is the pull's own last trading day, not today's date.</li>
     </ul>
     <p class="note">The full list of limits, with the file behind each, is in <a href="https://github.com/Hexraei/conviction/blob/main/docs/LIMITS.md" rel="noopener">docs/LIMITS.md</a>.</p>

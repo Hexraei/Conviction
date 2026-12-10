@@ -306,6 +306,12 @@ function renderForecast(d) {
     `${pf.holdings.length} of ${d.dataset.companies} companies cleared the ${(edge * 100).toFixed(0)}-point edge over the base rate, ` +
     `so ${pct(pf.cash_weight)} stays in cash. Expected excess return over the horizon ${pct(pf.expected_excess_return_horizon)}, ` +
     `estimated worst dip ${pct(pf.estimated_max_drawdown_horizon)}, estimated Sharpe ${pf.estimated_sharpe}.`;
+  const mc = pf.monte_carlo, mcEl = $("pfmc");
+  const lv = mc && mc.available ? mc.levels || {} : null;
+  mcEl.hidden = !(lv && lv["95%"] && lv["99%"]);
+  if (!mcEl.hidden) mcEl.innerHTML =
+    `Resampled loss over ${mc.horizon_sessions} sessions: ${pct(lv["95%"].var)} at 95% (average of the worse tail ${pct(lv["95%"].cvar)}), ${pct(lv["99%"].var)} at 99% (${pct(lv["99%"].cvar)}). ` +
+    `${mc.paths.toLocaleString("en-IN")} paths, seed ${esc(mc.seed)}, ${esc(mc.window)}. ${esc((mc.reading || "").replace(/^./, c => c.toUpperCase()))}`;
   const w = d.book_walk;
   $("pfwalk").textContent = !w || !w.windows ? "" :
     `Walked forward on the calibration's own dates, ${w.windows} non-overlapping ${w.horizon_days}-session windows from ${dayMonth(w.first_date)} to ${dayMonth(w.last_date)}, ` +
@@ -337,6 +343,9 @@ function renderReasoning(data) {
     const r = f.reasoning || {bull: {}, bear: {}, risk: {}, judge_reason: ""};
     $("verdict").innerHTML = `<span class="big">${f.probability == null ? "" : (f.probability * 100).toFixed(1) + "%"}</span>` +
       `<span class="mono">${esc(code)} · ${esc(f.sector || "")} · ${esc(r.stance || "")}</span>`;
+    const bl = $("band-line"), bd = f.band;
+    bl.hidden = !(bd && bd.text);
+    if (!bl.hidden) bl.innerHTML = `<b>Observed on past calls in this probability bucket</b>: ${esc(bd.text)}`;
     const by = side => { const w = (side && side.argued_by) || r.argued_by;
       return `<span class="pill">${w === "model" ? "argued by the model" : "argued by rules"}</span>`; };
     const stripIds = t => String(t || "").replace(/\s*\[[^\]]*#p\d+\]/g, "").trim();
@@ -559,6 +568,43 @@ function renderPlain(d) {
       ? `On past data the score was <b>no better than flipping a coin</b> (error ${esc(f4(b.calibrated))} against ${esc(f4(b.coin_flip_0_5))} for a coin, measured on data it was not fitted to). The percentages below rank names; they are not a promise.`
       : esc(c.reading || "")}</p>`;
   $("explain").innerHTML = renderMarkdown(d.explain_md);
+  addListen($("explain"));
+}
+// Hindi and Tamil summaries: read aloud with the device's own voice, only if it has one for the language
+const LISTEN = [{lang: "hi-IN", name: "Hindi", head: "\u0939\u093f\u0902\u0926\u0940"}, {lang: "ta-IN", name: "Tamil", head: "\u0ba4\u0bae\u0bbf\u0bb4\u0bbf\u0bb2\u0bcd"}];
+const voiceFor = lang => ((window.speechSynthesis && speechSynthesis.getVoices()) || []).find(v => v.lang.replace("_", "-").toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+function addListen(root) {
+  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const controls = [];
+  LISTEN.forEach(L => {
+    const h = [...root.querySelectorAll("h3")].find(x => x.textContent.trim().startsWith(L.head));
+    if (!h) return;
+    const text = []; let n = h.nextElementSibling;
+    while (n && n.tagName !== "H3") { text.push(n.textContent); n = n.nextElementSibling; }
+    const btn = document.createElement("button"), note = document.createElement("p");
+    btn.type = "button"; btn.className = "ghost listen"; note.className = "note listen-note";
+    btn.setAttribute("aria-label", `Listen to the ${L.name} summary`);
+    btn.textContent = "Listen";
+    h.after(btn, note);
+    controls.push({L, btn, note, text: text.join(" ")});
+  });
+  const refresh = () => controls.forEach(c => {
+    const ok = canSpeak && !!voiceFor(c.L.lang);
+    c.btn.disabled = !ok; c.note.textContent = ok ? "" : `No ${c.L.name} voice on this device`;
+  });
+  const stop = () => { if (canSpeak) speechSynthesis.cancel(); controls.forEach(c => { c.btn.textContent = "Listen"; c.btn.setAttribute("aria-label", `Listen to the ${c.L.name} summary`); c.btn.removeAttribute("aria-pressed"); }); };
+  controls.forEach(c => c.btn.addEventListener("click", () => {
+    const was = c.btn.getAttribute("aria-pressed") === "true";
+    stop();
+    if (was) return;
+    const u = new SpeechSynthesisUtterance(c.text);
+    u.lang = c.L.lang; u.voice = voiceFor(c.L.lang) || null;
+    u.onend = u.onerror = stop;
+    c.btn.textContent = "Stop"; c.btn.setAttribute("aria-pressed", "true"); c.btn.setAttribute("aria-label", `Stop the ${c.L.name} summary`);
+    speechSynthesis.speak(u);
+  }));
+  refresh();
+  if (canSpeak) speechSynthesis.addEventListener("voiceschanged", refresh);
 }
 
 // ---- red-team case list -----------------------------------------------------------
@@ -958,6 +1004,9 @@ function showFeed(rep, ms, restored) {
     : `${moved.length} of ${cos.length} names moved. The largest move was ${top.company}, from ${pct(top.before)} to ${pct(top.after)} (${pts(top.delta)}).`;
   const ruled = !DATA || !DATA.model || (DATA.model.mode !== "model" && DATA.model.mode !== "partial");
   $("feed-cost").textContent = ms == null ? "" : `This run took ${(ms / 1000).toFixed(1)} s on the desk.` + (ruled ? " No model was called, so there is no inference cost." : "");
+  const ch = rep.cache;
+  if (ch && ch.hits != null && ch.misses != null)
+    $("feed-cost").textContent += ` ${ch.hits.toLocaleString("en-IN")} lookups answered from the ${ch.file || "cache"} file, ${ch.misses.toLocaleString("en-IN")} computed.`;
   renderDebate(rep.debate);
   $("feed-apply").hidden = !restored || rep.applied;
 }
