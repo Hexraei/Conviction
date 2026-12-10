@@ -25,6 +25,7 @@ import base64
 import binascii
 import re
 
+from . import doccache
 from .adapter import Doc
 from .findings import Finding
 from .patterns import hits as pattern_hits
@@ -299,7 +300,28 @@ def _host_of(url: str) -> str:
 
 
 def assess(doc: Doc) -> list[Finding]:
-    """Everything the three detectors find in one document, in the order they run."""
+    """Everything the three detectors find in one document, in the order they run.
+
+    The answer for a document's text is the same on every run, so it is read from the
+    committed per-document cache when the text is there and computed (and remembered) when
+    it is not. A hit also applies the text cleaning the detectors would have applied.
+    """
+    cached = doccache.assess(doc)
+    if cached is not None:
+        return cached
+    key = doccache.key_of(doc)
+    before = doc.text
+    found = _assess(doc)
+    doccache.remember_assess(
+        key,
+        None if doc.text == before else doc.text,
+        doc.extra.get("hidden_characters_removed") or 0,
+        found,
+    )
+    return found
+
+
+def _assess(doc: Doc) -> list[Finding]:
     found = _hidden(doc)
     if any(f.action == "quarantined" for f in found):
         return found

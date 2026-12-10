@@ -23,7 +23,7 @@ import tempfile
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from . import export, inputs, report
+from . import doccache, export, inputs, report
 from .shock import MODEL_KEYS, ShockError, rules_only
 
 # Seconds a judge-triggered re-run may spend on the model before the deterministic agents
@@ -151,6 +151,7 @@ def add(
     prior = read_feed(feed_path)
     with open(feed_path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+    doccache.reset()
     try:
         body = item_report(dataset, item, prior, certificate)
     except ShockError as exc:
@@ -163,6 +164,9 @@ def add(
             "replayed": False,
             "applied": True,
             "debate": debate(run, focus(item)),
+            # what the desk read from the file and what it had to compute, so the job record
+            # says which it was rather than leaving a reader to assume
+            "cache": doccache.report(),
         }
     )
     return "200 OK", body
@@ -196,6 +200,7 @@ def replay(
             return "400 Bad Request", {"error": problem}
         clean.append(item)
     apply_here = bool(body.get("apply"))
+    doccache.reset()
     try:
         result = item_report(dataset, clean[-1], clean[:-1], certificate)
     except ShockError as exc:
@@ -210,6 +215,7 @@ def replay(
             "replayed": True,
             "applied": apply_here,
             "debate": debate(run, focus(clean[-1])),
+            "cache": doccache.report(),
         }
     )
     return "200 OK", result

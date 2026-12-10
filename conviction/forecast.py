@@ -13,8 +13,9 @@ import math
 import re
 from collections.abc import Sequence
 
+from . import doccache
 from .adapter import DataAdapter
-from .agents import EvidencePack, _polarity, _recency_weight, price_stats
+from .agents import EvidencePack, _recency_weight, price_stats
 from .config import FORECAST
 from .corpus import Corpus, split_sentences
 
@@ -54,10 +55,7 @@ def sentiment_by_company(corpus: Corpus, as_of: str) -> dict[str, float]:
         if p.status != "usable" or not p.company or p.date > as_of:
             continue
         w = p.reliability * _recency_weight(p.date, as_of, 90.0)
-        for s in split_sentences(p.text):
-            pol = _polarity(s.text)
-            if pol == 0:
-                continue
+        for pol in doccache.polarities(p.text):
             acc[p.company] = acc.get(p.company, 0.0) + pol * w
             wsum[p.company] = wsum.get(p.company, 0.0) + w
     # smoothed, so one loud sentence cannot saturate a name at +1.0

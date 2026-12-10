@@ -4,5 +4,7 @@ data/feed_extra.jsonl
 .DS_Store
 
 # live-pull cache is written at runtime, never committed
-data/cache/
+data/cache/*
+# the per-document cache ships with the bundle: it is the run's own analysis, signed
+!data/cache/doc_signals.json
 .coverage
