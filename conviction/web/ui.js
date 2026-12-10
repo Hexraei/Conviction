@@ -371,3 +371,4 @@ function combo(sel) {
 }
 combo($("pick-company"));
 combo($("pick-citation"));
+combo($("shock-preset"));

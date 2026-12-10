@@ -603,6 +603,27 @@
   .combo-pop li.on { background:var(--hair); }
   .combo-pop li[aria-selected="true"]::before { content:""; position:absolute; left:14px; top:17px; width:10px; height:10px; background:var(--accent); }
   @media (max-width: 900px) { .combo-btn { min-width:0; width:100%; } .combo-pop { left:0; right:auto; width:100%; } .dhead .ctl, .dhead .ctl > div { width:100%; } }
+  /* market shock: three steps to run it, then the result in the order it happens */
+  .shead { margin:0 0 24px; } .shead .lede { margin:4px 0 0; max-width:62ch; }
+  .shockctl { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); margin:0 0 12px; }
+  .shockctl .st { display:flex; gap:16px; align-items:flex-start; padding:20px 24px 20px 0; }
+  .shockctl .st + .st { padding-left:24px; border-left:1px solid var(--hair); }
+  .shockctl .sn { flex:none; font:600 34px/36px var(--serif); color:var(--accent); width:28px; }
+  .shockctl label, .shockctl .lbl { display:block; font:600 15px/20px var(--sans); margin:0 0 8px; }
+  .shockctl .combo-btn { min-width:0; width:100%; } .shockctl .st > div { flex:1; min-width:0; }
+  .shockctl input { width:100%; box-sizing:border-box; height:48px; border-radius:0; border:1px solid var(--line); border-bottom:2px solid var(--ink); font-size:17px; }
+  .shockctl .combo-pop { left:0; right:auto; width:100%; }
+  .shockctl { align-items:start; }
+  #sec-shock .empty { border:0; border-left:3px solid var(--accent); border-radius:0; background:none; padding:4px 0 4px 16px; margin:0; } #sec-shock .empty b { font-size:18px; }
+  @media (max-width: 700px) { #shock-cos th:nth-child(5), #shock-cos td:nth-child(5), #shock-cos th:nth-child(7), #shock-cos td:nth-child(7) { display:none; } }
+  .step-h { font:600 13px/18px var(--sans); color:var(--muted); margin:36px 0 10px; padding-top:14px; border-top:1px solid var(--hair); }
+  #shock-summary { font:600 clamp(24px,2.6vw,34px)/1.25 var(--serif); max-width:30ch; margin:0 0 12px; }
+  #shock-bound { font-size:18px; line-height:27px; max-width:70ch; }
+  #shock-tone { font-size:16px; line-height:25px; max-width:80ch; color:var(--ink); }
+  #shock-docs .qcard { border:0; box-shadow:none; background:none; padding:0; border-radius:0; max-width:80ch; }
+  #shock-docs .qcard blockquote { font-size:17px; line-height:26px; }
+  #shock-note p { font-size:15px; line-height:23px; }
+  @media (max-width: 900px) { .shockctl { grid-template-columns:1fr; } .shockctl .st, .shockctl .st + .st { padding:16px 0; border-left:0; border-top:1px solid var(--hair); } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -762,20 +783,25 @@
   </section>
 
   <section id="sec-shock" data-tab="shock">
-    <h2>Market shock</h2>
-    <p class="note" id="shock-front">This is the live re-run a judge uses: adding an item puts it in the feed and re-runs the whole desk. The three presets are the handbook's own Market Shock events.</p>
-    <p class="lede">Add one item to the evidence, re-run the desk, and read what changed. Try the poisoned filing to watch the screen block it.</p>
-    <div class="ctl">
-      <div><label for="shock-preset">Shock</label>
-        <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select></div>
-      <div><label for="shock-company">Company code (blank for the default)</label><input id="shock-company" placeholder="default" size="8"></div>
-      <button class="act" type="button" id="shock-run">Run shock</button>
+    <div class="shead">
+      <h2>Market shock</h2>
+      <p class="lede">Add one item to the evidence, re-run the desk, and see whether any call changes. Try the poisoned filing to watch the screen keep it out.</p>
     </div>
-    <p id="shock-summary" class="hot" aria-live="polite"></p>
+    <div class="ctl shockctl">
+      <div class="st"><span class="sn" aria-hidden="true">1</span><div><label for="shock-preset">Choose a shock</label>
+        <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select></div></div>
+      <div class="st"><span class="sn" aria-hidden="true">2</span><div><label for="shock-company">Company code, optional</label><input id="shock-company" placeholder="default" size="8"></div></div>
+      <div class="st"><span class="sn" aria-hidden="true">3</span><div><span class="lbl">Re-run the desk</span><button class="act" type="button" id="shock-run">Run shock</button></div></div>
+    </div>
     <p class="note" id="shock-stamp"></p>
-    <p class="note" id="shock-tone"></p>
+    <h3 class="step-h">What happened</h3>
+    <p id="shock-summary" class="hot" aria-live="polite"></p>
     <p id="shock-bound" class="bound" hidden></p>
+    <h3 class="step-h">The item that was added</h3>
+    <p class="note" id="shock-tone"></p>
+    <h3 class="step-h">What the screen did with it</h3>
     <div class="cards" id="shock-docs"></div>
+    <h3 class="step-h">Which calls moved</h3>
     <div class="scroll" tabindex="0" role="region" aria-label="Probability before and after the shock, scrollable">
     <table id="shock-cos" class="wraptable" aria-label="Probability before and after the shock"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th><th scope="col">Direction</th><th scope="col">Stance</th><th scope="col" class="n">Sentences in / out</th></tr></thead><tbody></tbody></table>
     </div>
