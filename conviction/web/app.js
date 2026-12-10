@@ -771,6 +771,7 @@ async function load() {
   catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
   DATA = d;
+  $("feed-wait").textContent = `Re-runs all ${(d.forecasts || []).length} names, up to about fifteen seconds.`;
   if (window.__STATIC__) {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
@@ -860,10 +861,14 @@ async function submitFeed(e) {
   if (!item.company) delete item.company;
   if (!item.title.trim()) delete item.title;
   const go = $("feed-go");
-  go.disabled = true; go.textContent = "Running\u2026";
+  go.disabled = true; go.textContent = "Re-running the desk\u2026"; $("feed-go").setAttribute("aria-busy", "true");
   $("feed-result").hidden = false;
-  $("feed-summary").textContent = "The desk is screening your item, reading it and re-running. It answers in about a second; the first request after a quiet spell can take longer while the server starts.";
+  const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
+  $("feed-summary").textContent = `The desk is screening your item, then re-running all ${names || "the"} names. It can take up to about fifteen seconds, and the first run after a quiet spell can take longer.`;
+  const wait = () => { $("feed-wait").textContent = `Running for ${Math.floor((Date.now() - started) / 1000)} s`; };
+  wait();
+  const tick = setInterval(wait, 1000); // the clock is the real elapsed time; the desk reports no per-name progress
   try {
     const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
     const body = await r.json().catch(() => null);
@@ -875,7 +880,7 @@ async function submitFeed(e) {
     showFeed(body, Date.now() - started, false);
   } catch (err) {
     $("feed-summary").textContent = "The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.";
-  } finally { go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+  } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
 }
 async function restoreFeed() {
   if (window.__STATIC__ || FEED_SHOWN) return;
