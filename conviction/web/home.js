@@ -39,7 +39,7 @@ const READERS = {
             unit: `estimated worst dip${cash}.`};
   },
   ux() {
-    const tabs = document.querySelectorAll("#tabs a").length;
+    const tabs = document.querySelectorAll('#tabs a:not([data-view="home"])').length;
     if (!tabs) return null;
     return {to: tabs, fmt: v => String(Math.round(v)), unit: "tabs, one of them a plain-English version."};
   },

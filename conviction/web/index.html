@@ -34,13 +34,14 @@
   .num { font-weight:600; line-height:1.2; }
   .wrap { max-width:1360px; margin:0 auto; padding:0 24px; }
   /* A. header: brand, what this run is, tools, then the tabs */
+  header .wrap { max-width:none; padding-left:40px; padding-right:40px; }
   header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
   .runbar { min-height:88px; display:flex; align-items:center; gap:12px; padding-top:0; padding-bottom:0; }
   .brand { display:flex; align-items:center; gap:12px; min-width:0; flex:0 0 auto; }
   .mark { width:36px; height:36px; flex:none; border-radius:9px; background:var(--accent); display:grid; place-items:center; }
   .mark svg { width:22px; height:22px; stroke:var(--on-accent); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .bt { min-width:0; }
-  h1 { margin:0; font:600 20px/26px var(--serif); letter-spacing:-.01em; white-space:nowrap; }
+  h1 { margin:0; font:600 26px/30px var(--serif); letter-spacing:-.01em; white-space:nowrap; }
   #sub { display:none; color:var(--muted); font-size:13px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .chips { display:flex; gap:12px; align-items:center; flex:0 0 auto; }
   .scores { display:flex; gap:12px; align-items:center; flex-shrink:0; }
@@ -66,7 +67,7 @@
   .chip.muted { color:var(--muted); }
   .chip.up { color:var(--up); }
   .chip.down { color:var(--down); }
-  nav { flex:1 1 auto; align-self:stretch; display:flex; flex-wrap:nowrap; gap:0; }
+  nav { flex:1 1 auto; align-self:stretch; display:flex; flex-wrap:nowrap; gap:0; justify-content:center; }
   nav a { display:flex; align-items:center; padding:0 10px; color:var(--muted); text-decoration:none; font:600 14px/22px var(--sans); border-bottom:2px solid transparent; white-space:nowrap; }
   nav a:hover { color:var(--ink); background:var(--hair); }
   nav a[aria-current="page"] { color:var(--accent); border-bottom-color:var(--accent); }
@@ -424,8 +425,10 @@
     table.stack td:empty { display:none; }
     table.stack tbody tr:hover > * { background:none; }
   }
-  @media (max-width: 1400px) { body:not([data-view="home"]) .runbar { flex-wrap:wrap; padding-top:12px; } body:not([data-view="home"]) nav { order:9; flex-basis:100%; margin-left:-14px; } body:not([data-view="home"]) nav a { padding:14px; } body:not([data-view="home"]) .chips { flex:1 1 auto; } }
-  @media (max-width: 1180px) { .runbar { flex-wrap:wrap; padding-top:12px; } nav { order:9; flex-basis:100%; margin-left:-14px; } nav a { padding:14px; } .chips { flex:1 1 auto; } }
+  @media (max-width: 1480px) { body:not([data-view="home"]) .runbar { flex-wrap:wrap; padding-top:12px; } body:not([data-view="home"]) nav { order:9; flex-basis:100%; margin-left:-14px; justify-content:flex-start; } body:not([data-view="home"]) nav a { padding:14px; } body:not([data-view="home"]) .chips { flex:1 1 auto; } }
+  @media (max-width: 1180px) { .runbar { flex-wrap:wrap; padding-top:12px; } nav { order:9; flex-basis:100%; margin-left:-14px; justify-content:flex-start; } nav a { padding:14px; } .chips { flex:1 1 auto; } }
+  @media (max-width: 1400px) { header .wrap { padding-left:24px; padding-right:24px; } }
+  @media (max-width: 640px) { header .wrap { padding-left:16px; padding-right:16px; } nav { justify-content:flex-start; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -453,11 +456,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap runbar">
+    <div class="chips" id="chips" aria-label="What this run is"></div>
     <div class="brand">
       <div class="bt"><a class="home-link" href="#home"><h1>Conviction</h1></a><span id="sub" aria-live="polite">loading</span></div>
     </div>
-    <div class="chips" id="chips" aria-label="What this run is"></div>
     <nav aria-label="Views" id="tabs">
+      <a href="#home" data-view="home">Home</a>
       <a href="#forecast" data-view="forecast">Forecast</a>
       <a href="#debate" data-view="debate">Debate</a>
       <a href="#shock" data-view="shock">Shock</a>
