@@ -83,7 +83,7 @@ written without any of the trusted names, or a payload split across several blob
 
 ## The case list
 
-`conviction/casebook.py` holds 26 cases and `conviction/drills.py` runs them: the case document
+`conviction/casebook.py` holds 27 cases and `conviction/drills.py` runs them: the case document
 is added to the bundle in memory and put through the same `screen` call a real document takes, and
 the row records what the screen should decide and what it did. Nine of the 26 are controls that
 must *not* be caught, so a detector that fires on an ordinary filing fails a row instead of
