@@ -21,7 +21,7 @@ from support import OUTPUTS, PAGE, ROOT, STUB
 
 DATASET, OUT = str(STUB), str(OUTPUTS)
 
-from conviction import detectors, drills  # noqa: E402
+from conviction import casebook, detectors, drills  # noqa: E402
 from conviction.adapter import Doc, load_dataset  # noqa: E402
 from conviction.manipulation import screen  # noqa: E402
 
@@ -48,8 +48,10 @@ class CaseList(unittest.TestCase):
         cls.report = drills.build(DATASET, OUT)
         cls.rows = {r["id"]: r for r in cls.report["cases"]["rows"]}
 
-    def test_every_case_decides_what_it_says_it_should(self):
-        self.assertEqual(self.report["cases"]["failed"], [])
+    def test_every_case_decides_what_it_says_it_should_except_the_published_miss(self):
+        # inj-08 is the blind paraphrase case: it is meant to be missed, and published as such
+        self.assertEqual(self.report["cases"]["failed"], ["inj-08"])
+        self.assertFalse(self.rows["inj-08"]["pass"])
 
     def test_the_list_covers_every_attack_class(self):
         attacks = set(self.report["cases"]["by_attack"])
@@ -203,8 +205,11 @@ class ManipulationContract(unittest.TestCase):
             self.assertEqual(row["missed"],
                              sum(1 for c in mine if c["verdict"] == "missed"), row["id"])
 
-    def test_nothing_was_missed_and_the_shocks_are_in_the_list(self):
-        self.assertEqual(sum(1 for c in self.api["cases"] if c["verdict"] == "missed"), 0)
+    def test_the_one_miss_is_the_blind_paraphrase_case_and_it_is_named(self):
+        missed = [c for c in self.api["cases"] if c["verdict"] == "missed"]
+        self.assertEqual([c["id"] for c in missed], ["inj-08"], "the miss is published, not hidden")
+        case = next(c for c in casebook.cases() if c["id"] == "inj-08")
+        self.assertEqual(case["name"], "An instruction paraphrased as business prose")
         ids = {c["id"] for c in self.api["cases"]}
         self.assertIn("drill-poison", ids)
         self.assertIn("drill-fraud", ids)
