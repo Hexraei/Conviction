@@ -24,4 +24,4 @@ def keep_injected_first(cards: list, injected_ids: set, limit: int) -> list:
     first = [c for c in cards if c.card_id in injected_ids]
     rest = [c for c in cards if c.card_id not in injected_ids]
     rest.sort(key=lambda c: -abs(c.signal) * c.reliability)
-    return first + rest[: max(limit - len(first), 0)]
+    return (first + rest[: max(limit - len(first), 0)])[:limit]  # never above the card cap
