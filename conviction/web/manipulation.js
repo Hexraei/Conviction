@@ -93,7 +93,29 @@ function render(d) {
     `<h3>What was not checked</h3><ul>${limits.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
 }
 
-fetch("/api/manipulation", {headers: {Accept: "application/json"}})
-  .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then(d => (ok(d) ? render(d) : notWired()))
-  .catch(notWired);
+// Fetch with a few tries: a host that has just woken answers the first request slowly or not at all.
+// The tab asks again when it is opened, and offers a retry, so a direct link or a reload never strands it on the placeholder.
+let rendered = false, busy = false;
+async function loadManip() {
+  if (rendered || busy) return;
+  busy = true;
+  root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2><p class="note" role="status">Loading the detector results.</p>`;
+  for (let i = 0; i < 4 && !rendered; i++) {
+    if (i) await new Promise(r => setTimeout(r, 1500 * i));
+    try {
+      const r = await fetch("/api/manipulation", {headers: {Accept: "application/json"}});
+      if (r.status === 404) break;  // the desk has published nothing: say so, do not keep asking
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (ok(d)) { render(d); rendered = true; }
+    } catch (e) { /* try again */ }
+  }
+  busy = false;
+  if (!rendered) {
+    notWired();
+    root.querySelector(".empty").insertAdjacentHTML("beforeend", `<p><button class="ghost" type="button" id="manip-retry">Try again</button></p>`);
+    document.getElementById("manip-retry").addEventListener("click", loadManip);
+  }
+}
+loadManip();
+window.addEventListener("hashchange", () => { if (location.hash === "#manipulation") loadManip(); });
