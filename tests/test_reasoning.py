@@ -12,12 +12,12 @@ import json
 import tempfile
 import unittest
 
-from conviction.price_bear import verify_price_claim
 from pathlib import Path
 
 import offline  # noqa: F401 - clears any real key before anything else
 
 from conviction import pipeline, report
+from conviction.price_bear import verify_price_claim
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = (ROOT / "conviction" / "web" / "index.html").read_text(encoding="utf-8")
@@ -59,7 +59,10 @@ class ReasoningContent(unittest.TestCase):
                         # a price fact has no passage; it holds if the prices reproduce it
                         self.assertTrue(
                             verify_price_claim(
-                                claim, forecast["company"], forecast["price_context"], self.result["as_of"]
+                                claim,
+                                forecast["company"],
+                                forecast["price_context"],
+                                self.result["as_of"],
                             )
                         )
                         continue
