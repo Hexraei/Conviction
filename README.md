@@ -163,7 +163,7 @@ Each row is a committed output or a command you can run. The live rows are the b
 |---|---|---|
 | Tests | 321, all passing, about 82 s | `python3 -m unittest discover -s tests`; `docs/TEST_REPORT.md` |
 | Verified claims | 340 verified, 0 blocked | `outputs/live/citations.json` -> `counts` |
-| Documents screened | 3,231 documents screened (3,066 filings, 150 news, 15 macro); 3 findings on this pull, each a passage quarantined in a filing that stays usable (INFY-NSE-72, DRREDDY-NSE-81, NTPC-NSE-116) | `outputs/live/manipulation_report.json` |
+| Documents screened | 3,231 documents screened (3,066 filings, 150 news, 15 macro); 19 findings, and none of them removed a document: 3 passages quarantined inside filings that stay usable (INFY-NSE-72, DRREDDY-NSE-81, NTPC-NSE-116), 8 filings whose zero-width or bidi characters were stripped before the screen read them, and 8 filings flagged for a lookalike source and kept | `outputs/live/manipulation_report.json` |
 | Limit checks | max position, max sector, min cash, max names, drawdown: all true | `outputs/live/portfolio.json` -> `limit_checks` |
 | Book | 10 names held, 42.6% cash | `outputs/live/portfolio.json` |
 | Stress tests | -2.9% to -8.3% of the book across five scenarios | `outputs/live/portfolio.json` -> `stress_tests` |
