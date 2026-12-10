@@ -35,25 +35,31 @@
   .wrap { max-width:1360px; margin:0 auto; padding:0 24px; }
   /* A. header: brand, what this run is, tools, then the tabs */
   header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
-  .runbar { min-height:88px; display:flex; align-items:center; gap:16px; padding-top:0; padding-bottom:0; }
+  .runbar { min-height:88px; display:flex; align-items:center; gap:12px; padding-top:0; padding-bottom:0; }
   .brand { display:flex; align-items:center; gap:12px; min-width:0; flex:0 0 auto; }
   .mark { width:36px; height:36px; flex:none; border-radius:9px; background:var(--accent); display:grid; place-items:center; }
   .mark svg { width:22px; height:22px; stroke:var(--on-accent); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .bt { min-width:0; }
-  h1 { margin:0; font:600 22px/26px var(--serif); letter-spacing:-.01em; white-space:nowrap; }
+  h1 { margin:0; font:600 20px/26px var(--serif); letter-spacing:-.01em; white-space:nowrap; }
   #sub { display:none; color:var(--muted); font-size:13px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .chips { display:flex; gap:12px; align-items:center; flex:0 0 auto; }
   .scores { display:flex; gap:12px; align-items:center; flex-shrink:0; }
   /* run status and score: soft grey pills; the live one carries a green dot */
-  .runbar .chip { display:inline-flex; align-items:baseline; gap:8px; border:0; border-radius:999px; background:var(--hair); padding:8px 16px; font:600 22px/28px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+  .runbar .chip { display:inline-flex; align-items:baseline; gap:8px; border:0; border-radius:999px; background:var(--hair); padding:6px 16px; font:600 18px/26px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
   .runbar .chip .rl { font:500 13px/18px var(--sans); color:var(--muted); }
-  .runbar .chip.live, .runbar .chip.amber { align-items:center; font:500 15px/20px var(--sans); }
+  .runbar .chip .sep { align-self:center; width:1px; height:18px; margin:0 6px; background:var(--line); }
+  .runbar #tour-btn { border:0; background:none; color:var(--muted); padding:0 8px; min-height:44px; }
+  .runbar #tour-btn:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+  .runbar .iconbtn { border:0; background:none; color:var(--muted); }
+  .runbar .iconbtn:hover { background:var(--hair); color:var(--ink); }
+  .runbar .chip.live, .runbar .chip.amber { align-items:center; font:600 14px/20px var(--sans); }
+  .runbar .chip.live .rl, .runbar .chip.amber .rl { margin-left:4px; }
   .runbar .chip .dot { width:10px; height:10px; border-radius:50%; background:var(--up); box-shadow:0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); }
   .runbar .chip.amber .dot { background:var(--warn); box-shadow:0 0 0 4px color-mix(in srgb, var(--warn) 22%, transparent); }
   .runbar [data-term] { text-decoration:none; }
   button.iconbtn { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-height:0; padding:0; flex:none; }
   .iconbtn svg { display:block; width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .tools { display:flex; gap:12px; align-items:center; flex-shrink:0; }
+  .tools { display:flex; gap:4px; align-items:center; flex-shrink:0; }
   .chip { display:inline-block; font:600 12px/22px var(--sans); padding:0 9px; border:1px solid var(--line); background:var(--bg);
           color:var(--ink); white-space:nowrap; border-radius:3px; }
   .chip.amber { color:var(--warn); background:var(--amber-bg); border-color:var(--amber-line); }
@@ -61,7 +67,7 @@
   .chip.up { color:var(--up); }
   .chip.down { color:var(--down); }
   nav { flex:1 1 auto; align-self:stretch; display:flex; flex-wrap:nowrap; gap:0; }
-  nav a { display:flex; align-items:center; padding:0 14px; color:var(--muted); text-decoration:none; font:600 15px/22px var(--sans); border-bottom:2px solid transparent; white-space:nowrap; }
+  nav a { display:flex; align-items:center; padding:0 10px; color:var(--muted); text-decoration:none; font:600 14px/22px var(--sans); border-bottom:2px solid transparent; white-space:nowrap; }
   nav a:hover { color:var(--ink); background:var(--hair); }
   nav a[aria-current="page"] { color:var(--accent); border-bottom-color:var(--accent); }
   main#main { max-width:1360px; margin:0 auto; padding:32px 24px 56px; }
@@ -418,7 +424,7 @@
     table.stack td:empty { display:none; }
     table.stack tbody tr:hover > * { background:none; }
   }
-  @media (max-width: 1480px) { body:not([data-view="home"]) .runbar { flex-wrap:wrap; padding-top:12px; } body:not([data-view="home"]) nav { order:9; flex-basis:100%; margin-left:-14px; } body:not([data-view="home"]) nav a { padding:14px; } body:not([data-view="home"]) .chips { flex:1 1 auto; } }
+  @media (max-width: 1400px) { body:not([data-view="home"]) .runbar { flex-wrap:wrap; padding-top:12px; } body:not([data-view="home"]) nav { order:9; flex-basis:100%; margin-left:-14px; } body:not([data-view="home"]) nav a { padding:14px; } body:not([data-view="home"]) .chips { flex:1 1 auto; } }
   @media (max-width: 1180px) { .runbar { flex-wrap:wrap; padding-top:12px; } nav { order:9; flex-basis:100%; margin-left:-14px; } nav a { padding:14px; } .chips { flex:1 1 auto; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
