@@ -59,7 +59,10 @@ class ReasoningContent(unittest.TestCase):
                         # a price fact has no passage; it holds if the prices reproduce it
                         self.assertTrue(
                             verify_price_claim(
-                                claim, forecast["company"], forecast["price_context"], self.result["as_of"]
+                                claim,
+                                forecast["company"],
+                                forecast["price_context"],
+                                self.result["as_of"],
                             )
                         )
                         continue

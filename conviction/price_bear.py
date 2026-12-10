@@ -18,7 +18,8 @@ def _sentences(company: str, stats: dict, as_of: str) -> list[tuple[str, str]]:
     out = []
     dd = stats.get("drawdown_120") or 0.0
     if dd <= -DRAWDOWN_MIN:
-        out.append(("drawdown_120", f"{company} closed {abs(dd):.1%} below its 120-day high on {as_of}."))
+        low = f"{company} closed {abs(dd):.1%} below its 120-day high on {as_of}."
+        out.append(("drawdown_120", low))
     rel = stats.get("rel_strength_20") or 0.0
     if rel < 0:
         out.append(
@@ -33,7 +34,8 @@ def _sentences(company: str, stats: dict, as_of: str) -> list[tuple[str, str]]:
         out.append(
             (
                 "vol_60",
-                f"{company} realised {vol:.0%} annualised volatility over the 60 trading days to {as_of}.",
+                f"{company} realised {vol:.0%} annualised volatility "
+                f"over the 60 trading days to {as_of}.",
             )
         )
     return out
@@ -75,5 +77,7 @@ def add_to_bear(bear: dict, company: str, stats: dict, as_of: str) -> dict:
     return dict(
         bear,
         claims=list(bear.get("claims") or []) + extra,
-        text=(text + " Price record: " + sentences).strip() if have_filing else "Price record: " + sentences,
+        text=(text + " Price record: " + sentences).strip()
+        if have_filing
+        else "Price record: " + sentences,
     )
