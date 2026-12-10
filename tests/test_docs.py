@@ -6,6 +6,7 @@ it names, so a number cannot change in one place and not the other.
 
 from __future__ import annotations
 
+import collections
 import importlib
 import inspect
 import json
@@ -128,6 +129,127 @@ def _stated_weights(cell: str) -> dict[str, float]:
             raise UnresolvedPin(f"cannot read {part.strip()!r} as a feature weight")
         weights[bits[0]] = float(bits[1])
     return weights
+
+
+LIVE_OUT = ROOT / "outputs" / "live"
+LIVE_DATA = ROOT / "data" / "live"
+
+# dataset file -> the word the README uses for that kind of document
+LIVE_FILES = {
+    "filings.jsonl": "filings",
+    "news.jsonl": "news",
+    "macro.jsonl": "macro",
+    "social.jsonl": "social",
+}
+COUNT_WORDS = {
+    1: "one",
+    2: "two",
+    3: "three",
+    4: "four",
+    5: "five",
+    6: "six",
+    7: "seven",
+    8: "eight",
+}
+
+
+def readme_text() -> str:
+    return (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def run_meta() -> dict:
+    return json.loads((LIVE_OUT / "run_meta.json").read_text(encoding="utf-8"))
+
+
+def live_docs(name: str) -> list[dict]:
+    path = LIVE_DATA / name
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def docs_by_kind() -> collections.Counter:
+    return collections.Counter({label: len(live_docs(name)) for name, label in LIVE_FILES.items()})
+
+
+def claims_by_kind() -> collections.Counter:
+    """Which kind of document each published claim quotes."""
+    kind = {}
+    for name, label in LIVE_FILES.items():
+        for doc in live_docs(name):
+            kind[doc["doc_id"]] = label
+    verified = json.loads((LIVE_OUT / "citations.json").read_text(encoding="utf-8"))["verified"]
+    return collections.Counter(kind.get(claim["doc_id"], "unknown") for claim in verified)
+
+
+def suite_size() -> int:
+    """What the suite will run, counted the way `unittest discover` counts it."""
+    pattern = re.compile(r"^[ \t]*def test_", re.M)
+    files = (ROOT / "tests").glob("test_*.py")
+    return sum(len(pattern.findall(f.read_text(encoding="utf-8"))) for f in files)
+
+
+class ReadmeFigures(unittest.TestCase):
+    """The figures a judge can check in README.md are read back from the artifacts that own them.
+
+    A run that is rebuilt, or a limit that moves, fails here instead of shipping a stale
+    number. A figure still waiting on a rebuild is a `{{TOKEN}}` placeholder in the README,
+    and nothing here reads it.
+    """
+
+    def says(self, phrase: str, where: str) -> None:
+        self.assertTrue(phrase in readme_text(), f"README no longer says {phrase!r} ({where})")
+
+    def test_bundle_counts_match_the_pull(self):
+        meta = run_meta()
+        counts = docs_by_kind()
+        self.says(f"{meta['dataset']['companies']} NSE names", "the pull's company count")
+        self.says(f"{meta['dataset']['documents']:,} documents", "the pull's document count")
+        self.says(
+            f"{counts['filings']:,} filings, {counts['news']:,} news, {counts['macro']:,} macro",
+            "the pull's split by kind",
+        )
+        self.says(meta["as_of"], "the pull's as_of date")
+        self.assertEqual(
+            counts["filings"] + counts["news"] + counts["macro"] + counts["social"],
+            meta["dataset"]["documents"],
+            "the pull's document count is not the sum of the files the README describes",
+        )
+
+    def test_policy_figures_match_config(self):
+        limits = config.LIMITS
+        self.says(f"{round(limits['max_position'] * 100)}% per name", "config.LIMITS")
+        self.says(f"{round(limits['max_sector'] * 100)}% per sector", "config.LIMITS")
+        self.says(f"{round(limits['min_cash'] * 100)}% cash floor", "config.LIMITS")
+        drawdown = f"{round(limits['max_drawdown'] * 100)}% estimated drawdown trigger"
+        self.says(drawdown, "config.LIMITS")
+        self.says(f"at most {limits['max_names']} names", "config.LIMITS")
+        self.says(
+            f"up to {config.BUDGET['max_docs_per_company']} documents per company", "config.BUDGET"
+        )
+        self.says(f"{config.FORECAST['horizon_days']} trading days", "config.FORECAST")
+
+    def test_attack_and_stress_counts_match_the_artifacts(self):
+        certificate = json.loads((LIVE_OUT / "certificate.json").read_text(encoding="utf-8"))
+        classes = len(certificate["companies"][0]["attacks"])
+        self.says(f"{COUNT_WORDS.get(classes, classes)} attack classes", "certificate.json")
+        book = json.loads((LIVE_OUT / "portfolio.json").read_text(encoding="utf-8"))
+        scenarios = len(book["stress_tests"])
+        self.says(f"{COUNT_WORDS.get(scenarios, scenarios)} stress scenarios", "portfolio.json")
+
+    def test_news_is_described_as_the_citation_table_shows_it(self):
+        """If no claim quotes a news item, the README has to say so, and the other way round."""
+        cites_news = claims_by_kind()["news"] > 0
+        says_it_does_not = "No published claim quotes a news item" in readme_text()
+        self.assertEqual(
+            cites_news,
+            not says_it_does_not,
+            "README and outputs/live/citations.json disagree about whether news carries a claim",
+        )
+
+    def test_test_count_matches_the_suite(self):
+        self.says(f"{suite_size()} tests", "the size of this suite")
 
 
 class ParameterFiles(unittest.TestCase):
