@@ -243,7 +243,7 @@
       background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:0 36px 40px;
       transform:translateX(100%); transition:transform 260ms var(--ease); }
   #sec-reasoning.panel.in { transform:none; }
-  #sec-reasoning.panel #debate-title, #sec-reasoning.panel .lede, #sec-reasoning.panel .ctl, #sec-reasoning.panel > p.note:last-child { display:none; }
+  #sec-reasoning.panel .dhead, #sec-reasoning.panel .cases-h, #sec-reasoning.panel > p.note:last-child { display:none; }
   #sec-reasoning.panel .debate { order:4; display:block; border:0; border-radius:0; background:none; overflow:visible; margin-top:8px; }
   #sec-reasoning.panel .side { padding:0 0 28px; border:0; }
   #sec-reasoning.panel .side h3 { display:flex; align-items:center; gap:10px; margin:0 0 10px; font:600 18px/24px var(--serif); }
@@ -550,6 +550,39 @@
   .band .cell .imp { margin:0; }
   .band .cell .lim { height:6px; background:var(--hair); }
   @media (max-width: 900px) { .chap { grid-template-columns:1fr; gap:24px; } .twocol > div:last-child { border-left:0; padding-left:0; } .band .cell { grid-template-columns:1fr auto; } .band .cell .lim { grid-column:1 / -1; } }
+  /* the debate page: the call first, then three plain columns, each with its own marker colour */
+  .dhead { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap; margin:0 0 24px; }
+  .dhead .lede { margin:4px 0 0; }
+  .verdict { gap:20px; align-items:center; padding:20px 0 0; border-top:2px solid var(--ink); }
+  .verdict .big { font:600 clamp(48px,6vw,80px)/1 var(--serif); letter-spacing:-.01em; }
+  .vwho { display:grid; gap:2px; } .vwho b { font:600 22px/28px var(--sans); } .vwho span { color:var(--muted); font-size:15px; }
+  .vst { font:600 15px/20px var(--sans); padding-left:18px; position:relative; margin-left:auto; }
+  .vst::before { content:""; position:absolute; left:0; top:5px; width:10px; height:10px; background:var(--muted); }
+  .vst.constructive::before { background:var(--accent); } .vst.cautious::before { background:var(--down); }
+  .judge { border:0; border-radius:0; box-shadow:none; background:none; padding:20px 0 32px; margin:0; }
+  .judge h3 { font:600 13px/18px var(--sans); color:var(--muted); margin:0 0 12px; }
+  #judge-line { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:64px; align-items:start; }
+  .jsay { font-size:19px; line-height:28px; max-width:none; margin:0 0 12px; }
+  .bal { display:flex; gap:3px; height:12px; margin:4px 0 12px; }
+  .bal i { display:block; min-width:6px; } .bal .bu { background:var(--accent); } .bal .be { background:var(--down); }
+  .jnotes { margin:0; display:grid; gap:16px; }
+  .jnotes > div { padding-left:16px; border-left:2px solid var(--line); }
+  .jnotes dt { font:600 14px/20px var(--sans); margin:0 0 2px; } .jnotes dd { margin:0; font-size:15px; line-height:23px; color:var(--muted); }
+  .cases-h { font:600 13px/18px var(--sans); color:var(--muted); margin:8px 0 12px; }
+  .debate { border:0; border-radius:0; box-shadow:none; background:none; column-gap:48px; }
+  .side { border:0; padding:20px 0 0; border-top:2px solid var(--ink); }
+  #card-bull { border-top-color:var(--accent); } #card-bear { border-top-color:var(--down); } #card-risk { border-top-color:var(--warn); }
+  .side h3 { font:600 22px/28px var(--serif); margin:0 0 6px; }
+  .side .meta { gap:4px 12px; margin:0 0 14px; }
+  .side .sw { font:600 17px/24px var(--sans); } .side .sm { color:var(--muted); font-size:14px; }
+  .side .case { font-size:18px; line-height:28px; margin:0 0 14px; }
+  .side .kv { gap:28px; margin:16px 0 0; } .side .kv span { display:flex; flex-direction:column-reverse; font:600 20px/24px var(--sans); } .side .kv span b { font:400 13px/18px var(--sans); }
+  .side .finding { border:0; padding:0; } .side .finding b { font-size:17px; }
+  .side .claim { margin-top:16px; padding-top:14px; border-top:1px solid var(--hair); }
+  .side .claim .note, .side .claim .flag { font-size:15px; line-height:23px; max-width:none; }
+  .side .claim .lab { font-size:14px; }
+  #sec-reasoning > p.note:last-child { margin-top:40px; max-width:80ch; }
+  @media (max-width: 900px) { #judge-line { grid-template-columns:1fr; row-gap:16px; } .debate { grid-template-columns:1fr; row-gap:32px; } .vst { margin-left:0; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -688,18 +721,21 @@
 
   <section id="sec-reasoning" data-tab="debate" aria-labelledby="debate-title">
     <div class="phead"><h2 id="panel-title">Debate</h2><button class="ghost" type="button" id="panel-close">Close</button></div>
-    <h2 id="debate-title">The debate behind one probability</h2>
-    <p class="lede">A bull, a bear and a risk reader each argue from quoted sentences. Pick a company to see what each side found, and how the judge settled the stance.</p>
-    <div class="ctl"><div><label for="pick-company">Company</label><select id="pick-company"></select></div></div>
+    <div class="dhead">
+      <div><h2 id="debate-title">The debate behind one probability</h2>
+      <p class="lede">A bull, a bear and a risk reader each argue from quoted sentences. The call comes first, the three cases follow.</p></div>
+      <div class="ctl"><div><label for="pick-company">Company</label><select id="pick-company"></select></div></div>
+    </div>
     <div class="verdict" id="verdict"></div>
     <p class="note" id="band-line" hidden></p>
     <div class="empty" id="debate-empty" role="status" hidden></div>
+    <div class="judge" id="judge" aria-labelledby="judge-h"><h3 id="judge-h">The call</h3><div id="judge-line"></div></div>
+    <h3 class="cases-h">The three cases behind it</h3>
     <div class="debate">
       <div class="side" id="card-bull"><h3>Bull</h3><div class="meta" id="meta-bull"></div><div id="side-bull"></div></div>
       <div class="side" id="card-bear"><h3>Bear, answering the bull</h3><div class="meta" id="meta-bear"></div><div id="side-bear"></div></div>
       <div class="side" id="card-risk"><h3>Risk, from the price</h3><div class="meta" id="meta-risk"></div><div id="side-risk"></div></div>
     </div>
-    <div class="judge" id="judge" aria-labelledby="judge-h"><h3 id="judge-h">Judge</h3><div id="judge-line"></div></div>
     <p class="note">The stance comes from the probability band, set by the scoring code. The judge card
       shows that band next to which side had more to argue from. Each card says whether the model or the rules argued it.
       Every quote is a verbatim sentence from a passage; click a passage id to see which.</p>

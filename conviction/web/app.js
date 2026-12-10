@@ -368,7 +368,8 @@ function renderReasoning(data) {
     const f = byCode[code] || {};
     const r = f.reasoning || {bull: {}, bear: {}, risk: {}, judge_reason: ""};
     $("verdict").innerHTML = `<span class="big">${f.probability == null ? "" : (f.probability * 100).toFixed(1) + "%"}</span>` +
-      `<span class="mono">${esc(code)} · ${esc(f.sector || "")} · ${esc(r.stance || "")}</span>`;
+      `<span class="vwho"><b>${esc(code)}</b><span>${esc(f.sector || "")}</span></span>` +
+      `<span class="vst ${esc(r.stance || "")}">${esc(r.stance || "")}</span>`;
     const bl = $("band-line"), bd = f.band;
     bl.hidden = !(bd && bd.text);
     if (!bl.hidden) bl.innerHTML = `<b>Observed on past calls in this probability bucket</b>: ${esc(bd.text)}`;
@@ -381,10 +382,9 @@ function renderReasoning(data) {
     // one card per agent: stance, the case, the evidence weighed as passage ids, the quotes behind them
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
-      $("meta-" + key).innerHTML = (claims.length
-
-        ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>evidence</b>${claims.filter(c => c.source_kind !== "price_record").length} quote${claims.filter(c => c.source_kind !== "price_record").length === 1 ? "" : "s"}${claims.some(c => c.source_kind === "price_record") ? `, ${claims.filter(c => c.source_kind === "price_record").length} from the price record` : ""}</span></span>`
-        : `<span class="kv"><span><b>stance</b>no case</span></span>`) + by(side);
+      const nq = claims.filter(c => c.source_kind !== "price_record").length, np = claims.length - nq;
+      $("meta-" + key).innerHTML = `<span class="sw">${esc(claims.length ? side.stance || "" : "no case")}</span>` +
+        (claims.length ? `<span class="sm">${nq} quote${nq === 1 ? "" : "s"}${np ? `, ${np} from the price record` : ""}</span>` : "") + by(side);
       if (!claims.length) {
         const rejected = /^Screened and rejected/.test(side && side.text || "") ? `<p class="note">${esc(side.text)}</p>` : "";
         $("side-" + key).innerHTML = `<div class="finding"><b>The ${who} moved this number by nothing.</b>${rejected}<p class="note">` +
@@ -396,7 +396,7 @@ function renderReasoning(data) {
       claims.forEach(c => { const e = seen.get(c.passage_id); if (e) e.n++; else seen.set(c.passage_id, {c, n: 1}); });
       const ids = [...seen.values()].map(({c, n}) => `<button type="button" class="lnk mono" data-q="${reg(c)}">${esc(c.passage_id)}</button>${n > 1 ? ` <span class="note">${n} quotes</span>` : ""}`).join("");
       $("side-" + key).innerHTML = `<p class="case">${esc(stripIds(side.text) || claims.map(c => c.quote).join(" "))}</p>` +
-        `<p class="note">Evidence weighed:</p><div class="ids">${ids}</div>` +
+        `<p class="lab">Evidence</p><div class="ids">${ids}</div>` +
         `<details><summary>Read the ${claims.length} quote${claims.length === 1 ? "" : "s"}</summary>${claims.map(claimHtml).join("")}</details>`;
     };
     card("bull", r.bull, "bull", "positive");
@@ -410,9 +410,7 @@ function renderReasoning(data) {
                 `<p class="${answers.no_counter ? "flag" : "note"}">${esc(silent && own3 && answers.no_counter ? "No counter was screened: there was no bull case to answer." : answers.text)}</p></div>`
       : `<p class="note">No rebuttal round ran for this company.</p>`;
     const risk = r.risk || {};
-    $("meta-risk").innerHTML = (risk.strength != null
-      ? `<span class="kv"><span><b>stance</b>${esc(risk.stance || "")}</span></span>` : "") +
-      by(risk);
+    $("meta-risk").innerHTML = (risk.strength != null ? `<span class="sw">${esc(risk.stance || "")}</span>` : "") + by(risk);
     $("side-risk").innerHTML = (risk.points && risk.points.length)
       ? `<ul>${risk.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` +
         `<p class="note">No claim is cited here: these are measured facts about the price, not statements from a document.</p>`
@@ -421,8 +419,6 @@ function renderReasoning(data) {
     $("side-risk").innerHTML += `<p class="kv"><span><b>20d</b>${pc.momentum_20 == null ? "" : pct(pc.momentum_20)}</span>` +
       `<span><b>vol</b>${pc.vol_60 == null ? "" : pct(pc.vol_60)}</span><span><b>off peak</b>${pc.drawdown_120 == null ? "" : pct(pc.drawdown_120)}</span></p>`;
     // the judge card: the stance is the probability band's; the balance shows which side had more to argue from
-    const moved = r.moved_by_claim ? `<p class="note">Moved by: ${esc(r.moved_by_claim)}</p>` : "";
-    const flip = r.change_my_mind ? `<p class="note">What would change its mind: ${esc(r.change_my_mind)}</p>` : "";
     const bu = ((r.bull || {}).claims || []).length, be = ((r.bear || {}).claims || []).length;
     const lean = bu === be ? "even" : bu > be ? "bull" : "bear";
     const against = (r.stance === "constructive" && lean === "bear") || (r.stance === "cautious" && lean === "bull");
@@ -430,9 +426,11 @@ function renderReasoning(data) {
     const balance = `Case balance: bull ${q(bu)}, bear ${q(be)}. ` + (lean === "even"
       ? "Neither side had more to argue from." : `The ${lean} had more to argue from.`) +
       (against ? ` That points the other way from the stance: the band follows the probability, not the cases, so the stance stays ${esc(r.stance)}.` : "");
-    $("judge-line").innerHTML = `<p><span class="jstance">${esc(r.stance || "")}</span> ${f.probability == null ? "" : "at " + pct(f.probability)}</p>` +
-      `<p>${esc(String(r.judge_reason || "").split(/(?<=\.)\s+/).filter(t => /band/i.test(t)).join(" ") || r.judge_reason || "")}</p><p>${balance}</p>` +
-      (r.judge_note ? `<p class="note">Judge's note (${r.argued_by === "model" ? "model" : "rules"}): ${esc(r.judge_note)}</p>` : "") + `${moved}${flip}`;
+    const band = String(r.judge_reason || "").split(/(?<=\.)\s+/).filter(t => /band/i.test(t)).join(" ") || r.judge_reason || "";
+    const bal = bu + be ? `<div class="bal" role="img" aria-label="Bull ${q(bu)}, bear ${q(be)}"><i class="bu" style="flex:${bu}"></i><i class="be" style="flex:${be}"></i></div>` : "";
+    const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
+    $("judge-line").innerHTML = `<div class="jleft"><p class="jsay">${esc(band)}</p>${bal}<p class="jsay">${balance}</p></div>` +
+      `<dl class="jnotes">${row(`Judge's note (${r.argued_by === "model" ? "model" : "rules"})`, r.judge_note)}${row("Moved by", r.moved_by_claim)}${row("What would change its mind", r.change_my_mind)}</dl>`;
     const box = $("debate-empty");
     box.hidden = !silent;
     if (silent) {
