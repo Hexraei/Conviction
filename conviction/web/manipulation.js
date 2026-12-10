@@ -20,10 +20,17 @@ css.textContent = `
 #manip-root .pair .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
 #manip-root .pair .meta { grid-column:1 / -1; padding:8px 16px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
 #manip-root .pair .foot { grid-column:1 / -1; border-top:1px solid var(--line); padding:8px 16px; border-left:0; }
+#manip-root .suites { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line); margin:0 0 16px; }
+#manip-root .suite { padding:12px 16px; min-width:0; overflow-wrap:anywhere; }
+#manip-root .suite + .suite { border-left:1px solid var(--line); }
+#manip-root .suite .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
+#manip-root .suite .src { color:var(--muted); font-size:13px; line-height:18px; margin:0 0 8px; }
+#manip-root .suite p { margin:0 0 8px; }
+#manip-root .suite p:last-child { margin-bottom:0; }
 #manip-root mark.hid { background:var(--panel); color:var(--ink); border:1px solid var(--accent); font:12px var(--mono); padding:0 4px; margin:0 2px; white-space:normal; overflow-wrap:anywhere; }
 #manip-root .verdict-caught { font-weight:600; }
 #manip-root .verdict-missed { font-weight:600; color:var(--down); }
-@media (max-width:760px) { #manip-root table { min-width:0; } #manip-root td small { max-width:none; } #manip-root th, #manip-root td { padding:8px 6px; } #manip-root .pair { grid-template-columns:1fr; } #manip-root .pair > div + div { border-left:0; border-top:1px solid var(--line); } }
+@media (max-width:760px) { #manip-root table { min-width:0; } #manip-root td small { max-width:none; } #manip-root th, #manip-root td { padding:8px 6px; } #manip-root .pair { grid-template-columns:1fr; } #manip-root .pair > div + div { border-left:0; border-top:1px solid var(--line); } #manip-root .suites { grid-template-columns:1fr; } #manip-root .suite + .suite { border-left:0; border-top:1px solid var(--line); } }
 `;
 document.head.appendChild(css);
 
@@ -55,6 +62,33 @@ function reveal(text) {
 
 const WORDS = {caught: "Blocked", cleaned: "Cleaned", flagged: "Flagged for a reader", clean: "Left untouched by the screen"};
 const plural = (k, one, many) => `${n(k)} ${k === 1 ? one : many}`;
+
+// Two suites, two questions. One row each, each with the file its number was read from, and
+// never added together: a summed total would read as the only number we have.
+function suitesBlock(s) {
+  if (!s || !Array.isArray(s.items) || !s.items.length) return "";
+  const rows = s.items.map(x => {
+    const src = `<p class="src">${esc(x.author || "")} · artifact <span class="mono">${esc(x.artifact || "not recorded")}</span></p>`;
+    let body;
+    if (!x.artifact_present) {
+      body = `<p><b>No figure from this suite is shown.</b> ${esc(x.state || "Its artifact is not in this tree.")}</p>`;
+    } else if (x.id === "external") {
+      body = `<p><b>${n(x.attacks)} attacks across ${n(x.classes)} classes:</b> ${n(x.admitted_after)} of ${n(x.attacks)} admitted after the hardening, ` +
+        `${n(x.admitted_before)} of ${n(x.attacks)} before it.</p>` +
+        `<p class="note">${esc(x.controls || "Its controls are separate.")}${x.shares_cases ? "" : " It shares no cases with ours."}</p>`;
+    } else {
+      body = `<p><b>${n(x.cases)} cases:</b> ${n(x.blocked)} blocked, ${n(x.cleaned)} cleaned, ${n(x.flagged)} flagged, ` +
+        `${n(x.untouched)} left untouched, ${n(x.missed)} missed. ${n(x.false_alarms)} false alarm${x.false_alarms === 1 ? "" : "s"} ` +
+        `over ${n(x.documents)} documents and ${n(x.names)} names.</p>` +
+        ((x.named_misses || []).length ? `<p class="note">The documented miss: ${x.named_misses.map(m => esc(m)).join("; ")}.</p>` : "");
+    }
+    return `<article class="suite" aria-label="${esc(x.label || x.id)}">` +
+      `<p class="lab">${esc(x.label || x.id)}</p>${src}${body}` +
+      (x.counted && x.artifact_present ? `<p class="note">${esc(x.counted)}</p>` : "") + `</article>`;
+  }).join("");
+  return `<h3>Two suites, two questions</h3><p class="note">${esc(s.framing || "")}</p>` +
+    `<div class="suites" role="group" aria-label="Two red-team suites, one row each">${rows}</div>`;
+}
 
 function render(d, dc) {
   const c = d.corpus, cs = d.cases;
@@ -91,6 +125,7 @@ function render(d, dc) {
     `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
     `<p class="lede"><b>${esc(headline)}</b></p><p class="lede">${faLine}</p>` +
     `<p class="note">${caseLine}A false alarm is a clean document a detector flagged.</p>` +
+    suitesBlock(d.suites) +
     `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +
     `<thead><tr><th scope="col">Detector</th><th scope="col" class="n">Caught</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead>` +
     `<tbody>${dets}</tbody></table></div>` +

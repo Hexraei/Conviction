@@ -280,7 +280,7 @@ def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
     rows = cases_block.get("rows") or []
     shock_rows = _shock_cases(shocks or {})
     documents = (report.get("bundle") or {}).get("documents", 0)
-    return {
+    payload = {
         "corpus": {
             "documents": documents,
             "injected_cases": len(rows) + len(shock_rows),
@@ -303,9 +303,12 @@ def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
             }
             for r in rows
         ] + shock_rows,
-        "suites": suites(report),
         "limits": list(LIMITS),
     }
+    # The suites block is counted off the payload itself, so its figures cannot drift from
+    # the rows the page shows beside it.
+    payload["suites"] = suites(payload, report)
+    return payload
 
 
 EXPECTED = {

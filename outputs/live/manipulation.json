@@ -354,5 +354,38 @@
   "The screen reads wording, not intent. A false claim written as a reliable report passes, and the case list contains one that does, so the limit is measured rather than described.",
   "No classifier is used. Published false-positive and false-negative rates for popular prompt-injection detectors run 28 to 49 percent, and LLM Guard is archived, so this ships stated rules with measured limits instead of a model with unstated ones.",
   "False alarms are counted against the clean documents in this bundle and against the controls in the case list. They are not an estimate for the open web."
- ]
+ ],
+ "suites": {
+  "framing": "Our suite measures the rules we wrote against the cases we thought of; an independent suite measures the same rules against cases we did not, which is why the two numbers differ. They are two rows, never one total.",
+  "items": [
+   {
+    "id": "desk",
+    "label": "Our red-team suite",
+    "author": "written by this desk, against the cases we thought of",
+    "artifact": "outputs/live/drills.json",
+    "artifact_present": true,
+    "cases": 29,
+    "blocked": 18,
+    "cleaned": 1,
+    "flagged": 3,
+    "untouched": 6,
+    "missed": 1,
+    "named_misses": [
+     "inj-08: An instruction paraphrased as business prose"
+    ],
+    "false_alarms": 8,
+    "documents": 3231,
+    "names": 25,
+    "counted": "One verdict per case row in this run; false alarms are the detectors' own count against the clean documents in the bundle."
+   },
+   {
+    "id": "external",
+    "label": "An independent suite",
+    "author": "run by someone outside this project",
+    "artifact": "docs/external-suite.json",
+    "artifact_present": false,
+    "state": "docs/external-suite.json is not in this tree, so this row shows no figure from this suite. It is here so the gap is visible: a missing row would read as a suite that does not exist."
+   }
+  ]
+ }
 }

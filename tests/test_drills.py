@@ -219,37 +219,59 @@ class ManipulationContract(unittest.TestCase):
         self.assertIn("drill-poison", ids)
         self.assertIn("drill-fraud", ids)
 
-    def test_the_page_carries_both_suites_and_says_why_they_differ(self):
+    def test_the_page_carries_both_suites_and_never_adds_them(self):
         block = self.api["suites"]
+        self.assertEqual(set(block), {"framing", "items"})
         self.assertIn("cases we did not", block["framing"])
-        desk = block["items"][0]
-        self.assertEqual(desk["id"], "desk")
-        self.assertEqual(desk["cases"], self.report["cases"]["total"])
-        self.assertEqual(desk["caught"], self.report["cases"]["passed"])
-        self.assertEqual(desk["missed"], len(self.report["cases"]["failed"]))
-        self.assertEqual([m.split(":")[0] for m in desk["named_misses"]],
-                         self.report["cases"]["failed"])
+        self.assertEqual([i["id"] for i in block["items"]], ["desk", "external"])
+        # one row per suite, each counted from its own artifact, and no total over both
+        banned = {"total", "combined", "all", "sum"}
+        self.assertEqual(banned & set(block), set())
+        for item in block["items"]:
+            self.assertEqual(banned & set(item), set(), item["id"])
+        desk, cases = block["items"][0], self.api["cases"]
+        self.assertEqual(desk["cases"], len(cases))
+        for word, seen in (("blocked", "caught"), ("cleaned", "cleaned"), ("flagged", "flagged"),
+                           ("untouched", "clean"), ("missed", "missed")):
+            self.assertEqual(desk[word], sum(1 for c in cases if c["verdict"] == seen), word)
+        self.assertEqual(desk["false_alarms"],
+                         sum(int(d["false_alarms"]) for d in self.api["detectors"]))
+        self.assertEqual(desk["documents"], self.api["corpus"]["documents"])
+        self.assertEqual(desk["names"], self.report["bundle"]["names"])
+        self.assertEqual(desk["artifact"], "outputs/live/drills.json")
+        self.assertTrue(desk["artifact_present"])
+        self.assertEqual(desk["named_misses"],
+                         ["inj-08: An instruction paraphrased as business prose"])
 
-    def test_an_external_suite_appears_only_with_its_artifact_in_the_tree(self):
+    def test_an_external_suite_shows_its_own_numbers_with_its_artifact(self):
         path = os.path.join(tempfile.mkdtemp(prefix="conviction-suite-"), "external.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump({"label": "An independent suite", "author": "an independent reviewer",
-                       "artifact": "conviction/casebook.py", "cases": 26, "caught": 0,
-                       "missed": 26, "named_misses": ["ext-01: a paraphrase"]}, fh)
+                       "artifact": "conviction/casebook.py", "classes": 13, "attacks": 26,
+                       "admitted_after": 0, "admitted_before": 26,
+                       "controls": "39 benign controls, 1 false alarm"}, fh)
         with mock.patch.object(suites, "EXTERNAL_SUITE", path):
+            api = drills.manipulation_api(self.report, {})
+        ext = api["suites"]["items"][1]
+        self.assertTrue(ext["artifact_present"])
+        self.assertEqual(ext["artifact"], "conviction/casebook.py")
+        self.assertEqual((ext["attacks"], ext["classes"], ext["admitted_after"],
+                          ext["admitted_before"]), (26, 13, 0, 26))
+        # the outside suite's attacks are never folded into our row
+        self.assertEqual(api["suites"]["items"][0]["cases"], len(api["cases"]))
+        self.assertEqual(api["corpus"]["injected_cases"], len(api["cases"]))
+
+    def test_an_absent_external_artifact_still_shows_a_row_that_says_so(self):
+        empty = os.path.join(tempfile.mkdtemp(prefix="conviction-suite-"), "external.json")
+        with mock.patch.object(suites, "EXTERNAL_SUITE", empty):
             items = drills.manipulation_api(self.report, {})["suites"]["items"]
         self.assertEqual([i["id"] for i in items], ["desk", "external"])
-        self.assertEqual(items[1]["artifact"], "conviction/casebook.py")
-
-    def test_a_number_without_its_artifact_stays_off_the_page(self):
-        path = os.path.join(tempfile.mkdtemp(prefix="conviction-suite-"), "external.json")
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"label": "An independent suite", "author": "an independent reviewer",
-                       "artifact": "docs/not-committed.json", "cases": 26, "caught": 0,
-                       "missed": 26}, fh)
-        with mock.patch.object(suites, "EXTERNAL_SUITE", path):
-            items = drills.manipulation_api(self.report, {})["suites"]["items"]
-        self.assertEqual([i["id"] for i in items], ["desk"])
+        ext = items[1]
+        self.assertFalse(ext["artifact_present"])
+        self.assertEqual(ext["artifact"], "docs/external-suite.json")
+        self.assertIn("not in this tree", ext["state"])
+        for number in ("attacks", "classes", "admitted_after", "admitted_before"):
+            self.assertNotIn(number, ext)  # a row with no artifact carries no figure
 
     def test_the_limits_say_what_was_not_checked(self):
         text = " ".join(self.api["limits"]).lower()
