@@ -24,6 +24,18 @@ TERMINAL = ("done", "failed")
 
 JOBS: dict[str, dict] = {}
 _LOCK = threading.Lock()
+_HERE = threading.local()  # the job the current thread is working for, so deep code can report
+
+
+def report(step: int, of: int, label: str, left: list[str] | None = None) -> None:
+    """Say which part of the run is in progress. A no-op outside a job, so the engine can call
+    it from anywhere without knowing whether a page is watching."""
+    job = getattr(_HERE, "job", None)
+    if job is None:
+        return
+    with _LOCK:
+        job["progress"] = {"step": step, "of": of, "label": label, "left": left or [],
+                           "since_s": round(time.time() - job["started_monotonic"], 1)}
 
 
 def _forget() -> None:
@@ -51,12 +63,14 @@ def start(work: Callable[[], tuple[str, dict]]) -> dict:
         "result": None,
         "code": None,
         "error": None,
+        "progress": None,
     }
     with _LOCK:
         _forget()
         JOBS[job["job_id"]] = job
 
     def run() -> None:
+        _HERE.job = job
         with _LOCK:
             job["status"] = "running"
         try:
@@ -84,6 +98,8 @@ def status(job_id: str) -> dict | None:
             "status": job["status"],
             "elapsed_s": round(end - job["started_monotonic"], 1),
         }
+        if job["progress"] and job["status"] not in TERMINAL:
+            out["progress"] = dict(job["progress"], now_s=out["elapsed_s"])
         if job["status"] == "done":
             out["result"] = job["result"]
         elif job["status"] == "failed":

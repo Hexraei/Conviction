@@ -6,13 +6,14 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 
 import offline  # noqa: F401 - clears any real key before anything else
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from conviction import rerun, runs  # noqa: E402
+from conviction import jobs, rerun, runs  # noqa: E402
 
 ITEM = {
     "kind": "news",
@@ -110,6 +111,39 @@ class Presses(unittest.TestCase):
         again = [rerun.start(dict(ITEM), "data/stub", self.feed, self.tmp, None, None, "c")[0]
                  for _ in range(5)]
         self.assertTrue(all(a.startswith("202") for a in again))
+
+
+class Phases(unittest.TestCase):
+    def test_a_job_reports_which_phase_is_running_and_what_is_left(self):
+        seen = []
+
+        def work():
+            jobs.report(2, 4, "second part", ["third", "fourth"])
+            started = jobs.start.__globals__["JOBS"]
+            seen.append(next(iter(started.values()))["progress"])
+            return "200 OK", {}
+
+        job = jobs.start(work)
+        for _ in range(100):
+            state = jobs.status(job["job_id"])
+            if state["status"] == "done":
+                break
+            time.sleep(0.05)
+        self.assertEqual(seen[0]["step"], 2)
+        self.assertEqual(seen[0]["left"], ["third", "fourth"])
+        self.assertNotIn("progress", state)
+
+    def test_a_press_walks_through_every_phase_in_order(self):
+        labels = []
+        real = jobs.report
+        jobs.report = lambda step, of, label, left=None: labels.append((step, of))
+        self.addCleanup(setattr, jobs, "report", real)
+        tmp = tempfile.mkdtemp()
+        feed = os.path.join(tmp, "f.jsonl")
+        open(feed, "w").close()
+        runs.run_item(dict(ITEM), "data/stub", feed, tmp, None, None)
+        self.assertEqual([s for s, _ in labels], [1, 2, 3, 4])
+        self.assertTrue(all(of == 4 for _, of in labels))
 
 
 if __name__ == "__main__":

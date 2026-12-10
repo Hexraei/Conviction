@@ -1008,8 +1008,11 @@ async function submitFeed(e) {
   wait("Starting");
   const tick = setInterval(() => wait(), 1000); // the clock is real elapsed time; the job reports a status, not per-name progress
   const fail = msg => { $("feed-summary").textContent = msg; };
+  // a free host that has been idle can take a minute to answer the first request: say so rather than spin
+  const waking = setTimeout(() => wait("No answer yet. The host may be waking from idle, which can take up to a minute"), 4000);
   try {
     const r = await fetch("/api/rerun", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+    clearTimeout(waking);
     let body = await r.json().catch(() => null);
     if (r.status === 404 || r.status === 405) {  // a host without the background route answers in one request
       const r2 = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
@@ -1030,7 +1033,7 @@ async function submitFeed(e) {
     await load(); // the table now shows the re-run book and each name's move
   } catch (err) {
     fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
-  } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+  } finally { clearTimeout(waking); clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
 }
 // poll a background re-run every two seconds: the finished result, or {failed: "reason"}, or null when the page gave up
 async function pollRerun(id, wait, started) {
@@ -1044,7 +1047,9 @@ async function pollRerun(id, wait, started) {
     bad = 0;
     if (j.status === "done" && j.result) return Object.assign({}, j.result, {_elapsed_s: j.elapsed_s});
     if (j.status === "failed") return {failed: String(j.error || "the desk gave no reason.")};
-    wait(WORDS[j.status] || "Still working");
+    const g = j.progress;  // which part of the run is going, from the server, not guessed here
+    wait(g ? `Step ${g.step} of ${g.of}: ${g.label}${g.left && g.left.length ? ` (still to do: ${g.left.join("; ")})` : ""}`
+           : WORDS[j.status] || "Still working");
   }
   return {failed: "It ran longer than fifteen minutes, so the page stopped waiting."};
 }

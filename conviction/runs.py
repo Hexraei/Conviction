@@ -16,12 +16,26 @@ import os
 import tempfile
 import time
 
-from . import judge
+from . import jobs, judge
 from .adapter import load_dataset
 
 
 # RULE: bump this whenever the prompt text changes. The key does not hash the prompt, so an edit
 # under the same version would serve a stored run argued from the old prompt.
+# What a press does, in order. The page shows which one is running and which are left.
+PHASES = (
+    "Checking the item against the stored runs",
+    "Screening and scoring every name with your item",
+    "Arguing the case for the item's company: bull, bear, risk, judge",
+    "Writing the answer and storing the run",
+)
+
+
+def phase(n: int) -> None:
+    """Report phase n (1-based) of a press."""
+    jobs.report(n, len(PHASES), PHASES[n - 1], list(PHASES[n:]))
+
+
 PROMPT_VERSION = "debate-v2"
 
 
@@ -104,6 +118,7 @@ def listing(out_dir: str) -> list[dict]:
 def run_item(payload, dataset, feed_path, out_dir, certificate, publish):
     """One press: the stored run when the evidence is identical, else a fresh run, stored."""
     item = payload if isinstance(payload, dict) else {}
+    phase(1)
     key = cache_key(item, dataset)
     hit = find(out_dir, key)
     if hit:
@@ -119,6 +134,7 @@ def run_item(payload, dataset, feed_path, out_dir, certificate, publish):
         open(own_feed, "w", encoding="utf-8").close()
         status, body = judge.add(dataset, payload, own_feed, out_dir, certificate, publish)
     if status.startswith("200"):
+        phase(4)
         record = store(out_dir, key, body.get("item") or item, body)
         body["run_id"], body["reused"] = record["run_id"], False
     return status, body

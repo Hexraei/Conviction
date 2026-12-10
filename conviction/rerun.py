@@ -25,6 +25,7 @@ _GUARD = threading.Lock()
 def _run(payload, dataset, feed_path, out_dir, certificate, publish):
     """A press writes its own stored run and never publishes: the page keeps the committed
     bundle, so one judge's press cannot change what everyone else sees."""
+    jobs.report(0, len(runs.PHASES), "Waiting for another press to finish", list(runs.PHASES))
     with RUN_LOCK:
         return runs.run_item(payload, dataset, feed_path, out_dir, certificate, None)
 

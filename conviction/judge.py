@@ -24,7 +24,7 @@ import time
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from . import doccache, export, inputs, report
+from . import doccache, export, inputs, jobs, report
 from .shock import MODEL_KEYS, ShockError, rules_only
 
 # Seconds a judge-triggered re-run may spend on the model before the deterministic agents
@@ -218,11 +218,16 @@ def add(
         fh.write(json.dumps(item, ensure_ascii=False) + "\n")
     doccache.reset()
     t0 = time.monotonic()
+    jobs.report(2, 4, "Screening and scoring every name with your item", [
+        "Arguing the case for the item's company: bull, bear, risk, judge",
+        "Writing the answer and storing the run"])
     try:
         body = item_report(dataset, item, prior, certificate, keep_run=True)
     except ShockError as exc:
         return "400 Bad Request", {"error": str(exc)}
     t1 = time.monotonic()
+    jobs.report(3, 4, "Arguing the case for the item's company: bull, bear, risk, judge",
+                ["Writing the answer and storing the run"])
     run = answered_run(dataset, prior + [item], item, out_dir, body, publish)
     seconds = {"item_report": round(t1 - t0, 1), "answer": round(time.monotonic() - t1, 1)}
     body.update(
