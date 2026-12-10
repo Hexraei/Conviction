@@ -870,7 +870,7 @@ async function submitFeed(e) {
   $("feed-result").hidden = false;
   const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
-  $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names reads every document again. It runs in the background and this page checks on it every two seconds. It can take several minutes on this free host, longer if the host has gone cold.`;
+  $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names means running the analysis again with your item added to the corpus. It runs in the background and this page checks on it every two seconds. It can take several minutes on this free host, longer if the host has gone cold.`;
   const wait = (state) => { $("feed-wait").textContent = `${state || "Working"} \u00b7 running for ${Math.floor((Date.now() - started) / 1000)} s`; };
   wait("Starting");
   const tick = setInterval(() => wait(), 1000); // the clock is real elapsed time; the job reports a status, not per-name progress
