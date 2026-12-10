@@ -29,6 +29,7 @@
     let host = el.querySelector(".ec");
     if (!host) { host = document.createElement("div"); host.className = "ec"; el.prepend(host); }
     host.style.height = height + "px";
+    if (el.classList.contains("hero-chart")) host.style.margin = "0 auto"; // centred in the row, not left in a wide empty one
     host.setAttribute("role", "img");
     host.setAttribute("aria-label", label);
     let chart = echarts.getInstanceByDom(host) || echarts.init(host, null, { renderer: "svg" });
@@ -72,6 +73,7 @@
     }));
     let note = el.querySelector(".note");
     if (!note) { note = document.createElement("p"); note.className = "note"; el.appendChild(note); }
+    note.style.cssText = "max-width:62ch;margin-left:auto;margin-right:auto";
     note.textContent = `The pointer is ${top.company}'s chance it beats the index on the real feed. The band is the same name re-run against every cheap fake in the certificate: ` +
       `${pct(lo)} at the worst of them, ${pct(hi)} at the mildest, ${(top.fragility * 100).toFixed(2)} pt of fragility between the call and its worst case.`;
   }
