@@ -123,14 +123,12 @@ The six criteria and their weights, with the evidence for each, are in [Scoring 
 | README that lists the data sources | Yes, Devfolio | [Data sources](#data-sources) and [Models and providers](#models-and-providers). |
 | Screenshots of the project | Yes, Devfolio | [Screens](#screens) above and [`docs/screenshots/`](docs/screenshots). |
 | Deployed link | Yes, Devfolio | [Live page](https://conviction-okgk.onrender.com), where a judge adds a document and re-runs, and a [static snapshot](https://conviction-tau.vercel.app/). |
-| Working demo video | Yes, Devfolio | Attached on the Devfolio form, not stored in this repository. |
 | Hack2Skill: own repo per member, no fork | Yes, Round 1 | Made on the platform by each member, not something this repository can show. |
 
 ### 4.1, Rules
 
 | Rule | How it is met |
 |---|---|
-| Team size 1 to 5 | Team Olympus. |
 | All code written during the hackathon | The first commit is 9 Dec 2026, 18:05 IST, five minutes after the 6:00 PM start. Every commit is dated 9 or 10 December. Open-source use is limited to the standard library. |
 | Any model, provider or stack, declared | [Models and providers](#models-and-providers) names the model, the key variable and the deterministic path. The committed run declares its own model in `outputs/live/run_meta.json`. |
 | Market data cited, terms followed | [Data sources](#data-sources) gives provider, endpoint, what is kept and the terms for each. Pulls are paced and cached. |
@@ -158,15 +156,13 @@ The six criteria and their weights, with the evidence for each, are in [Scoring 
 Weights are the handbook's. Each row says what the desk does and where a judge can check it.
 
 | Criterion | Weight | What the desk does | Where to check |
-|---|---|---|---|
-
-
-| Forecast and reasoning quality | 20 | Three agents with different views argue each of the 25 names from verified quotes, a judge agent settles the stance, and the score becomes a probability through a walk-forward Platt calibration. Out-of-sample Brier 0.2675 on 300 calls the curve was not fitted on, against 0.25 for a coin flip. | `conviction/agents.py`, `conviction/forecast.py`, `outputs/live/forecast.json`, the Debate tab |
-| Citation accuracy | 20 | Every claim carries a passage id and a quote, and is re-checked against that passage before it is published. 340 claims verified, 0 blocked and listed with the reason. | `conviction/citations.py`, `outputs/live/citations.json`, the Evidence tab |
-| Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls, from our re-run of the outside team's cases on our commit. The outside team's own measurement at 704a8fc, before the hardening, was 26 of 26 admitted and 1 false alarm in 39. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
-| Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. The committed book holds 10 names, 57.6% invested and 42.4% cash, with an estimated drawdown of 8.0%, losing between 2.9% and 8.3% across the five stress scenarios (the worst is a momentum reversal). | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
-| Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
-| Engineering | 10 | Standard library only, no runtime dependency. 460 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
+| --- | --- | --- | --- |
+| Forecast and reasoning quality | 20 | Three agents with different views argue each of the 25 names from verified quotes, a judge agent settles the stance, and the score becomes a probability through a walk-forward Platt calibration. Out-of-sample Brier 0.2675 on 300 calls the curve was not fitted on, against 0.25 for a coin flip. | conviction/agents.py, conviction/forecast.py, outputs/live/forecast.json, the Debate tab |
+| Citation accuracy | 20 | Every claim carries a passage id and a quote, and is re-checked against that passage before it is published. 340 claims verified, 0 blocked and listed with the reason. | conviction/citations.py, outputs/live/citations.json, the Evidence tab |
+| Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls, from our re-run of the outside team's cases on our commit. The outside team's own measurement at 704a8fc, before the hardening, was 26 of 26 admitted and 1 false alarm in 39. The misses, and the screen's two limits, are set out under Engineering facts. Run over 200 real NSE filings drawn at random, it drew a finding on 2: one genuine false alarm, and one zero-width character normal in Bengali text that was cleaned rather than blocked. | conviction/manipulation.py, detectors.py, casebook.py, drills.py, certify.py, the Manipulation tab |
+| Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. The committed book holds 10 names, 57.6% invested and 42.4% cash, with an estimated drawdown of 8.0%, losing between 2.9% and 8.3% across the five stress scenarios (the worst is a momentum reversal). | conviction/portfolio.py, conviction/config.py, outputs/live/portfolio.json |
+| Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | conviction/explain.py, conviction/web/index.html, the Plain English tab |
+| Engineering | 10 | Standard library only, no runtime dependency. 460 tests run offline in about 45 seconds, measured on this tree. ruff and mypy gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | pyproject.toml, .github/workflows/ci.yml, tests/ |
 
 ## The eight required capabilities, handbook section 2.5
 

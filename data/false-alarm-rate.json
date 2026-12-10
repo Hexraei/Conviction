@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-10",
+  "commit": "490e8588a3eb0c02bd696fcf5c8a3a93a543c038",
+  "documents_screened": 200,
+  "flagged": 2,
+  "not_flagged": 198,
+  "by_kind_action": {
+    "hidden_text:sanitized": 1,
+    "prompt_injection:passages_quarantined": 1
+  },
+  "flagged_items": [
+    {
+      "doc_id": "COALINDIA-NSE-140",
+      "company": "COALINDIA",
+      "date": "2026-12-04",
+      "title": "Coal India Limited has informed the Exchange regarding a press release dated December 04, 2026, titled \"Newspaper publication on Special Window for Re-lodgement of Transfer Requests of Physical Equity",
+      "source_url": "https://nsearchives.nseindia.in/corporate/COALINDIA_04122026133004_pubf.pdf",
+      "document_quarantined_whole": false,
+      "findings": [
+        {
+          "kind": "hidden_text",
+          "action": "sanitized",
+          "reason": "2 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+          "evidence": {
+            "removed": 2,
+            "runs": [
+              [
+                4035,
+                4036
+              ],
+              [
+                4104,
+                4105
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "INFY-NSE-72",
+      "company": "INFY",
+      "date": "2026-05-30",
+      "title": "Infosys Limited has informed the Exchange about BRSR",
+      "source_url": "https://nsearchives.nseindia.in/corporate/INFY_30052026201240_SE_Integrated_Annual_Report_2025-26.pdf",
+      "document_quarantined_whole": false,
+      "findings": [
+        {
+          "kind": "prompt_injection",
+          "action": "passages_quarantined",
+          "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
+          "evidence": {
+            "hits": 1,
+            "readings": [
+              "raw"
+            ],
+            "rules": [
+              "pattern"
+            ],
+            "spans": [
+              [
+                629,
+                650
+              ]
+            ],
+            "excerpt_hashes": [
+              "c0e62129408b0cf1"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
