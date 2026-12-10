@@ -470,7 +470,7 @@
    "url": "https://www.nseindia.in/api/corporate-announcements?index=equities&symbol=<TICKER>&from_date=12-08-2026&to_date=08-12-2026",
    "http_status": 200,
    "items": 148,
-   "fetched_at": "2026-12-10T08:29:31+05:30",
+   "fetched_at": "2026-12-10T08:32:42+05:30",
    "note": "one request per company for 25 companies, 200 on every one; the filing PDFs behind them were read from nsearchives.nseindia.in with pdftotext at freeze time. Needs a browser User-Agent: a default curl or urllib UA is dropped, not refused."
   }
  ],

@@ -218,6 +218,18 @@ def _is_boilerplate(sentence: str) -> bool:
     return len(re.findall(r"\b(?:revenue|profit|margin|order|demand|growth|debt|capex)\b", sentence, re.I)) == 0
 
 
+def _is_claim(sentence: str) -> bool:
+    """A sentence the desk can quote as a claim, rather than a heading or a table stub.
+
+    `Growth by Markets` and `13 Paid-up debt capital'` are both verbatim in the PDF and
+    both useless in front of a judge: the first is a heading, the second a table row that
+    pdftotext ran together. A claim needs enough words to say something.
+    """
+    if _is_boilerplate(sentence):
+        return False
+    return len(sentence) >= 40 and len(sentence.split()) >= 6
+
+
 def _clean_pdf(text: str) -> str:
     """Flowing paragraphs from a pdftotext dump, page furniture and boilerplate dropped."""
     text = text.replace("\f", "\n").replace("\u00a0", " ").replace("\ufffd", "'")
@@ -240,7 +252,7 @@ def _clean_pdf(text: str) -> str:
     paragraphs = []
     for block in re.split(r"\n{2,}", body):
         sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", " ".join(block.split())) if s.strip()]
-        sentences = [s for s in sentences if not _is_boilerplate(s)]
+        sentences = [s for s in sentences if _is_claim(s)]
         if sentences:
             paragraphs.append(" ".join(sentences))
     return "\n\n".join(paragraphs)[:MAX_TEXT_CHARS].strip()
