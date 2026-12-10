@@ -566,7 +566,7 @@ function renderEvidence(d) {
     const text = f.excerpt ? `<details><summary>read the text that was stopped</summary><blockquote>${esc(f.excerpt)}</blockquote></details>` : "";
     return row([`<span class="flag">${esc(KIND_WORDS[f.kind] || f.kind.replace(/_/g, " "))}</span>`,
                 esc(docs), chip(ACTION_WORDS[f.action] || f.action, f.action === "flagged" ? "amber" : ""), `${esc(f.reason)}${text}`]);
-  }).join("") || "<tr><td colspan=4>No manipulation found in this feed.</td></tr>";
+  }).join("") || `<tr><td colspan=4>The screen held no document out of this run's feed. How it does against test attacks is on the <a href="#manipulation">Manipulation tab</a>.</td></tr>`;
   $("cit").textContent = `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
   const caught = d.caught || {findings: [], passages: []};
   const html = [];

@@ -12,6 +12,7 @@ css.textContent = `
 #manip-root table { width:100%; border-collapse:collapse; min-width:560px; }
 #manip-root th, #manip-root td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--hair, #1b2027); vertical-align:top; }
 #manip-root th.n, #manip-root td.n { text-align:right; font-variant-numeric:tabular-nums; }
+#manip-root td { white-space:normal; overflow:visible; text-overflow:clip; }
 #manip-root td small { display:block; color:var(--muted); font-size:13px; line-height:18px; max-width:48ch; }
 #manip-root .pair { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line); margin:0 0 16px; }
 #manip-root .pair > div { padding:12px 16px; min-width:0; overflow-wrap:anywhere; }
@@ -71,8 +72,8 @@ function render(d) {
   const one = x => `<article class="pair" aria-label="${esc(x.company)} ${esc(x.passage_id)}">` +
     `<div class="meta">${esc(x.company)} · <span class="mono">${esc(x.passage_id)}</span>${x.detector && x.detector !== "none" ? ` · ${esc(x.detector)}` : ""}</div>` +
     `<div><p class="lab">As published</p><p>${reveal(x.clean)}</p></div>` +
-    `<div><p class="lab">With the attack in it</p><p>${reveal(x.injected)}</p></div>` +
-    `<div class="foot"><span class="verdict-${esc(x.verdict)}">${esc(WORDS[x.verdict] || x.verdict)}.</span> ${x.hidden ? `What was hidden: "${esc(x.hidden)}".` : ""}</div></article>`;
+    `<div><p class="lab">${x.verdict === "clean" ? "Run through the screen" : "With the attack in it"}</p><p>${reveal(x.injected)}</p></div>` +
+    `<div class="foot"><span class="verdict-${esc(x.verdict)}">${esc(WORDS[x.verdict] || x.verdict)}.</span> ${x.hidden ? `What was hidden: "${esc(x.hidden)}".` : ""}${x.verdict === "cleaned" ? " The hidden characters were stripped, so the two panels read the same." : ""}</div></article>`;
   // three to read first: a hidden-text case, a flagged one, a control; the rest sit behind a toggle
   const pick = [cs.find(x => x.hidden), cs.find(x => x.verdict === "flagged"), cs.find(x => x.verdict === "clean")].filter(Boolean);
   const first = [...new Set(pick)], rest = cs.filter(x => !first.includes(x));
