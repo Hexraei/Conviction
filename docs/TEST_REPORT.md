@@ -8,7 +8,7 @@ The test counts and wall time below were measured on this tree on 10 December 20
 |---|---|
 
 
-| Tests discovered and run | 390 |
+| Tests discovered and run | 391 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 87.2 s |
 | Line and branch coverage of `conviction/` and `wsgi.py` | 81.15% (3392 statements, 565 missed; 1054 branches), measured on the 234-test suite before the live-path tests were added and not re-measured since. CI fails under 79 |
@@ -59,7 +59,7 @@ Per-module line and branch coverage from the 234-test coverage run, every module
 - `conviction/llm_client.py`: 74%. The live HTTP call to the model provider is not made in tests; the fake provider covers parsing, caching, key rotation and refusal handling.
 - `conviction/server.py`: 43%. Only the serving loop itself is untested; routes, limits and headers are in `wsgi.py` and covered there.
 - `conviction/__main__.py`: 0%, a three-line entry point.
-- Browser behaviour (drawer focus trap, the 15 s timeout and Retry button, layout at 390 px and 1280 px) was checked by hand in a real browser; the suite checks the markup, not the script.
+- Browser behaviour (drawer focus trap, the 15 s timeout and Retry button, layout at 391 px and 1280 px) was checked by hand in a real browser; the suite checks the markup, not the script.
 - No load or concurrency test beyond the single lock around runs.
 - The forecast has no measurable skill (Brier 0.2582 out of sample against 0.25 for a coin); the tests check that this is stated, not that it is better.
 
@@ -68,7 +68,7 @@ Per-module line and branch coverage from the 234-test coverage run, every module
 ```bash
 
 
-python3 -m unittest discover -s tests                 # 390 tests, about 82 s
+python3 -m unittest discover -s tests                 # 391 tests, about 82 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

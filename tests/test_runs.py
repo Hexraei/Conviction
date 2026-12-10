@@ -63,6 +63,14 @@ class StoredRuns(unittest.TestCase):
     def test_a_run_id_cannot_name_another_file(self):
         self.assertIsNone(runs.get(self.tmp, "../../etc/passwd"))
 
+    def test_other_feed_items_do_not_change_the_key(self):
+        _, one = self.press()
+        with open(self.feed, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(dict(ITEM, title="something else", text="A03 moved.")) + "\n")
+        _, two = self.press()
+        self.assertTrue(two["reused"])
+        self.assertEqual(one["run_id"], two["run_id"])
+
     def test_a_different_item_is_a_different_run(self):
         _, one = self.press()
         other = dict(ITEM, title="order loss", text="A07 said it lost an order worth 400 crore.")

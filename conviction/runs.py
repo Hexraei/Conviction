@@ -18,12 +18,22 @@ from . import judge
 from .adapter import load_dataset
 
 
-def cache_key(item: dict, dataset: str, prior_items: list[dict]) -> str:
-    """The item plus the sorted ids of every document the desk would read with it."""
-    ids = {d.doc_id for d in load_dataset(dataset).docs()}
-    # an earlier press of this same item is not new evidence: pressing twice must hit the store
-    ids.update(json.dumps(p, sort_keys=True) for p in prior_items if p != item)
-    raw = json.dumps({"item": item, "docs": sorted(ids)}, sort_keys=True, ensure_ascii=False)
+PROMPT_VERSION = "debate-v1"  # bump when the agent prompts change, so old runs are not reused
+
+
+def cache_key(item: dict, dataset: str) -> str:
+    """The item, the sorted ids of the dataset's documents, and the prompt and model version.
+
+    Other feed items are not in the key: the same item pressed twice must hit the store
+    whatever else was added between the presses.
+    """
+    from .llm_client import settings
+
+    cfg = settings()
+    ids = sorted(d.doc_id for d in load_dataset(dataset).docs())
+    version = f"{PROMPT_VERSION}|{cfg['model']}|{cfg['temperature']}"
+    raw = json.dumps({"item": item, "docs": ids, "version": version},
+                     sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -84,7 +94,7 @@ def listing(out_dir: str) -> list[dict]:
 def run_item(payload, dataset, feed_path, out_dir, certificate, publish):
     """One press: the stored run when the evidence is identical, else a fresh run, stored."""
     item = payload if isinstance(payload, dict) else {}
-    key = cache_key(item, dataset, judge.read_feed(feed_path))
+    key = cache_key(item, dataset)
     hit = find(out_dir, key)
     if hit:
         return "200 OK", dict(hit["body"], reused=True, run_id=hit["run_id"],
