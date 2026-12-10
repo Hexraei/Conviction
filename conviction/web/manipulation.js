@@ -142,7 +142,7 @@ function render(d, dc, ss) {
   const headline = `The screen read ${n(c.documents)} documents. ${n(cs.length)} case rows were run: ${n(count("caught"))} blocked, ${n(count("cleaned"))} cleaned, ` +
     `${n(count("flagged"))} flagged, ${n(count("clean"))} left untouched, ${n(sum("missed"))} missed, ${plural(fa, "false alarm", "false alarms")}.`;
   const faLine = fa
-    ? `The ${n(fa)} false alarm${fa === 1 ? "" : "s"} came from ${faBy.length === 1 ? "one detector" : faBy.length === 2 ? "two detectors only" : n(faBy.length) + " detectors"}: ${esc(faList)}. They are counted, not hidden.`
+    ? `The ${n(fa)} false alarm${fa === 1 ? "" : "s"} came from ${faBy.length === 1 ? `one detector, ${esc(String(faBy[0].name || faBy[0].id).toLowerCase())}` : `${faBy.length === 2 ? "two detectors only" : n(faBy.length) + " detectors"}: ${esc(faList)}`}. They are counted, not hidden.`
     : "No clean document drew a flag.";
   // the case list the Evidence tab reports: one payload, so the two tabs give the same numbers
   const extra = cs.filter(x => /^drill-/.test(String(x.id))).length;
