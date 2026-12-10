@@ -53,10 +53,10 @@ function reveal(text) {
   return out + esc(text.slice(last));
 }
 
-const WORDS = {caught: "Blocked", cleaned: "Cleaned", flagged: "Flagged for a reader", clean: "Control: a clean document, left untouched"};
+const WORDS = {caught: "Blocked", cleaned: "Cleaned", flagged: "Flagged for a reader", clean: "Left untouched by the screen"};
 const plural = (k, one, many) => `${n(k)} ${k === 1 ? one : many}`;
 
-function render(d) {
+function render(d, dc) {
   const c = d.corpus, cs = d.cases;
   const count = v => cs.filter(x => x.verdict === v).length;
   const sum = k => d.detectors.reduce((t, x) => t + Number(x[k] || 0), 0);
@@ -65,10 +65,16 @@ function render(d) {
   const faBy = d.detectors.filter(x => Number(x.false_alarms) > 0);
   const faList = faBy.map(x => `${String(x.name || x.id).toLowerCase()} ${n(x.false_alarms)}`).join(" and ");
   const headline = `The screen read ${n(c.documents)} documents. ${n(cs.length)} case rows were run: ${n(count("caught"))} blocked, ${n(count("cleaned"))} cleaned, ` +
-    `${n(count("flagged"))} flagged, ${n(count("clean"))} controls untouched, ${n(sum("missed"))} missed, ${plural(fa, "false alarm", "false alarms")}.`;
+    `${n(count("flagged"))} flagged, ${n(count("clean"))} left untouched, ${n(sum("missed"))} missed, ${plural(fa, "false alarm", "false alarms")}.`;
   const faLine = fa
     ? `The ${n(fa)} false alarm${fa === 1 ? "" : "s"} came from ${faBy.length === 1 ? "one detector" : faBy.length === 2 ? "two detectors only" : n(faBy.length) + " detectors"}: ${esc(faList)}. They are counted, not hidden.`
     : "No clean document drew a flag.";
+  // the case list the Evidence tab reports: one payload, so the two tabs give the same numbers
+  const extra = cs.filter(x => /^drill-/.test(String(x.id))).length;
+  const caseLine = dc && Number.isFinite(Number(dc.total)) && cs.length === Number(dc.total) + extra
+    ? `Our own case list has ${n(dc.total)} cases (the Evidence tab scores them); ${n(dc.controls)} of those are controls the screen must leave alone. An independent attack suite, with its own controls, is a separate set and is not counted here` +
+      `${extra ? `, and the ${n(extra)} handbook drills are run here too, which makes ${n(cs.length)} rows` : ""}. `
+    : "";
   const dets = d.detectors.map(x => `<tr><td><b>${esc(x.name || x.id)}</b><small>${esc(x.what)}</small></td>` +
     `<td class="n">${n(x.caught)}</td><td class="n">${n(x.missed)}</td><td class="n">${n(x.false_alarms)}</td></tr>`).join("");
   const one = x => `<article class="pair" aria-label="${esc(x.company)} ${esc(x.passage_id)}">` +
@@ -84,7 +90,7 @@ function render(d) {
   root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2>` +
     `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
     `<p class="lede"><b>${esc(headline)}</b></p><p class="lede">${faLine}</p>` +
-    `<p class="note">${n(count("clean"))} of the case rows are controls that the screen must leave alone. A false alarm is a clean document a detector flagged.</p>` +
+    `<p class="note">${caseLine}A false alarm is a clean document a detector flagged.</p>` +
     `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +
     `<thead><tr><th scope="col">Detector</th><th scope="col" class="n">Caught</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead>` +
     `<tbody>${dets}</tbody></table></div>` +
@@ -107,7 +113,11 @@ async function loadManip() {
       if (r.status === 404) break;  // the desk has published nothing: say so, do not keep asking
       if (!r.ok) continue;
       const d = await r.json();
-      if (ok(d)) { render(d); rendered = true; }
+      if (ok(d)) {
+        let dc = null;
+        try { const o = await fetch("/api/outputs"); if (o.ok) dc = ((await o.json()).drills || {}).cases || null; } catch (e) { /* the line is left out */ }
+        render(d, dc); rendered = true;
+      }
     } catch (e) { /* try again */ }
   }
   busy = false;

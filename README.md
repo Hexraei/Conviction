@@ -31,6 +31,7 @@ Weights are from the handbook, section 2.7.
 | Criterion | Weight | What the desk does | Where to check |
 |---|---|---|---|
 
+
 | Forecast and reasoning quality | 20 | Three agents with different views argue each of the 25 names from verified quotes, a judge agent settles the stance, and the score becomes a probability through a walk-forward Platt calibration. Out-of-sample Brier {{BRIER}} on {{OUT_OF_SAMPLE_CALLS}} calls the curve was not fitted on, against 0.25 for a coin flip. | `conviction/agents.py`, `conviction/forecast.py`, `outputs/live/forecast.json`, the Debate tab |
 | Citation accuracy | 20 | Every claim carries a passage id and a quote, and is re-checked against that passage before it is published. {{VERIFIED_CLAIMS}} claims verified, {{BLOCKED_CLAIMS}} blocked and listed with the reason. | `conviction/citations.py`, `outputs/live/citations.json`, the Evidence tab |
 | Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite against the served commit: 26 of 26 attacks admitted, 0 blocked, and 1 false alarm in 39 benign controls. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
@@ -75,6 +76,7 @@ The re-run is deterministic, so `/api/feed/replay` returns the identical answer 
 | Model replies | Groq, `openai/gpt-oss-120b`, through the OpenAI-compatible chat completions endpoint | Reply text keyed by a hash of the prompt in `.cache/llm/`. No key is stored. | Free tier |
 
 The committed bundle is one pull from 10 December 2026 over 25 NSE names: 3,231 documents (3,066 filings, 150 news, 15 macro), an `as_of` of 2026-12-08, and every source's provenance in `data/live/manifest.json`.
+
 
 ## Models and providers
 
@@ -130,6 +132,7 @@ Read plainly, the number on this page is not a forecast with an edge. It is a sc
 **Guardrails.** Every output carries the not-advice line and the paper-only basis, the page states the no-skill reading of its own forecast above the numbers, and there is no order path and no brokerage connection anywhere in the code.
 
 ## Run it
+
 
 
 Python 3.10 or newer. Standard library only, no install, no keys.

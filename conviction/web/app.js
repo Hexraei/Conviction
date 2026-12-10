@@ -187,7 +187,27 @@ function renderVerdict(d) {
     k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
     `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
       : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
-    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>`;
+    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>` +
+    caveatHtml(c, none) + reliabilityHtml(c);
+}
+// the figure and its caveat sit in one block: the expected excess is never read without the score's own record
+function caveatHtml(c, none) {
+  const b = c.brier || {};
+  if (b.calibrated == null) return "";
+  return `<p class="caveat"><b>Read the return with this.</b> The expected excess is a model estimate, not a promise. ` +
+    (none ? `On calls it was not fitted on, the score has no measurable skill: Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`
+      : `On calls it was not fitted on, the score has Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip.`) + `</p>`;
+}
+// when the score says 60 to 80%, how often did the name actually beat the index? One row per probability bucket.
+function reliabilityHtml(c) {
+  const rows = (c.reliability_buckets || []).filter(r => r && r.n != null);
+  if (!rows.length) return "";
+  const range = r => { const m = /^(\d+)-(\d+)%$/.exec(r.bucket || ""); return m ? [Number(m[1]) / 100, Number(m[2]) / 100] : null; };
+  const off = rows.filter(r => { const g = range(r); return g && (r.observed_rate < g[0] || r.observed_rate > g[1]); }).length;
+  return `<div class="rel"><h3>How often each probability came true</h3>` +
+    `<table aria-label="Reliability by probability bucket"><thead><tr><th scope="col">Score gave</th><th scope="col" class="n">Calls</th><th scope="col" class="n">Beat the index</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><th scope="row">${esc(r.bucket)}</th><td class="n">${esc(r.n)}</td><td class="n">${(r.observed_rate * 100).toFixed(1)}%</td></tr>`).join("") +
+    `</tbody></table><p class="note">A calibrated score would land inside each range. ${off} of ${rows.length} buckets landed outside theirs.</p></div>`;
 }
 // the four steps between a filing and a number, each with a count read from the run itself
 function renderStrip(d) {
@@ -225,6 +245,7 @@ function renderCertCard(d) {
 }
 function renderForecast(d) {
   renderVerdict(d);
+  if (window.Charts) { Charts.hero($("hero-chart"), d); Charts.dots($("cal-dots"), d.calibration_points || window.CAL_POINTS || null, d.calibration || {}); }
   renderStrip(d);
   renderCertCard(d);
   renderTable(d);
@@ -286,18 +307,20 @@ function renderReasoning(data) {
       return `<span class="pill">${w === "model" ? "argued by the model" : "argued by rules"}</span>`; };
     const stripIds = t => String(t || "").replace(/\s*\[[^\]]*#p\d+\]/g, "").trim();
     const silent = !((r.bull && r.bull.claims) || []).length && !((r.bear && r.bear.claims) || []).length;
+  const baseRate = (data.calibration || {}).base_rate;  // the run-level rate the book sizes against, not this name's own
     const own3 = (f.drivers || []).length > 0;
     // one card per agent: stance, the case, the evidence weighed as passage ids, the quotes behind them
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
       $("meta-" + key).innerHTML = (claims.length
+
         ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>evidence</b>${claims.filter(c => c.source_kind !== "price_record").length} quote${claims.filter(c => c.source_kind !== "price_record").length === 1 ? "" : "s"}${claims.some(c => c.source_kind === "price_record") ? `, ${claims.filter(c => c.source_kind === "price_record").length} from the price record` : ""}</span></span>`
         : `<span class="kv"><span><b>stance</b>no case</span></span>`) + by(side);
       if (!claims.length) {
         const rejected = /^Screened and rejected/.test(side && side.text || "") ? `<p class="note">${esc(side.text)}</p>` : "";
-        $("side-" + key).innerHTML = `<div class="finding"><b>Finding: no ${who} case.</b>${rejected}<p class="note">` +
-          (silent && own3 ? `The ${who} found nothing it could argue from. The verified quotes this name has are listed above the cards; they are not a case the ${who} made.`
-            : `${who === "bull" ? "No statement in this bundle reads for holding." : "No statement in this bundle reads against holding."} The ${who} stays silent rather than invent a case.`) + `</p></div>`;
+        $("side-" + key).innerHTML = `<div class="finding"><b>The ${who} moved this number by nothing.</b>${rejected}<p class="note">` +
+          (silent && own3 ? `The ${who} found nothing it could quote, so the call is set by the evidence that did pass: ${pct(f.probability)} against the run base rate of ${pct(baseRate)}, an adjustment of +0.00 pt from this side.`
+            : `${who === "bull" ? "No statement in this bundle reads for holding." : "No statement in this bundle reads against holding."} The ${who} stays silent rather than invent a case, so this side adds +0.00 pt to the call of ${pct(f.probability)}.`) + `</p></div>`;
         return;
       }
       const seen = new Map();
@@ -435,6 +458,7 @@ function renderCertify(d) {
     ? ` The widest, ${esc(worst.company)}'s ${(worst.fragility * 100).toFixed(2)} pt, is five bought accounts posting in different words plus the five documents the 60-document cap pushes out of the admitted pool to make room for them` +
       (worst.company === "SBIN" ? ", among them SBIN's Q4FY26 results press release" : "") + "."
     : "";
+  if (window.Charts && $("cert-map")) { Charts.map($("cert-map"), d); const w = $("cert-table-wrap"); if (w) w.hidden = true; }
   $("cert-lead").innerHTML = `For each name: <b>honest</b> is the probability on the real feed, <b>certified</b> is the lowest probability under any ` +
     `cheap fake that gets past the screen, <b>fragility</b> is the gap. Across ${c.companies.length} names fragility runs ` +
     `<span class="mono hot">${(fr[0] * 100).toFixed(2)}</span> to <span class="mono hot">${(fr[1] * 100).toFixed(2)}</span> percentage points. The book is sized on the certified number.${widest}`;
@@ -561,7 +585,7 @@ function renderDrills(d) {
   renderDrillThesis(dr.rows);
   const tail = (c.failed || []).length ? ` Failing: ${c.failed.join(", ")}.` : "";
   $("drill-summary").textContent =
-    `${c.passed} of ${c.total} cases pass on this bundle, ${c.controls} of them controls that must not be caught; ` +
+    `${c.passed} of ${c.total} cases in our own case list pass on this bundle, ${c.controls} of them controls that must not be caught (an independent suite is a separate set); ` +
     `${dr.passed} of ${dr.total} handbook drills behave as expected. ` +
     `Screened against ${b.documents} documents and ${b.names} names.${tail}`;
 }

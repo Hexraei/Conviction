@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from collections.abc import Sequence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -101,6 +102,9 @@ def hosted_extras(out_dir: str) -> dict:
     drills = _read(out_dir, "drills.json")
     if drills:
         extras["drills"] = drills
+    points = _read(out_dir, "calibration_points.json")  # the walk-forward calls behind the dot plot
+    if points:
+        extras["calibration_points"] = points
     return extras
 
 
@@ -177,12 +181,19 @@ def _inline_script(html: str, data: dict) -> str:
     html = html.replace(MODULE_TAG, inline, 1)
     # the other scripts go in too, so the snapshot has the theme switch, tooltips and tour
     module = ' type="module"'
-    for name, kind in (("theme.js", ""), ("manipulation.js", module), ("ui.js", module)):
+    for name, kind in (
+        ("theme.js", ""),
+        ("vendor/echarts.js", " defer"),
+        ("charts.js", " defer"),
+        ("manipulation.js", module),
+        ("ui.js", module),
+    ):
         tag = f'<script{kind} src="{name}"></script>'
         path = os.path.join(HERE, "web", name)
         if tag in html and os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
-                html = html.replace(tag, f"<script{kind}>\n{fh.read()}\n</script>", 1)
+                inline_kind = "" if kind == " defer" else kind  # an inline script runs in place
+                html = html.replace(tag, f"<script{inline_kind}>\n{fh.read()}\n</script>", 1)
     return html
 
 
@@ -208,6 +219,8 @@ def export(outputs: dict, out_dir: str, site_dir: str) -> str:
                 payload = fh.read()
             with open(os.path.join(site_dir, name), "w", encoding="utf-8") as fh:
                 fh.write(payload)
+    fonts = os.path.join(HERE, "web", "fonts")
+    shutil.copytree(fonts, os.path.join(site_dir, "fonts"), dirs_exist_ok=True)
     with open(os.path.join(site_dir, ".nojekyll"), "w", encoding="utf-8") as fh:
         fh.write("")
     return path

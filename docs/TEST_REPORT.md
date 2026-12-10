@@ -7,6 +7,7 @@ The test counts and wall time below were measured on this tree on 10 December 20
 | Measure | Figure |
 |---|---|
 
+
 | Tests discovered and run | 353 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 87.2 s |
@@ -65,6 +66,7 @@ Per-module line and branch coverage from the 234-test coverage run, every module
 ## Reproduce
 
 ```bash
+
 
 python3 -m unittest discover -s tests                 # 353 tests, about 82 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage

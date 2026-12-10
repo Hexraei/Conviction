@@ -105,3 +105,23 @@ def health(dataset: str, out_dir: str, has_committed_live: bool) -> dict:
         "committed_run_available": committed,
         "committed_live_bundle": has_committed_live,  # what the repo carries
     }
+
+
+_TYPES = {".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2"}
+
+
+def static_assets(web_dir: str, skip: tuple = ("app.js",)) -> dict:
+    """The page's other scripts, the charting library and the fonts: path -> (bytes, type).
+
+    Read once at import, like the page. Only .js and .woff2 files are served, from the web
+    folder and its vendor and fonts subfolders, so nothing else in the repo is reachable.
+    """
+    out = {}
+    for sub in ("", "vendor", "fonts"):
+        folder = os.path.join(web_dir, sub)
+        for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+            ctype = _TYPES.get(os.path.splitext(name)[1])
+            if ctype and name not in skip:
+                with open(os.path.join(folder, name), "rb") as fh:
+                    out[f"/{sub}/{name}".replace("//", "/")] = (fh.read(), ctype)
+    return out
