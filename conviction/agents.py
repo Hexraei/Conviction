@@ -17,6 +17,7 @@ from functools import lru_cache
 from .adapter import DataAdapter, PriceRow
 from .config import BUDGET, EVIDENCE, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, reads_as_prose, split_sentences
+from .stance import stance_from_balance
 from .debate_evidence import (
     NO_BEAR_CASE,
     NO_BULL_CASE,
@@ -454,12 +455,7 @@ class JudgeAgent:
             - (bear.strength if bear else 0.0)
             - 0.3 * (risk.strength if risk else 0.0)
         )
-        if probability >= STANCE_CONSTRUCTIVE:
-            stance = "constructive"
-        elif probability <= STANCE_CAUTIOUS:
-            stance = "cautious"
-        else:
-            stance = "neutral"
+        stance = stance_from_balance(balance, probability)
         drivers = []
         for card in driver_cards(pack.cards, 6):
             if card.signal == 0 and not re.search(r"\d", card.quote):

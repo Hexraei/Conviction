@@ -15,6 +15,7 @@ from .agents import (
 from .config import STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .forecast import index_label
 from .price_bear import add_to_bear
+from .stance import EVIDENCE_MARGIN, band_stance
 
 
 def _reasoning(
@@ -67,10 +68,16 @@ def _reasoning(
     probability = forecast["probability"]
     stance = (forecast.get("thesis") or {}).get("stance", "-")
     risk_strength = risk_argument.strength if risk_argument else 0.0
+    balance = bull["strength"] - bear["strength"] - 0.3 * risk_strength
+    decided = (
+        "decided it" if abs(balance) >= EVIDENCE_MARGIN else "was a tie, so the probability band decided"
+    )
     reason = (
-        f"{stance} at {probability:.1%}: bull {bull['strength']:.2f} against bear "
-        f"{bear['strength']:.2f}, with the risk case discounted to {0.3 * risk_strength:.2f}. "
-        f"The stance band is {STANCE_CONSTRUCTIVE} constructive, {STANCE_CAUTIOUS} cautious."
+        f"{stance} at {probability:.1%}: evidence balance {balance:+.2f}, from bull "
+        f"{bull['strength']:.2f} against bear {bear['strength']:.2f} with the risk case "
+        f"discounted to {0.3 * risk_strength:.2f}. The balance {decided}. "
+        f"The probability band alone ({STANCE_CONSTRUCTIVE} constructive, {STANCE_CAUTIOUS} "
+        f"cautious) would read {band_stance(probability)}."
     )
     # what would change the desk's mind, when the model did not supply a sentence:
     # name the topic whose evidence would have to move, never a number we do not have

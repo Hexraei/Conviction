@@ -67,7 +67,7 @@ Live pulls are cached on disk with their URL and fetch time, so a rerun is free 
   to a model, and the same output on every run. The run says it is rules-only.
 - **Retrieval is capped.** Six queries per company, 3 passages per query, at most 24 evidence cards per company
   (`config.py`, `EVIDENCE` and `BUDGET`). One card is one sentence.
-- **Time.** The stub pipeline takes about 0.3 seconds and the 350 tests about 82 seconds. Live data is pulled once per
+- **Time.** The stub pipeline takes about 0.3 seconds and the 353 tests about 82 seconds. Live data is pulled once per
   day and cached; later runs use the cache.
 - **If you set a key** (`conviction/llm.py`), a model argues the cases: up to four calls per company (bull, bear
   answering the bull, risk, judge). Every reply is cached on disk by content hash. A claim the model returns must be an
