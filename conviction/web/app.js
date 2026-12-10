@@ -36,6 +36,7 @@ function delta(v, text) {
 }
 const chip = (text, tone = "") => `<span class="chip ${tone}">${esc(text)}</span>`;
 const readout = (label, value, tone = "") => `<span class="chip ${tone}"><span class="rl">${esc(label)}</span>${esc(value)}</span>`;
+const statusChip = (text, tone) => `<span class="chip ${tone}"><i class="dot" aria-hidden="true"></i>${esc(text)}</span>`;
 const STANCE_TONE = {constructive: "amber", neutral: "", cautious: "muted"};
 const stanceChip = st => st ? chip(st, STANCE_TONE[st] || "") : DASH;
 const dayMonth = iso => {
@@ -104,7 +105,7 @@ function renderHonesty(d) {
     `<br><span class="hot">${none ? "NO MEASURABLE SKILL" : "SKILL: SEE READING"}</span> ` +
     (c.skill_vs_coin_flip == null ? "" : `(${esc(sgn(c.skill_vs_coin_flip))} ± ${esc(f4(c.brier_standard_error))})`);
   // The run bar says what the run is, in the same words as the footer. A missing value reads as a dash.
-  $("chips").innerHTML = chip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive && !failed ? "live" : "amber") +
+  $("chips").innerHTML = statusChip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive && !failed ? "live" : "amber") +
     readout("Cutoff", d.as_of ? dayMonth(d.as_of) : "\u2013", "rt-cut");
   $("scores").innerHTML = readout("Brier", b.calibrated == null ? "\u2013" : f4(b.calibrated)) +
     readout("Coin flip", b.coin_flip_0_5 == null ? "\u2013" : f4(b.coin_flip_0_5));

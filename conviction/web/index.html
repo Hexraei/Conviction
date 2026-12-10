@@ -35,22 +35,24 @@
   .wrap { max-width:1360px; margin:0 auto; padding:0 24px; }
   /* A. header: brand, what this run is, tools, then the tabs */
   header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
-  .runbar { min-height:96px; display:flex; align-items:center; gap:28px; padding-top:16px; padding-bottom:16px; }
-  .brand { display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 auto; }
+  .runbar { min-height:88px; display:flex; align-items:center; gap:16px; padding-top:0; padding-bottom:0; }
+  .brand { display:flex; align-items:center; gap:12px; min-width:0; flex:0 0 auto; }
   .mark { width:36px; height:36px; flex:none; border-radius:9px; background:var(--accent); display:grid; place-items:center; }
   .mark svg { width:22px; height:22px; stroke:var(--on-accent); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .bt { min-width:0; }
   h1 { margin:0; font:600 22px/26px var(--serif); letter-spacing:-.01em; white-space:nowrap; }
-  #sub { display:block; color:var(--muted); font-size:13px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .chips { display:flex; gap:28px; align-items:center; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-start; }
-  .scores { display:flex; gap:28px; align-items:center; flex-shrink:0; }
-  /* a run readout: a rule, a small label, a figure. Not a pill. */
-  .runbar .chip { display:block; border:0; border-left:3px solid var(--ink); border-radius:0; background:none; padding:2px 0 2px 12px; font:600 22px/26px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); }
-  .runbar .chip .rl { display:block; font:500 12px/16px var(--sans); color:var(--muted); }
-  .runbar .chip.live { border-left-color:var(--up); color:var(--up); }
-  .runbar .chip.amber { border-left-color:var(--warn); color:var(--warn); background:none; }
-  .iconbtn { display:inline-grid; place-items:center; width:44px; height:44px; padding:0; }
-  .iconbtn svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #sub { display:none; color:var(--muted); font-size:13px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chips { display:flex; gap:12px; align-items:center; flex:0 0 auto; }
+  .scores { display:flex; gap:12px; align-items:center; flex-shrink:0; }
+  /* run status and score: soft grey pills; the live one carries a green dot */
+  .runbar .chip { display:inline-flex; align-items:baseline; gap:8px; border:0; border-radius:999px; background:var(--hair); padding:8px 16px; font:600 22px/28px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+  .runbar .chip .rl { font:500 13px/18px var(--sans); color:var(--muted); }
+  .runbar .chip.live, .runbar .chip.amber { align-items:center; font:500 15px/20px var(--sans); }
+  .runbar .chip .dot { width:10px; height:10px; border-radius:50%; background:var(--up); box-shadow:0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); }
+  .runbar .chip.amber .dot { background:var(--warn); box-shadow:0 0 0 4px color-mix(in srgb, var(--warn) 22%, transparent); }
+  .runbar [data-term] { text-decoration:none; }
+  button.iconbtn { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-height:0; padding:0; flex:none; }
+  .iconbtn svg { display:block; width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .tools { display:flex; gap:12px; align-items:center; flex-shrink:0; }
   .chip { display:inline-block; font:600 12px/22px var(--sans); padding:0 9px; border:1px solid var(--line); background:var(--bg);
           color:var(--ink); white-space:nowrap; border-radius:3px; }
@@ -58,9 +60,8 @@
   .chip.muted { color:var(--muted); }
   .chip.up { color:var(--up); }
   .chip.down { color:var(--down); }
-  nav { display:flex; flex-wrap:wrap; gap:2px; padding:0; }
-  nav { margin-left:-18px; }
-  nav a { padding:16px 18px; color:var(--muted); text-decoration:none; font:600 15px/22px var(--sans); border-bottom:2px solid transparent; }
+  nav { flex:1 1 auto; align-self:stretch; display:flex; flex-wrap:nowrap; gap:0; }
+  nav a { display:flex; align-items:center; padding:0 14px; color:var(--muted); text-decoration:none; font:600 15px/22px var(--sans); border-bottom:2px solid transparent; white-space:nowrap; }
   nav a:hover { color:var(--ink); background:var(--hair); }
   nav a[aria-current="page"] { color:var(--accent); border-bottom-color:var(--accent); }
   main#main { max-width:1360px; margin:0 auto; padding:32px 24px 56px; }
@@ -417,6 +418,8 @@
     table.stack td:empty { display:none; }
     table.stack tbody tr:hover > * { background:none; }
   }
+  @media (max-width: 1480px) { body:not([data-view="home"]) .runbar { flex-wrap:wrap; padding-top:12px; } body:not([data-view="home"]) nav { order:9; flex-basis:100%; margin-left:-14px; } body:not([data-view="home"]) nav a { padding:14px; } body:not([data-view="home"]) .chips { flex:1 1 auto; } }
+  @media (max-width: 1180px) { .runbar { flex-wrap:wrap; padding-top:12px; } nav { order:9; flex-basis:100%; margin-left:-14px; } nav a { padding:14px; } .chips { flex:1 1 auto; } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -448,14 +451,6 @@
       <div class="bt"><a class="home-link" href="#home"><h1>Conviction</h1></a><span id="sub" aria-live="polite">loading</span></div>
     </div>
     <div class="chips" id="chips" aria-label="What this run is"></div>
-    <div class="tools">
-      <button class="act" type="button" id="retry" hidden>Retry</button>
-      <button class="ghost" type="button" id="tour-btn" aria-haspopup="dialog">Take the tour</button>
-      <button class="ghost iconbtn" type="button" id="theme-seg" data-theme-toggle aria-label="Switch to the dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-    </div>
-    <div class="scores" id="scores" role="group" aria-label="How good the forecast score is"></div>
-  </div>
-  <div class="wrap">
     <nav aria-label="Views" id="tabs">
       <a href="#forecast" data-view="forecast">Forecast</a>
       <a href="#debate" data-view="debate">Debate</a>
@@ -465,6 +460,12 @@
       <a href="#evidence" data-view="evidence">Evidence</a>
       <a href="#manipulation" data-view="manipulation">Manipulation</a>
     </nav>
+    <div class="tools">
+      <button class="act" type="button" id="retry" hidden>Retry</button>
+      <button class="ghost" type="button" id="tour-btn" aria-haspopup="dialog">Take the tour</button>
+      <button class="ghost iconbtn" type="button" id="theme-seg" data-theme-toggle aria-label="Switch to the dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+    <div class="scores" id="scores" role="group" aria-label="How good the forecast score is"></div>
   </div>
 </header>
 <!--NOSCRIPT-->
