@@ -1,6 +1,6 @@
 # platt_slope_floor
 
-- **Setting:** literal 0.2 in `fit_platt` (also the grid minimum)
+- **Setting:** `forecast.PLATT_SLOPE_FLOOR` in `conviction/forecast.py`
 - **Value:** `0.2`
 - **Where it acts:** `conviction/forecast.py`, `fit_platt`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)

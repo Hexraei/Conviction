@@ -1,8 +1,8 @@
 # risk_parity_scale
 
-- **Setting:** literal 0.30 in `build`
+- **Setting:** `portfolio.RISK_PARITY_SCALE` in `conviction/portfolio.py`
 - **Value:** `0.3`
-- **Where it acts:** `conviction/portfolio.py`, `build`
+- **Where it acts:** `conviction/portfolio.py`, `_candidates`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)
 - **Behaviour test:** no behaviour test; only the value is pinned
 

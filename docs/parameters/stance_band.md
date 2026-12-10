@@ -1,8 +1,8 @@
 # stance_band
 
-- **Setting:** literals 0.58 and 0.42 in `JudgeAgent.decide` and `build_forecast`
+- **Setting:** `config.STANCE_CONSTRUCTIVE` and `config.STANCE_CAUTIOUS`
 - **Value:** `constructive above 0.58, cautious below 0.42`
-- **Where it acts:** `conviction/forecast.py`, `build_forecast`
+- **Where it acts:** `conviction/agents.py`, `JudgeAgent.decide`; the run report in `conviction/pipeline.py`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)
 - **Behaviour test:** no behaviour test; only the value is pinned
 

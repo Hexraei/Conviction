@@ -22,7 +22,7 @@ Each file gives the value, where it acts, and why. The value in each file is che
 | `max_passage_chars` | `1400` | [max_passage_chars.md](max_passage_chars.md) |
 | `max_evidence_cards` | `24` | [max_evidence_cards.md](max_evidence_cards.md) |
 | `max_llm_tokens` | `60000` | [max_llm_tokens.md](max_llm_tokens.md) |
-| `max_docs_per_company` | `12` | [max_docs_per_company.md](max_docs_per_company.md) |
+| `max_docs_per_company` | `60` | [max_docs_per_company.md](max_docs_per_company.md) |
 | `similarity_threshold` | `0.55` | [similarity_threshold.md](similarity_threshold.md) |
 | `coordination_window_hours` | `8` | [coordination_window_hours.md](coordination_window_hours.md) |
 | `coordination_min_accounts` | `3` | [coordination_min_accounts.md](coordination_min_accounts.md) |
