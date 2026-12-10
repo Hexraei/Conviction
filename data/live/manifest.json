@@ -29,7 +29,7 @@
   "NTPC",
   "POWERGRID"
  ],
- "note": "a frozen live NSE pull: real tickers, real trading dates, prices from Yahoo Finance's public chart endpoint and headlines from Google News RSS, both cached with their URL and fetch time. No filings feed and no social feed are connected, so filings.jsonl and social.jsonl are empty on purpose.",
+ "note": "a frozen live NSE pull: real tickers, real trading dates, prices from Yahoo Finance's public chart endpoint, headlines from Google News RSS, and corporate announcements from NSE's public filings endpoint, all cached with their URL and fetch time. No social feed is connected, so social.jsonl is empty on purpose; filings.jsonl holds 148 announcements across the 25 names, with the text of each filing PDF read at freeze time by scripts/pull_nse_filings.py.",
  "fetched_at": "2026-12-10T00:45:37+05:30",
  "cache_dir": "data/cache/live/2026-12-10",
  "sources": [
@@ -464,11 +464,20 @@
    "items": 5,
    "fetched_at": "2026-12-10T00:45:37+05:30",
    "note": ""
+  },
+  {
+   "provider": "NSE corporate announcements",
+   "url": "https://www.nseindia.in/api/corporate-announcements?index=equities&symbol=<TICKER>&from_date=12-08-2026&to_date=08-12-2026",
+   "http_status": 200,
+   "items": 148,
+   "fetched_at": "2026-12-10T08:29:31+05:30",
+   "note": "one request per company for 25 companies, 200 on every one; the filing PDFs behind them were read from nsearchives.nseindia.in with pdftotext at freeze time. Needs a browser User-Agent: a default curl or urllib UA is dropped, not refused."
   }
  ],
  "terms": {
   "prices": "Yahoo Finance public chart endpoint, the same upstream data the yfinance library uses; free, no key, personal/research use. Pulled and cached by this repository, not redistributed.",
-  "news": "Google News RSS: headlines, publisher and links are kept per item; the article itself is never copied, only the headline and snippet the feed returns, with the publisher named."
+  "news": "Google News RSS: headlines, publisher and links are kept per item; the article itself is never copied, only the headline and snippet the feed returns, with the publisher named.",
+  "filings": "NSE corporate announcements, the public JSON behind the exchange's corporate-filings page: free, keyless, informational use under NSE's terms of use. The subject and NSE's summary are kept with the filing's own URL on nsearchives.nseindia.in, so a quote points at the exchange's copy; the PDF text is quoted from that copy and not redistributed."
  },
  "recording": {
   "script": "scripts/seed_live_cache.py",
