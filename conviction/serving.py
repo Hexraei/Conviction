@@ -64,6 +64,24 @@ def served_name(dataset: str) -> str:
     return bundle_name(dataset)
 
 
+def committed_outputs(out_dir: str) -> dict:
+    """A committed run's outputs, rebuilt from `out_dir` as the page needs them.
+
+    run_meta.json keeps a trimmed forecast list (company and probability only), so the keys
+    the per-file JSONs own are dropped and `export.collect` fills them back in. The
+    plain-English copy is committed as Markdown beside them and is kept byte for byte.
+    """
+    from . import export
+
+    meta = dict(run_meta(out_dir))
+    explain = os.path.join(out_dir, "explain.md")
+    if os.path.isfile(explain):
+        with open(explain, encoding="utf-8") as fh:
+            meta["explain_md"] = fh.read()
+    trimmed = ("forecasts", "calibration", "portfolio", "screening", "citations")
+    return export.collect(out_dir, {k: v for k, v in meta.items() if k not in trimmed})
+
+
 def committed_dataset(dataset: str, out_dir: str, meta: dict | None = None) -> bool:
     """True when the committed outputs in `out_dir` describe the bundle `dataset` names.
 

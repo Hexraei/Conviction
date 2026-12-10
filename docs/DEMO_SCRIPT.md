@@ -1,7 +1,8 @@
 # Demo video script (90 seconds)
 
 Setup before recording: `python3 -m conviction run --dataset data/stub --out outputs`, then
-`python3 -m conviction serve --dataset data/stub --out outputs`, and open `http://127.0.0.1:8000`. Browser at desktop
+`python3 -m conviction serve --dataset data/stub --out outputs`, and open `http://127.0.0.1:8000`. Serve
+does not recompute: restarting it shows the same numbers, which is what the video says out loud. Browser at desktop
 width, zoom 110%. The stub is the offline demo bundle: say so out loud, so nobody thinks it is the real market.
 
 Spoken words are about 220, which fits 90 seconds at a calm pace.
