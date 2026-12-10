@@ -1116,6 +1116,17 @@ function initSort() {
   $("sort-pick").onchange = () => { SORT.key = $("sort-pick").value; SORT.dir = NUMERIC.includes(SORT.key) ? -1 : 1; renderTable(DATA); };
   $("fc").addEventListener("click", e => { const b = e.target.closest("[data-sortkey]"); if (b) setSort(b.dataset.sortkey); });
 }
+// How many names clear the entry edge, which is not how many are held, and which of the gap the
+// exit rule accounts for. The tolerance matches the four decimals the probabilities are printed to.
+function edgeCount(d, edge) {
+  const base = (d.calibration || {}).base_rate, pf = d.portfolio;
+  const held = new Set(pf.holdings.map(h => h.company));
+  const clear = base == null ? [...held] : (d.forecasts || []).filter(f => f.probability - base >= edge - 1e-9).map(f => f.company);
+  const exits = (pf.exit_rule || {}).exits || [];
+  const dropped = exits.filter(x => clear.includes(x.company) && !held.has(x.company));
+  const why = dropped.map(x => ` ${x.company} clears the edge but the exit rule drops it, ${pct(x.drawdown_from_peak)} below its own high.`).join("");
+  return {clear: clear.length, why};
+}
 function renderVerdict(d) {
   const pf = d.portfolio, c = d.calibration || {};
   const n = Array.isArray(d.dataset.companies) ? d.dataset.companies.length : d.dataset.companies;
@@ -1125,11 +1136,11 @@ function renderVerdict(d) {
   const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
   const k = (value, label) => `<div class="vk">${value}<span class="cap">${label}</span></div>`;
   $("vcard").innerHTML = `<div class="vrow">` +
-    `<div class="vmain"><span class="num">${pf.holdings.length} of ${esc(n)}</span><span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge</span></div>` +
+    `<div class="vmain"><span class="num">${edgeCount(d, edge).clear} of ${esc(n)}</span><span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge, ${pf.holdings.length} are held</span></div>` +
     k(`<span class="num">${pct(pf.cash_weight)}</span>`, "cash") +
     k(delta(ex, signed(ex)), "expected excess over the horizon") +
     k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
-    `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
+    `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.${esc(edgeCount(d, edge).why)}`
       : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
     `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>` +
     caveatHtml(c, none) + reliabilityHtml(c);
@@ -1219,7 +1230,7 @@ function renderForecast(d) {
   }).join("");
   const edge = d.policy ? d.policy.min_edge_to_act : 0.03;
   $("pfnote").textContent =
-    `${pf.holdings.length} of ${d.dataset.companies} companies cleared the ${(edge * 100).toFixed(0)}-point edge over the base rate, ` +
+    `${edgeCount(d, edge).clear} of ${d.dataset.companies} companies cleared the ${(edge * 100).toFixed(0)}-point edge over the base rate and ${pf.holdings.length} are held, ` +
     `so ${pct(pf.cash_weight)} stays in cash. Expected excess return over the horizon ${pct(pf.expected_excess_return_horizon)}, ` +
     `estimated worst dip ${pct(pf.estimated_max_drawdown_horizon)}, estimated Sharpe ${pf.estimated_sharpe}.`;
   const cap = (pf.limits || {}).max_drawdown || 0.1;
