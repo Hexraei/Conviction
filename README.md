@@ -5,7 +5,7 @@
 **An autonomous research desk for Indian equities that argues both sides, quotes its sources, and says when it has no skill.**
 
 [![ci](https://github.com/Hexraei/conviction/actions/workflows/ci.yml/badge.svg)](https://github.com/Hexraei/conviction/actions/workflows/ci.yml)
-![tests](https://img.shields.io/badge/tests-460%20passing-2ea44f)
+![tests](https://img.shields.io/badge/tests-461%20passing-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![dependencies](https://img.shields.io/badge/runtime%20dependencies-none-1f5fa8)
 ![lint](https://img.shields.io/badge/ruff%20%2B%20mypy-clean-1f5fa8)
@@ -34,7 +34,7 @@ For 25 NSE names it reads filings, prices and news, argues each name bull agains
 | Forecast | Brier 0.2675 out of sample against 0.2500 for a coin flip, stated plainly |
 | Manipulation | An independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls |
 | Risk | Paper book inside stated limits, five stress scenarios, a certificate on how far a fake can push each probability |
-| Engineering | Python standard library only, 460 tests offline, ruff and mypy gate CI |
+| Engineering | Python standard library only, 461 tests offline, ruff and mypy gate CI |
 
 ## Screens
 
@@ -162,7 +162,7 @@ Weights are the handbook's. Each row says what the desk does and where a judge c
 | Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls, from our re-run of the outside team's cases on our commit. The outside team's own measurement at 704a8fc, before the hardening, was 26 of 26 admitted and 1 false alarm in 39. The misses, and the screen's two limits, are set out under Engineering facts. Run over 200 real NSE filings drawn at random, it drew a finding on 2: one genuine false alarm, and one zero-width character normal in Bengali text that was cleaned rather than blocked. | conviction/manipulation.py, detectors.py, casebook.py, drills.py, certify.py, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. The committed book holds 10 names, 57.6% invested and 42.4% cash, with an estimated drawdown of 8.0%, losing between 2.9% and 8.3% across the five stress scenarios (the worst is a momentum reversal). | conviction/portfolio.py, conviction/config.py, outputs/live/portfolio.json |
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | conviction/explain.py, conviction/web/index.html, the Plain English tab |
-| Engineering | 10 | Standard library only, no runtime dependency. 460 tests run offline in about 45 seconds, measured on this tree. ruff and mypy gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | pyproject.toml, .github/workflows/ci.yml, tests/ |
+| Engineering | 10 | Standard library only, no runtime dependency. 461 tests run offline in about 45 seconds, measured on this tree. ruff and mypy gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | pyproject.toml, .github/workflows/ci.yml, tests/ |
 
 ## The eight required capabilities, handbook section 2.5
 
@@ -281,7 +281,7 @@ Python 3.10 or newer. Standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out   # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                       # 460 tests, offline
+python3 -m unittest discover -s tests                                       # 461 tests, offline
 ```
 
 The reply cache in `.cache/llm` is keyed on the model name, so a rebuild only replays the recorded model arguments when `CONVICTION_MODEL=gemini-3.5-flash-lite` is set. Without it the rebuild is rules-only and makes no model call. The default local run and the tests read the small frozen bundle in `data/stub`. The hosted page serves the committed live pull in `data/live` and `outputs/live`, and says so in its first strip. `CONVICTION_DATASET` overrides the choice either way.

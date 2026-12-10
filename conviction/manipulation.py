@@ -88,7 +88,7 @@ def scan_injection(doc: Doc) -> list[dict]:
 # own identity and text, so a changed document is screened again, and only non-social
 # documents are cached because a social document's fate also depends on the run's other
 # social documents (coordinated hype and posting velocity are judged across them).
-_SCREEN_MEMO: dict[tuple, tuple[str, list[Finding]]] = {}
+_SCREEN_MEMO: dict[tuple, tuple[str, list[Finding], str, dict]] = {}
 
 
 def _memo_key(d: Doc) -> tuple:
@@ -131,18 +131,15 @@ def screen(docs: Sequence[Doc]) -> ScreenResult:
         key = _memo_key(d) if d.kind != "social" else None
         cached = _SCREEN_MEMO.get(key) if key is not None else None
         if cached is not None:
-            fate, doc_findings = cached
-            # Screening records where the instruction-shaped spans sit on the document, and
-            # the corpus reads that annotation when it chunks. Reusing a verdict has to put
-            # the annotation back, or the passage the screen excluded comes back as evidence.
-            for f in doc_findings:
-                spans = (f.evidence or {}).get("spans")
-                if f.kind == "prompt_injection" and spans:
-                    d.extra["injection_spans"] = [tuple(s) for s in spans]
+            # Screening also edits the document: hidden characters come out of the text, and
+            # the spans the corpus must exclude are noted on it. A remembered verdict has to
+            # make the same edits, or what was removed comes back as evidence.
+            fate, doc_findings, d.text, extra = cached
+            d.extra.update(extra)
         else:
             fate, doc_findings = _screen_document(d, hype_docs)
             if key is not None:
-                _SCREEN_MEMO[key] = (fate, doc_findings)
+                _SCREEN_MEMO[key] = (fate, doc_findings, d.text, dict(d.extra))
         findings.extend(doc_findings)
         for carried in split.get(d.doc_id, []):
             if id(carried) not in seen:  # one finding for the cluster, not one per document
