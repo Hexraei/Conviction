@@ -297,6 +297,7 @@ def _attach_theses(forecasts, theses, packs, debate) -> None:
         f["thesis"] = next((t.to_dict() for t in theses if t.company == f["company"]), None)
         reasoning = _reasoning(f, packs[f["company"]], debate["arguments"][f["company"]])
         reasoning["argued_by"] = debate["argued_by"].get(f["company"], "rules")
+        f["judge_argued_by"] = debate["judge_argued_by"].get(f["company"], "rules")
         verdict = debate["verdicts"].get(f["company"], {})
         reasoning["judge_note"] = verdict.get("reason", "")
         reasoning["moved_by_claim"] = verdict.get("moved_by_claim", "")
@@ -408,6 +409,7 @@ def _debate(
         "blocked": [],
         "verdicts": {},
         "argued_by": {},
+        "judge_argued_by": {},
         "stop": "",
     }
     failures = 0
@@ -416,6 +418,7 @@ def _debate(
         if not wanted:
             out["arguments"][company] = [agents[r].argue(pack) for r in ("bull", "bear", "risk")]
             out["argued_by"][company] = "rules"
+            out["judge_argued_by"][company] = "rules"
             continue
         result = llm.debate(pack, agents, model, probabilities.get(company, 0.5))
         out["arguments"][company] = result["arguments"]
@@ -423,6 +426,12 @@ def _debate(
         out["blocked"].extend(result["blocked"])
         if result["verdict"]:
             out["verdicts"][company] = result["verdict"]
+        # the judge has its own provenance: on a mixed run the model may write the verdict
+        # for a company whose bull and bear cases the rules argued, and the page needs to
+        # label that side from its own answer, not from the company-level flag
+        out["judge_argued_by"][company] = (
+            "model" if any(r.role == "judge" and r.ok for r in result["records"]) else "rules"
+        )
         # a company counts as model-argued only when the model made BOTH the bull and the bear case
         made = {r.role for r in result["records"] if r.ok}
         out["argued_by"][company] = "model" if {"bull", "bear"} <= made else "rules"
