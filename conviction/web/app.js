@@ -247,7 +247,8 @@ function renderReasoning(data) {
         ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>strength</b>${esc(f2(side.strength))}</span></span>`
         : `<span class="kv"><span><b>stance</b>no case</span></span>`) + by(side);
       if (!claims.length) {
-        $("side-" + key).innerHTML = `<div class="finding"><b>Finding: no ${who} case.</b><p class="note">` +
+        const rejected = /^Screened and rejected/.test(side && side.text || "") ? `<p class="note">${esc(side.text)}</p>` : "";
+        $("side-" + key).innerHTML = `<div class="finding"><b>Finding: no ${who} case.</b>${rejected}<p class="note">` +
           (silent && own3 ? `The ${who} found nothing it could argue from. The verified quotes this name has are listed above the cards; they are not a case the ${who} made.`
             : `${who === "bull" ? "No statement in this bundle reads for holding." : "No statement in this bundle reads against holding."} The ${who} stays silent rather than invent a case.`) + `</p></div>`;
         return;
@@ -267,8 +268,7 @@ function renderReasoning(data) {
       : "the desk, from the bear's own quoted statement";
     $("side-bear").innerHTML += answers.text
       ? `<div class="claim"><p class="lab">Answering the bull: ${esc(who)}</p>` +
-        (answers.target ? `<blockquote>${esc(answers.target)}</blockquote>` : "") +
-        `<p class="${answers.no_counter ? "flag" : "note"}">${esc(silent && own3 && answers.no_counter ? "No counter was screened: there was no bull case to answer." : answers.text)}</p></div>`
+                `<p class="${answers.no_counter ? "flag" : "note"}">${esc(silent && own3 && answers.no_counter ? "No counter was screened: there was no bull case to answer." : answers.text)}</p></div>`
       : `<p class="note">No rebuttal round ran for this company.</p>`;
     const risk = r.risk || {};
     $("meta-risk").innerHTML = (risk.strength != null
