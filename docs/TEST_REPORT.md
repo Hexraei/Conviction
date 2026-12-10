@@ -59,7 +59,7 @@ Per-module line and branch coverage from the 234-test coverage run, every module
 - `conviction/llm_client.py`: 74%. The live HTTP call to the model provider is not made in tests; the fake provider covers parsing, caching, key rotation and refusal handling.
 - `conviction/server.py`: 43%. Only the serving loop itself is untested; routes, limits and headers are in `wsgi.py` and covered there.
 - `conviction/__main__.py`: 0%, a three-line entry point.
-- Browser behaviour (drawer focus trap, the 15 s timeout and Retry button, layout at 402 px and 1280 px) was checked by hand in a real browser; the suite checks the markup, not the script.
+- Browser behaviour (drawer focus trap, the 15 s timeout and Retry button, layout at 394 px and 1280 px) was checked by hand in a real browser; the suite checks the markup, not the script.
 - No load or concurrency test beyond the single lock around runs.
 - The forecast has no measurable skill (Brier 0.2582 out of sample against 0.25 for a coin); the tests check that this is stated, not that it is better.
 
