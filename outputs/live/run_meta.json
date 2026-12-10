@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:05:16",
+  "generated_at": "2026-12-10T09:36:31",
   "as_of": "2026-12-08",
   "horizon_days": 20,
   "dataset": {
@@ -509,7 +509,7 @@
     "active": "deterministic",
     "token_ledger": {
       "budget_tokens": 60000,
-      "spent_tokens": 31508,
+      "spent_tokens": 31506,
       "utilisation": 0.5251
     }
   },
@@ -724,7 +724,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-10T09:03:30",
+    "previous_run": "2026-12-10T09:05:16",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],

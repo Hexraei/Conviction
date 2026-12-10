@@ -7190,8 +7190,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Since 2000, India’s economy has maintained robust growth averaging over 6% annually, with further strong growth expected to continue.",
       "span": [
-        1882,
-        2015
+        1880,
+        2013
       ],
       "kind": "number",
       "verified": true,
@@ -7217,8 +7217,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Steel demand has also expanded significantly, making India one of the few growth markets in the global steel industry.",
       "span": [
-        2016,
-        2134
+        2014,
+        2132
       ],
       "kind": "statement",
       "verified": true,
@@ -7244,8 +7244,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Government steel policies continue to support the growth of domestic steelmakers.",
       "span": [
-        2135,
-        2216
+        2133,
+        2214
       ],
       "kind": "statement",
       "verified": true,
@@ -7271,8 +7271,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "The credit ratings reflect JSW’s strong profitability backed by efficient production processes, solid domestic business foundation, and favorable domestic business environment with high growth potential.",
       "span": [
-        2217,
-        2420
+        2215,
+        2418
       ],
       "kind": "statement",
       "verified": true,
@@ -7293,13 +7293,13 @@
     },
     {
       "claim_id": "C-JSWSTEEL-NSE-04#p6-06",
-      "text": "Despite the persistent uncertainties surrounding the global economic environment, the economy of India, which is in its demographic dividend phase, is expected to maintain firm growth against the backdrop of the domestic demand­driven economic structure and the economic policy initiatives under the Modi administration.",
+      "text": "Despite the persistent uncertainties surrounding the global economic environment, the economy of India, which is in its demographic dividend phase, is expected to maintain firm growth against the backdrop of the domestic demanddriven economic structure and the economic policy initiatives under the Modi administration.",
       "doc_id": "JSWSTEEL-NSE-04",
       "passage_id": "JSWSTEEL-NSE-04#p6",
-      "quote": "Despite the persistent uncertainties surrounding the global economic environment, the economy of India, which is in its demographic dividend phase, is expected to maintain firm growth against the backdrop of the domestic demand­driven economic structure and the economic policy initiatives under the Modi administration.",
+      "quote": "Despite the persistent uncertainties surrounding the global economic environment, the economy of India, which is in its demographic dividend phase, is expected to maintain firm growth against the backdrop of the domestic demanddriven economic structure and the economic policy initiatives under the Modi administration.",
       "span": [
-        2211,
-        2531
+        2206,
+        2525
       ],
       "kind": "statement",
       "verified": true,
@@ -7325,8 +7325,8 @@
       "passage_id": "JSWSTEEL-NSE-04#p6",
       "quote": "Steel demand comes from a broad range of sectors, particularly infrastructure projects such as railway, bridge and energy facility construction, and is likely to expand in proportion to economic growth over the medium to long term.",
       "span": [
-        2532,
-        2763
+        2526,
+        2757
       ],
       "kind": "statement",
       "verified": true,
@@ -7420,8 +7420,8 @@
       "passage_id": "JSWSTEEL-NSE-05#p7",
       "quote": "Rationale (1) JSW Steel Limited (JSW) is one of India’s largest steel manufacturers, operating six steel plants at home and one in the United States, and ranking among the world’s top producers of crude steel.",
       "span": [
-        1104,
-        1313
+        1102,
+        1311
       ],
       "kind": "number",
       "verified": true,
@@ -7600,8 +7600,8 @@
       "passage_id": "JSWSTEEL-NSE-06#p14",
       "quote": "Leverage to Improve: We expect JSWS's EBITDA net leverage, including proportionate consolidation of JKSL, to reduce to 2.6x in FY26 and 2.1x in FY27 (FY25: 4.0x).",
       "span": [
-        3643,
-        3805
+        3642,
+        3804
       ],
       "kind": "number",
       "verified": true,

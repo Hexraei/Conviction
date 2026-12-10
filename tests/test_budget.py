@@ -11,8 +11,8 @@ import unittest
 
 import offline  # noqa: F401 - clears any real key before anything else
 
-from conviction.adapter import Doc  # noqa: F401
 from conviction import pipeline
+from conviction.adapter import Doc  # noqa: F401
 from conviction.config import BUDGET
 
 

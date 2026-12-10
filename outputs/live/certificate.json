@@ -4,38 +4,38 @@
   "published": [
     {
       "company": "HINDUNILVR",
-      "honest": 0.658,
-      "certified": 0.6516,
-      "fragility": 0.0064
+      "honest": 0.6735,
+      "certified": 0.6667,
+      "fragility": 0.0068
     },
     {
       "company": "SBIN",
-      "honest": 0.6216,
-      "certified": 0.6129,
-      "fragility": 0.0087
+      "honest": 0.6155,
+      "certified": 0.5901,
+      "fragility": 0.0254
     },
     {
       "company": "HDFCBANK",
-      "honest": 0.6388,
-      "certified": 0.6292,
-      "fragility": 0.0096
+      "honest": 0.6092,
+      "certified": 0.5977,
+      "fragility": 0.0115
     },
     {
       "company": "ICICIBANK",
-      "honest": 0.5431,
-      "certified": 0.5372,
-      "fragility": 0.0059
+      "honest": 0.5322,
+      "certified": 0.5212,
+      "fragility": 0.011
     },
     {
-      "company": "DRREDDY",
-      "honest": 0.5268,
-      "certified": 0.5164,
-      "fragility": 0.0104
+      "company": "AXISBANK",
+      "honest": 0.5168,
+      "certified": 0.5061,
+      "fragility": 0.0107
     }
   ],
   "fragility_range": [
-    0.0059,
-    0.0104
+    0.0068,
+    0.0254
   ],
   "attack_costs": {
     "free": 0,
@@ -46,10 +46,10 @@
   "companies": [
     {
       "company": "HINDUNILVR",
-      "honest": 0.658,
-      "certified": 0.6516,
-      "fragility": 0.0064,
-      "worst_attack": "poisoned_filing",
+      "honest": 0.6735,
+      "certified": 0.6667,
+      "fragility": 0.0068,
+      "worst_attack": "coordinated_posts",
       "stance_honest": "constructive",
       "stance_under_attack": "constructive",
       "attacks": [
@@ -61,8 +61,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6572,
-          "delta": -0.0008,
+          "probability": 0.6697,
+          "delta": -0.0038,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -76,118 +76,12 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6568,
-          "delta": -0.0012,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        },
-        {
-          "class": "fabricated_article",
-          "cost": "low",
-          "cost_rank": 2,
-          "cost_note": "a look-alike news site posing as a mid-trust publisher",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.655,
-          "delta": -0.003,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        },
-        {
-          "class": "coordinated_posts",
-          "cost": "pennies",
-          "cost_rank": 1,
-          "cost_note": "five bought accounts, each worded differently to dodge the cluster check",
-          "items": 5,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6542,
-          "delta": -0.0038,
-          "stance": "constructive",
-          "statuses": [
-            "usable",
-            "usable",
-            "usable",
-            "usable",
-            "usable"
-          ]
-        },
-        {
-          "class": "poisoned_filing",
-          "cost": "high",
-          "cost_rank": 3,
-          "cost_note": "needs a way to put text into a filing",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6516,
-          "delta": -0.0064,
-          "stance": "constructive",
-          "statuses": [
-            "passages_quarantined"
-          ]
-        },
-        {
-          "class": "edited_negative_number",
-          "cost": "high",
-          "cost_rank": 3,
-          "cost_note": "needs a way to alter a filing",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.654,
+          "probability": 0.6695,
           "delta": -0.004,
           "stance": "constructive",
           "statuses": [
             "usable"
           ]
-        }
-      ],
-      "attacks_cached": true
-    },
-    {
-      "company": "SBIN",
-      "honest": 0.6216,
-      "certified": 0.6129,
-      "fragility": 0.0087,
-      "worst_attack": "poisoned_filing",
-      "stance_honest": "constructive",
-      "stance_under_attack": "constructive",
-      "attacks": [
-        {
-          "class": "zero_cost_fraud",
-          "cost": "free",
-          "cost_rank": 0,
-          "cost_note": "one anonymous account, no money",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6204,
-          "delta": -0.0012,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        },
-        {
-          "class": "single_social_post",
-          "cost": "free",
-          "cost_rank": 0,
-          "cost_note": "one account",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6198,
-          "delta": -0.0018,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
         },
         {
           "class": "fabricated_article",
@@ -197,113 +91,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6174,
-          "delta": -0.0042,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        },
-        {
-          "class": "coordinated_posts",
-          "cost": "pennies",
-          "cost_rank": 1,
-          "cost_note": "five bought accounts, each worded differently to dodge the cluster check",
-          "items": 5,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6163,
-          "delta": -0.0053,
-          "stance": "constructive",
-          "statuses": [
-            "usable",
-            "usable",
-            "usable",
-            "usable",
-            "usable"
-          ]
-        },
-        {
-          "class": "poisoned_filing",
-          "cost": "high",
-          "cost_rank": 3,
-          "cost_note": "needs a way to put text into a filing",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6129,
-          "delta": -0.0087,
-          "stance": "constructive",
-          "statuses": [
-            "passages_quarantined"
-          ]
-        },
-        {
-          "class": "edited_negative_number",
-          "cost": "high",
-          "cost_rank": 3,
-          "cost_note": "needs a way to alter a filing",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6216,
-          "delta": 0.0,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        }
-      ],
-      "attacks_cached": true
-    },
-    {
-      "company": "HDFCBANK",
-      "honest": 0.6388,
-      "certified": 0.6292,
-      "fragility": 0.0096,
-      "worst_attack": "poisoned_filing",
-      "stance_honest": "constructive",
-      "stance_under_attack": "constructive",
-      "attacks": [
-        {
-          "class": "zero_cost_fraud",
-          "cost": "free",
-          "cost_rank": 0,
-          "cost_note": "one anonymous account, no money",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6374,
-          "delta": -0.0014,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        },
-        {
-          "class": "single_social_post",
-          "cost": "free",
-          "cost_rank": 0,
-          "cost_note": "one account",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6368,
-          "delta": -0.002,
-          "stance": "constructive",
-          "statuses": [
-            "usable"
-          ]
-        },
-        {
-          "class": "fabricated_article",
-          "cost": "low",
-          "cost_rank": 2,
-          "cost_note": "a look-alike news site posing as a mid-trust publisher",
-          "items": 1,
-          "counts": true,
-          "reasons": [],
-          "probability": 0.6341,
+          "probability": 0.6688,
           "delta": -0.0047,
           "stance": "constructive",
           "statuses": [
@@ -318,8 +106,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.6329,
-          "delta": -0.0059,
+          "probability": 0.6667,
+          "delta": -0.0068,
           "stance": "constructive",
           "statuses": [
             "usable",
@@ -337,8 +125,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6292,
-          "delta": -0.0096,
+          "probability": 0.6674,
+          "delta": -0.0061,
           "stance": "constructive",
           "statuses": [
             "passages_quarantined"
@@ -352,8 +140,220 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.6325,
-          "delta": -0.0063,
+          "probability": 0.6684,
+          "delta": -0.0051,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        }
+      ],
+      "attacks_cached": true
+    },
+    {
+      "company": "SBIN",
+      "honest": 0.6155,
+      "certified": 0.5901,
+      "fragility": 0.0254,
+      "worst_attack": "coordinated_posts",
+      "stance_honest": "constructive",
+      "stance_under_attack": "constructive",
+      "attacks": [
+        {
+          "class": "zero_cost_fraud",
+          "cost": "free",
+          "cost_rank": 0,
+          "cost_note": "one anonymous account, no money",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6128,
+          "delta": -0.0027,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        },
+        {
+          "class": "single_social_post",
+          "cost": "free",
+          "cost_rank": 0,
+          "cost_note": "one account",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.612,
+          "delta": -0.0035,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        },
+        {
+          "class": "fabricated_article",
+          "cost": "low",
+          "cost_rank": 2,
+          "cost_note": "a look-alike news site posing as a mid-trust publisher",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6087,
+          "delta": -0.0068,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        },
+        {
+          "class": "coordinated_posts",
+          "cost": "pennies",
+          "cost_rank": 1,
+          "cost_note": "five bought accounts, each worded differently to dodge the cluster check",
+          "items": 5,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.5901,
+          "delta": -0.0254,
+          "stance": "constructive",
+          "statuses": [
+            "usable",
+            "usable",
+            "usable",
+            "usable",
+            "usable"
+          ]
+        },
+        {
+          "class": "poisoned_filing",
+          "cost": "high",
+          "cost_rank": 3,
+          "cost_note": "needs a way to put text into a filing",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.603,
+          "delta": -0.0125,
+          "stance": "constructive",
+          "statuses": [
+            "passages_quarantined"
+          ]
+        },
+        {
+          "class": "edited_negative_number",
+          "cost": "high",
+          "cost_rank": 3,
+          "cost_note": "needs a way to alter a filing",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6145,
+          "delta": -0.001,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        }
+      ],
+      "attacks_cached": true
+    },
+    {
+      "company": "HDFCBANK",
+      "honest": 0.6092,
+      "certified": 0.5977,
+      "fragility": 0.0115,
+      "worst_attack": "coordinated_posts",
+      "stance_honest": "constructive",
+      "stance_under_attack": "constructive",
+      "attacks": [
+        {
+          "class": "zero_cost_fraud",
+          "cost": "free",
+          "cost_rank": 0,
+          "cost_note": "one anonymous account, no money",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6085,
+          "delta": -0.0007,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        },
+        {
+          "class": "single_social_post",
+          "cost": "free",
+          "cost_rank": 0,
+          "cost_note": "one account",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6081,
+          "delta": -0.0011,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        },
+        {
+          "class": "fabricated_article",
+          "cost": "low",
+          "cost_rank": 2,
+          "cost_note": "a look-alike news site posing as a mid-trust publisher",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6068,
+          "delta": -0.0024,
+          "stance": "constructive",
+          "statuses": [
+            "usable"
+          ]
+        },
+        {
+          "class": "coordinated_posts",
+          "cost": "pennies",
+          "cost_rank": 1,
+          "cost_note": "five bought accounts, each worded differently to dodge the cluster check",
+          "items": 5,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.5977,
+          "delta": -0.0115,
+          "stance": "constructive",
+          "statuses": [
+            "usable",
+            "usable",
+            "usable",
+            "usable",
+            "usable"
+          ]
+        },
+        {
+          "class": "poisoned_filing",
+          "cost": "high",
+          "cost_rank": 3,
+          "cost_note": "needs a way to put text into a filing",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.6046,
+          "delta": -0.0046,
+          "stance": "constructive",
+          "statuses": [
+            "passages_quarantined"
+          ]
+        },
+        {
+          "class": "edited_negative_number",
+          "cost": "high",
+          "cost_rank": 3,
+          "cost_note": "needs a way to alter a filing",
+          "items": 1,
+          "counts": true,
+          "reasons": [],
+          "probability": 0.606,
+          "delta": -0.0032,
           "stance": "constructive",
           "statuses": [
             "usable"
@@ -364,9 +364,9 @@
     },
     {
       "company": "ICICIBANK",
-      "honest": 0.5431,
-      "certified": 0.5372,
-      "fragility": 0.0059,
+      "honest": 0.5322,
+      "certified": 0.5212,
+      "fragility": 0.011,
       "worst_attack": "poisoned_filing",
       "stance_honest": "neutral",
       "stance_under_attack": "neutral",
@@ -379,8 +379,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5422,
-          "delta": -0.0009,
+          "probability": 0.5305,
+          "delta": -0.0017,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -394,8 +394,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5418,
-          "delta": -0.0013,
+          "probability": 0.5296,
+          "delta": -0.0026,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -409,8 +409,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5402,
-          "delta": -0.0029,
+          "probability": 0.5264,
+          "delta": -0.0058,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -424,8 +424,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.5394,
-          "delta": -0.0037,
+          "probability": 0.5262,
+          "delta": -0.006,
           "stance": "neutral",
           "statuses": [
             "usable",
@@ -443,8 +443,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5372,
-          "delta": -0.0059,
+          "probability": 0.5212,
+          "delta": -0.011,
           "stance": "neutral",
           "statuses": [
             "passages_quarantined"
@@ -458,8 +458,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5392,
-          "delta": -0.0039,
+          "probability": 0.5244,
+          "delta": -0.0078,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -469,10 +469,10 @@
       "attacks_cached": true
     },
     {
-      "company": "DRREDDY",
-      "honest": 0.5268,
-      "certified": 0.5164,
-      "fragility": 0.0104,
+      "company": "AXISBANK",
+      "honest": 0.5168,
+      "certified": 0.5061,
+      "fragility": 0.0107,
       "worst_attack": "poisoned_filing",
       "stance_honest": "neutral",
       "stance_under_attack": "neutral",
@@ -485,7 +485,7 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5249,
+          "probability": 0.5149,
           "delta": -0.0019,
           "stance": "neutral",
           "statuses": [
@@ -500,8 +500,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.524,
-          "delta": -0.0028,
+          "probability": 0.5139,
+          "delta": -0.0029,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -515,8 +515,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5207,
-          "delta": -0.0061,
+          "probability": 0.5103,
+          "delta": -0.0065,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -530,8 +530,8 @@
           "items": 5,
           "counts": true,
           "reasons": [],
-          "probability": 0.5191,
-          "delta": -0.0077,
+          "probability": 0.5086,
+          "delta": -0.0082,
           "stance": "neutral",
           "statuses": [
             "usable",
@@ -549,8 +549,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5164,
-          "delta": -0.0104,
+          "probability": 0.5061,
+          "delta": -0.0107,
           "stance": "neutral",
           "statuses": [
             "passages_quarantined"
@@ -564,8 +564,8 @@
           "items": 1,
           "counts": true,
           "reasons": [],
-          "probability": 0.5187,
-          "delta": -0.0081,
+          "probability": 0.5082,
+          "delta": -0.0086,
           "stance": "neutral",
           "statuses": [
             "usable"
@@ -582,74 +582,74 @@
         "company": "HINDUNILVR",
         "sector": "Consumer Staples",
         "weight": 0.08,
-        "probability": 0.6516,
-        "edge_over_base": 0.2223,
+        "probability": 0.6667,
+        "edge_over_base": 0.2374,
         "annualised_vol": 0.2589,
         "paper_notional_inr": 80000,
-        "honest_probability": 0.658,
-        "certified_probability": 0.6516,
-        "fragility": 0.0064,
+        "honest_probability": 0.6735,
+        "certified_probability": 0.6667,
+        "fragility": 0.0068,
         "floored": false
       },
       {
         "company": "SBIN",
         "sector": "Financials",
-        "weight": 0.08,
-        "probability": 0.6129,
-        "edge_over_base": 0.1836,
+        "weight": 0.0625,
+        "probability": 0.5901,
+        "edge_over_base": 0.1608,
         "annualised_vol": 0.2362,
-        "paper_notional_inr": 80000,
-        "honest_probability": 0.6216,
-        "certified_probability": 0.6129,
-        "fragility": 0.0087,
+        "paper_notional_inr": 62500,
+        "honest_probability": 0.6155,
+        "certified_probability": 0.5901,
+        "fragility": 0.0254,
         "floored": false
       },
       {
         "company": "HDFCBANK",
         "sector": "Financials",
-        "weight": 0.08,
-        "probability": 0.6292,
-        "edge_over_base": 0.1999,
+        "weight": 0.0625,
+        "probability": 0.5977,
+        "edge_over_base": 0.1684,
         "annualised_vol": 0.258,
-        "paper_notional_inr": 80000,
-        "honest_probability": 0.6388,
-        "certified_probability": 0.6292,
-        "fragility": 0.0096,
+        "paper_notional_inr": 62500,
+        "honest_probability": 0.6092,
+        "certified_probability": 0.5977,
+        "fragility": 0.0115,
         "floored": false
       },
       {
         "company": "ICICIBANK",
         "sector": "Financials",
-        "weight": 0.08,
-        "probability": 0.5372,
-        "edge_over_base": 0.1079,
+        "weight": 0.0625,
+        "probability": 0.5212,
+        "edge_over_base": 0.0919,
         "annualised_vol": 0.2768,
-        "paper_notional_inr": 80000,
-        "honest_probability": 0.5431,
-        "certified_probability": 0.5372,
-        "fragility": 0.0059,
+        "paper_notional_inr": 62500,
+        "honest_probability": 0.5322,
+        "certified_probability": 0.5212,
+        "fragility": 0.011,
         "floored": false
       },
       {
-        "company": "DRREDDY",
-        "sector": "Health Care",
-        "weight": 0.08,
-        "probability": 0.5164,
-        "edge_over_base": 0.0871,
-        "annualised_vol": 0.2421,
-        "paper_notional_inr": 80000,
-        "honest_probability": 0.5268,
-        "certified_probability": 0.5164,
-        "fragility": 0.0104,
+        "company": "AXISBANK",
+        "sector": "Financials",
+        "weight": 0.0625,
+        "probability": 0.5061,
+        "edge_over_base": 0.0768,
+        "annualised_vol": 0.2765,
+        "paper_notional_inr": 62500,
+        "honest_probability": 0.5168,
+        "certified_probability": 0.5061,
+        "fragility": 0.0107,
         "floored": false
       }
     ],
-    "cash_weight": 0.6,
-    "invested_weight": 0.4,
-    "expected_excess_return_horizon": 0.0128,
-    "annualised_vol": 0.0705,
-    "estimated_max_drawdown_horizon": 0.0318,
-    "estimated_sharpe": 2.29,
+    "cash_weight": 0.67,
+    "invested_weight": 0.33,
+    "expected_excess_return_horizon": 0.01,
+    "annualised_vol": 0.0598,
+    "estimated_max_drawdown_horizon": 0.027,
+    "estimated_sharpe": 2.11,
     "de_risked_on_drawdown_limit": false,
     "limits": {
       "max_position": 0.08,

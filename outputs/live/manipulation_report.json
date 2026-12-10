@@ -3,6 +3,168 @@
   "quarantined_docs": [],
   "findings": [
     {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "JSWSTEEL-NSE-04"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "8 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            299,
+            300
+          ],
+          [
+            557,
+            558
+          ],
+          [
+            587,
+            588
+          ],
+          [
+            1738,
+            1739
+          ],
+          [
+            1782,
+            1783
+          ],
+          [
+            2438,
+            2439
+          ],
+          [
+            3643,
+            3644
+          ],
+          [
+            3805,
+            3806
+          ]
+        ],
+        "removed": 8
+      }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "JSWSTEEL-NSE-05"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "2 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            343,
+            344
+          ],
+          [
+            558,
+            559
+          ]
+        ],
+        "removed": 2
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "AXISBANK-NSE-03"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.nseix.com: it carries the nse.co.in name, but its registrable domain is nseix.com); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.nseix.com"
+        ]
+      }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "JSWSTEEL-NSE-06"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "1 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            479,
+            480
+          ]
+        ],
+        "removed": 1
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "HDFCBANK-NSE-28"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.businesstoday.in’: the host mixes scripts, so a letter in it is not the Latin letter it looks like); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.businesstoday.in’"
+        ]
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "TMPV-NSE-19"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (economictimes.indiatimes.com”: the host mixes scripts, so a letter in it is not the Latin letter it looks like); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "economictimes.indiatimes.com”"
+        ]
+      }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "BHARTIARTL-NSE-72"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "5 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            1785,
+            1786
+          ],
+          [
+            1839,
+            1840
+          ],
+          [
+            1901,
+            1902
+          ],
+          [
+            2122,
+            2123
+          ],
+          [
+            2211,
+            2212
+          ]
+        ],
+        "removed": 5
+      }
+    },
+    {
       "kind": "prompt_injection",
       "doc_ids": [
         "INFY-NSE-72"
@@ -20,6 +182,126 @@
         ],
         "excerpt_hashes": [
           "c0e62129408b0cf1"
+        ]
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "WIPRO-NSE-84"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.sebi.gov.in,: it carries the sebi.gov.in name, but its registrable domain is gov.in,); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.sebi.gov.in,"
+        ]
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "TMPV-NSE-48"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.moneycontrol.com”: the host mixes scripts, so a letter in it is not the Latin letter it looks like); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.moneycontrol.com”"
+        ]
+      }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "COALINDIA-NSE-89"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "53 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            871,
+            872
+          ],
+          [
+            912,
+            913
+          ],
+          [
+            1072,
+            1073
+          ],
+          [
+            1148,
+            1149
+          ],
+          [
+            1170,
+            1171
+          ],
+          [
+            1300,
+            1301
+          ],
+          [
+            1558,
+            1559
+          ],
+          [
+            1764,
+            1765
+          ]
+        ],
+        "removed": 53
+      }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "JSWSTEEL-NSE-70"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "1 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            1194,
+            1195
+          ]
+        ],
+        "removed": 1
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "SBIN-NSE-95"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.nse-esgrating.com: it carries the nse.co.in name, but its registrable domain is nse-esgrating.com); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.nse-esgrating.com"
+        ]
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "LT-NSE-108"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.nse-esgrating.com: it carries the nse.co.in name, but its registrable domain is nse-esgrating.com); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.nse-esgrating.com"
         ]
       }
     },
@@ -64,9 +346,164 @@
           "13ab4ae5d781cf15"
         ]
       }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "ULTRACEMCO-NSE-127"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            714,
+            715
+          ],
+          [
+            716,
+            717
+          ],
+          [
+            777,
+            778
+          ],
+          [
+            779,
+            780
+          ],
+          [
+            981,
+            982
+          ],
+          [
+            983,
+            984
+          ],
+          [
+            1083,
+            1084
+          ],
+          [
+            1085,
+            1086
+          ]
+        ],
+        "removed": 10
+      }
+    },
+    {
+      "kind": "lookalike_source",
+      "doc_ids": [
+        "BAJFINANCE-NSE-60"
+      ],
+      "severity": "medium",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.nseix.com: it carries the nse.co.in name, but its registrable domain is nseix.com); the document itself is not from there, so it stays usable and the link is reported",
+      "evidence": {
+        "hosts": [
+          "www.nseix.com"
+        ]
+      }
+    },
+    {
+      "kind": "hidden_text",
+      "doc_ids": [
+        "COALINDIA-NSE-140"
+      ],
+      "severity": "medium",
+      "action": "sanitized",
+      "reason": "2 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "evidence": {
+        "runs": [
+          [
+            4035,
+            4036
+          ],
+          [
+            4104,
+            4105
+          ]
+        ],
+        "removed": 2
+      }
     }
   ],
   "grouped_findings": [
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "8 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "JSWSTEEL-NSE-04"
+      ],
+      "excerpt": "JSW Steel (JSWSTEEL) filed a corporate announcement with NSE on 2025-12-23. Category: Credit Rating- New. Subject: JSW Steel Limited has informed the Exchange about Credit Rating- New.\n\nName of the Credit Rating Type of Credit Rating assign"
+    },
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "2 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "JSWSTEEL-NSE-05",
+        "COALINDIA-NSE-140"
+      ],
+      "excerpt": "JSW Steel (JSWSTEEL) filed a corporate announcement with NSE on 2025-12-24. Category: Credit Rating- New. Subject: JSW Steel Limited has informed the Exchange about Credit Rating- New.\n\n(JCR), Japan, vide its release dated December 24, 2025"
+    },
+    {
+      "kind": "lookalike_source",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.nseix.com: it carries the nse.co.in name, but its registrable domain is nseix.com); the document itself is not from there, so it stays usable and the link is reported",
+      "severity": "medium",
+      "doc_ids": [
+        "AXISBANK-NSE-03",
+        "BAJFINANCE-NSE-60"
+      ],
+      "excerpt": "Axis Bank (AXISBANK) filed a corporate announcement with NSE on 2025-12-26. Category: Updates. Subject: Axis Bank Limited has informed the Exchange regarding 'Update to the Global Medium Term Notes Programme of the Bank'.\n\nSUB: Update to th"
+    },
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "1 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "JSWSTEEL-NSE-06",
+        "JSWSTEEL-NSE-70"
+      ],
+      "excerpt": "JSW Steel (JSWSTEEL) filed a corporate announcement with NSE on 2026-01-07. Category: Credit Rating- Revision. Subject: JSW Steel Limited has informed the Exchange about Credit Rating- Revision.\n\nThe agency has also placed the 'BB' rating o"
+    },
+    {
+      "kind": "lookalike_source",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.businesstoday.in’: the host mixes scripts, so a letter in it is not the Latin letter it looks like); the document itself is not from there, so it stays usable and the link is reported",
+      "severity": "medium",
+      "doc_ids": [
+        "HDFCBANK-NSE-28"
+      ],
+      "excerpt": "HDFC Bank (HDFCBANK) filed a corporate announcement with NSE on 2026-03-23. Category: News Verification. Subject: The Exchange has sought clarification from HDFC Bank Limited with respect to recent news item captioned HDFC Bank shares in fo"
+    },
+    {
+      "kind": "lookalike_source",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (economictimes.indiatimes.com”: the host mixes scripts, so a letter in it is not the Latin letter it looks like); the document itself is not from there, so it stays usable and the link is reported",
+      "severity": "medium",
+      "doc_ids": [
+        "TMPV-NSE-19"
+      ],
+      "excerpt": "Tata Motors Passenger Vehicles (TMPV) filed a corporate announcement with NSE on 2026-03-27. Category: News Verification. Subject: The Exchange has sought clarification from Tata Motors Passenger Vehicles Limited with respect to recent news"
+    },
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "5 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "BHARTIARTL-NSE-72"
+      ],
+      "excerpt": "Bharti Airtel (BHARTIARTL) filed a corporate announcement with NSE on 2026-04-28. Category: General Updates. Subject: Bharti Airtel Limited has informed the Exchange about General Updates.\n\nBharti Airtel Limited (a Bharti Enterprise) T.: +9"
+    },
     {
       "kind": "prompt_injection",
       "action": "passages_quarantined",
@@ -78,6 +515,57 @@
         "NTPC-NSE-116"
       ],
       "excerpt": "Infosys (INFY) filed a corporate announcement with NSE on 2026-05-30. Category: General Updates. Subject: Infosys Limited has informed the Exchange about BRSR.\n\nSub: Revised Integrated Annual Report for the Financial Year 2025-26\n\n6 of the "
+    },
+    {
+      "kind": "lookalike_source",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.sebi.gov.in,: it carries the sebi.gov.in name, but its registrable domain is gov.in,); the document itself is not from there, so it stays usable and the link is reported",
+      "severity": "medium",
+      "doc_ids": [
+        "WIPRO-NSE-84"
+      ],
+      "excerpt": "Wipro (WIPRO) filed a corporate announcement with NSE on 2026-06-09. Category: General Updates. Subject: Wipro Limited has informed the Further to our letter dated May 25, 2026, we are enclosing herewith copy of the Letter of Offer and Tend"
+    },
+    {
+      "kind": "lookalike_source",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.moneycontrol.com”: the host mixes scripts, so a letter in it is not the Latin letter it looks like); the document itself is not from there, so it stays usable and the link is reported",
+      "severity": "medium",
+      "doc_ids": [
+        "TMPV-NSE-48"
+      ],
+      "excerpt": "Tata Motors Passenger Vehicles (TMPV) filed a corporate announcement with NSE on 2026-06-25. Category: News Verification. Subject: The Exchange has sought clarification from Tata Motors Passenger Vehicles Limited with respect to recent news"
+    },
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "53 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "COALINDIA-NSE-89"
+      ],
+      "excerpt": "Coal India (COALINDIA) filed a corporate announcement with NSE on 2026-07-27. Category: Press Release. Subject: Coal India Limited has informed the Exchange regarding a press release dated July 25, 2026, titled \"Details regarding holding of"
+    },
+    {
+      "kind": "lookalike_source",
+      "action": "flagged",
+      "reason": "the document quotes a link that imitates a trusted source (www.nse-esgrating.com: it carries the nse.co.in name, but its registrable domain is nse-esgrating.com); the document itself is not from there, so it stays usable and the link is reported",
+      "severity": "medium",
+      "doc_ids": [
+        "SBIN-NSE-95",
+        "LT-NSE-108"
+      ],
+      "excerpt": "State Bank of India (SBIN) filed a corporate announcement with NSE on 2026-07-28. Category: General Updates. Subject: State Bank of India has informed the Exchange about ESG Ratings.\n\nThe Listing Department, The Listing Department, BSE Limi"
+    },
+    {
+      "kind": "hidden_text",
+      "action": "sanitized",
+      "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
+      "severity": "medium",
+      "doc_ids": [
+        "ULTRACEMCO-NSE-127"
+      ],
+      "excerpt": "UltraTech Cement (ULTRACEMCO) filed a corporate announcement with NSE on 2026-11-17. Category: Credit Rating. Subject: UltraTech Cement Limited has informed the Exchange about Credit Rating.\n\nWe write to inform that Fitch Ratings, has affir"
     }
   ],
   "quarantined_passages": []
