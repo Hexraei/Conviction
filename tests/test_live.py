@@ -48,6 +48,12 @@ def _recorded_get(url: str, timeout: int = 25, retries: int = 2, deadline=None):
         raise RuntimeError(f"the test forbade a network fetch: {url}")
     if "news.google.com" in url:
         return 200, (FIXTURES / "news_tcs.xml").read_bytes()
+    if "corporate-announcements" in url:
+        symbol = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["symbol"][0]
+        path = FIXTURES / f"announcements_{symbol}.json"
+        if not path.exists():
+            raise RuntimeError(f"no recording for {url}")
+        return 200, path.read_bytes()
     match = re.search(r"/chart/([^?]+)", url)
     if not match:
         raise RuntimeError(f"no recording for {url}")
@@ -104,10 +110,16 @@ class RecordedBundle(unittest.TestCase):
             self.assertGreaterEqual(len(self.adapter.prices(symbol)), 65, symbol)
         self.assertTrue(any(d.kind == "news" for d in self.docs))
         self.assertTrue(any(d.kind == "macro" for d in self.docs))
+        filings = [d for d in self.docs if d.kind == "filing"]
+        self.assertTrue(filings, "the announcements endpoint produced no filing documents")
+        for doc in filings:
+            self.assertEqual(doc.company, doc.doc_id.split("-")[0])
+            self.assertTrue(doc.url.startswith("https://nsearchives.nseindia.in/"), doc.url)
+            self.assertEqual(doc.reliability, 0.95)
 
     def test_every_expected_file_is_in_the_cache_with_its_url(self):
         names = self.adapter._expected_files()
-        self.assertEqual(len(names), 5 + 1 + 5 + 3)
+        self.assertEqual(len(names), 5 + 1 + 5 + 3 + 5)
         for name in names:
             path = os.path.join(self.cache_dir, name)
             self.assertTrue(os.path.exists(path), name)
@@ -178,7 +190,7 @@ class RecordedBundle(unittest.TestCase):
 
     def test_inspect_reports_a_filing_coverage_line_for_a_live_bundle(self):
         report = self.adapter.report()
-        self.assertEqual(report["filing_coverage"], f"0/{len(FIVE)}")
+        self.assertEqual(report["filing_coverage"], f"{len(FIVE)}/{len(FIVE)}")
 
 
 class CacheDirectory(unittest.TestCase):
@@ -314,10 +326,20 @@ class FrozenBundle(unittest.TestCase):
         self.assertTrue(all(d.fetched_at for d in news))
 
     def test_the_sources_a_live_pull_does_not_have_are_empty_not_invented(self):
-        for name in ("filings.jsonl", "social.jsonl"):
-            path = os.path.join(self.bundle, name)
-            self.assertTrue(os.path.exists(path), name)
-            self.assertEqual(os.path.getsize(path), 0, f"{name} should be empty on a live pull")
+        social = os.path.join(self.bundle, "social.jsonl")
+        self.assertTrue(os.path.exists(social))
+        self.assertEqual(os.path.getsize(social), 0, "social.jsonl should be empty on a live pull")
+        # filings are connected now, so the file must carry them and every one must be citable
+        path = os.path.join(self.bundle, "filings.jsonl")
+        self.assertTrue(os.path.exists(path))
+        with open(path, encoding="utf-8") as fh:
+            records = [json.loads(line) for line in fh if line.strip()]
+        self.assertGreater(len(records), 0, "the live bundle carries no filing documents")
+        for record in records:
+            self.assertEqual(record["kind"], "filing")
+            self.assertTrue(record["url"].startswith("https://nsearchives.nseindia.in/"), record)
+            self.assertTrue(record["text"].strip())
+            self.assertTrue(record["fetched_at"])
 
     def test_the_frozen_run_is_served_as_live_and_cites_its_sources(self):
         self.assertEqual(self.serving.committed_live(self.bundle, self.out), self.bundle)

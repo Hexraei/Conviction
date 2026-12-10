@@ -384,6 +384,41 @@ def _announcements_parser(payload: bytes) -> dict:
     return {"items": kept[:ANNOUNCEMENTS_PER_COMPANY]}
 
 
+def _filing_tasks(universe, today: datetime) -> list[tuple]:
+    """The per-company announcement requests, in the shape `LiveAdapter._ensure` takes."""
+    frm = today - timedelta(days=ANNOUNCEMENTS_DAYS)
+    return [
+        (
+            f"filings_{symbol}.json",
+            "NSE corporate announcements",
+            _announcements_url(symbol, frm, today),
+            _announcements_parser,
+        )
+        for symbol, _name, _sector in universe
+    ]
+
+
+def _filing_docs(payload: dict, symbol: str) -> list[dict]:
+    """Cached announcements as document fields, ready for `Doc(kind="filing", ...)`."""
+    out: list[dict] = []
+    for i, item in enumerate(payload.get("items") or [], start=1):
+        text = item["title"]
+        if item.get("summary") and item["summary"] != item["title"]:
+            text = f"{item['title']}. {item['summary']}"
+        out.append(
+            {
+                "doc_id": f"{symbol}-NSE-{i:02d}",
+                "date": item["date"],
+                "title": item["title"],
+                "text": text,
+                "company": symbol,
+                "url": item.get("url"),
+                "fetched_at": payload.get("fetched_at"),
+            }
+        )
+    return out
+
+
 def _norm_source(name: str) -> str:
     """A publisher name reduced to what identifies it, for trust lookup.
 

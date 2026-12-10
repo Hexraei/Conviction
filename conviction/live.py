@@ -7,16 +7,13 @@ with its URL and fetch time, so a run is reproducible, costs nothing to repeat,
 and every citation can name where it came from.
 
 Filings come from the exchange itself: NSE's public corporate-announcements
-endpoint, one request per company, no cookie and no key. It answers a browser
-User-Agent and drops a default one, which is why `UA` is sent on every request.
-What this path keeps is the announcement subject and NSE's own summary of it, four
-per company; the PDF behind each one is tens of megabytes, so it is read at freeze
-time by `scripts/pull_nse_filings.py` and shipped in the frozen bundle, not pulled
-inside a request.
+endpoint, one request per company, no cookie and no key, answering a browser
+User-Agent. What this path keeps is the subject and NSE's own summary, four per
+company; the PDF behind each one is tens of megabytes, so it is read at freeze time
+by `scripts/pull_nse_filings.py` and shipped in the bundle, never inside a request.
 
 What is *not* connected is stated rather than faked: there is no social feed, so
-coordinated-hype detection has nothing to run on in a live pull. It says so in
-`run_meta.json` and the README.
+coordinated-hype detection has nothing to run on in a live pull.
 """
 
 from __future__ import annotations
@@ -29,11 +26,10 @@ import urllib.parse
 import urllib.request
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from .adapter import DataAdapter, Doc, PriceRow
 from .live_fetch import (
-    ANNOUNCEMENTS_DAYS,
     INDEX_SYMBOL,
     IST,
     MACRO_QUERIES,
@@ -42,10 +38,10 @@ from .live_fetch import (
     MIN_USABLE,
     RSS,
     UNIVERSE,
-    _announcements_parser,
-    _announcements_url,
     _chart_url,
     _get,
+    _filing_docs,
+    _filing_tasks,
     _macro_parser,
     _news_parser,
     _now,
@@ -279,20 +275,8 @@ class LiveAdapter(DataAdapter):
                 self._ensure(*task)
                 time.sleep(1.6)
         # Filings before news: an exchange announcement carries more of a thesis than a
-        # headline, and if a deadline cuts this run short the better evidence should be
-        # the evidence that landed.
-        today = datetime.now(IST)
-        filing_tasks = [
-            (
-                f"filings_{symbol}.json",
-                "NSE corporate announcements",
-                _announcements_url(
-                    symbol, today - timedelta(days=ANNOUNCEMENTS_DAYS), today
-                ),
-                _announcements_parser,
-            )
-            for symbol, _name, _ in self._universe
-        ]
+        # headline, so if a deadline cuts the run short the better evidence is what landed.
+        filing_tasks = _filing_tasks(self._universe, datetime.now(IST))
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(lambda t: self._ensure(*t), filing_tasks))
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -410,22 +394,13 @@ class LiveAdapter(DataAdapter):
                 )
         for symbol, _name, _ in self._universe:
             payload = self._read(f"filings_{symbol}.json") or {}
-            for i, item in enumerate(payload.get("items", []), start=1):
-                text = item["title"]
-                if item.get("summary") and item["summary"] != item["title"]:
-                    text = f"{item['title']}. {item['summary']}"
+            for record in _filing_docs(payload, symbol):
                 docs.append(
                     Doc(
-                        doc_id=f"{symbol}-NSE-{i:02d}",
-                        date=item["date"],
                         kind="filing",
                         source="NSE corporate announcements",
-                        title=item["title"],
-                        text=text,
                         reliability=0.95,  # an exchange filing is the highest-trust text here
-                        company=symbol,
-                        url=item.get("url"),
-                        fetched_at=payload.get("fetched_at"),
+                        **record,
                     )
                 )
         for i, _ in enumerate(MACRO_QUERIES):
