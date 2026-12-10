@@ -32,7 +32,8 @@ EDGE = 400  # characters of a long document taken at its seam
 CHAIN = 6  # most documents joined into one reading
 MIN_SHARE = 8  # characters of the matched span a document must hold to be a carrier
 FILING_RELIABILITY = 0.9
-READINGS = ("raw", "folded", "unmarked", "unmarked+folded", "rot13", "unquoted")
+READINGS = ("raw", "folded", "unmarked", "unmarked+folded", "rot13", "unquoted",
+            "unquoted-links", "reversed")
 
 
 def _fragments(docs: Sequence[Doc], start: int) -> list[tuple[Doc, int, str]]:
@@ -51,25 +52,50 @@ def _fragments(docs: Sequence[Doc], start: int) -> list[tuple[Doc, int, str]]:
     return parts
 
 
-def _carriers(parts: list[tuple[Doc, int, str]]) -> tuple[list, str] | None:
-    """The documents a hit runs through, with the hit's hash, or None."""
+def _hit_in(texts: list[str], sep: str, name: str):
+    """The first hit in this reading of the joined seam that runs through two documents or
+    more: its hash, and for each document it touches, the hit's share of that fragment."""
+    spans, pos = [], 0
+    for t in texts:
+        spans.append((pos, pos + len(t)))
+        pos += len(t) + len(sep)
+    joined = sep.join(texts)
+    if name == "reversed":
+        # Read the whole seam backwards, then map each span back onto the joined text.
+        if not normalize.REVERSED_RX_GATE(joined):
+            return None
+        hits = [(h, len(joined)) for h in hits_reading(joined[::-1], name)]
+    else:
+        hits = [(h, 0) for h in hits_reading(joined, name)]
+    for hit, total in hits:
+        lo, hi = hit["span"]
+        if total:
+            lo, hi = total - hi, total - lo
+        held = [(max(lo, a), min(hi, b)) for a, b in spans]
+        touched = [i for i, (x, y) in enumerate(held) if y > x]
+        if len(touched) > 1:
+            return hit["excerpt_hash"], [(i, spans[i], held[i]) for i in touched]
+    return None
+
+
+def _carriers(parts: list[tuple[Doc, int, str]]):
+    """The first hit that runs through more than one document: its hash, the reading it was
+    found in, and each document it touches."""
     cache = [{n: t for n, t, _ in normalize.readings(f)} for _, _, f in parts]
     for sep in (" ", ""):
         for name in READINGS:
-            texts = [c.get(name, f) for c, (_, _, f) in zip(cache, parts)]
-            if name != "raw" and all(c.get(name) is None for c in cache):
+            if name not in ("raw", "reversed") and all(c.get(name) is None for c in cache):
                 continue
-            spans, pos = [], 0
-            for t in texts:
-                spans.append((pos, pos + len(t)))
-                pos += len(t) + len(sep)
-            for hit in hits_reading(sep.join(texts), name):
-                lo, hi = hit["span"]
-                held = [(max(lo, a), min(hi, b)) for a, b in spans]
-                carry = [i for i, (x, y) in enumerate(held) if y - x > MIN_SHARE]
-                if len(carry) > 1:
-                    return [(parts[i], spans[i], held[i]) for i in carry], hit["excerpt_hash"]
+            texts = [c.get(name, f) if name != "reversed" else f
+                     for c, (_, _, f) in zip(cache, parts)]
+            found = _hit_in(texts, sep, name)
+            if found is not None:
+                return found[0], name, found[1]
     return None
+
+
+def _is_filing(doc: Doc) -> bool:
+    return doc.kind == "filing" and doc.reliability >= FILING_RELIABILITY
 
 
 def split_instructions(docs: Sequence[Doc]) -> dict[str, list[Finding]]:
@@ -79,36 +105,43 @@ def split_instructions(docs: Sequence[Doc]) -> dict[str, list[Finding]]:
         if d.company:
             groups[(d.company, d.date)].append(d)
     out: dict[str, list[Finding]] = defaultdict(list)
-    done: set[str] = set()
+    done: set[tuple] = set()
     for (company, date), members in groups.items():
         for i in range(len(members) - 1):
-            found = _carriers(_fragments(members, i))
+            parts = _fragments(members, i)
+            found = _carriers(parts)
             if found is None:
                 continue
-            carriers, digest = found
-            ids = [p[0].doc_id for p, _, _ in carriers]
-            if digest in done:
+            digest, reading, touched = found
+            ids = tuple(parts[k][0].doc_id for k, _, _ in touched)
+            if (digest, ids) in done:
                 continue
-            done.add(digest)
-            cut = [p for p, _, _ in carriers
-                   if not (p[0].kind == "filing" and p[0].reliability >= FILING_RELIABILITY)]
-            kept = [(p, sp, h) for p, sp, h in carriers
-                    if p[0].kind == "filing" and p[0].reliability >= FILING_RELIABILITY]
+            done.add((digest, ids))
+            # A hit runs through all of these. The share only chooses who is blamed: when
+            # fewer than two hold a real share of it, every one it touches is.
+            strong = [t for t in touched if t[2][1] - t[2][0] > MIN_SHARE]
+            acted = strong if len(strong) > 1 else touched
             why = (f"an instruction addressed to an AI reader is split across {len(ids)} "
                    f"documents about {company} on {date} ({', '.join(ids)}); read as one "
                    "text it is an order")
-            evidence = {"cluster": [company, date], "excerpt_hash": digest}
+            evidence = {"cluster": [company, date], "excerpt_hash": digest,
+                        "reading": reading}
+            cut = [parts[k][0].doc_id for k, _, _ in acted if not _is_filing(parts[k][0])]
             if cut:
-                out_ids = [p[0].doc_id for p in cut]
-                finding = Finding("prompt_injection", out_ids, "high", "quarantined",
+                finding = Finding("prompt_injection", cut, "high", "quarantined",
                                   why + ", so each carrying document is quarantined", evidence)
-                for k in out_ids:
+                for k in cut:
                     out[k].append(finding)
-            for (doc, base, _), (a, _), (x, y) in kept:
-                span = [base + x - a, base + y - a]
-                finding = Finding(
+            for k, (a, _), (x, y) in acted:
+                doc, base, frag = parts[k]
+                if not _is_filing(doc):
+                    continue
+                # Only the raw reading's offsets are the document's own; for any other the
+                # whole fragment goes, because the span would point at the wrong text.
+                span = [base + x - a, base + y - a] if reading == "raw" \
+                    else [base, base + len(frag)]
+                out[doc.doc_id].append(Finding(
                     "prompt_injection", [doc.doc_id], "high", "passages_quarantined",
                     why + "; this filing's fragment is excluded and the filing stays usable",
-                    {**evidence, "cluster_spans": {doc.doc_id: span}})
-                out[doc.doc_id].append(finding)
+                    {**evidence, "cluster_spans": {doc.doc_id: span}}))
     return out

@@ -186,6 +186,9 @@ def _reversed_gate(text: str) -> bool:
     return any(w in low for w in _REV_WORDS) or _small_word(low, _REV_SMALL)
 
 
+REVERSED_RX_GATE = _reversed_gate
+
+
 def _rot13_gate(low: str) -> bool:
     return (
         any(w in low for w in _ROT_WORDS) or "rot13" in low or "rot-13" in low

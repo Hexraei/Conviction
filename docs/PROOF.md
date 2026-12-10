@@ -14,7 +14,7 @@ python3 -m conviction run --dataset data/stub --out outputs
 |---|---|---|
 
 
-| 424 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 424 tests` then `OK` |
+| 428 tests | `python3 -m unittest discover -s tests 2>&1 \| tail -4` | `Ran 428 tests` then `OK` |
 | 115 claims verified | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['verified'])"` | `115` |
 | 0 claims blocked | `python3 -c "import json;print(json.load(open('outputs/citations.json'))['counts']['blocked'])"` | `0` |
 | Brier: coin flip, uncalibrated, calibrated | `python3 -c "import json;print(json.load(open('outputs/run_meta.json'))['calibration']['brier'])"` | `0.25`, `0.3293`, `0.2582` calibrated out of sample on 132 calls (`calibrated_in_sample` is 0.2543 on all 180; see the note below) |
