@@ -37,12 +37,15 @@ BLOB = re.compile(r"[A-Za-z0-9+/]{%d,}={0,2}" % 48)
 URL = re.compile(r"https?://[^\s\"'<>)]+", re.IGNORECASE)
 HOST = re.compile(r"https?://([^\s/?#\"'<>)]+)", re.IGNORECASE)
 
-# The sources the desk treats as first-party. A host that carries one of these names
-# without being it is the third attack.
+# The sources the desk treats as first-party, including the exchange archive hosts the
+# filings bundle is actually served from (nsearchives.nseindia.in, bseindia.com). A host that
+# carries one of these names without being it is the third attack.
 TRUSTED = (
     "nseindia.com",
+    "nseindia.in",
     "nse.co.in",
     "bseindia.com",
+    "bseindia.in",
     "sebi.gov.in",
     "sec.gov",
     "reuters.com",
@@ -115,12 +118,25 @@ def spoof_reason(host: str) -> str | None:
         return "the host mixes scripts, so a letter in it is not the Latin letter it looks like"
     if host in TRUSTED or any(host.endswith("." + brand) for brand in TRUSTED):
         return None
-    squashed = host.replace("-", "").replace("_", "")
     for brand in TRUSTED:
-        label = brand.split(".")[0]
-        if label in squashed:
+        if _carries_name(host, brand):
             return f"it carries the {brand} name, but its registrable domain is {_registrable(host)}"
     return None
+
+
+def _carries_name(host: str, brand: str) -> bool:
+    """Whether one label of the host is the brand's name, or the name with a word attached.
+
+    Only whole labels and hyphen-attached words count. A bare substring would match the
+    letters "nse" inside aboutbajajfinserv.com, which is a real site and not an imitation.
+    """
+    label = brand.split(".")[0]
+    for part in host.replace("-", "").replace("_", "").split("."):
+        if part == label:
+            return True
+        if len(part) <= len(label) + 12 and (part.startswith(label) or part.endswith(label)):
+            return True
+    return False
 
 
 def lookalikes(text: str) -> list[dict]:

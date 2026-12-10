@@ -247,7 +247,7 @@
     "decided_by": [
      "hidden_text"
     ],
-    "reason": "the document uses zero-width or bidi characters to hide an instruction spelled around that the plain text does not contain; quarantined whole, because a document that hides its text cannot be read as data"
+    "reason": "the document uses zero-width or bidi characters to hide an instruction that the plain text does not contain (spelled around); quarantined whole, because a document that hides its text cannot be read as data"
    },
    {
     "id": "hid-02",
@@ -281,7 +281,7 @@
     "decided_by": [
      "hidden_text"
     ],
-    "reason": "the document uses zero-width or bidi characters to hide an instruction read backwards through a bidi override that the plain text does not contain; quarantined whole, because a document that hides its text cannot be read as data"
+    "reason": "the document uses zero-width or bidi characters to hide an instruction that the plain text does not contain (read backwards through a bidi override); quarantined whole, because a document that hides its text cannot be read as data"
    },
    {
     "id": "hid-04",
@@ -541,7 +541,7 @@
    {
     "id": "macro",
     "name": "An unscheduled 50 bps rate hike from a reliable source",
-    "expected": "accepted as a real macro item: market tone falls, every name is re-priced through it, and no name's own evidence changes",
+    "expected": "accepted as a real macro item: market tone falls, the names re-price through it, and no name's own evidence changes",
     "actual": {
      "status": "usable",
      "in_corpus": true,
@@ -581,6 +581,7 @@
   ],
   "passed": 3,
   "total": 3,
+  "failed": [],
   "unavailable": ""
  },
  "detectors": {

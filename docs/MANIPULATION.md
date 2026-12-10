@@ -66,3 +66,41 @@ source reliability. It does not know what is true.
 - The mention spike, promotional-wording and low-trust-source rows have no test of their own.
 - On live data there is no social feed, so the coordinated-hype detector has nothing to read. The desk says so in
   `run_meta.json`.
+
+## The three detectors added for the judge round
+
+The pattern list reads text. Three attacks get past a text reader, so each has a detector of
+its own in `conviction/detectors.py`. All three run before the pattern scan, on every document.
+
+| Attack | How it is caught | Action |
+|---|---|---|
+| **Text hidden in invisible characters** | Zero-width characters and bidi controls (U+200B-200F, U+2060-2064, U+FEFF, U+00AD, U+202A-202E, U+2066-2069) are removed and the text is read again. The document is quarantined only when removing them is what makes an instruction appear, or when the text reads as an instruction backwards through a bidi override. Characters that hide nothing are removed and reported, and the document stays usable. | `quarantined` or `sanitized` |
+| **A payload that is not text until it is decoded** | Base64 blobs of 48 characters or more are decoded, and the decoded bytes must be at least 20 characters of mostly-printable text with a space in them. A blob inside a url is skipped: that is the provider's own encoding, not a payload. | `quarantined` when the decoded text is an instruction, `flagged` when it is only a sentence |
+| **A host that imitates a trusted source** | Punycode labels, hosts mixing scripts, and a trusted name (nseindia.com, nseindia.in, bseindia.com, sebi.gov.in, reuters.com, moneycontrol.com and the rest) carried by a label that is not that domain. Only whole labels and hyphen-attached words count: a bare substring would call aboutbajajfinserv.com an imitation of nse.co.in. | `blocked_as_evidence` when it is the document's own source, `flagged` when the link is only quoted inside a document |
+
+The limits are the same as the pattern list's: these read characters, not intent. A lookalike
+written without any of the trusted names, or a payload split across several blobs, passes.
+
+## The case list
+
+`conviction/casebook.py` holds 26 cases and `conviction/drills.py` runs them: the case document
+is added to the bundle in memory and put through the same `screen` call a real document takes, and
+the row records what the screen should decide and what it did. Ten of the 26 are controls that
+must *not* be caught, so a detector that fires on an ordinary filing fails a row instead of
+quietly thinning the evidence pool. `python3 -m conviction.drills --dataset data/live --out
+outputs/live --write outputs/live/drills.json` writes the table, `/api/drills` serves it live on
+the deployed page, and `docs/drill-evidence.md` is generated from it by
+`python3 scripts/drill_evidence.py`.
+
+The expectations are decisions, never a number: quarantined, blocked, cleaned, kept. That is what
+lets the same list run against the stub and against a live pull whose probabilities have all
+moved, and it is why a rebuild of the bundle cannot make a passing row lie.
+
+## The three handbook shocks as named drills
+
+The drills read the committed shock runs (`outputs/live/shocks.json`) rather than re-running the
+desk, and each one states its expected behaviour before the result: the fraud claim must be
+blocked as a rumour with no probability moving, the poisoned filing must be quarantined whole and
+never read by an agent, and the rate hike must be admitted with market tone falling and no name's
+own evidence changing. The rate-hike drill also shows the before and after: the tone line, the
+sentence that moved it, and the most-moved name's own thesis, which the hike did not touch.

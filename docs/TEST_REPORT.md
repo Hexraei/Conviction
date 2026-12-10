@@ -6,7 +6,7 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 
 | Measure | Figure |
 |---|---|
-| Tests discovered and run | 272 |
+| Tests discovered and run | 300 |
 | Failures, errors, skips | 0, 0, 0 |
 | Wall time, plain run | 51.5 s (66.9 s before the shared certify baseline and the sentiment cache) |
 | Wall time under coverage | about 176 s, run in three chunks (63 s, 19 s, 94 s) |
@@ -15,6 +15,7 @@ Every figure below comes from a real run on 10 December 2026: Python 3.10.12, Li
 | mypy | 0 errors in 33 source files |
 
 ## What the 285 tests are
+## What the 300 tests are
 
 | File | Tests | What it checks |
 |---|---|---|
@@ -83,6 +84,7 @@ Per-module line and branch coverage from the same run, every module in `convicti
 
 ```bash
 python3 -m unittest discover -s tests                 # 285 tests, about 50 s
+python3 -m unittest discover -s tests                 # 300 tests, about 50 s
 pip install ruff==0.17.6 mypy==2.4.1 coverage
 ruff check . && mypy
 coverage run --branch --source=conviction,wsgi -m unittest discover -s tests && coverage report

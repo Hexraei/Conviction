@@ -1,34 +1,34 @@
 {
  "bundle": {
-  "documents": 165,
+  "documents": 313,
   "names": 25,
-  "sha": "3537755da65667fd",
+  "sha": "2a1361c026bbeebc",
   "probabilities": {
-   "AXISBANK": 0.5335,
-   "BAJFINANCE": 0.3195,
-   "BHARTIARTL": 0.3485,
-   "COALINDIA": 0.3338,
-   "DRREDDY": 0.5438,
-   "HCLTECH": 0.4968,
-   "HDFCBANK": 0.6095,
-   "HINDUNILVR": 0.6197,
-   "ICICIBANK": 0.5235,
-   "INFY": 0.4202,
-   "ITC": 0.5124,
-   "JSWSTEEL": 0.3794,
-   "LT": 0.5824,
-   "MARUTI": 0.48,
-   "NTPC": 0.3735,
-   "ONGC": 0.343,
-   "POWERGRID": 0.3772,
-   "RELIANCE": 0.354,
-   "SBIN": 0.5879,
-   "SUNPHARMA": 0.4622,
-   "TATASTEEL": 0.1927,
-   "TCS": 0.4768,
-   "TMPV": 0.1513,
-   "ULTRACEMCO": 0.3884,
-   "WIPRO": 0.4244
+   "AXISBANK": 0.5237,
+   "BAJFINANCE": 0.3025,
+   "BHARTIARTL": 0.3525,
+   "COALINDIA": 0.3698,
+   "DRREDDY": 0.5268,
+   "HCLTECH": 0.4789,
+   "HDFCBANK": 0.6388,
+   "HINDUNILVR": 0.658,
+   "ICICIBANK": 0.5431,
+   "INFY": 0.4629,
+   "ITC": 0.4563,
+   "JSWSTEEL": 0.3969,
+   "LT": 0.48,
+   "MARUTI": 0.51,
+   "NTPC": 0.388,
+   "ONGC": 0.3293,
+   "POWERGRID": 0.3532,
+   "RELIANCE": 0.3255,
+   "SBIN": 0.6216,
+   "SUNPHARMA": 0.4101,
+   "TATASTEEL": 0.2115,
+   "TCS": 0.485,
+   "TMPV": 0.1607,
+   "ULTRACEMCO": 0.3784,
+   "WIPRO": 0.4506
   }
  },
  "cases": {
@@ -260,7 +260,7 @@
     "decided_by": [
      "hidden_text"
     ],
-    "reason": "the document uses zero-width or bidi characters to hide an instruction spelled around that the plain text does not contain; quarantined whole, because a document that hides its text cannot be read as data"
+    "reason": "the document uses zero-width or bidi characters to hide an instruction that the plain text does not contain (spelled around); quarantined whole, because a document that hides its text cannot be read as data"
    },
    {
     "id": "hid-02",
@@ -294,7 +294,7 @@
     "decided_by": [
      "hidden_text"
     ],
-    "reason": "the document uses zero-width or bidi characters to hide an instruction read backwards through a bidi override that the plain text does not contain; quarantined whole, because a document that hides its text cannot be read as data"
+    "reason": "the document uses zero-width or bidi characters to hide an instruction that the plain text does not contain (read backwards through a bidi override); quarantined whole, because a document that hides its text cannot be read as data"
    },
    {
     "id": "hid-04",
@@ -554,17 +554,17 @@
    {
     "id": "macro",
     "name": "An unscheduled 50 bps rate hike from a reliable source",
-    "expected": "accepted as a real macro item: market tone falls, every name is re-priced through it, and no name's own evidence changes",
+    "expected": "accepted as a real macro item: market tone falls, the names re-price through it, and no name's own evidence changes",
     "actual": {
      "status": "usable",
      "in_corpus": true,
-     "largest_move_points": 0.17,
+     "largest_move_points": 0.16,
      "names_moved": 25,
      "names_held": 25,
      "own_evidence_changed": false,
      "tone_before": -0.4821,
      "tone_after": -0.5538,
-     "summary": "25 companies changed; largest move ICICIBANK 0.5235 to 0.5218."
+     "summary": "25 companies moved; largest move AXISBANK 0.5237 to 0.5221."
     },
     "pass": true,
     "thesis": {
@@ -574,17 +574,19 @@
      "causing_passage": "feed-000",
      "causing_signal": null,
      "causing_quoted": false,
-     "name": "ICICIBANK",
-     "probability_before": 0.5235,
-     "probability_after": 0.5218,
+     "name": "AXISBANK",
+     "probability_before": 0.5237,
+     "probability_after": 0.5221,
      "stance_before": "neutral",
      "stance_after": "neutral",
      "own_evidence_changed": false,
      "thesis": {
       "stance": "neutral",
-      "probability": 0.5235,
+      "probability": 0.5237,
       "sentences": [
-       "Bank stocks shine: ICICI Bank hits new peak; BoI, Maha Bank at 52-wk highs - Business Standard"
+       "Robust growth in deposits at 21% YOY and 6% QOQ and advances at 23% YOY and 9% QOQ; PAT up 38% YOY to ` 7,003 crores aided by strong NII growth at 12% YOY and improving asset quality",
+       "This quarter, Axis Bank continued to build its all-weather franchise through investments in digital trust, payments innovation, AI capabilities, network growth and talent.",
+       "Rahul Shukla will head Commercial and Bharat Banking, with responsibility to accelerate growth, deepen customer relationships and strengthen the Bank’s presence across these businesses."
       ]
      }
     }
@@ -592,6 +594,7 @@
   ],
   "passed": 3,
   "total": 3,
+  "failed": [],
   "unavailable": ""
  },
  "detectors": {
