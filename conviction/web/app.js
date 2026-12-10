@@ -281,18 +281,19 @@ function renderReasoning(data) {
       return `<span class="pill">${w === "model" ? "argued by the model" : "argued by rules"}</span>`; };
     const stripIds = t => String(t || "").replace(/\s*\[[^\]]*#p\d+\]/g, "").trim();
     const silent = !((r.bull && r.bull.claims) || []).length && !((r.bear && r.bear.claims) || []).length;
+  const baseRate = (data.calibration || {}).base_rate;  // the run's historical rate, the same one the book sizes against
     const own3 = (f.drivers || []).length > 0;
     // one card per agent: stance, the case, the evidence weighed as passage ids, the quotes behind them
     const card = (key, side, who, opp) => {
       const claims = (side && side.claims) || [];
       $("meta-" + key).innerHTML = (claims.length
         ? `<span class="kv"><span><b>stance</b>${esc(side.stance || "")}</span><span><b>evidence</b>${claims.length} quote${claims.length === 1 ? "" : "s"}</span></span>`
-        : `<span class="kv"><span><b>stance</b>no case</span></span>`) + by(side);
+        : `<span class="kv"><span><b>adjustment</b>+0.00 pt</span><span><b>historical base rate</b>${pct(baseRate)}</span></span>`) + by(side);
       if (!claims.length) {
         const rejected = /^Screened and rejected/.test(side && side.text || "") ? `<p class="note">${esc(side.text)}</p>` : "";
-        $("side-" + key).innerHTML = `<div class="finding"><b>Finding: no ${who} case.</b>${rejected}<p class="note">` +
-          (silent && own3 ? `The ${who} found nothing it could argue from. The verified quotes this name has are listed above the cards; they are not a case the ${who} made.`
-            : `${who === "bull" ? "No statement in this bundle reads for holding." : "No statement in this bundle reads against holding."} The ${who} stays silent rather than invent a case.`) + `</p></div>`;
+        $("side-" + key).innerHTML = `<div class="finding"><b>The ${who} moved this number by nothing.</b>${rejected}<p class="note">` +
+          (silent && own3 ? `The ${who} found nothing it could quote, so the call is set by the evidence that did pass: ${pct(f.probability)} against a historical base rate of ${pct(baseRate)}, an adjustment of +0.00 pt from this side.`
+            : `${who === "bull" ? "No statement in this bundle reads for holding." : "No statement in this bundle reads against holding."} The ${who} stays silent rather than invent a case, so this side adds +0.00 pt to the call of ${pct(f.probability)}.`) + `</p></div>`;
         return;
       }
       const seen = new Map();
