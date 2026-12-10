@@ -25,7 +25,8 @@
           --shadow:none; --scrim:rgba(0,0,0,.6); }
   * { box-sizing:border-box; }
   html { background:var(--bg); scroll-padding-top:calc(var(--hdr) + 16px); -webkit-text-size-adjust:100%; }
-  body { margin:0; font:400 15px/22px var(--sans); color:var(--ink); background:var(--bg); }
+  body { margin:0; font:400 15px/22px var(--sans); color:var(--ink); background:var(--bg); min-height:100vh; display:flex; flex-direction:column; }
+  main#main { flex:1 0 auto; width:100%; }
   a { color:var(--ink); text-decoration-color:var(--muted); text-underline-offset:3px; }
   a:hover { text-decoration-color:var(--ink); }
   code, .mono { font-family:var(--mono); font-size:12px; }
@@ -301,7 +302,7 @@
   #tourcard p { margin:0 0 12px; }
   #tourcard .tfoot { display:flex; gap:8px; align-items:center; }
   #tourcard .tfoot .sp { flex:1; color:var(--muted); font-size:13px; }
-  .site-footer { background:var(--hair); margin-top:24px; }
+  .site-footer { background:var(--hair); margin-top:auto; }
   .site-footer > .wrap { padding-top:40px; }
   .fgrid { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; padding:40px 0 24px; }
   .motif { display:block; width:66px; height:66px; margin-bottom:16px; }
