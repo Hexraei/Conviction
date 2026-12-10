@@ -85,14 +85,14 @@ function headingHelp() {
 
 // ---- tooltip ---------------------------------------------------------------------------------------------
 const tip = $("tip");
-let tipFor = null, tipTimer = 0;
+let tipFor = null, tipTimer = 0, tipAt = 0;
 function showTip(el) {
   const g = GLOSSARY[el.dataset.term];
   if (!g) return;
   clearTimeout(tipTimer);
   tip.innerHTML = `<b>${g[0]}</b>${g[1]}`;
   tip.hidden = false;
-  tipFor = el;
+  tipFor = el; tipAt = Date.now();
   el.setAttribute("aria-describedby", "tip");
   const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
   let left = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8);
@@ -114,18 +114,19 @@ document.addEventListener("scroll", hideTip, true);
 document.addEventListener("click", e => { // touch has no hover: a tap on a plain term opens its tip
   const el = termOf(e);
   if (!el) { hideTip(); return; }
-  if (el.matches("button, a")) { if (el.classList.contains("q-help")) { tipFor === el ? hideTip() : showTip(el); } return; }
+  if (el.matches("button, a")) { if (el.classList.contains("q-help")) { if (tipFor === el && Date.now() - tipAt > 600) hideTip(); else if (tipFor !== el) showTip(el); } return; }
   tipFor === el ? hideTip() : showTip(el);
 });
 
 // ---- theme switch ---------------------------------------------------------------------------------------
 function syncTheme() {
   const mode = root.getAttribute("data-theme-mode") || "light";
-  document.querySelectorAll("[data-theme-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeSet === mode)));
+  const dark = root.getAttribute("data-theme") === "dark", t = document.querySelector("[data-theme-toggle]");
+  if (t) { t.textContent = dark ? "Light" : "Dark"; t.setAttribute("aria-label", dark ? "Switch to the light theme" : "Switch to the dark theme"); }
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-theme-set]");
-  if (b && window.__setTheme) { window.__setTheme(b.dataset.themeSet); syncTheme(); }
+  const b = e.target.closest("[data-theme-toggle]");
+  if (b && window.__setTheme) { window.__setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); syncTheme(); }
 });
 
 // ---- the guided tour ---------------------------------------------------------------------------------------
@@ -133,15 +134,15 @@ const SEEN = "conviction.tour.v1";
 const STEPS = [
   {view: "forecast", sel: ".brand", title: "Welcome to Conviction", body: "This is a research desk for Indian stocks. It says how likely each one is to beat the index, and shows the exact quoted sentence behind every claim. This tour takes about a minute."},
   {view: "forecast", sel: "#chips", title: "What this run is", body: "These tags say what you are looking at: real NSE data or the offline test data, the date the data stops, and the forecast score. Hover any of them for a plain explanation."},
-  {view: "forecast", sel: "#strip", title: "From a filing to a number", body: "Four stages: documents come in, quotes are checked word for word, three readers argue, and the result is stress-tested. Each box shows a real count from this run."},
   {view: "forecast", sel: "#vcard", title: "The headline", body: "How many names clear the edge needed to be held, how much stays in cash, and the expected result. It is a paper portfolio: no orders are placed."},
+  {view: "forecast", sel: "#strip", title: "From a filing to a number", body: "Four stages: documents come in, quotes are checked word for word, three readers argue, and the result is stress-tested. Each box shows a real count from this run."},
   {view: "forecast", sel: "#certcard", title: "What no other forecast table has", body: "Certification. For the shortlisted names the desk tries fake evidence and reports how far each probability can be pushed. A small number means the call is hard to fake."},
   {view: "forecast", sel: "#fc", title: "The forecast table", body: "One row per company. Click a probability to read the argument behind it, or a passage id to see the exact source sentence. Column headings with a dotted underline explain themselves."},
   {view: "debate", sel: "#sec-reasoning .debate", title: "The debate", body: "A bull, a bear and a risk reader each argue from quoted sentences. The judge card shows the stance next to which side had more to argue from. Use the company picker above to switch name."},
   {view: "shock", sel: "#sec-shock .ctl", title: "Try a shock", body: "Add one item, such as a poisoned filing, and re-run the desk. The result shows what moved, or says the screen blocked it before any agent read it."},
   {view: "manipulation", sel: "#sec-manip", title: "How the screen scored", body: "Attacks we planted, what each detector caught, what it missed, and its false alarms. The limits are printed in full, because a screen that hides its false alarms is not believable."},
   {view: "evidence", sel: "#presets", title: "Attack it yourself", body: "These three buttons fill the form with the handbook's three events: a rate hike, a false fraud claim and a poisoned document. Pick one, then press the re-run button. The run can take a few minutes on this host."},
-  {view: "forecast", sel: "#theme-seg", title: "Make it comfortable", body: "Switch between light, dark or your system's setting. The Help page in the footer lists the keyboard shortcuts and explains every term. You can replay this tour from the footer at any time."},
+  {view: "forecast", sel: "#theme-seg", title: "Make it comfortable", body: "Switch between the light and dark themes. The Help page in the footer lists the keyboard shortcuts and explains every term. You can replay this tour from the footer at any time."},
 ];
 const card = $("tourcard"), hole = $("tourhole"), veil = $("tourveil");
 let step = -1, opener = null, startView = "forecast";
@@ -182,7 +183,7 @@ function endTour() {
   step = -1;
   card.hidden = true; hole.hidden = true; veil.hidden = true;
   try { localStorage.setItem(SEEN, "1"); } catch (e) { /* private mode */ }
-  $("tourban").hidden = true;
+  if ($("tourban")) $("tourban").hidden = true;
   goView(startView);
   if (opener && opener.isConnected) opener.focus({preventScroll: true});
 }
@@ -200,7 +201,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-tour]");
   if (!b) return;
   if (b.dataset.tour === "start") startTour(b);
-  else { try { localStorage.setItem(SEEN, "1"); } catch (err) { /* private mode */ } $("tourban").hidden = true; }
+  else { try { localStorage.setItem(SEEN, "1"); } catch (err) { /* private mode */ } if ($("tourban")) $("tourban").hidden = true; }
 });
 $("tour-btn").addEventListener("click", e => startTour(e.currentTarget));
 document.addEventListener("keydown", e => {
@@ -229,7 +230,7 @@ const TITLES = {forecast: "Forecast", debate: "Debate", shock: "Shock", certify:
 let firstView = true;
 document.addEventListener("conviction:view", e => {
   document.title = `${TITLES[e.detail] || "Conviction"} · Conviction`;
-  $("tourban").hidden = e.detail !== "forecast" || seen();
+  if ($("tourban")) $("tourban").hidden = e.detail !== "forecast" || seen();
   if (firstView) { firstView = false; return; }
   if (step >= 0) return; // the tour places its own focus
   scrollTo(0, 0);
@@ -256,7 +257,7 @@ function fillPages(d) {
   }
   $("gloss").innerHTML = Object.values(GLOSSARY).slice().sort((a, b) => a[0].localeCompare(b[0]))
     .map(([t, def]) => `<dt>${t}</dt><dd>${def}</dd>`).join("");
-  $("tourban").hidden = currentView() !== "forecast" || seen();
+  if ($("tourban")) $("tourban").hidden = currentView() !== "forecast" || seen();
 }
 document.addEventListener("conviction:data", e => { fillPages(e.detail); headingHelp(); annotate(); });
 

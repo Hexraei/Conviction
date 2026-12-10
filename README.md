@@ -120,7 +120,20 @@ On the rebuilt bundle the calibrated Brier score is 0.2675 against 0.25 for a co
 
 **What the forecast is worth, measured on held-out data.** We scored the desk's probability on 950 held-out calls over 19 months, 38 dates from 7 May 2025 to 2 November 2026, and again on 1,911 calls over 49 names. On both it shows no measurable skill. Its Brier score is 0.2534 against 0.2500 for a coin flip, a gap of 0.0034 with an interval of 0.0001 to 0.0069, so it is slightly worse than a coin flip rather than slightly better. Publishing the base rate on every call would have scored about 1 percent better on both samples. As a ranking score, where 0.5 is chance, it reads 0.4738 on the first sample and 0.4731 on the second, both below chance, with the larger sample's interval ending just under it. The reliability deciles are flat and do not rise: the eighth realised 0.435, the tenth 0.508.
 
-What the measurement found is that the mapping we had been serving was inverted, not merely flat. Its lowest decile predicted 0.250 and realised 0.557; its highest predicted 0.641 and realised 0.461. It pointed the wrong way with confidence. The recalibration removes that inversion and leaves a flat line, and it scores better than what we were serving: 0.2534 against 0.2679 on identical calls, a gap of 0.0145 whose interval excludes zero.
+What the measurement found is that the mapping we had been serving was inverted, not merely flat. Its lowest decile predicted 0.250 and realised 0.557; its highest predicted 0.641 and realised 0.461. It pointed the wrong way with confidence. The recalibration reduces that inversion and does not remove it: the buckets of the served probability still slope down, as the table below shows. It scores better than what we were serving: 0.2534 against 0.2679 on identical calls, a gap of 0.0145 whose interval excludes zero.
+
+The served probability, bucketed on the 300 out-of-sample walk-forward calls its Brier score is computed on (2026-05-18 to 2026-10-26, from `conviction/band.py`; the interval is a Wilson 90% interval and is withheld below 20 calls):
+
+| Bucket | Calls | Hits | Observed hit rate | 90% interval |
+|---|---|---|---|---|
+| 0.20-0.30 | 10 | 6 | 60.0% | too few calls |
+| 0.30-0.40 | 81 | 44 | 54.3% | 45.2% to 63.1% |
+| 0.40-0.50 | 137 | 55 | 40.1% | 33.5% to 47.2% |
+| 0.50-0.60 | 60 | 19 | 31.7% | 22.8% to 42.2% |
+| 0.60-0.70 | 11 | 1 | 9.1% | too few calls |
+| 0.70-0.80 | 1 | 0 | 0.0% | too few calls |
+
+The observed rate falls as the stated probability rises, so the probability is not ordered the right way on these calls. That is the reason for the "no measurable skill" reading above, and the served bundle does not print this band beside each forecast.
 
 Read plainly, the number on this page is not a forecast with an edge. It is a score whose worst defect we found and removed, and it is measured honestly enough to show that removing the defect did not make it skillful. It is printed because the desk's reasoning has to end somewhere a reader can check, not because it predicts.
 

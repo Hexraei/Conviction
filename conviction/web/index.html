@@ -102,6 +102,8 @@
   .wraptable tbody th { white-space:normal; overflow:visible; text-overflow:clip; }
   #ct tbody th { font-weight:400; }
   .wraptable td, .wraptable tbody th { height:auto; padding-top:8px; padding-bottom:8px; vertical-align:top; }
+  main:focus { outline:none; }
+  #fc.nomove .c-delta { display:none !important; }
   .sortbtn { all:unset; cursor:pointer; display:inline-flex; gap:4px; align-items:center; color:inherit; }
   .sortbtn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
   .sortbtn i { font-style:normal; opacity:0; font-size:10px; }
@@ -113,6 +115,8 @@
   .bar.above > i { background:var(--accent); } .bar.below > i { background:var(--muted); }
   .bar > b { position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:var(--ink); }
   .qc { display:flex; gap:8px; align-items:center; min-width:0; }
+  #fc .qc { flex-wrap:wrap; row-gap:2px; }
+  #fc .qc .q { flex:1 1 100%; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
   .q { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:0 1 auto; }
   button, .lnk { font:inherit; cursor:pointer; }
   .lnk { background:none; border:0; padding:0; color:var(--ink); text-align:left; text-decoration:underline;
@@ -377,11 +381,7 @@
     <div class="tools">
       <button class="act" type="button" id="retry" hidden>Retry</button>
       <button class="ghost" type="button" id="tour-btn" aria-haspopup="dialog">Take the tour</button>
-      <div class="seg" role="group" aria-label="Colour theme" id="theme-seg">
-        <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span></button>
-        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark</span></button>
-        <button type="button" data-theme-set="system" aria-pressed="false" aria-label="Match my system theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>Auto</span></button>
-      </div>
+      <button class="ghost" type="button" id="theme-seg" data-theme-toggle aria-label="Switch to the dark theme">Dark</button>
     </div>
   </div>
   <div class="wrap">
@@ -397,16 +397,11 @@
   </div>
 </header>
 <!--NOSCRIPT-->
-<main id="main">
-  <div id="tourban" hidden>
-    <p><b>New here?</b> A one-minute tour shows what each part of this page is for and how to try an attack yourself.</p>
-    <button class="act" type="button" data-tour="start">Take the tour</button>
-    <button class="ghost" type="button" data-tour="dismiss">Not now</button>
-  </div>
+<main id="main" tabindex="-1">
   <section id="sec-verdict" data-tab="forecast" aria-label="Verdict">
-    <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
-    <p class="note" id="strip-note">The screen's measured misses, and the rest of its limits, are on the Data and limits tab.</p>
     <div class="vcard" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
+    <ol class="strip" id="strip" aria-label="From a filing to a number"></ol>
+    <p class="note" id="strip-note">The screen's measured misses, and the rest of its limits, are on the <a href="#data">Data sources and limits</a> page.</p>
     <div class="certcard" id="certcard" aria-live="polite"></div>
     <div class="hero-chart" id="hero-chart" aria-live="polite"></div>
     <div class="cal-dots" id="cal-dots" aria-live="polite"></div>
@@ -415,7 +410,7 @@
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast</h2>
     <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days. Click a probability to read the argument behind it, or a passage id to see the exact sentence it rests on.</p>
-    <p class="correction" id="correction">An earlier version of this page carried a calibration that was inverted: it gave its highest probabilities to the names that resolved worst. We found it by scoring the desk against its own history, fixed it, and the figure above is the corrected one. On 950 held-out calls the corrected score shows no measurable skill, and on this sample it scores slightly worse than a coin flip rather than slightly better.</p>
+    <p class="correction" id="correction">An earlier version of this page carried a calibration that was inverted: it gave its highest probabilities to the names that resolved worst. We found it by scoring the desk against its own history and recalibrated it. That reduced the inversion and did not remove it, and the figure above is the recalibrated one. On 950 held-out calls the corrected score shows no measurable skill, and on this sample it scores slightly worse than a coin flip rather than slightly better.</p>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
       <colgroup><col style="width:48px"><col style="width:144px"><col class="c-sector" style="width:184px"><col style="width:96px"><col class="c-delta" style="width:104px"><col style="width:88px"><col style="width:80px"><col style="width:64px"><col style="width:128px"><col class="c-ev"></colgroup>
@@ -474,6 +469,7 @@
       <button class="act" type="button" id="shock-run">Run shock</button>
     </div>
     <p id="shock-summary" class="hot" aria-live="polite"></p>
+    <p class="note" id="shock-stamp"></p>
     <p class="note" id="shock-tone"></p>
     <p id="shock-bound" class="bound" hidden></p>
     <div class="cards" id="shock-docs"></div>
@@ -506,7 +502,7 @@
   </section>
 
   <section id="sec-manipulation" data-tab="evidence">
-    <h2>Manipulation screen</h2>
+    <h2>Evidence</h2>
     <p class="lede">What the screen did to the real documents in this run. How it performs against test attacks is on the Manipulation tab.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Manipulation screen, scrollable">
     <table id="man" class="wraptable" aria-label="Manipulation screen"><thead><tr><th scope="col" class="w160">Finding</th><th scope="col" class="w200">Documents</th><th scope="col" class="w200">Action</th><th scope="col">Why</th></tr></thead><tbody></tbody></table>

@@ -105,7 +105,7 @@ function renderHonesty(d) {
   // The run bar says what the run is, in the same words as the footer. A missing value reads as a dash.
   $("chips").innerHTML = chip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive ? "up" : "amber") +
     chip(d.as_of ? "cutoff " + dayMonth(d.as_of) : "cutoff \u2013", "muted") +
-    chip(b.calibrated == null ? "Brier \u2013" : "Brier " + f4(b.calibrated), "muted");
+    chip(b.calibrated == null ? "Brier \u2013" : "Brier " + f4(b.calibrated) + ", coin flip " + f4(b.coin_flip_0_5), "muted");
   $("sub").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why.`;
   // findings are counted per document; "kept out" is only the ones whose action took the document or a passage out of the evidence
   const fnd = ((d.screening || {}).findings || []);
@@ -175,10 +175,11 @@ function renderTable(d) {
       [`<td class="c-ev">`, ev]];
     return `<tr${sel === f.company ? ' class="sel"' : ""}>` + cells.map(([open, inner]) => open + inner + (open.startsWith("<th") ? "</th>" : "</td>")).join("") + "</tr>";
   }).join("");
+  $("fc").classList.toggle("nomove", !d.forecasts.some(f => moveText(f.company, f.probability)));  // an empty Move column is hidden until a run moves something
   document.querySelectorAll("#fc thead th[data-sort]").forEach(th => {
     const on = th.dataset.sort === SORT.key;
     th.setAttribute("aria-sort", on ? (SORT.dir > 0 ? "ascending" : "descending") : "none");
-    th.querySelector("i").textContent = on ? (th.getAttribute("aria-sort") === "ascending" ? "▲" : "▼") : "▼";
+    th.querySelector("i").textContent = on ? (th.getAttribute("aria-sort") === "ascending" ? "▲" : "▼") : "";
   });
   $("sort-pick").value = SORT.key;
 }
@@ -194,7 +195,7 @@ function initSort() {
     const key = SORT_COLS[[...th.classList].find(c => c.startsWith("c-"))];
     if (!key) return;
     th.dataset.sort = key;
-    th.innerHTML = `<button type="button" class="sortbtn" data-sortkey="${key}">${th.textContent}<i aria-hidden="true">▼</i></button>`;
+    th.innerHTML = `<button type="button" class="sortbtn" data-sortkey="${key}">${th.textContent}<i aria-hidden="true"></i></button>`;
   });
   $("sort-pick").innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   $("sort-pick").onchange = () => { SORT.key = $("sort-pick").value; SORT.dir = NUMERIC.includes(SORT.key) ? -1 : 1; renderTable(DATA); };
@@ -430,6 +431,15 @@ const SHOCK_IDS = {summary: "shock-summary", bound: "shock-bound", tone: "shock-
                    docs: "shock-docs", cos: "shock-cos", note: "shock-note"};
 const FEED_IDS = {summary: "feed-summary", bound: "feed-bound", tone: "feed-tone",
                   docs: "feed-docs", cos: "feed-cos", note: "feed-note"};
+// the shock panel says what it is showing and when: a precomputed example, or a run that just happened
+function stampShock(kind) {
+  const el = $("shock-stamp");
+  if (!el) return;
+  const at = new Date().toLocaleTimeString();
+  el.textContent = kind === "live" ? `Run on this server at ${at}.`
+    : kind === "pressed" ? `Precomputed in the committed bundle (generated ${DATA.generated_at || "at an unknown time"}), shown again at ${at} when you pressed Run shock. It is the same stored result each time.`
+    : `A precomputed example from the committed bundle (generated ${DATA.generated_at || "at an unknown time"}). Nothing has been run yet: press Run shock.`;
+}
 function renderShock(r, ids = SHOCK_IDS) {
   // the summary is written by the shock library in lower-case clauses; sentence case it for the page
   $(ids.summary).textContent = sentenceCase(r.summary);
@@ -482,7 +492,7 @@ async function runShock() {
   const say = t => { $("shock-summary").textContent = t; };
   const stored = (DATA.shocks || {})[preset];
   // The three handbook shocks are precomputed, so the hosted page never needs a server route.
-  if (stored && !company) { renderShock(stored); return; }
+  if (stored && !company) { renderShock(stored); stampShock("pressed"); return; }
   const LOCAL = "Custom shocks run locally (python3 -m conviction serve) and are not available on the hosted demo, " +
                 "which shows the three handbook shocks only.";
   if (window.__STATIC__) { say(stored ? LOCAL : ((DATA.shocks || {}).unavailable || LOCAL)); return; }
@@ -493,7 +503,7 @@ async function runShock() {
     if (!resp.ok || !type.includes("json")) { say(resp.status === 404 || !type.includes("json") ? LOCAL : "shock failed"); return; }
     const out = await resp.json();
     if (out.error) { say(out.error); return; }
-    renderShock(out);
+    renderShock(out); stampShock("live");
   } catch (e) { say(LOCAL); }
 }
 
@@ -702,7 +712,7 @@ function renderEvidence(d) {
     return row([`<span class="flag">${esc(KIND_WORDS[f.kind] || f.kind.replace(/_/g, " "))}</span>`,
                 esc(docs), chip(ACTION_WORDS[f.action] || f.action, f.action === "flagged" ? "amber" : ""), `${esc(f.reason)}${text}`]);
   }).join("") || `<tr><td colspan=4>The screen held no document out of this run's feed. How it does against test attacks is on the <a href="#manipulation">Manipulation tab</a>.</td></tr>`;
-  $("cit").textContent = `${d.citations.counts.verified} claims verified verbatim against their passage; ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
+  $("cit").textContent = `${d.citations.counts.verified} claims verified verbatim against their passage (${d.citations.counts.distinct} distinct quotes: ${d.citations.counts.duplicates_collapsed} claims quote a passage another claim already quotes); ${d.citations.counts.blocked} blocked for lack of a verifiable source.`;
   const caught = d.caught || {findings: [], passages: []};
   const html = [];
   caught.findings.forEach(f => html.push(
@@ -747,7 +757,7 @@ function renderCitations(data) {
         `<button type="button" class="lnk mono" data-q="${reg(c)}">${esc(c.passage_id)}</button><br><span class="note">characters ${esc(c.span[0])}–${esc(c.span[1])}</span>`,
         `${link}<br><span class="note">${esc((c.fetched_at || "").slice(0, 16).replace("T", " "))}</span>`]);
     }).join("");
-    $("cit-summary").textContent = `${data.citations.counts.verified} claims verified, ${data.citations.counts.blocked} blocked for want of a verifiable source.`;
+    $("cit-summary").textContent = `${data.citations.counts.verified} claims verified (${data.citations.counts.distinct} distinct quotes), ${data.citations.counts.blocked} blocked for want of a verifiable source.`;
   };
   picker.onchange = () => { SHOW_ALL = false; show(picker.value); };
   $("cit-all").onclick = () => { SHOW_ALL = !SHOW_ALL; show(picker.value); };
@@ -933,7 +943,7 @@ async function load() {
   renderPlain(d);
   renderEvidence(d);
   renderDrills(d.drills);
-  if (d.shocks && d.shocks.poison) renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison);
+  if (d.shocks && d.shocks.poison) { renderShock(d.shocks[$("shock-preset").value] || d.shocks.poison); stampShock("example"); }
   else runShock();
   const names = $("f-companies");
   if (names) names.innerHTML = (d.forecasts || []).map(f =>
