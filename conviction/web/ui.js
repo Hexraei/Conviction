@@ -229,13 +229,13 @@ const TITLES = {forecast: "Forecast", debate: "Debate", shock: "Shock", certify:
   manipulation: "Manipulation", how: "How it works", data: "Data sources and limits", help: "Help and accessibility"};
 let firstView = true;
 document.addEventListener("conviction:view", e => {
-  document.title = `${TITLES[e.detail] || "Conviction"} · Conviction`;
+  document.title = e.detail === "home" ? "Conviction: a research desk for Indian equities" : `${TITLES[e.detail] || "Conviction"} · Conviction`;
   if ($("tourban")) $("tourban").hidden = e.detail !== "forecast" || seen();
   if (firstView) { firstView = false; return; }
   if (step >= 0) return; // the tour places its own focus
   scrollTo(0, 0);
   const h = [...document.querySelectorAll("main > section")].find(s => s.style.display !== "none");
-  const head = h && h.querySelector("h2");
+  const head = h && e.detail !== "home" && h.querySelector("h2");
   if (head) { head.tabIndex = -1; head.focus({preventScroll: true}); }
 });
 const seen = () => { try { return localStorage.getItem(SEEN) === "1"; } catch (e) { return false; } };
@@ -269,3 +269,16 @@ $("chips").setAttribute("role", "group");
 syncTheme();
 headingHelp();
 annotate();
+
+// Stacked tables: below 700px a row is one block and each cell carries its column name (the CSS prints it).
+function labelStacked(table) {
+  const heads = [...table.querySelectorAll("thead th")].map(h => (h.querySelector(".sortbtn") || h).textContent.replace(/[▲▼]/g, "").trim());
+  table.querySelectorAll("tbody tr").forEach(tr => {
+    let i = 0;
+    [...tr.children].forEach(c => { if (heads[i] && c.colSpan < 2) c.dataset.label = heads[i]; i += c.colSpan || 1; });
+  });
+}
+document.querySelectorAll("table.stack").forEach(t => {
+  labelStacked(t);
+  new MutationObserver(() => labelStacked(t)).observe(t.tBodies[0], {childList: true});
+});

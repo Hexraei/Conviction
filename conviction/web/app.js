@@ -855,7 +855,7 @@ $("drawer").addEventListener("keydown", e => {
 });
 
 // ---- views ------------------------------------------------------------------------
-const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence", "manipulation", "how", "data", "help"];
+const VIEWS = ["home", "forecast", "debate", "shock", "certify", "plain", "evidence", "manipulation", "how", "data", "help"];
 function showView(view, only) {
   if (!VIEWS.includes(view)) view = "forecast";
   document.querySelectorAll("#tabs a").forEach(a => {
@@ -864,6 +864,7 @@ function showView(view, only) {
   document.querySelectorAll("main > section").forEach(el => {
     el.style.display = el.dataset.tab === view && (!only || el.id === only) ? "" : "none";
   });
+  document.body.dataset.view = view;
   closeDrawer();
   closePanel(false);
   document.dispatchEvent(new CustomEvent("conviction:view", {detail: view}));
@@ -871,7 +872,7 @@ function showView(view, only) {
 function route() {
   const q = new URLSearchParams(location.search).get("view");
   const sec = q ? $("sec-" + q) : null;
-  if (sec) showView(sec.dataset.tab, sec.id); else showView(location.hash.replace("#", ""));
+  if (sec) showView(sec.dataset.tab, sec.id); else showView(location.hash.replace("#", "") || "home");
 }
 window.addEventListener("hashchange", route);
 document.addEventListener("click", e => {
@@ -912,6 +913,7 @@ function showFailure(msg) {
   $("fc").querySelector("tbody").innerHTML = `<tr><td colspan="10" style="white-space:normal"><b>The desk is not answering.</b> ${esc(msg)} Use Retry above.</td></tr>`;
   $("vcard").innerHTML = '<p class="note">No verdict yet: the run did not load.</p>';
   $("retry").hidden = false;
+  document.dispatchEvent(new CustomEvent("conviction:fail"));
 }
 // loading state: twelve rows at the final height, so nothing shifts when the run arrives
 function skeleton() {

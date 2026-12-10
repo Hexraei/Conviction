@@ -191,6 +191,7 @@ def _inline_script(html: str, data: dict) -> str:
         ("theme.js", ""),
         ("vendor/echarts.js", " defer"),
         ("charts.js", " defer"),
+        ("home.js", module),
         ("manipulation.js", module),
         ("ui.js", module),
     ):
