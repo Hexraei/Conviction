@@ -2,6 +2,10 @@
 // by conviction/export.py for the static snapshot. Keeping it out of the page is what lets
 // the content security policy say script-src 'self' instead of pinning a hash.
 const $ = id => document.getElementById(id);
+// How long a judge's re-run takes, said once. A measured figure in the bundle wins; the fallback
+// is the one place to edit when no bundle carries it.
+const RERUN_FALLBACK = "several minutes";
+const rerunTime = d => { const s = d && d.timing && d.timing.rerun_seconds; return Number.isFinite(s) ? `about ${Math.round(s)} seconds` : RERUN_FALLBACK; };
 const pct = v => (v*100).toFixed(1) + "%";
 const f2 = v => (v == null ? "" : Number(v).toFixed(2));
 const f4 = v => (v == null ? "" : Number(v).toFixed(4));
@@ -828,7 +832,7 @@ async function load() {
   else if (DATA && DATA.forecasts) PREV = Object.fromEntries(DATA.forecasts.map(f => [f.company, f.probability]));
   DATA = d;
   document.dispatchEvent(new CustomEvent("conviction:data", {detail: d})); // the tooltips, tour and pages read the run from here
-  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names runs in the background and can take several minutes on this free host.`;
+  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names runs in the background and takes ${rerunTime(d)} on this free host.`;
   if (window.__STATIC__) {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
@@ -956,7 +960,7 @@ async function submitFeed(e) {
   $("feed-result").hidden = false;
   const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
-  $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names means running the analysis again with your item added to the corpus. It runs in the background and this page checks on it every two seconds. It can take several minutes on this free host, longer if the host has gone cold.`;
+  $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names means running the analysis again with your item added to the corpus. It runs in the background and this page checks on it every two seconds. It takes ${rerunTime(DATA)} on this free host, longer if the host has gone cold.`;
   const wait = (state) => { $("feed-wait").textContent = `${state || "Working"} \u00b7 running for ${Math.floor((Date.now() - started) / 1000)} s`; };
   wait("Starting");
   const tick = setInterval(() => wait(), 1000); // the clock is real elapsed time; the job reports a status, not per-name progress
