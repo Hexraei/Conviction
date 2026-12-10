@@ -30,7 +30,6 @@ FEATURE_WEIGHTS = {
 }
 
 MACRO_TILT = 0.45  # share of the macro tone added to every company's score
-PLATT_SLOPE_FLOOR = 0.2  # smallest slope the calibration grid can pick
 
 
 def index_label(manifest: dict | None) -> str:
@@ -282,7 +281,7 @@ def fit_platt(pairs: Sequence[tuple[float, int]]) -> dict:
         a, b = 0.9, 0.0
         return {"a": a, "b": b, "n": len(pairs), "fitted": False}
     best = (float("inf"), 0.9, 0.0)
-    a = PLATT_SLOPE_FLOOR
+    a = 0.2
     while a <= 2.01:
         b = -1.5
         while b <= 1.51:
@@ -297,11 +296,11 @@ def fit_platt(pairs: Sequence[tuple[float, int]]) -> dict:
         "n": len(pairs),
         "fitted": True,
         "brier": round(best[0], 4),
-        "slope_floor": PLATT_SLOPE_FLOOR,
+        "slope_floor": 0.2,
         "note": (
-            f"slope is floored at {PLATT_SLOPE_FLOOR} so a score with no measurable skill still "
-            "produces a differentiated call instead of collapsing every name to 50%; the Brier "
-            "numbers above show what that floor costs on the visible history"
+            "slope is floored at 0.2 so a score with no measurable skill still produces a "
+            "differentiated call instead of collapsing every name to 50%; the Brier numbers "
+            "above show what that floor costs on the visible history"
         ),
     }
 
