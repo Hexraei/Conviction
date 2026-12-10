@@ -29,6 +29,8 @@ const sentenceCase = t => String(t || "").replace(/(^|[.!?] )([a-z])/g, (m, a, b
 const DASH = '<span class="dash" aria-label="no value">\u2013</span>';
 const GLYPH = {up: "\u25B2", down: "\u25BC"};
 // A change is never colour alone: a triangle and a sign carry it, colour only agrees.
+// restart a CSS animation on an element that is already on the page
+const replay = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 function delta(v, text) {
   if (v == null || Number.isNaN(Number(v))) return DASH;
   const dir = v > 0 ? "up" : v < 0 ? "down" : "flat";
@@ -220,10 +222,10 @@ function renderVerdict(d) {
   const k = (value, label) => `<div class="vk">${value}<span class="cap">${label}</span></div>`;
   const held = pf.holdings.length;
   $("vcard").innerHTML = `<div class="vtext">` +
-    `<p class="vhead vmain"><span class="num">${held} of ${esc(n)}</span> <span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge</span></p>` +
-    `<div class="vkeys">` + k(`<span class="num">${pct(pf.cash_weight)}</span>`, "cash") +
-    k(delta(ex, signed(ex)), "expected excess over the horizon") +
-    k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
+    `<p class="vhead vmain"><span class="num cu">${held} of ${esc(n)}</span> <span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge</span></p>` +
+    `<div class="vkeys">` + k(`<span class="num cu">${pct(pf.cash_weight)}</span>`, "cash") +
+    k(delta(ex, signed(ex)).replace('class="num ', 'class="num cu '), "expected excess over the horizon") +
+    k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)).replace('class="num ', 'class="num cu '), "estimated worst dip") + `</div>` +
     `<p class="vsay">${held ? `The book holds ${held} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash. Paper only, no real orders.`
       : `No name clears the edge, so the whole book is cash. Paper only, no real orders.`}</p>` +
     skillLine(c, none, none) +
@@ -243,9 +245,9 @@ function skillLine(c, none) {
 function tilesHtml(d, pf) {
   const held = new Map((pf.holdings || []).map(h => [h.company, h.weight]));
   const fs = d.forecasts || [];
-  const li = fs.map(f => {
+  const li = fs.map((f, idx) => {
     const w = held.get(f.company), on = w != null, p = f.probability == null ? "\u2013" : (f.probability * 100).toFixed(1) + "%";
-    return `<li><button type="button" class="tile${on ? " held" : ""}" data-company="${esc(f.company)}" aria-label="${esc(f.company)}, ${p}, ${on ? "held at " + pct(w) : "not held"}">` +
+    return `<li style="--i:${idx}"><button type="button" class="tile${on ? " held" : ""}" data-company="${esc(f.company)}" aria-label="${esc(f.company)}, ${p}, ${on ? "held at " + pct(w) : "not held"}">` +
       `<b>${esc(f.company)}</b><span>${p}</span></button></li>`;
   }).join("");
   return `<figure class="book"><ul class="tiles" aria-label="Every name, strongest first. Filled tiles are held in the paper book.">${li}</ul>` +
@@ -367,7 +369,7 @@ function renderReasoning(data) {
   const show = code => {
     const f = byCode[code] || {};
     const r = f.reasoning || {bull: {}, bear: {}, risk: {}, judge_reason: ""};
-    $("verdict").innerHTML = `<span class="big">${f.probability == null ? "" : (f.probability * 100).toFixed(1) + "%"}</span>` +
+    $("verdict").innerHTML = `<span class="big cu">${f.probability == null ? "" : (f.probability * 100).toFixed(1) + "%"}</span>` +
       `<span class="vwho"><b>${esc(code)}</b><span>${esc(f.sector || "")}</span></span>` +
       `<span class="vst ${esc(r.stance || "")}">${esc(r.stance || "")}</span>`;
     const bl = $("band-line"), bd = f.band;
@@ -431,6 +433,7 @@ function renderReasoning(data) {
     const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
     $("judge-line").innerHTML = `<div class="jleft"><p class="jsay">${esc(band)}</p>${bal}<p class="jsay">${balance}</p></div>` +
       `<dl class="jnotes">${row(`Judge's note (${r.argued_by === "model" ? "model" : "rules"})`, r.judge_note)}${row("Moved by", r.moved_by_claim)}${row("What would change its mind", r.change_my_mind)}</dl>`;
+    ["card-bull", "card-bear", "card-risk", "judge"].forEach(id => replay($(id), "popin"));
     const box = $("debate-empty");
     box.hidden = !silent;
     if (silent) {
@@ -479,6 +482,7 @@ function renderShock(r, ids = SHOCK_IDS) {
   const docs = r.documents || [];
   const nBlocked = docs.filter(x => x.status !== "usable").length, nUnv = docs.filter(x => x.status === "usable" && unverified(x)).length;
   const counts = docs.length ? `<p class="note">${docs.length - nBlocked} admitted (${nUnv} of them unverified), ${nBlocked} blocked or quarantined.</p>` : "";
+  if (ids === SHOCK_IDS) [ids.summary, ids.docs, ids.tone].forEach(id => replay($(id), "popin"));
   $(ids.docs).innerHTML = counts + docs.map(x => {
     const kept = x.status !== "usable";
     const item = (r.shock || []).find(z => z.title === x.title || z.doc_id === x.doc_id);
@@ -551,7 +555,7 @@ function renderCertify(d) {
   $("cert-lead").innerHTML = `<dl class="certkeys">` +
     `<div><dt>Honest</dt><dd>The probability on the real feed.</dd></div>` +
     `<div><dt>Certified</dt><dd>The lowest probability under any cheap fake that gets past the screen. The book is sized on this number.</dd></div>` +
-    `<div class="fr"><dt>Fragility</dt><dd>The gap between the two. Smaller means harder to fake.</dd><p class="frv"><span class="num">${lo}</span> to <span class="num">${hi}</span> pt<span class="frs"> across ${c.companies.length} names</span></p></div></dl>` +
+    `<div class="fr"><dt>Fragility</dt><dd>The gap between the two. Smaller means harder to fake.</dd><p class="frv"><span class="num cu">${lo}</span> to <span class="num cu">${hi}</span> pt<span class="frs"> across ${c.companies.length} names</span></p></div></dl>` +
     (widest ? `<p class="widest"><b>Widest gap: ${esc(worst.company)}, ${(worst.fragility * 100).toFixed(2)} pt.</b>${widest.replace(/^ The widest, [^']*'s [\d.]+ pt, is/, " It is")}</p>` : "");
   $("cert").querySelector("tbody").innerHTML = c.companies.map(x => row([
     `<button type="button" class="lnk" data-cert="${esc(x.company)}"><b>${esc(x.company)}</b></button>`, pct(x.honest), pct(x.certified),
@@ -858,6 +862,7 @@ function renderCitations(data) {
         `<button type="button" class="lnk mono" data-q="${reg(c)}">${esc(c.passage_id)}</button><br><span class="note">characters ${esc(c.span[0])}–${esc(c.span[1])}</span>`,
         `${link}<br><span class="note">${esc((c.fetched_at || "").slice(0, 16).replace("T", " "))}</span>`]);
     }).join("");
+    replay($("ct").tBodies[0], "swap");
     $("cit-summary").textContent = `${data.citations.counts.verified} claims verified (${data.citations.counts.distinct} distinct quotes), ${data.citations.counts.blocked} blocked for want of a verifiable source.`;
   };
   picker.onchange = () => { SHOW_ALL = false; show(picker.value); };

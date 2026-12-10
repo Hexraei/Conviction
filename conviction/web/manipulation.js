@@ -162,7 +162,7 @@ function render(d, dc, ss) {
   const first = [...new Set(pick)], rest = cs.filter(x => !first.includes(x));
   const limits = d.limits.slice();
   if (!limits.some(l => /pdf/i.test(l))) limits.push("Tricks in how a PDF is drawn, such as white text or text placed off the page, can only be checked on documents we fetch and parse ourselves. A PDF we did not fetch has not been checked for them.");
-  const fig = (v, label, bad) => `<div class="fig${bad ? " bad" : ""}"><b>${n(v)}</b><span>${label}</span></div>`;
+  const fig = (v, label, bad) => `<div class="fig${bad ? " bad" : ""}"><b class="cu">${n(v)}</b><span>${label}</span></div>`;
   root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2>` +
     `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
     `<div class="figs" role="group" aria-label="${esc(headline)}">` +

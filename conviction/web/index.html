@@ -749,6 +749,37 @@
   main .lede { font-size:18px; line-height:27px; max-width:68ch; margin-bottom:20px; }
   #sec-portfolio details.sub { margin-top:24px; border-top:1px solid var(--hair); } #sec-portfolio details.sub > summary { padding:14px 0; }
   #sec-portfolio details.sub > summary h3 { display:inline; margin:0; padding:0; border:0; font:600 20px/26px var(--serif); }
+  /* motion: one system. Each tab arrives in order; figures count; bars grow; folds open; theme eases. All of it off under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+    @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes tilein { from { opacity:0; transform:scale(.94); } to { opacity:1; transform:none; } }
+    @keyframes foldin { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+    @keyframes cardin { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
+    [data-enter]:not(.panel) > * { animation:enter 380ms var(--ease) both; }
+    [data-enter]:not(.panel) > :nth-child(2) { animation-delay:50ms; } [data-enter]:not(.panel) > :nth-child(3) { animation-delay:100ms; }
+    [data-enter]:not(.panel) > :nth-child(4) { animation-delay:150ms; } [data-enter]:not(.panel) > :nth-child(5) { animation-delay:200ms; }
+    [data-enter]:not(.panel) > :nth-child(n+6) { animation-delay:250ms; }
+    [data-enter] tbody tr, [data-enter] .hold, [data-enter] .qcard, [data-enter] .gen, [data-enter] .suite { animation:enter 340ms var(--ease) both; }
+  [data-enter] tbody tr:nth-child(1) { animation-delay:88ms; }
+  [data-enter] tbody tr:nth-child(2) { animation-delay:116ms; }
+  [data-enter] tbody tr:nth-child(3) { animation-delay:144ms; }
+  [data-enter] tbody tr:nth-child(4) { animation-delay:172ms; }
+  [data-enter] tbody tr:nth-child(5) { animation-delay:200ms; }
+  [data-enter] tbody tr:nth-child(6) { animation-delay:228ms; }
+  [data-enter] tbody tr:nth-child(7) { animation-delay:256ms; }
+  [data-enter] tbody tr:nth-child(8) { animation-delay:284ms; }
+  [data-enter] tbody tr:nth-child(9) { animation-delay:312ms; }
+  [data-enter] tbody tr:nth-child(10) { animation-delay:340ms; }
+    details[open] > :not(summary) { animation:foldin 240ms var(--ease) both; }
+    .lim > i, .split > i, .bal i, .frag .bar > i { transform-origin:left center; animation:grow 650ms var(--ease) both; }
+    .tile { animation:tilein 380ms var(--ease) both; animation-delay:calc(var(--i, 0) * 18ms); }
+    .popin { animation:enter 400ms var(--ease) both; }
+    #tourhole { transition:left 300ms var(--ease), top 300ms var(--ease), width 300ms var(--ease), height 300ms var(--ease); }
+    #tourcard:not([hidden]) { animation:cardin 240ms var(--ease) both; }
+    nav a { transition:color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease); }
+    html.theming, html.theming *, html.theming *::before, html.theming *::after { transition:background-color 260ms ease, color 260ms ease, border-color 260ms ease, fill 260ms ease !important; }
+  }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }

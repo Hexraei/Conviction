@@ -127,7 +127,10 @@ function syncTheme() {
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-theme-toggle]");
-  if (b && window.__setTheme) { window.__setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); syncTheme(); }
+  if (b && window.__setTheme) {
+    root.classList.add("theming"); setTimeout(() => root.classList.remove("theming"), 360); // colours ease across instead of jumping
+    window.__setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); syncTheme();
+  }
 });
 
 // ---- the guided tour ---------------------------------------------------------------------------------------
@@ -235,6 +238,7 @@ let firstView = true;
 document.addEventListener("conviction:view", e => {
   document.title = e.detail === "home" ? "Conviction: a research desk for Indian equities" : `${TITLES[e.detail] || "Conviction"} · Conviction`;
   if ($("tourban")) $("tourban").hidden = e.detail !== "forecast" || seen();
+  enterView(e.detail);
   if (firstView) { firstView = false; return; }
   if (step >= 0) return; // the tour places its own focus
   scrollTo(0, 0);
@@ -383,3 +387,40 @@ const SHOCK_HINT = {
   macro: "An unscheduled rate hike that shifts the whole market tone, not one name.",
 };
 if ($("shock-preset")) $("shock-preset").addEventListener("change", e => { $("shock-hint").textContent = SHOCK_HINT[e.target.value] || ""; });
+
+// ---- motion ---------------------------------------------------------------------------------------------------
+// One entrance per tab: its blocks arrive in order, its table rows follow, and its key figures count up.
+// Everything here is switched off by prefers-reduced-motion (the CSS is inside a no-preference query, and counts check it).
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el) {
+  if (el.dataset.cu || !el.getClientRects().length) return; // not on screen yet: the tab's entrance will run it
+  el.dataset.cu = "1";
+  if (calm()) return;
+  const text = el.textContent, m = /^(\D*?)(\d[\d,]*\.?\d*)(.*)$/s.exec(text);
+  if (!m) return;
+  const dec = (m[2].split(".")[1] || "").length, comma = m[2].includes(","), to = parseFloat(m[2].replace(/,/g, ""));
+  if (!Number.isFinite(to)) return;
+  const fmt = v => { const t = v.toFixed(dec); if (!comma) return t; const [i, f] = t.split("."); return Number(i).toLocaleString("en-IN") + (f ? "." + f : ""); };
+  const t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - t0) / 700);
+    el.textContent = t < 1 ? m[1] + fmt(to * (1 - Math.pow(1 - t, 4))) + m[3] : text;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+new MutationObserver(list => list.forEach(r => r.addedNodes.forEach(n => {
+  if (n.nodeType !== 1) return;
+  if (n.matches(".cu")) countUp(n);
+  n.querySelectorAll(".cu").forEach(countUp);
+}))).observe(document.body, {childList: true, subtree: true});
+function enterView(view) {
+  if (view === "home" || calm()) return;
+  document.querySelectorAll("main > section").forEach(sec => {
+    if (sec.style.display === "none") return;
+    sec.dataset.enter = "1";
+    clearTimeout(sec._enter);
+    sec._enter = setTimeout(() => { delete sec.dataset.enter; }, 1000);
+    sec.querySelectorAll(".cu").forEach(el => { delete el.dataset.cu; countUp(el); });
+  });
+}
