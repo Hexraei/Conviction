@@ -7,7 +7,10 @@ For each company it publishes three numbers, always together:
 
 - **honest**: the probability the desk publishes on the real feed.
 - **certified**: the lowest probability across the honest baseline and every attack that counts.
-- **fragility**: honest minus certified. How much a cheap fake could take off.
+- **fragility**: honest minus certified. How much a cheap fake could take off. On the live certificate the
+  widest case, SBIN's 2.54 pt, is five bought accounts posting in different words plus the five documents the
+  60-document cap pushes out of the admitted pool to make room for them, among them SBIN's Q4FY26 results press
+  release.
 
 ## The attacks
 

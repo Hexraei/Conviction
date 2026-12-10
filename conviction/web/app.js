@@ -419,9 +419,14 @@ function renderCertify(d) {
     return;
   }
   const fr = c.fragility_range || [];
+  const worst = c.companies.reduce((a, b) => (b.fragility > a.fragility ? b : a), c.companies[0]);
+  const widest = worst.worst_attack === "coordinated_posts"
+    ? ` The widest, ${esc(worst.company)}'s ${(worst.fragility * 100).toFixed(2)} pt, is five bought accounts posting in different words plus the five documents the 60-document cap pushes out of the admitted pool to make room for them` +
+      (worst.company === "SBIN" ? ", among them SBIN's Q4FY26 results press release" : "") + "."
+    : "";
   $("cert-lead").innerHTML = `For each name: <b>honest</b> is the probability on the real feed, <b>certified</b> is the lowest probability under any ` +
     `cheap fake that gets past the screen, <b>fragility</b> is the gap. Across ${c.companies.length} names fragility runs ` +
-    `<span class="mono hot">${(fr[0] * 100).toFixed(2)}</span> to <span class="mono hot">${(fr[1] * 100).toFixed(2)}</span> percentage points. The book is sized on the certified number.`;
+    `<span class="mono hot">${(fr[0] * 100).toFixed(2)}</span> to <span class="mono hot">${(fr[1] * 100).toFixed(2)}</span> percentage points. The book is sized on the certified number.${widest}`;
   $("cert").querySelector("tbody").innerHTML = c.companies.map(x => row([
     `<button type="button" class="lnk" data-cert="${esc(x.company)}"><b>${esc(x.company)}</b></button>`, pct(x.honest), pct(x.certified),
     delta(x.certified - x.honest, pts(x.certified - x.honest)),
