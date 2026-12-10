@@ -121,6 +121,7 @@
   .claim:first-of-type { border-top:0; padding-top:0; margin-top:0; }
   .side .meta { margin:0 0 8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .side .case { margin:0 0 8px; }
+  .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
   .ids { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
   .finding { border-left:2px solid var(--muted); padding:2px 0 2px 12px; margin:0 0 8px; }
   .judge { border:1px solid var(--accent); border-top-width:2px; padding:12px 16px; margin-top:16px; }
@@ -287,8 +288,8 @@
       <div class="side" id="card-risk"><h3>Risk, from the price</h3><div class="meta" id="meta-risk"></div><div id="side-risk"></div></div>
     </div>
     <div class="judge" id="judge" aria-labelledby="judge-h"><h3 id="judge-h">Judge</h3><div id="judge-line"></div></div>
-    <p class="note">The judge weighs the bull, the bear and the risk case and sets the stance. The scoring code
-      supplies the probability and the numbers the judge weighs. Each card says whether the model or the rules argued it.
+    <p class="note">The stance comes from the probability band, set by the scoring code. The judge card
+      shows that band next to which side had more to argue from. Each card says whether the model or the rules argued it.
       Every quote is a verbatim sentence from a passage; click a passage id to see which.</p>
   </section>
 
