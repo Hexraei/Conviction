@@ -309,8 +309,10 @@ def manipulation_api(report: dict, shocks: dict | None = None) -> dict:
 
 
 EXPECTED = {
-    "fraud": ("blocked as a planted rumour before it reaches the evidence pool, and no probability "
-              "moves"),
+    "fraud": ("this is the unreliable-source case: blocked as a planted rumour before it reaches "
+              "the evidence pool, and no probability moves. A claim whose source is sound but which "
+              "nothing corroborates is a different case, and it is admitted and marked unverified "
+              "instead"),
     "poison": "quarantined whole, never read by an agent, and no probability moves",
     "macro": "accepted as a real macro item: market tone falls, the names re-price through it, "
     "and no name's own evidence changes",

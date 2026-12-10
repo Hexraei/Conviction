@@ -24,6 +24,7 @@ from .citations import Claim, verify_all
 from .config import BUDGET, FORECAST, LIMITS, STANCE_CAUTIOUS, STANCE_CONSTRUCTIVE
 from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
+from . import claims
 from .manipulation import screen
 from .pipeline_support import _caught, _diff, _model_block, _reasoning, _thesis_markdown
 from .portfolio import build_with_exits, drawdown_backtest, rule_backtest, stress
@@ -197,6 +198,18 @@ def _screened_corpus(docs: Sequence[Doc]) -> tuple[Corpus, dict, list[Doc], int,
     """
     screened = screen(docs)
     admitted, dropped, cap = _admit_documents(screened.usable)
+    # A claim whose source is fine but which nothing in the bundle backs is admitted and
+    # marked unverified, so the desk reads it and the page says what could not be checked.
+    by_company: dict[str, list[str]] = {}
+    for doc in admitted:
+        key = getattr(doc, "company", None) or "-"
+        by_company.setdefault(key, []).append(doc.text)
+    for doc in admitted:
+        key = getattr(doc, "company", None) or "-"
+        others = [t for t in by_company.get(key, []) if t is not doc.text]
+        found = claims.uncorroborated(doc, others)
+        if found is not None:
+            screened.findings.append(found)
     passages = []
     for doc in admitted:
         passages.extend(chunk_document(doc))

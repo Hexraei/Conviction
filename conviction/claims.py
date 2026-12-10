@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import re
 
+from collections.abc import Sequence
+
 from .adapter import Doc
 from .config import MANIPULATION
 from .findings import Finding
@@ -36,6 +38,15 @@ CLAIM_STEMS = (
 )
 CLAIM_RX = re.compile(
     r"\b(?:" + "|".join(f"{stem}\w*" for stem in CLAIM_STEMS) + r")\b", re.IGNORECASE
+)
+
+
+# Words that make a checkable accusation. A document carrying one of these and nothing
+# that backs it is not a rumour - the source may be perfectly good - it is unverified, and
+# the desk says so rather than pretending it read something it could not check.
+ACCUSATION_STEMS = (
+    "fraud", "investigat", "probe", "scam", "misappropriat", "embezzl", "restat",
+    "related-party", "related party", "penalt", "default",
 )
 
 
@@ -98,6 +109,41 @@ def _rumour(d: Doc, low: str) -> Finding | None:
             "anonymous_sourcing": anonymous[:3],
             "reliability": d.reliability,
         },
+    )
+
+
+def uncorroborated(d: Doc, others: Sequence[str]) -> Finding | None:
+    """A checkable accusation that nothing else in the bundle backs.
+
+    This is the other failure to the rumour check: the source is not the problem, the
+    absence of anything that corroborates it is. The document stays in the corpus so the
+    desk reads it and argues it, and the finding says what was looked for and not found.
+    Only an item typed into the desk is judged this way; the bundle's own documents were
+    screened when they were published, and a desk that re-opened all of them on every run
+    would be reporting on its own corpus rather than on the item in front of it.
+    """
+    if not d.extra.get("injected_at_runtime"):
+        return None
+    if d.kind not in ("news", "social"):
+        return None
+    low = d.text.lower()
+    marks = [stem for stem in ACCUSATION_STEMS if stem in low]
+    if not marks:
+        return None
+    for text in others:
+        if any(stem in text.lower() for stem in marks):
+            return None
+    return Finding(
+        kind="unverified_news",
+        doc_ids=[d.doc_id],
+        severity="medium",
+        action="flagged",
+        reason=(
+            f"the desk read this claim ({', '.join(marks[:3])}) and could not verify it: no filing "
+            "or reliable report in this bundle corroborates it, so the item is marked unverified "
+            "and moves no probability"
+        ),
+        evidence={"markers": marks[:5], "corroborating_documents": 0},
     )
 
 
