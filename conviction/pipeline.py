@@ -26,6 +26,7 @@ from .corpus import Corpus, chunk_document
 from .forecast import build_forecast
 from . import claims
 from .manipulation import screen
+from .montecarlo import monte_carlo
 from .pipeline_support import _caught, _diff, _model_block, _reasoning, _thesis_markdown
 from .portfolio import build_with_exits, drawdown_backtest, rule_backtest, stress
 from .providers import DECLARATION, Provider, TokenLedger
@@ -149,6 +150,7 @@ def run(
     book["drawdown_backtest"] = drawdown_backtest(
         book["holdings"], priced, as_of, estimate=book["estimated_max_drawdown_horizon"]
     )
+    book["monte_carlo"] = monte_carlo(book["holdings"], priced, as_of)
     book["drawdown_rule_test"] = rule_backtest(
         applied["before"]["holdings"],
         priced,
