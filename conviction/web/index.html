@@ -263,6 +263,7 @@
   dl.gloss dt { font:600 15px/22px var(--sans); margin-top:14px; }
   dl.gloss dd { margin:2px 0 0; color:var(--muted); font-size:15px; line-height:23px; }
   kbd { font:12px var(--mono); padding:1px 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; background:var(--panel); }
+  @media (max-width: 400px) { .seg button span { display:none; } .seg button { padding:7px 12px; } .certcard table { font-size:13px; } .certcard th, .certcard td { padding:0 2px; } .tools { flex-wrap:wrap; } }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   @media (forced-colors: active) {
     header, section, td, th, .side, .debate, .cell, .vcard, nav a, #drawer { border-color:CanvasText; }
@@ -299,7 +300,12 @@
     #fc thead th { position:static; }
     .vcard { padding:16px; } .vrow { gap:16px; }
     .strip { grid-template-columns:1fr; } .strip li { border-right:0; border-bottom:1px solid var(--line); } .strip li:last-child { border-bottom:0; }
-    .certcard { padding:16px; }
+    .certcard { padding:16px 14px 16px 12px; }
+    .certcard table { table-layout:fixed; font-size:14px; }
+    .certcard th, .certcard td { padding:0 4px; overflow:visible; white-space:normal; overflow-wrap:anywhere; }
+    .certcard th:first-child, .certcard td:first-child { width:36%; }
+    .certcard th { white-space:normal; height:auto; padding-top:6px; padding-bottom:6px; }
+    .certcard td { height:44px; }
     .vmain { flex-basis:100%; }
     .sortsel { display:block; margin-bottom:12px; }
     #fc thead { display:none; }

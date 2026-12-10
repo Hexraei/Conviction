@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+
+from conviction.price_bear import verify_price_claim
 from pathlib import Path
 
 import offline  # noqa: F401 - clears any real key before anything else
@@ -53,6 +55,14 @@ class ReasoningContent(unittest.TestCase):
             reasoning = forecast["reasoning"]
             for side in ("bull", "bear"):
                 for claim in reasoning[side]["claims"]:
+                    if claim.get("source_kind") == "price_record":
+                        # a price fact has no passage; it holds if the prices reproduce it
+                        self.assertTrue(
+                            verify_price_claim(
+                                claim, forecast["company"], forecast["price_context"], self.result["as_of"]
+                            )
+                        )
+                        continue
                     self.assertIn(
                         claim["quote"],
                         self.verified_quotes,

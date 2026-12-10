@@ -219,7 +219,7 @@ def _argued(adapter, corpus, ledger, provider, as_of, model, use_model, model_fo
         )
         for company, pack in packs.items()
     ]
-    _attach_theses(forecasts, theses, packs, debate)
+    _attach_theses(forecasts, theses, packs, debate, as_of)
     return packs, verification, forecasts, calibration, theses, debate, budget_stop
 
 
@@ -300,11 +300,13 @@ def _collect_packs(adapter, research, ledger, provider, as_of):
     return packs, None
 
 
-def _attach_theses(forecasts, theses, packs, debate) -> None:
+def _attach_theses(forecasts, theses, packs, debate, as_of) -> None:
     for f in forecasts:
         f["horizon_days"] = FORECAST["horizon_days"]
         f["thesis"] = next((t.to_dict() for t in theses if t.company == f["company"]), None)
-        reasoning = _reasoning(f, packs[f["company"]], debate["arguments"][f["company"]])
+        reasoning = _reasoning(
+            f, packs[f["company"]], debate["arguments"][f["company"]], as_of
+        )
         reasoning["argued_by"] = debate["argued_by"].get(f["company"], "rules")
         f["judge_argued_by"] = debate["judge_argued_by"].get(f["company"], "rules")
         verdict = debate["verdicts"].get(f["company"], {})
