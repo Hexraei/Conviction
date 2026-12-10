@@ -800,6 +800,22 @@
   .aboutnav a { color:var(--muted); text-decoration:none; padding:4px 0; border-bottom:2px solid transparent; }
   .aboutnav a:hover { color:var(--ink); }
   .aboutnav a[aria-current] { color:var(--ink); font-weight:600; border-bottom-color:var(--ink); }
+  /* home: the wordmark rises letter by letter, its rule draws, the hero lines and criteria rows follow */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes letter { from { opacity:0; transform:translateY(.28em); } to { opacity:1; transform:none; } }
+    @keyframes rule { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes hero { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+    .wordmark.letters { position:relative; padding-bottom:.12em; }
+    .wordmark.letters span { display:inline-block; animation:letter 640ms var(--ease) both; animation-delay:calc(120ms + var(--i) * 55ms); transition:transform 220ms var(--ease), color 220ms var(--ease); }
+    .wordmark.letters span:hover { transform:translateY(-.06em); color:var(--accent); }
+    .wordmark.letters::after { content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--accent); transform-origin:left; animation:rule 900ms var(--ease) 800ms both; }
+    body[data-view="home"] .tagline { animation:hero 520ms var(--ease) 700ms both; }
+    body[data-view="home"] .intro { animation:hero 520ms var(--ease) 850ms both; }
+    body[data-view="home"] .crit li { animation:hero 460ms var(--ease) both; }
+    body[data-view="home"] .crit li:nth-child(1) { animation-delay:950ms; } body[data-view="home"] .crit li:nth-child(2) { animation-delay:1010ms; }
+    body[data-view="home"] .crit li:nth-child(3) { animation-delay:1070ms; } body[data-view="home"] .crit li:nth-child(4) { animation-delay:1130ms; }
+    body[data-view="home"] .crit li:nth-child(5) { animation-delay:1190ms; } body[data-view="home"] .crit li:nth-child(6) { animation-delay:1250ms; }
+  }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }

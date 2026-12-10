@@ -82,6 +82,19 @@ function fail() {
   document.querySelectorAll("#crit li").forEach(li => paint(li, null, false));
 }
 
+// the wordmark arrives letter by letter, then its rule draws; the hero lines and criteria rows follow
+const wm = $("sec-home") && $("sec-home").querySelector(".wordmark");
+if (wm && !REDUCED) {
+  const word = wm.textContent;
+  wm.setAttribute("aria-label", word);
+  wm.replaceChildren(...[...word].map((ch, i) => {
+    const s = document.createElement("span");
+    s.textContent = ch; s.setAttribute("aria-hidden", "true"); s.style.setProperty("--i", i);
+    return s;
+  }));
+  wm.classList.add("letters");
+}
+
 const later = fn => { const wait = REDUCED ? 0 : Math.max(0, HOLD_MS - performance.now()); wait ? setTimeout(fn, wait) : fn(); };
 document.addEventListener("conviction:data", e => later(() => fill(e.detail)));
 document.addEventListener("conviction:fail", () => later(fail));
