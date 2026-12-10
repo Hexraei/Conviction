@@ -52,7 +52,7 @@ function claimHtml(claim) {
     ? ` <a href="${safeUrl(claim.source_url)}" target="_blank" rel="noopener">source</a>` : "";
   return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
          `<p class="note"><button type="button" class="lnk mono" data-q="${reg(claim)}">${esc(claim.passage_id)}</button> ` +
-         `${esc(claim.doc_id)}${claim.reliability == null || claim.reliability === "" ? "" : ` · reliability ${esc(claim.reliability)}`}${source}</p></div>`;
+         `verified quote from ${esc(claim.doc_id)}${/#p(\d+)$/.test(claim.passage_id || "") ? `, passage ${esc(claim.passage_id.match(/#p(\d+)$/)[1])}` : ""}${source}</p></div>`;
 }
 
 // ---- the three lines that are part of the product ---------------------------------
@@ -516,7 +516,7 @@ function openDrawer(q) {
   $("drawer-body").innerHTML =
     `<blockquote>${esc(q.quote || q.claim)}</blockquote>` +
     `<p class="kv"><span><b>passage</b>${esc(q.passage_id)}</span><span><b>document</b>${esc(q.doc_id || (hit && hit.doc_id) || "")}</span></p>` +
-    `<p class="kv"><span><b>position</b>${span}</span>${q.reliability != null ? `<span><b>reliability</b>${esc(q.reliability)}</span>` : ""}</p>` +
+    `<p class="kv"><span><b>position</b>${span}</span></p>` +
     `<p>${hit ? `<span class="hot">VERIFIED</span> ${esc(hit.check || "")}` : '<span class="flag">not in this run\'s citation record</span> The sentence is shown as the desk read it.'}</p>` +
     (hit && safeUrl(hit.source_url) ? `<p><a href="${safeUrl(hit.source_url)}" target="_blank" rel="noopener">open the source</a> ${esc((hit.fetched_at || "").slice(0, 16).replace("T", " "))}</p>`
       : `<p class="note">Source: a document in the submitted bundle, not a web page.</p>`);

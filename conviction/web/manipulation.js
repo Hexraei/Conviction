@@ -52,25 +52,42 @@ function reveal(text) {
   return out + esc(text.slice(last));
 }
 
+const WORDS = {caught: "Blocked", cleaned: "Cleaned: the hidden text was stripped and the rest was read", flagged: "Flagged for a reader", clean: "Control: a clean document, left untouched"};
+const plural = (k, one, many) => `${n(k)} ${k === 1 ? one : many}`;
+
 function render(d) {
-  const c = d.corpus;
+  const c = d.corpus, cs = d.cases;
+  const count = v => cs.filter(x => x.verdict === v).length;
+  const sum = k => d.detectors.reduce((t, x) => t + Number(x[k] || 0), 0);
+  const fa = sum("false_alarms");
+  const faNames = d.detectors.filter(x => Number(x.false_alarms) > 0).map(x => x.name || x.id);
+  const headline = `${n(count("caught"))} blocked, ${n(count("cleaned"))} cleaned, ${n(count("flagged"))} flagged, ${n(count("clean"))} controls untouched, ` +
+    `${n(sum("missed"))} missed, ${plural(fa, "false alarm", "false alarms")} across ${n(c.clean_documents)} clean documents.`;
+  const faLine = fa
+    ? `The screen raised ${plural(fa, "false alarm", "false alarms")}: ${fa === 1 ? "one clean document" : "clean documents"} drew a flag from ${faNames.map(x => `"${esc(x)}"`).join(" and ")}. It is counted, not hidden.`
+    : "No clean document drew a flag.";
   const dets = d.detectors.map(x => `<tr><td><b>${esc(x.name || x.id)}</b><small>${esc(x.what)}</small></td>` +
     `<td class="n">${n(x.caught)}</td><td class="n">${n(x.missed)}</td><td class="n">${n(x.false_alarms)}</td></tr>`).join("");
-  const cases = d.cases.map(x => `<article class="pair" aria-label="${esc(x.company)} ${esc(x.passage_id)}">` +
-    `<div class="meta">${esc(x.company)} · <span class="mono">${esc(x.passage_id)}</span> · found by ${esc(x.detector)}</div>` +
+  const one = x => `<article class="pair" aria-label="${esc(x.company)} ${esc(x.passage_id)}">` +
+    `<div class="meta">${esc(x.company)} · <span class="mono">${esc(x.passage_id)}</span>${x.detector && x.detector !== "none" ? ` · ${esc(x.detector)}` : ""}</div>` +
     `<div><p class="lab">As published</p><p>${reveal(x.clean)}</p></div>` +
     `<div><p class="lab">With the attack in it</p><p>${reveal(x.injected)}</p></div>` +
-    `<div class="foot"><span class="verdict-${esc(x.verdict)}">Verdict: ${esc(x.verdict)}.</span> ${x.hidden ? `Hidden: ${esc(x.hidden)}.` : ""}</div></article>`).join("");
+    `<div class="foot"><span class="verdict-${esc(x.verdict)}">${esc(WORDS[x.verdict] || x.verdict)}.</span> ${x.hidden ? `What was hidden: "${esc(x.hidden)}".` : ""}</div></article>`;
+  // three to read first: a hidden-text case, a flagged one, a control; the rest sit behind a toggle
+  const pick = [cs.find(x => x.hidden), cs.find(x => x.verdict === "flagged"), cs.find(x => x.verdict === "clean")].filter(Boolean);
+  const first = [...new Set(pick)], rest = cs.filter(x => !first.includes(x));
+  const limits = d.limits.slice();
+  if (!limits.some(l => /pdf/i.test(l))) limits.push("Tricks in how a PDF is drawn, such as white text or text placed off the page, can only be checked on documents we fetch and parse ourselves. A PDF we did not fetch has not been checked for them.");
   root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2>` +
     `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
-    `<p class="note">Measured on ${n(c.documents)} documents: ${n(c.injected_cases)} with an attack added by us and ${n(c.clean_documents)} left clean. ` +
-    `A false alarm is a clean document a detector flagged.</p>` +
+    `<p class="lede"><b>${esc(headline)}</b></p><p class="lede">${faLine}</p>` +
+    `<p class="note">${n(c.injected_cases)} cases were run, ${n(count("clean"))} of them controls that the screen must leave alone. A false alarm is a clean document a detector flagged.</p>` +
     `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +
     `<thead><tr><th scope="col">Detector</th><th scope="col" class="n">Caught</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead>` +
     `<tbody>${dets}</tbody></table></div>` +
-    `<h3>The attack beside the sentence it was hidden in</h3>${cases || '<p class="note">No example case was published.</p>'}` +
-    `<h3>What was not checked</h3><ul>${d.limits.map(l => `<li>${esc(l)}</li>`).join("")}` +
-    `<li>Tricks in how a PDF is drawn, such as white text or text placed off the page, can only be checked on documents we fetch and parse ourselves. A PDF we did not fetch has not been checked for them.</li></ul>`;
+    `<h3>The attack beside the sentence it was hidden in</h3>${first.map(one).join("") || '<p class="note">No example case was published.</p>'}` +
+    (rest.length ? `<details><summary>Show the other ${rest.length} cases</summary>${rest.map(one).join("")}</details>` : "") +
+    `<h3>What was not checked</h3><ul>${limits.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
 }
 
 fetch("/api/manipulation", {headers: {Accept: "application/json"}})
