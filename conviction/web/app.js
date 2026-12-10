@@ -216,7 +216,7 @@ function renderVerdict(d) {
     k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)), "estimated worst dip") + `</div>` +
     `<div class="vfoot"><p>${pf.holdings.length ? `The book holds ${pf.holdings.length} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.`
       : `No name clears the edge, so the whole book is cash.`} Paper only, no real orders.</p>` +
-    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a></div>` +
+    `<a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a> <a href="#shock">Add an item and re-run</a></div>` +
     caveatHtml(c, none) + reliabilityHtml(c);
 }
 // the figure and its caveat sit in one block: the expected excess is never read without the score's own record
