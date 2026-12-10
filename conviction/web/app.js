@@ -771,7 +771,7 @@ async function load() {
   catch (err) { showFailure(err && err.name === "AbortError" ? `The desk did not answer in ${FETCH_SECONDS} seconds` : "The desk did not answer: " + (err && err.message || err)); return; }
   if (!d || d.empty) return;
   DATA = d;
-  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names takes about thirty seconds on this free host, faster locally.`;
+  $("feed-wait").textContent = `Re-running the desk over ${(d.forecasts || []).length} names takes two to three minutes on this free host, in the background.`;
   if (window.__STATIC__) {
     const form = $("feed");
     if (form) { form.innerHTML = "<p class=\"note\">This is a static snapshot of a run. Add a feed item and re-run by opening the live desk, or run <code>python3 -m conviction add-feed-item ...</code>.</p>"; }
@@ -864,22 +864,46 @@ async function submitFeed(e) {
   $("feed-result").hidden = false;
   const names = ((DATA && DATA.forecasts) || []).length;
   const started = Date.now();
-  $("feed-summary").textContent = `The desk is screening your item, then re-running all ${names || "the"} names. On this free host it takes about thirty seconds; it is faster locally. The first run after a quiet spell can take longer.`;
-  const wait = () => { $("feed-wait").textContent = `Running for ${Math.floor((Date.now() - started) / 1000)} s`; };
-  wait();
-  const tick = setInterval(wait, 1000); // the clock is the real elapsed time; the desk reports no per-name progress
+  $("feed-summary").textContent = `Re-running the desk over ${names || "all"} names reads every document again. On this free host that takes two to three minutes, longer if the host has gone cold. It runs in the background and this page checks on it every two seconds.`;
+  const wait = (state) => { $("feed-wait").textContent = `${state || "Working"} \u00b7 running for ${Math.floor((Date.now() - started) / 1000)} s`; };
+  wait("Starting");
+  const tick = setInterval(() => wait(), 1000); // the clock is real elapsed time; the job reports a status, not per-name progress
+  const fail = msg => { $("feed-summary").textContent = msg; };
   try {
-    const r = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
-    const body = await r.json().catch(() => null);
-    if (!r.ok || !body || body.error) {
-      $("feed-summary").textContent = "The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r.status}).`);
-      return;
+    const r = await fetch("/api/rerun", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+    let body = await r.json().catch(() => null);
+    if (r.status === 404 || r.status === 405) {  // a host without the background route answers in one request
+      const r2 = await fetch("/api/feed", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(item) });
+      body = await r2.json().catch(() => null);
+      if (!r2.ok || !body || body.error) { fail("The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r2.status}).`)); return; }
+    } else if (!r.ok || !body || body.error || !body.job_id) {
+      fail("The desk refused it" + (body && body.error ? ": " + body.error : ` (HTTP ${r.status}).`)); return;
+    } else {
+      body = await pollRerun(body.job_id, wait, started);
+      if (!body) return;
+      if (body.failed) { fail(`The re-run failed: ${body.failed} Press the button to run it again; your item is still in the form.`); return; }
     }
     rememberItems(body.items || []);
     showFeed(body, Date.now() - started, false);
   } catch (err) {
-    $("feed-summary").textContent = "The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.";
+    fail("The desk did not answer: " + ((err && err.message) || err) + ". Nothing was added twice; press the button again.");
   } finally { clearInterval(tick); $("feed-wait").textContent = ""; go.removeAttribute("aria-busy"); go.disabled = false; go.textContent = "Re-run the desk with this item"; }
+}
+// poll a background re-run every two seconds: the finished result, or {failed: "reason"}, or null when the page gave up
+async function pollRerun(id, wait, started) {
+  const WORDS = {queued: "Waiting for the desk", running: "Still working"};
+  let bad = 0;
+  while (Date.now() - started < 15 * 60 * 1000) {
+    await new Promise(r => setTimeout(r, 2000));
+    let j = null;
+    try { const r = await fetch("/api/rerun/" + encodeURIComponent(id)); j = r.ok ? await r.json() : null; } catch (e) { j = null; }
+    if (!j) { if (++bad >= 5) return {failed: "The page lost touch with the desk."}; continue; }
+    bad = 0;
+    if (j.status === "done" && j.result) return j.result;
+    if (j.status === "failed") return {failed: String(j.error || "the desk gave no reason.")};
+    wait(WORDS[j.status] || "Still working");
+  }
+  return {failed: "It ran longer than fifteen minutes, so the page stopped waiting."};
 }
 async function restoreFeed() {
   if (window.__STATIC__ || FEED_SHOWN) return;
