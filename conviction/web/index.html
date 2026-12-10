@@ -151,6 +151,10 @@
   .debate { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:1px solid var(--line); border-radius:12px; background:var(--panel); box-shadow:var(--shadow); overflow:hidden; }
   .side { padding:16px 20px; border-right:1px solid var(--line); }
   .side:last-child { border-right:0; }
+  .correction { margin:0 0 14px; padding:2px 0 2px 12px; border-left:2px solid var(--accent); max-width:78ch; font-size:14px; line-height:21px; }
+  .c-delta { font-size:13px; color:var(--muted); white-space:nowrap; }
+  .c-delta.up { color:var(--up); }
+  .c-delta.down { color:var(--down); }
   .claim { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; }
   .claim:first-of-type { border-top:0; padding-top:0; margin-top:0; }
   .side .meta { margin:0 0 8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
@@ -322,6 +326,8 @@
     #fc .c-rank, #fc .c-bar, #fc .c-score, #fc .c-ev { display:none; }
     #fc .c-sector { display:block; grid-area:se; color:var(--muted); font-size:13px; }
     #fc .c-name { grid-area:nm; } #fc .c-prob { grid-area:pr; font-size:16px; }
+    #fc .c-delta { display:none; grid-column:1 / -1; font-size:13px; }
+    #fc .c-delta:not(:empty) { display:block; }
     #fc .c-stance { grid-area:st; } #fc .c-weight { grid-area:wt; align-self:center; }
     #fc tbody tr.sel { box-shadow:inset 2px 0 0 var(--accent); padding-left:8px; }
     #fc tbody tr.sel > :first-child { box-shadow:none; }
@@ -403,10 +409,11 @@
   <section id="sec-forecasts" data-tab="forecast">
     <h2>Forecast</h2>
     <p class="lede">For each of the <span data-fill="names">25</span> names, the chance it beats the NIFTY 50 index over the next <span data-fill="horizon">20</span> trading days. Click a probability to read the argument behind it, or a passage id to see the exact sentence it rests on.</p>
+    <p class="correction" id="correction">An earlier version of this page carried a calibration that was inverted: it gave its highest probabilities to the names that resolved worst. We found it by scoring the desk against its own history, fixed it, and the figure above is the corrected one. On 950 held-out calls the corrected score shows no measurable skill, and on this sample it scores slightly worse than a coin flip rather than slightly better.</p>
     <div class="sortsel"><label for="sort-pick">Sort by</label><select id="sort-pick"></select></div>
     <table id="fc" aria-label="Forecasts">
-      <colgroup><col style="width:48px"><col style="width:144px"><col class="c-sector" style="width:184px"><col style="width:96px"><col style="width:88px"><col style="width:80px"><col style="width:64px"><col style="width:128px"><col class="c-ev"></colgroup>
-      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
+      <colgroup><col style="width:48px"><col style="width:144px"><col class="c-sector" style="width:184px"><col style="width:96px"><col class="c-delta" style="width:104px"><col style="width:88px"><col style="width:80px"><col style="width:64px"><col style="width:128px"><col class="c-ev"></colgroup>
+      <thead><tr><th scope="col" class="c-rank">#</th><th scope="col" class="c-name">Name</th><th scope="col" class="c-sector">Sector</th><th scope="col" class="n c-prob">P(beat)</th><th scope="col" class="n c-delta">Move</th><th scope="col" class="c-bar">Bar</th><th scope="col" class="n c-score">Score</th><th scope="col" class="n c-weight">Weight</th><th scope="col" class="c-stance">Stance</th><th scope="col" class="c-ev">Evidence</th></tr></thead><tbody></tbody></table>
     <p class="note" id="cal"></p>
     <p class="note">P(beat) is the chance the name beats the index; the tick on each bar is 50%. Click a probability for the debate behind it. Click a passage id for the exact sentence, where it sits in its document, and the check it passed.</p>
   </section>
