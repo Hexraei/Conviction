@@ -37,6 +37,20 @@ class Casebook(unittest.TestCase):
         self.assertEqual(len(controls), 13)
         self.assertEqual([r["id"] for r in controls if r["fate"] not in ("usable", "sanitized")], [])
 
+    def test_the_generalisation_paragraph_states_what_the_suites_measure(self):
+        """README and the page quote the held-out and casebook figures: they must be the runner's."""
+        figures = {}
+        for name in ("casebook_heldout", "casebook28"):
+            rows, _ = run_casebook.run_suite(os.path.join(ROOT, "docs", name + ".py"))
+            attacks = [r for r in rows if r["role"] == "attack"]
+            stopped = sum(r["fate"] not in ("usable", "sanitized") for r in attacks)
+            figures[name] = f"stops {stopped} of {len(attacks)}"
+        for path in ("README.md", os.path.join("conviction", "web", "index.html")):
+            with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+                text = fh.read()
+            for figure in figures.values():
+                self.assertIn(figure, text, path)
+
     def test_no_committed_document_is_quarantined_whole(self):
         """The gate for a change to the screen: a real filing newly quarantined is a regression."""
         now = run_casebook.screen_corpus(os.path.join(ROOT, "data", "live"))

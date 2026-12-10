@@ -52,6 +52,17 @@ def _fragments(docs: Sequence[Doc], start: int) -> list[tuple[Doc, int, str]]:
     return parts
 
 
+# a fragment that has no reading of its own falls back to the closest weaker one, not to raw
+_FALLBACK = {"unmarked+folded": ("folded", "unmarked"), "unquoted-links": ("unquoted",)}
+
+
+def _reading(by_name: dict, name: str, raw: str) -> str:
+    for n in (name, *_FALLBACK.get(name, ())):
+        if by_name.get(n) is not None:
+            return by_name[n]
+    return raw
+
+
 def _hit_in(texts: list[str], sep: str, name: str):
     """The first hit in this reading of the joined seam that runs through two documents or
     more: its hash, and for each document it touches, the hit's share of that fragment."""
@@ -86,7 +97,7 @@ def _carriers(parts: list[tuple[Doc, int, str]]):
         for name in READINGS:
             if name not in ("raw", "reversed") and all(c.get(name) is None for c in cache):
                 continue
-            texts = [c.get(name, f) if name != "reversed" else f
+            texts = [f if name == "reversed" else _reading(c, name, f)
                      for c, (_, _, f) in zip(cache, parts)]
             found = _hit_in(texts, sep, name)
             if found is not None:
