@@ -8,14 +8,14 @@ from __future__ import annotations
 
 import threading
 
-from . import inputs, jobs, judge
+from . import inputs, jobs, judge, runs
 
 RUN_LOCK = threading.Lock()  # one desk run at a time: runs share the feed file and os.environ
 
 
 def _run(payload, dataset, feed_path, out_dir, certificate, publish):
     with RUN_LOCK:
-        return judge.add(dataset, payload, feed_path, out_dir, certificate, publish)
+        return runs.run_item(payload, dataset, feed_path, out_dir, certificate, publish)
 
 
 def start(payload, dataset: str, feed_path: str, out_dir: str, certificate, publish=None):
@@ -48,6 +48,13 @@ def route(method: str, path: str, environ: dict, start_response, deps: dict):
         status, body = start(payload, deps["dataset"], deps["feed"](), deps["out"](),
                             deps["certificate"](), deps["publish"])
         return json_out(start_response, status, body)
+    if method == "GET" and path == "/api/rerun/runs":
+        return json_out(start_response, "200 OK", {"runs": runs.listing(deps["out"]())})
+    if method == "GET" and path.startswith("/api/rerun/runs/"):
+        rec = runs.get(deps["out"](), path.rsplit("/", 1)[-1])
+        if rec is None:
+            return json_out(start_response, "404 Not Found", {"error": "no such stored run"})
+        return json_out(start_response, "200 OK", rec)
     if method == "GET" and path.startswith("/api/rerun/"):
         status, body = status_of(path.rsplit("/", 1)[-1])
         return json_out(start_response, status, body)
