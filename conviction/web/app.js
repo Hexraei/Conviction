@@ -587,7 +587,7 @@ $("drawer").addEventListener("keydown", e => {
 });
 
 // ---- views ------------------------------------------------------------------------
-const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence"];
+const VIEWS = ["forecast", "debate", "shock", "certify", "plain", "evidence", "manipulation"];
 function showView(view, only) {
   if (!VIEWS.includes(view)) view = "forecast";
   document.querySelectorAll("#tabs a").forEach(a => {

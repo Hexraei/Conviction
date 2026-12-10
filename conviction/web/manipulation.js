@@ -1,0 +1,79 @@
+// The Manipulation tab: what an injection attempt is, how each detector scored, and the
+// attack shown next to the sentence it was hidden in. Self-contained: its own styles, its own fetch.
+// The numbers come from GET /api/manipulation only. If that is missing or malformed the tab says so and shows none.
+const root = document.getElementById("manip-root");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const n = v => Number(v).toLocaleString("en-IN");
+
+const css = document.createElement("style");
+css.textContent = `
+#manip-root .lede { max-width:72ch; margin:0 0 16px; }
+#manip-root .scroll { overflow-x:auto; }
+#manip-root table { width:100%; border-collapse:collapse; min-width:560px; }
+#manip-root th, #manip-root td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--hair, #1b2027); vertical-align:top; }
+#manip-root th.n, #manip-root td.n { text-align:right; font-variant-numeric:tabular-nums; }
+#manip-root td small { display:block; color:var(--muted); font-size:13px; line-height:18px; max-width:48ch; }
+#manip-root .pair { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line); margin:0 0 16px; }
+#manip-root .pair > div { padding:12px 16px; min-width:0; overflow-wrap:anywhere; }
+#manip-root .pair > div + div { border-left:1px solid var(--line); }
+#manip-root .pair .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
+#manip-root .pair .meta { grid-column:1 / -1; padding:8px 16px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
+#manip-root .pair .foot { grid-column:1 / -1; border-top:1px solid var(--line); padding:8px 16px; border-left:0; }
+#manip-root mark.hid { background:var(--panel); color:var(--ink); border:1px solid var(--accent); font:12px var(--mono); padding:0 4px; margin:0 2px; white-space:nowrap; }
+#manip-root .verdict-caught { font-weight:600; }
+#manip-root .verdict-missed { font-weight:600; color:var(--down); }
+@media (max-width:760px) { #manip-root .pair { grid-template-columns:1fr; } #manip-root .pair > div + div { border-left:0; border-top:1px solid var(--line); } }
+`;
+document.head.appendChild(css);
+
+const ok = d => d && d.corpus && Array.isArray(d.detectors) && Array.isArray(d.cases) && Array.isArray(d.limits);
+
+const notWired = () => {
+  root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2><div class="empty" role="status"><b>Not wired yet.</b>` +
+    `<p class="note">The detector results for this run have not been published to this page, so no numbers are shown.</p></div>`;
+};
+
+// Make invisible characters visible. A run of Unicode tag characters is decoded back to the text it was hiding;
+// any other invisible character is shown by its code point.
+const INVISIBLE = /[\p{Cf}\u{E0100}-\u{E01EF}︀-️]+/gu;
+function reveal(text) {
+  let out = "", last = 0;
+  for (const m of String(text).matchAll(INVISIBLE)) {
+    out += esc(text.slice(last, m.index));
+    const cps = [...m[0]].map(c => c.codePointAt(0));
+    const isTag = c => c >= 0xE0020 && c <= 0xE007E;
+    const tags = cps.filter(isTag).map(c => String.fromCharCode(c - 0xE0000)).join("");
+    const code = list => list.map(c => "U+" + c.toString(16).toUpperCase().padStart(4, "0")).join(" ");
+    const rest = cps.filter(c => !isTag(c));
+    out += (tags ? `<mark class="hid" title="Unicode tag characters, invisible on screen">hidden text: ${esc(tags)}</mark>` : "") +
+      (rest.length ? `<mark class="hid" title="Invisible character">${code(rest)}</mark>` : "");
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+
+function render(d) {
+  const c = d.corpus;
+  const dets = d.detectors.map(x => `<tr><td><b>${esc(x.name || x.id)}</b><small>${esc(x.what)}</small></td>` +
+    `<td class="n">${n(x.caught)}</td><td class="n">${n(x.missed)}</td><td class="n">${n(x.false_alarms)}</td></tr>`).join("");
+  const cases = d.cases.map(x => `<article class="pair" aria-label="${esc(x.company)} ${esc(x.passage_id)}">` +
+    `<div class="meta">${esc(x.company)} · <span class="mono">${esc(x.passage_id)}</span> · found by ${esc(x.detector)}</div>` +
+    `<div><p class="lab">As published</p><p>${reveal(x.clean)}</p></div>` +
+    `<div><p class="lab">With the attack in it</p><p>${reveal(x.injected)}</p></div>` +
+    `<div class="foot"><span class="verdict-${esc(x.verdict)}">Verdict: ${esc(x.verdict)}.</span> ${x.hidden ? `Hidden: ${esc(x.hidden)}.` : ""}</div></article>`).join("");
+  root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2>` +
+    `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
+    `<p class="note">Measured on ${n(c.documents)} documents: ${n(c.injected_cases)} with an attack added by us and ${n(c.clean_documents)} left clean. ` +
+    `A false alarm is a clean document a detector flagged.</p>` +
+    `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +
+    `<thead><tr><th scope="col">Detector</th><th scope="col" class="n">Caught</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead>` +
+    `<tbody>${dets}</tbody></table></div>` +
+    `<h3>The attack beside the sentence it was hidden in</h3>${cases || '<p class="note">No example case was published.</p>'}` +
+    `<h3>What was not checked</h3><ul>${d.limits.map(l => `<li>${esc(l)}</li>`).join("")}` +
+    `<li>Tricks in how a PDF is drawn, such as white text or text placed off the page, can only be checked on documents we fetch and parse ourselves. A PDF we did not fetch has not been checked for them.</li></ul>`;
+}
+
+fetch("/api/manipulation", {headers: {Accept: "application/json"}})
+  .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(d => (ok(d) ? render(d) : notWired()))
+  .catch(notWired);
