@@ -51,7 +51,22 @@ let PICK_CERT = () => {};
 const REG = [];
 function reg(q) { REG.push(q); return REG.length - 1; }
 
+// Three states for a claim, shown where it sits: used (normal, with its quote link), blocked
+// (struck through, the reason beside it) and unverified (admitted, nothing corroborates it).
+// Unverified is not false, so it is never struck through and never called false.
+const UNVERIFIED = "Admitted, not verified. No filing or reliable report corroborates this claim, so the desk carries it as an unverified claim and does not treat it as fact.";
+const KEPT_OUT = ["blocked_as_evidence", "quarantined"];
+function claimState(claim) {
+  const fs = (((DATA || {}).screening || {}).findings || []).filter(f => (f.doc_ids || []).includes(claim.doc_id));
+  const out = fs.find(f => KEPT_OUT.includes(f.action));
+  if (out) return {name: "blocked", why: out.reason};
+  if (fs.some(f => f.kind === "unverified_news")) return {name: "unverified", why: UNVERIFIED};
+  return {name: "used", why: ""};
+}
+const stateNote = st => st.name === "used" ? "" :
+  `<p class="note state ${st.name === "blocked" ? "blk" : "unv"}">${st.name === "blocked" ? "Blocked as evidence: " : ""}${esc(st.why)}</p>`;
 function claimHtml(claim) {
+  const st = claimState(claim);
   const source = safeUrl(claim.source_url)
     ? ` <a href="${safeUrl(claim.source_url)}" target="_blank" rel="noopener">source</a>` : "";
   if (claim.source_kind === "price_record") {
@@ -59,9 +74,9 @@ function claimHtml(claim) {
            `<p class="note"><span class="pill">price record</span> <button type="button" class="lnk mono" data-q="${reg(claim)}">${esc(claim.passage_id)}</button> ` +
            `from the committed prices, not a document</p></div>`;
   }
-  return `<div class="claim"><blockquote>${esc(claim.quote)}</blockquote>` +
+  return `<div class="claim ${st.name}"><blockquote>${esc(claim.quote)}</blockquote>` +
          `<p class="note"><button type="button" class="lnk mono" data-q="${reg(claim)}">${esc(claim.passage_id)}</button> ` +
-         `verified quote from ${esc(claim.doc_id)}${/#p(\d+)$/.test(claim.passage_id || "") ? `, passage ${esc(claim.passage_id.match(/#p(\d+)$/)[1])}` : ""}${source}</p></div>`;
+         `verified quote from ${esc(claim.doc_id)}${/#p(\d+)$/.test(claim.passage_id || "") ? `, passage ${esc(claim.passage_id.match(/#p(\d+)$/)[1])}` : ""}${source}</p>${stateNote(st)}</div>`;
 }
 
 // ---- the three lines that are part of the product ---------------------------------
@@ -96,7 +111,8 @@ function renderHonesty(d) {
   const out = fnd.filter(f => f.action === "quarantined" || f.action === "blocked_as_evidence").length;
   const reads = fnd.length && fnd.every(f => typeof f.admitted === "boolean") && (d.budget || {}).documents_admitted != null
     ? ` ${fnd.filter(f => f.admitted).length} of the ${fnd.length} documents are among the ${Number(d.budget.documents_admitted).toLocaleString("en-IN")} this run read.` : "";
-  const screened = `${fnd.length} screening finding${fnd.length === 1 ? "" : "s"}; ` + (out ? `${out} kept out of the evidence.` : "none blocked as evidence.") + reads;
+  const unv = fnd.filter(f => f.kind === "unverified_news").length;
+  const screened = `${fnd.length} screening finding${fnd.length === 1 ? "" : "s"}; ` + (out ? `${out} kept out of the evidence` : "none blocked as evidence") + `, ${unv} admitted but unverified.` + reads;
   const cc = d.citations.counts || {};
   $("fresh").textContent = `This run: horizon ${d.horizon_days} trading days · ${cc.distinct == null ? cc.verified : cc.distinct} distinct quotes checked word for word · ` +
     `${cc.blocked} unsupported · ${screened}`;
@@ -409,20 +425,22 @@ function renderShock(r, ids = SHOCK_IDS) {
   const toneMoved = f4(t.before) !== f4(t.after) || (t.entered || []).length > 0;
   $(ids.tone).textContent = (toneMoved ? `Market tone ${f4(t.before)} → ${f4(t.after)}. ` : "") +
     (r.shock || []).map(s => `Item: "${short(s.text, 140)}" (${s.source}${s.reliability == null || s.reliability === "" ? "" : `, reliability ${s.reliability}`})`).join(" ");
-  // an item the desk admitted but could not check: its own wording, the weight of a blocked reason
-  const UNVERIFIED = "Admitted, not verified. No filing or reliable report corroborates this claim, so the desk carries it as an unverified claim and does not treat it as fact.";
+  // each item in the state it ended in: used, blocked (struck through, reason beside) or unverified
   const unverified = x => x.verification === "unverified" || (x.findings || []).some(g => g.kind === "unverified_news");
   const docs = r.documents || [];
   const nBlocked = docs.filter(x => x.status !== "usable").length, nUnv = docs.filter(x => x.status === "usable" && unverified(x)).length;
   const counts = docs.length ? `<p class="note">${docs.length - nBlocked} admitted (${nUnv} of them unverified), ${nBlocked} blocked or quarantined.</p>` : "";
   $(ids.docs).innerHTML = counts + docs.map(x => {
     const kept = x.status !== "usable";
-    const why = unverified(x) && !kept ? esc(UNVERIFIED)
-      : (x.findings || []).map(g => esc(g.reason)).join(" ") || `in corpus: ${esc(x.in_corpus)}, cited by ${esc(x.cited_claims)} claim(s)`;
-    const stopped = (x.findings || []).map(g => g.excerpt).filter(Boolean)[0];
+    const item = (r.shock || []).find(z => z.title === x.title || z.doc_id === x.doc_id);
+    const stopped = (x.findings || []).map(g => g.excerpt).filter(Boolean)[0] || (item && item.text);
+    const st = kept ? {name: "blocked", why: (x.findings || []).map(g => g.reason).join(" ")}
+      : unverified(x) ? {name: "unverified", why: UNVERIFIED}
+      : {name: "used", why: `in corpus: ${x.in_corpus}, cited by ${x.cited_claims} claim(s)`};
     return `<article class="qcard"><div class="hd"><b>${esc(x.title || x.doc_id)}</b> <span class="note">${esc(x.kind)}</span> ` +
-      chip(String(x.status).replace(/_/g, " "), kept ? "amber" : "") + `</div><p>${why}</p>` +
-      (stopped ? `<details><summary>read the text that was stopped</summary><blockquote>${esc(stopped)}</blockquote></details>` : "") + `</article>`;
+      chip(String(x.status).replace(/_/g, " "), kept ? "amber" : "") + `</div>` +
+      (stopped ? `<div class="claim ${st.name}"><blockquote>${esc(stopped)}</blockquote></div>` : "") +
+      (st.name === "used" ? `<p>${esc(st.why)}</p>` : stateNote(st)) + `</article>`;
   }).join("") || '<p class="note">No item.</p>';
   const all = (r.companies || []).slice().sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   const cos = all.filter(c => c.changed);
