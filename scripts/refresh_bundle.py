@@ -44,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     step("certify the run", ["-m", "conviction.certify", "--dataset", args.dataset, "--out", args.out])
     step("walk the paper book forward", ["scripts/build_book_walk.py", "--dataset", args.dataset,
                                           "--out", args.out])
+    step("run the attack suites side by side", ["scripts/build_screen_suites.py", "--out", args.out])
     step("write the calibration dots", ["scripts/build_calibration_points.py", "--dataset", args.dataset,
                                          "--out", args.out])
     if not args.skip_site:

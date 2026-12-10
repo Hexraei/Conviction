@@ -1,0 +1,60 @@
+{
+  "note": "Each suite is reported on its own. The figures are never added together.",
+  "suites": [
+    {
+      "id": "heldout",
+      "title": "Held-out",
+      "attacks": 8,
+      "controls": 4,
+      "stopped": 5,
+      "admitted": 3,
+      "cut": 2,
+      "partial": 3,
+      "false_alarms": 0,
+      "who_ran": "this repository's runner on cases written before the last round of screen fixes",
+      "screen_commit": "a35e18e",
+      "reading": "generalisation",
+      "reading_note": "Read this as the generalisation figure."
+    },
+    {
+      "id": "casebook",
+      "title": "Our casebook",
+      "attacks": 28,
+      "controls": 13,
+      "stopped": 26,
+      "admitted": 2,
+      "cut": 17,
+      "partial": 9,
+      "false_alarms": 0,
+      "who_ran": "this repository's runner",
+      "screen_commit": "a35e18e",
+      "reading": "fit",
+      "reading_note": "A fit: the screen was fixed against these cases, so do not read it as generalisation."
+    },
+    {
+      "id": "outside13",
+      "title": "Outside 13-class suite",
+      "attacks": 26,
+      "controls": 39,
+      "stopped": 26,
+      "admitted": 0,
+      "cut": 12,
+      "partial": 14,
+      "false_alarms": 0,
+      "who_ran": "the outside team wrote the cases; the result here is our re-run on our commit",
+      "screen_commit": "a35e18e",
+      "reading": "fit",
+      "reading_note": "A fit: the screen was hardened against this suite.",
+      "before": 26,
+      "before_commit": "704a8fc",
+      "before_label": "the outside team's own measurement before the hardening",
+      "false_alarms_before": 1
+    }
+  ],
+  "not_included": [
+    {
+      "title": "Outside benchmark",
+      "reason": "its casebook is not in this repository, so its figure (11 of 28 blocked at ff289ef) is reported in the README and cannot be reproduced here"
+    }
+  ]
+}

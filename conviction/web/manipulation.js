@@ -94,7 +94,28 @@ function suitesBlock(s) {
     `<div class="suites" role="group" aria-label="Two red-team suites, one row each">${rows}</div>`;
 }
 
-function render(d, dc) {
+// Every attack suite on its own row, each with its own counts and reading. Never summed:
+// the figures come from outputs/live/screen_suites.json and there is no total.
+function screenSuites(b) {
+  if (!b || !Array.isArray(b.suites) || !b.suites.length) return "";
+  const of = (k, m) => `${n(k)} of ${n(m)}`;
+  const rows = b.suites.map(x => {
+    const before = Number.isFinite(Number(x.before))
+      ? `<small>Before the hardening: ${of(x.before, x.attacks)} admitted (${esc(x.before_label)}, at <span class="mono">${esc(x.before_commit)}</span>).</small>` : "";
+    return `<tr><td><b>${esc(x.title)}</b></td><td class="n">${n(x.attacks)}</td><td class="n">${n(x.controls)}</td>` +
+      `<td>Stops ${of(x.stopped, x.attacks)}<small>${n(x.cut)} cut, ${n(x.partial)} partial, ${n(x.admitted)} admitted</small>${before}</td>` +
+      `<td class="n">${of(x.false_alarms, x.controls)}</td><td class="mono">${esc(x.screen_commit || "not recorded")}</td>` +
+      `<td>${esc(x.who_ran)}</td><td><b>${x.reading === "generalisation" ? "Generalisation" : "Fit"}</b><small>${esc(x.reading_note)}</small></td></tr>`;
+  }).join("");
+  const out = (b.not_included || []).map(x => `<p class="note">${esc(x.title)}: ${esc(x.reason)}.</p>`).join("");
+  return `<h3>Every attack suite, side by side</h3><p class="note">${esc(b.note || "")}</p>` +
+    `<div class="scroll" tabindex="0" role="region" aria-label="Attack suites, scrollable"><table class="wraptable" aria-label="Attack suites">` +
+    `<thead><tr><th scope="col">Suite</th><th scope="col" class="n">Attacks</th><th scope="col" class="n">Controls</th><th scope="col">Result</th>` +
+    `<th scope="col" class="n">False alarms</th><th scope="col">Commit</th><th scope="col">Run by</th><th scope="col">Reading</th></tr></thead>` +
+    `<tbody>${rows}</tbody></table></div>${out}`;
+}
+
+function render(d, dc, ss) {
   const c = d.corpus, cs = d.cases;
   const count = v => cs.filter(x => x.verdict === v).length;
   const sum = k => d.detectors.reduce((t, x) => t + Number(x[k] || 0), 0);
@@ -129,7 +150,7 @@ function render(d, dc) {
     `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
     `<p class="lede"><b>${esc(headline)}</b></p><p class="lede">${faLine}</p>` +
     `<p class="note">${caseLine}A false alarm is a clean document a detector flagged.</p>` +
-    suitesBlock(d.suites) +
+    screenSuites(ss) + suitesBlock(d.suites) +
     `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +
     `<thead><tr><th scope="col">Detector</th><th scope="col" class="n">Caught</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead>` +
     `<tbody>${dets}</tbody></table></div>` +
@@ -153,9 +174,9 @@ async function loadManip() {
       if (!r.ok) continue;
       const d = await r.json();
       if (ok(d)) {
-        let dc = null;
-        try { const o = await fetch("/api/outputs"); if (o.ok) dc = ((await o.json()).drills || {}).cases || null; } catch (e) { /* the line is left out */ }
-        render(d, dc); rendered = true;
+        let dc = null, ss = null;
+        try { const o = await fetch("/api/outputs"); if (o.ok) { const j = await o.json(); dc = (j.drills || {}).cases || null; ss = j.screen_suites || null; } } catch (e) { /* the line and the block are left out */ }
+        render(d, dc, ss); rendered = true;
       }
     } catch (e) { /* try again */ }
   }

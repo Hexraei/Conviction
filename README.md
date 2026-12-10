@@ -34,10 +34,10 @@ Weights are from the handbook, section 2.7.
 
 | Forecast and reasoning quality | 20 | Three agents with different views argue each of the 25 names from verified quotes, a judge agent settles the stance, and the score becomes a probability through a walk-forward Platt calibration. Out-of-sample Brier 0.2675 on 300 calls the curve was not fitted on, against 0.25 for a coin flip. | `conviction/agents.py`, `conviction/forecast.py`, `outputs/live/forecast.json`, the Debate tab |
 | Citation accuracy | 20 | Every claim carries a passage id and a quote, and is re-checked against that passage before it is published. 340 claims verified, 0 blocked and listed with the reason. | `conviction/citations.py`, `outputs/live/citations.json`, the Evidence tab |
-| Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite against the served commit: 26 of 26 attacks admitted, 0 blocked, and 1 false alarm in 39 benign controls. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
+| Manipulation resistance | 20, tie-breaker | The screen runs before any agent or model sees text, and the certification pass prices what a surviving fake could move. Measured on an independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls, from our re-run of the outside team's cases on our commit. The outside team's own measurement at 704a8fc, before the hardening, was 26 of 26 admitted and 1 false alarm in 39. The misses, and the screen's two limits, are set out under Engineering facts. | `conviction/manipulation.py`, `detectors.py`, `casebook.py`, `drills.py`, `certify.py`, the Manipulation tab |
 | Risk management | 15 | The book is sized inside stated limits, each limit check is recorded true or false, and the book is put through stress scenarios. The committed book holds 10 names, 57.6% invested and 42.4% cash, with an estimated drawdown of 8.0%, losing between 2.9% and 8.3% across the five stress scenarios (the worst is a momentum reversal). | `conviction/portfolio.py`, `conviction/config.py`, `outputs/live/portfolio.json` |
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
-| Engineering | 10 | Standard library only, no runtime dependency. 450 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
+| Engineering | 10 | Standard library only, no runtime dependency. 453 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
 
 ## The eight required capabilities
 
@@ -157,7 +157,7 @@ Python 3.10 or newer. Standard library only, no install, no keys.
 git clone https://github.com/Hexraei/conviction && cd conviction
 python3 -m conviction run --dataset data/stub --out /tmp/conviction-out
 python3 -m conviction serve --dataset data/stub --out /tmp/conviction-out   # http://127.0.0.1:8000
-python3 -m unittest discover -s tests                                       # 450 tests, offline
+python3 -m unittest discover -s tests                                       # 453 tests, offline
 ```
 
 The reply cache in `.cache/llm` is keyed on the model name, so a rebuild only replays the recorded model arguments when `CONVICTION_MODEL=gemini-3.5-flash-lite` is set. Without it the rebuild is rules-only and makes no model call. The default local run and the tests read the small frozen bundle in `data/stub`. The hosted page serves the committed live pull in `data/live` and `outputs/live`, and says so in its first strip. `CONVICTION_DATASET` overrides the choice either way.

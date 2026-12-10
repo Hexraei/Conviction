@@ -108,6 +108,9 @@ def hosted_extras(out_dir: str) -> dict:
     walk = _read(out_dir, "book_walk.json")  # the paper book walked forward on committed data
     if walk:
         extras["book_walk"] = walk
+    suites = _read(out_dir, "screen_suites.json")  # every attack suite, side by side
+    if suites:
+        extras["screen_suites"] = suites
     return extras
 
 
