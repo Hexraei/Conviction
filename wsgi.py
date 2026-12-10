@@ -64,7 +64,9 @@ if _LIVE:  # a committed live pull wins over the stub, and says so on the page
 PAGE_HTML = _read_asset(WEB)  # one read per process, not one per request
 APP_JS_BYTES = _read_asset(APP_JS)
 # the other scripts the page loads, each read once at import like app.js
-STATIC_JS = {f"/{n}": _read_asset(os.path.join(HERE, "conviction", "web", n)) for n in ("theme.js", "ui.js", "manipulation.js")}
+WEB_DIR = os.path.join(HERE, "conviction", "web")
+_JS = ("theme.js", "ui.js", "manipulation.js")
+STATIC_JS = {f"/{n}": _read_asset(os.path.join(WEB_DIR, n)) for n in _JS}
 MANIP_JSON = os.path.join(REPO_OUTPUTS, "manipulation.json")  # absent until a run writes it
 EXTRAS = export.hosted_extras(REPO_OUTPUTS)  # the committed certificate and shocks, read once
 

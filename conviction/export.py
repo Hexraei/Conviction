@@ -175,8 +175,9 @@ def _inline_script(html: str, data: dict) -> str:
         f'<script type="module">\n{script}\n</script>'
     )
     html = html.replace(MODULE_TAG, inline, 1)
-    # the other scripts the page loads go in too, so the snapshot has the theme switch, tooltips and tour
-    for name, kind in (("theme.js", ""), ("manipulation.js", ' type="module"'), ("ui.js", ' type="module"')):
+    # the other scripts go in too, so the snapshot has the theme switch, tooltips and tour
+    module = ' type="module"'
+    for name, kind in (("theme.js", ""), ("manipulation.js", module), ("ui.js", module)):
         tag = f'<script{kind} src="{name}"></script>'
         path = os.path.join(HERE, "web", name)
         if tag in html and os.path.exists(path):
