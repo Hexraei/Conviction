@@ -18,7 +18,9 @@ from . import judge
 from .adapter import load_dataset
 
 
-PROMPT_VERSION = "debate-v1"  # bump when the agent prompts change, so old runs are not reused
+# RULE: bump this whenever the prompt text changes. The key does not hash the prompt, so an edit
+# under the same version would serve a stored run argued from the old prompt.
+PROMPT_VERSION = "debate-v1"
 
 
 def cache_key(item: dict, dataset: str) -> str:
@@ -98,7 +100,7 @@ def run_item(payload, dataset, feed_path, out_dir, certificate, publish):
     hit = find(out_dir, key)
     if hit:
         return "200 OK", dict(hit["body"], reused=True, run_id=hit["run_id"],
-                              reused_note="Same item and same usable documents as run "
+                              reused_note="Same item, documents, prompt and model as run "
                               + hit["run_id"] + ": the stored run is shown, "
                               "the model was not called again.")
     status, body = judge.add(dataset, payload, feed_path, out_dir, certificate, publish)
