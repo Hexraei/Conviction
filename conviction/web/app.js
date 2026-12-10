@@ -88,8 +88,9 @@ function renderHonesty(d) {
   const reads = fnd.length && fnd.every(f => typeof f.admitted === "boolean") && (d.budget || {}).documents_admitted != null
     ? ` ${fnd.filter(f => f.admitted).length} of the ${fnd.length} documents are among the ${Number(d.budget.documents_admitted).toLocaleString("en-IN")} this run read.` : "";
   const screened = `${fnd.length} screening finding${fnd.length === 1 ? "" : "s"}; ` + (out ? `${out} kept out of the evidence.` : "none blocked as evidence.") + reads;
-  $("fresh").textContent = `This run: horizon ${d.horizon_days} trading days · ${d.citations.counts.verified} claims verified word for word · ` +
-    `${d.citations.counts.blocked} unsupported · ${screened}`;
+  const cc = d.citations.counts || {};
+  $("fresh").textContent = `This run: horizon ${d.horizon_days} trading days · ${cc.distinct == null ? cc.verified : cc.distinct} distinct quotes checked word for word · ` +
+    `${cc.blocked} unsupported · ${screened}`;
 }
 
 const wordsOf = (t, n) => { const w = String(t).split(/\s+/); return w.slice(0, n).join(" ") + (w.length > n ? "…" : ""); };
@@ -188,7 +189,7 @@ function renderStrip(d) {
   const ds = d.dataset || {}, cit = d.citations || {}, scr = d.screening || {}, cert = d.certificate || {};
   const N = k => Number(k).toLocaleString("en-IN");
   const names = Array.isArray(ds.companies) ? ds.companies.length : ds.companies;
-  const verified = (cit.verified || []).length, blocked = (cit.blocked || []).length;
+  const verified = (cit.verified || []).length, blocked = (cit.blocked || []).length;  // the list is already one row per distinct quote
   const fs = d.forecasts || [];
   const argued = fs.filter(f => f.reasoning && ((f.reasoning.bull.claims || []).length || (f.reasoning.bear.claims || []).length)).length;
   const fr = cert.fragility_range, n = (cert.companies || []).length;
@@ -201,7 +202,7 @@ function renderStrip(d) {
     : `${N(ds.documents)} documents pulled on ${esc(names)} companies, ${N(admitted)} admitted after a cap of ${N(cap)} per company, ${N(dropped)} dropped over it`;
   $("strip").innerHTML =
     step("1. Documents in", `${intake}${(scr.quarantined_docs || []).length ? `, ${N(scr.quarantined_docs.length)} held back` : ""}`) +
-    step("2. Claims verified", `${N(verified)} quotes checked word for word, ${N(blocked)} blocked`) +
+    step("2. Claims verified", `${N(verified)} distinct quotes checked word for word, ${N(blocked)} blocked`) +
     step("3. The debate", `bull, bear and risk argued ${N(fs.length)} names; ${N(argued)} carry a quoted argument`) +
     step("4. The certificate", n && fr ? `${N(n)} names re-run against fakes: fragility ${(fr[0] * 100).toFixed(2)} to ${(fr[1] * 100).toFixed(2)} pt` : "no certificate on file");
 }

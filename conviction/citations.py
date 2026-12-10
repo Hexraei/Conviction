@@ -59,12 +59,19 @@ class Claim:
 class VerificationResult:
     verified: list[Claim] = field(default_factory=list)
     blocked: list[dict] = field(default_factory=list)
+    duplicates_collapsed: int = 0  # the same sentence cited again by another claim
+    checked: int = 0  # claims that passed, before the de-duplication
 
     def to_dict(self) -> dict:
         return {
             "verified_claims": [c.to_dict() for c in self.verified],
             "blocked_claims": self.blocked,
-            "counts": {"verified": len(self.verified), "blocked": len(self.blocked)},
+            "counts": {
+                "verified": self.checked,
+                "distinct": len(self.verified),
+                "duplicates_collapsed": self.duplicates_collapsed,
+                "blocked": len(self.blocked),
+            },
         }
 
 
@@ -179,15 +186,29 @@ def verify(claim: Claim, corpus: Corpus) -> Claim:
 
 
 def verify_all(claims: Sequence[Claim], corpus: Corpus) -> VerificationResult:
+    """Verify every claim, then count each (document, sentence) pair once.
+
+    Two claims that quote the same sentence of the same document are one piece of
+    evidence, not two: the first claim id is kept and the repeat is counted in
+    `duplicates_collapsed`, so the page can say how many claims it checked and how
+    many distinct quotes came out of them.
+    """
     result = VerificationResult()
+    seen: dict[tuple[str, str], Claim] = {}
     for c in claims:
         c = verify(c, corpus)
-        if c.verified:
-            result.verified.append(c)
-        else:
+        if not c.verified:
             result.blocked.append(
                 {"claim_id": c.claim_id, "text": c.text, "doc_id": c.doc_id, "reason": c.check}
             )
+            continue
+        key = (c.doc_id, c.quote)
+        if key in seen:
+            result.duplicates_collapsed += 1
+            continue
+        seen[key] = c
+        result.verified.append(c)
+    result.checked = len(result.verified) + result.duplicates_collapsed
     return result
 
 
