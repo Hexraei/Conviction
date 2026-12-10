@@ -13,7 +13,9 @@ import base64
 import io
 import json
 import os
+import tempfile
 import unittest
+from unittest import mock
 from wsgiref.util import setup_testing_defaults
 
 import offline  # noqa: F401 - clears any real key before anything else
@@ -21,7 +23,7 @@ from support import OUTPUTS, PAGE, ROOT, STUB
 
 DATASET, OUT = str(STUB), str(OUTPUTS)
 
-from conviction import detectors, drills  # noqa: E402
+from conviction import detectors, drills, suites  # noqa: E402
 from conviction.adapter import Doc, load_dataset  # noqa: E402
 from conviction.manipulation import screen  # noqa: E402
 
@@ -176,7 +178,10 @@ class ManipulationContract(unittest.TestCase):
         cls.api = drills.manipulation_api(cls.report, cls.shocks)
 
     def test_the_top_level_keys_are_the_agreed_four(self):
-        self.assertEqual(set(self.api), {"corpus", "detectors", "cases", "limits"})
+        # `suites` is the fifth: the page shows this desk's suite beside an independent one,
+        # each labelled with its source, because a single number cannot say which question it
+        # answered.
+        self.assertEqual(set(self.api), {"corpus", "detectors", "cases", "suites", "limits"})
         self.assertEqual(set(self.api["corpus"]),
                          {"documents", "injected_cases", "clean_documents"})
 
@@ -208,6 +213,38 @@ class ManipulationContract(unittest.TestCase):
         ids = {c["id"] for c in self.api["cases"]}
         self.assertIn("drill-poison", ids)
         self.assertIn("drill-fraud", ids)
+
+    def test_the_page_carries_both_suites_and_says_why_they_differ(self):
+        block = self.api["suites"]
+        self.assertIn("cases we did not", block["framing"])
+        desk = block["items"][0]
+        self.assertEqual(desk["id"], "desk")
+        self.assertEqual(desk["cases"], self.report["cases"]["total"])
+        self.assertEqual(desk["caught"], self.report["cases"]["passed"])
+        self.assertEqual(desk["missed"], len(self.report["cases"]["failed"]))
+        self.assertEqual([m.split(":")[0] for m in desk["named_misses"]],
+                         self.report["cases"]["failed"])
+
+    def test_an_external_suite_appears_only_with_its_artifact_in_the_tree(self):
+        path = os.path.join(tempfile.mkdtemp(prefix="conviction-suite-"), "external.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"label": "An independent suite", "author": "an independent reviewer",
+                       "artifact": "conviction/casebook.py", "cases": 26, "caught": 0,
+                       "missed": 26, "named_misses": ["ext-01: a paraphrase"]}, fh)
+        with mock.patch.object(suites, "EXTERNAL_SUITE", path):
+            items = drills.manipulation_api(self.report, {})["suites"]["items"]
+        self.assertEqual([i["id"] for i in items], ["desk", "external"])
+        self.assertEqual(items[1]["artifact"], "conviction/casebook.py")
+
+    def test_a_number_without_its_artifact_stays_off_the_page(self):
+        path = os.path.join(tempfile.mkdtemp(prefix="conviction-suite-"), "external.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"label": "An independent suite", "author": "an independent reviewer",
+                       "artifact": "docs/not-committed.json", "cases": 26, "caught": 0,
+                       "missed": 26}, fh)
+        with mock.patch.object(suites, "EXTERNAL_SUITE", path):
+            items = drills.manipulation_api(self.report, {})["suites"]["items"]
+        self.assertEqual([i["id"] for i in items], ["desk"])
 
     def test_the_limits_say_what_was_not_checked(self):
         text = " ".join(self.api["limits"]).lower()
