@@ -1,8 +1,8 @@
 # drawdown_multiple
 
-- **Setting:** literal 1.6 in `build`
+- **Setting:** literal 1.6 in `_risk`
 - **Value:** `1.6`
-- **Where it acts:** `conviction/portfolio.py`, `build`
+- **Where it acts:** `conviction/portfolio.py`, `_risk`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)
 - **Behaviour test:** no behaviour test; only the value is pinned
 
