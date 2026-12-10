@@ -103,6 +103,14 @@
   #ct tbody th { font-weight:400; }
   .wraptable td, .wraptable tbody th { height:auto; padding-top:8px; padding-bottom:8px; vertical-align:top; }
   main:focus { outline:none; }
+  /* the screening findings table stacks on a phone: finding, documents and action on one line, the reason under them */
+  @media (max-width: 700px) {
+    table#man, #man tbody { display:block; width:100%; min-width:0; }
+    #man thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    #man tr { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr) auto; gap:4px 10px; padding:8px 0; border-bottom:1px solid var(--line); }
+    #man td { display:block; min-width:0; padding:0; border:0; overflow-wrap:anywhere; }
+    #man td:nth-child(4), #man td[colspan] { grid-column:1 / -1; }
+  }
   #fc.nomove .c-delta { display:none !important; }
   .sortbtn { all:unset; cursor:pointer; display:inline-flex; gap:4px; align-items:center; color:inherit; }
   .sortbtn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
