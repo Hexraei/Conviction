@@ -1,6 +1,6 @@
 # macro_tilt
 
-- **Setting:** literal 0.45 in `build_forecast`
+- **Setting:** `forecast.MACRO_TILT` in `conviction/forecast.py`
 - **Value:** `0.45`
 - **Where it acts:** `conviction/forecast.py`, `build_forecast`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)

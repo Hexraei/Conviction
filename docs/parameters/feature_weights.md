@@ -1,6 +1,6 @@
 # feature_weights
 
-- **Setting:** `FEATURE_WEIGHTS` in `conviction/forecast.py`
+- **Setting:** `forecast.FEATURE_WEIGHTS` in `conviction/forecast.py`
 - **Value:** `momentum_60 0.7, rel_strength_20 0.8, vol_60 -0.6, drawdown_120 0.3, volume_trend 0.2, sentiment 0.6`
 - **Where it acts:** `conviction/forecast.py`, `scores`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)

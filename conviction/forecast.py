@@ -28,6 +28,8 @@ FEATURE_WEIGHTS = {
     "sentiment": 0.6,
 }
 
+MACRO_TILT = 0.45  # share of the macro tone added to every company's score
+
 
 def index_label(manifest: dict | None) -> str:
     """What this run's benchmark is called, in words that are true for its data.
@@ -403,7 +405,7 @@ def build_forecast(
     cal = calibration_report(adapter, corpus, companies, as_of, horizon)
     a, b = cal["platt"]["a"], cal["platt"]["b"]
     tone, macro_sources = macro_tone(corpus, as_of)
-    tilt = round(0.45 * tone, 4)
+    tilt = round(MACRO_TILT * tone, 4)
     cal["macro_tone"] = {
         "tone": round(tone, 4),
         "tilt_applied_to_every_score": tilt,

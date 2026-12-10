@@ -1,6 +1,6 @@
 # walk_forward_step
 
-- **Setting:** default `step=10` in `walk_forward` and `calibration_report`
+- **Setting:** `forecast.walk_forward(step)` and `forecast.calibration_report(step)`
 - **Value:** `10`
 - **Where it acts:** `conviction/forecast.py`, `walk_forward`, `calibration_report`
 - **Pinned by:** `tests/test_docs.py` (fails if this file and the code disagree)

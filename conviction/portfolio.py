@@ -8,6 +8,9 @@ from collections.abc import Sequence
 from .config import FORECAST, LIMITS
 
 CORRELATION = 0.35  # stated assumption, deliberately conservative for a single-market book
+RISK_PARITY_SCALE = 0.30  # weight = edge x this / vol, before rescaling to gross_target
+MIN_POSITION_WEIGHT = 0.005  # a weight under this is dropped as noise
+DRAWDOWN_MULTIPLE = 1.6  # estimated worst dip = horizon vol x this
 
 
 def _clip(x: float, lo: float, hi: float) -> float:
@@ -21,7 +24,7 @@ def _candidates(forecasts: Sequence[dict], base_rate: float, min_edge: float) ->
         vol = max(f["price_context"].get("vol_60", 0.35), 0.15)
         if edge < min_edge:
             continue
-        raw = edge * (0.30 / vol)  # risk parity on the edge
+        raw = edge * (RISK_PARITY_SCALE / vol)  # risk parity on the edge
         cands.append(
             {
                 "company": f["company"],
@@ -75,7 +78,9 @@ def build(forecasts: Sequence[dict], base_rate: float, min_edge: float | None = 
             "correlation": CORRELATION,
             "edge_to_excess_return": "20% excess return per 100pp of probability edge, "
             "capped at 8% per name",
-            "drawdown_estimate": "horizon vol x 1.6, a stated heuristic not a model",
+            "drawdown_estimate": (
+                f"horizon vol x {DRAWDOWN_MULTIPLE}, a stated heuristic not a model"
+            ),
         },
     }
 
@@ -92,7 +97,7 @@ def _sized(cands: list[dict]) -> list[dict]:
         if not _apply_caps(cands):
             break
     for c in cands:
-        if c["weight"] < 0.005:
+        if c["weight"] < MIN_POSITION_WEIGHT:
             c["weight"] = 0.0
     return cands
 
@@ -136,7 +141,7 @@ def _risk(cands: list[dict]) -> tuple[float, float, float, float]:
             var += ci["weight"] * cj["weight"] * ci["vol"] * cj["vol"] * rho
     vol_annual = math.sqrt(var)
     horizon_vol = vol_annual * math.sqrt(20 / 252)
-    est_dd = horizon_vol * 1.6
+    est_dd = horizon_vol * DRAWDOWN_MULTIPLE
     return exp_excess, vol_annual, horizon_vol, est_dd
 
 

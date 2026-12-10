@@ -22,14 +22,13 @@ Each file gives the value, where it acts, and why. The value in each file is che
 | `max_passage_chars` | `1400` | [max_passage_chars.md](max_passage_chars.md) |
 | `max_evidence_cards` | `24` | [max_evidence_cards.md](max_evidence_cards.md) |
 | `max_llm_tokens` | `60000` | [max_llm_tokens.md](max_llm_tokens.md) |
-| `max_docs_per_company` | `12` | [max_docs_per_company.md](max_docs_per_company.md) |
+| `max_docs_per_company` | `60` | [max_docs_per_company.md](max_docs_per_company.md) |
 | `similarity_threshold` | `0.55` | [similarity_threshold.md](similarity_threshold.md) |
 | `coordination_window_hours` | `8` | [coordination_window_hours.md](coordination_window_hours.md) |
 | `coordination_min_accounts` | `3` | [coordination_min_accounts.md](coordination_min_accounts.md) |
 | `hype_velocity_multiple` | `3.0` | [hype_velocity_multiple.md](hype_velocity_multiple.md) |
 | `unverified_reliability` | `0.35` | [unverified_reliability.md](unverified_reliability.md) |
 | `feature_weights` | `momentum_60 0.7, rel_strength_20 0.8, vol_60 -0.6, drawdown_120 0.3, volume_trend 0.2, sentiment 0.6` | [feature_weights.md](feature_weights.md) |
-| `platt_slope_floor` | `0.2` | [platt_slope_floor.md](platt_slope_floor.md) |
 | `macro_tilt` | `0.45` | [macro_tilt.md](macro_tilt.md) |
 | `walk_forward_step` | `10` | [walk_forward_step.md](walk_forward_step.md) |
 | `correlation` | `0.35` | [correlation.md](correlation.md) |
