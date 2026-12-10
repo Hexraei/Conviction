@@ -372,3 +372,11 @@ function combo(sel) {
 combo($("pick-company"));
 combo($("pick-citation"));
 combo($("shock-preset"));
+
+// the one-line description under the shock picker follows the choice
+const SHOCK_HINT = {
+  poison: "A filing with a hidden instruction to the reader. The screen should block it.",
+  fraud: "An unverified rumour about one company. It is admitted but marked unverified.",
+  macro: "An unscheduled rate hike that shifts the whole market tone, not one name.",
+};
+if ($("shock-preset")) $("shock-preset").addEventListener("change", e => { $("shock-hint").textContent = SHOCK_HINT[e.target.value] || ""; });

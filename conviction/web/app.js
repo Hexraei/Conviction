@@ -520,6 +520,8 @@ async function runShock() {
                 "which shows the three handbook shocks only.";
   if (window.__STATIC__) { say(stored ? LOCAL : ((DATA.shocks || {}).unavailable || LOCAL)); return; }
   say("re-running the whole desk\u2026");
+  const btn = $("shock-run");
+  btn.setAttribute("aria-busy", "true"); btn.querySelector("span").textContent = "Running\u2026";
   try {
     const resp = await fetch("/api/shock", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({preset, company}) });
     const type = resp.headers.get("content-type") || "";
@@ -528,6 +530,7 @@ async function runShock() {
     if (out.error) { say(out.error); return; }
     renderShock(out); stampShock("live");
   } catch (e) { say(LOCAL); }
+  finally { btn.removeAttribute("aria-busy"); btn.querySelector("span").textContent = "Run shock"; }
 }
 
 // ---- certification ---------------------------------------------------------------

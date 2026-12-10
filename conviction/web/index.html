@@ -605,17 +605,26 @@
   @media (max-width: 900px) { .combo-btn { min-width:0; width:100%; } .combo-pop { left:0; right:auto; width:100%; } .dhead .ctl, .dhead .ctl > div { width:100%; } }
   /* market shock: three steps to run it, then the result in the order it happens */
   .shead { margin:0 0 24px; } .shead .lede { margin:4px 0 0; max-width:62ch; }
-  .shockctl { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); margin:0 0 12px; }
-  .shockctl .st { display:flex; gap:16px; align-items:flex-start; padding:20px 24px 20px 0; }
-  .shockctl .st + .st { padding-left:24px; border-left:1px solid var(--hair); }
-  .shockctl .sn { flex:none; font:600 34px/36px var(--serif); color:var(--accent); width:28px; }
-  .shockctl label, .shockctl .lbl { display:block; font:600 15px/20px var(--sans); margin:0 0 8px; }
-  .shockctl .combo-btn { min-width:0; width:100%; } .shockctl .st > div { flex:1; min-width:0; }
-  .shockctl input { width:100%; box-sizing:border-box; height:48px; border-radius:0; border:1px solid var(--line); border-bottom:2px solid var(--ink); font-size:17px; }
-  .shockctl .combo-pop { left:0; right:auto; width:100%; }
-  .shockctl { align-items:start; }
-  #sec-shock .empty { border:0; border-left:3px solid var(--accent); border-radius:0; background:none; padding:4px 0 4px 16px; margin:0; } #sec-shock .empty b { font-size:18px; }
-  @media (max-width: 700px) { #shock-cos th:nth-child(5), #shock-cos td:nth-child(5), #shock-cos th:nth-child(7), #shock-cos td:nth-child(7) { display:none; } }
+  .shockctl { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr); gap:0; align-items:stretch; background:var(--panel); border:1px solid var(--line); border-top:2px solid var(--ink); margin:0 0 12px; }
+  .shockctl .st { display:flex; gap:16px; align-items:flex-start; padding:24px 28px; }
+  .shockctl .st + .st { border-left:1px solid var(--hair); }
+  .shockctl .sn { flex:none; font:600 40px/40px var(--serif); color:var(--accent); width:24px; }
+  .shockctl label, .shockctl .lbl { display:block; font:600 15px/20px var(--sans); margin:0 0 10px; }
+  .shockctl .st > div { flex:1; min-width:0; }
+  .shockctl .combo-btn { min-width:0; width:100%; } .shockctl .combo-pop { left:0; right:auto; width:100%; }
+  .shockctl input { width:100%; box-sizing:border-box; height:48px; border-radius:0; border:1px solid var(--line); border-bottom:2px solid var(--ink); font-size:17px; text-transform:uppercase; }
+  .shockctl input::placeholder { text-transform:none; }
+  .hint { margin:10px 0 0; color:var(--muted); font-size:14px; line-height:20px; }
+  .shockctl .go { background:var(--hair); }
+  .runbtn { all:unset; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:12px; width:100%; height:48px; cursor:pointer; background:var(--ink); color:var(--bg); font:600 17px/24px var(--sans); transition:background var(--t-hover) var(--ease); }
+  .runbtn svg { transition:transform var(--t-hover) var(--ease); }
+  .runbtn:hover { background:var(--accent); color:#fff; }
+  .runbtn:hover svg { transform:translateX(2px); }
+  .runbtn:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .runbtn:active { transform:translateY(1px); }
+  .runbtn[aria-busy="true"] { background:var(--muted); cursor:progress; }
+  @media (prefers-reduced-motion: reduce) { .runbtn, .runbtn svg { transition:none; } .runbtn:hover svg, .runbtn:active { transform:none; } }
+  @media (max-width: 1100px) { .shockctl { grid-template-columns:1fr; } .shockctl .st + .st { border-left:0; border-top:1px solid var(--hair); } }
   .step-h { font:600 13px/18px var(--sans); color:var(--muted); margin:36px 0 10px; padding-top:14px; border-top:1px solid var(--hair); }
   #shock-summary { font:600 clamp(24px,2.6vw,34px)/1.25 var(--serif); max-width:30ch; margin:0 0 12px; }
   #shock-bound { font-size:18px; line-height:27px; max-width:70ch; }
@@ -623,7 +632,6 @@
   #shock-docs .qcard { border:0; box-shadow:none; background:none; padding:0; border-radius:0; max-width:80ch; }
   #shock-docs .qcard blockquote { font-size:17px; line-height:26px; }
   #shock-note p { font-size:15px; line-height:23px; }
-  @media (max-width: 900px) { .shockctl { grid-template-columns:1fr; } .shockctl .st, .shockctl .st + .st { padding:16px 0; border-left:0; border-top:1px solid var(--hair); } }
   /* three graphics: the gauge, the calibration dots, the map of the 25 */
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
@@ -789,9 +797,13 @@
     </div>
     <div class="ctl shockctl">
       <div class="st"><span class="sn" aria-hidden="true">1</span><div><label for="shock-preset">Choose a shock</label>
-        <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select></div></div>
-      <div class="st"><span class="sn" aria-hidden="true">2</span><div><label for="shock-company">Company code, optional</label><input id="shock-company" placeholder="default" size="8"></div></div>
-      <div class="st"><span class="sn" aria-hidden="true">3</span><div><span class="lbl">Re-run the desk</span><button class="act" type="button" id="shock-run">Run shock</button></div></div>
+        <select id="shock-preset"><option value="poison">Poisoned filing, one name</option><option value="fraud">Fraud rumour, one name</option><option value="macro">Macro: unscheduled rate hike</option></select>
+        <p class="hint" id="shock-hint">A filing with a hidden instruction to the reader. The screen should block it.</p></div></div>
+      <div class="st"><span class="sn" aria-hidden="true">2</span><div><label for="shock-company">Company code, optional</label><input id="shock-company" placeholder="default" size="8" autocomplete="off" spellcheck="false">
+        <p class="hint">Leave it blank to use the default name.</p></div></div>
+      <div class="st go"><span class="sn" aria-hidden="true">3</span><div><span class="lbl">Re-run the desk</span>
+        <button class="runbtn" type="button" id="shock-run"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><span>Run shock</span></button>
+        <p class="hint">Re-runs every name with the item added.</p></div></div>
     </div>
     <p class="note" id="shock-stamp"></p>
     <h3 class="step-h">What happened</h3>
