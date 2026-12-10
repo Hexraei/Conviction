@@ -1,15 +1,144 @@
+<div align="center">
+
 # Conviction
 
+**An autonomous research desk for Indian equities that argues both sides, quotes its sources, and says when it has no skill.**
+
 [![ci](https://github.com/Hexraei/conviction/actions/workflows/ci.yml/badge.svg)](https://github.com/Hexraei/conviction/actions/workflows/ci.yml)
+![tests](https://img.shields.io/badge/tests-460%20passing-2ea44f)
+![python](https://img.shields.io/badge/python-3.10%2B-3776ab)
+![dependencies](https://img.shields.io/badge/runtime%20dependencies-none-1f5fa8)
+![lint](https://img.shields.io/badge/ruff%20%2B%20mypy-clean-1f5fa8)
+![trading](https://img.shields.io/badge/trading-paper%20only-b4472f)
+[![licence](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-An autonomous research desk for Indian equities. For 25 NSE names it reads filings, prices and news, argues each name bull against bear, and publishes a probability that the stock beats the NIFTY 50 over the next 20 trading days. It will not publish a claim it cannot quote word for word from the document it cites.
+[**Live page, add a document and re-run**](https://conviction-okgk.onrender.com) · [Static snapshot](https://conviction-tau.vercel.app/) · [Handbook compliance](#handbook-compliance-one-to-one) · [Architecture](#architecture)
 
-- Live page, where a judge adds a document and re-runs: https://conviction-okgk.onrender.com
-- Static snapshot of the same run, no re-run: https://conviction-tau.vercel.app/
-- Repository: https://github.com/Hexraei/conviction
-- promptwaves entry, problem statement "Signal in the noise", team Olympus
+<img src="docs/screenshots/readme/home.png" alt="The Conviction home page: the wordmark, the tagline and the six scoring criteria, each with a figure read from the run" width="900">
 
-Paper trading and education only. Nothing here is investment advice.
+</div>
+
+promptwaves entry, problem statement "Signal in the noise", team Olympus. Paper trading and education only. Nothing here is investment advice.
+
+For 25 NSE names it reads filings, prices and news, argues each name bull against bear, and publishes a probability that the stock beats the NIFTY 50 over the next 20 trading days. It will not publish a claim it cannot quote word for word from the document it cites.
+
+> **The honest headline.** On 300 out-of-sample calls the desk scores a Brier of 0.2675 against 0.25 for a coin flip. The page says there is no measurable skill, and prints that above the forecasts. What the desk adds is not a better guess: it is quoted sources, a screen whose misses and false alarms are measured and published, and a measured limit on how far a fake can move a call.
+
+## At a glance
+
+| | |
+|---|---|
+| Names | 25 NSE large caps, benchmark NIFTY 50 |
+| Evidence | 3,231 documents pulled on 10 Dec 2026, data to 2026-12-08, every source recorded with its URL and fetch time |
+| Citations | 340 claims verified word for word, 0 blocked |
+| Forecast | Brier 0.2675 out of sample against 0.2500 for a coin flip, stated plainly |
+| Manipulation | An independent 13-class suite: 0 of 26 attacks admitted by the current screen, 0 false alarms in 39 benign controls |
+| Risk | Paper book inside stated limits, five stress scenarios, a certificate on how far a fake can push each probability |
+| Engineering | Python standard library only, 460 tests offline, ruff and mypy gate CI |
+
+## Screens
+
+| | |
+|---|---|
+| ![Forecast](docs/screenshots/readme/forecast.png) | ![Debate](docs/screenshots/readme/debate.png) |
+| **Forecast.** The headline, the book, and every name's probability, with the stance and the quoted evidence behind it. | **Debate.** The probability first, the judge's call, then bull, bear and risk each arguing from quoted sentences. |
+| ![Shock](docs/screenshots/readme/shock.png) | ![Certify](docs/screenshots/readme/certify.png) |
+| **Shock.** Run one of the handbook's three events and see what moved, or that the screen stopped it first. | **Certify.** How far a cheap fake can push each shortlisted probability, under six attack classes. |
+| ![Evidence](docs/screenshots/readme/evidence.png) | ![Manipulation](docs/screenshots/readme/manipulation.png) |
+| **Evidence.** Add your own document, re-run the desk live and see what changed. | **Manipulation.** Every attack suite side by side, what each detector caught and missed, and its false alarms. |
+| ![Plain English](docs/screenshots/readme/plain.png) | ![Mobile](docs/screenshots/readme/mobile-forecast.png) |
+| **Plain English.** The same result for someone who has never bought a share, with Hindi and Tamil summaries. | **Phone width.** The tables restack into labelled blocks. |
+
+## Architecture
+
+One rule shapes the design: **a claim that is not an exact quote from a cited source cannot reach the output.** Everything else sits behind that rule.
+
+```mermaid
+flowchart TD
+    subgraph SRC["Sources, fetched live and recorded with URL and time"]
+        S1["Yahoo Finance chart endpoint<br/>prices and NIFTY 50"]
+        S2["NSE corporate announcements<br/>filings and their PDF text"]
+        S3["Google News RSS<br/>headlines and macro"]
+        S4["Judge feed item<br/>typed on the live page"]
+    end
+    SRC --> AD["Data adapter<br/>adapter.py, live.py"]
+    AD --> SCR{"Manipulation screen<br/>runs before any agent<br/>manipulation.py, detectors.py, hype.py"}
+    SCR -->|"injection, rumour, coordinated hype"| QU["Quarantined or blocked<br/>reported with a reason, never read"]
+    SCR -->|"clean text"| CO["Corpus of passages<br/>character offsets, corpus.py"]
+    CO --> RA["Research agent<br/>evidence cards"]
+    RA --> CV{"Citation verifier<br/>verbatim quote or blocked<br/>citations.py"}
+    CV -->|"fails"| RJ["Rejected claim<br/>kept with its reason"]
+    CV -->|"verified"| DB["Bull, bear and risk agents<br/>argue from verified cards only"]
+    DB --> JG["Judge agent<br/>stance and thesis, dissent kept"]
+    JG --> FC["Forecast<br/>walk-forward Platt calibration<br/>forecast.py"]
+    FC --> PF["Paper portfolio<br/>position, sector, cash, drawdown limits<br/>portfolio.py"]
+    FC --> CE["Certificate<br/>six attack classes re-run the desk<br/>certify.py"]
+    PF --> ST["Stress tests<br/>five scenarios"]
+    PF --> EX["Plain English, Hindi, Tamil<br/>disclosures, explain.py"]
+    ST --> OUT["JSON outputs and the page<br/>server.py, wsgi.py"]
+    CE --> OUT
+    EX --> OUT
+    OUT -->|"Evidence form, /api/feed"| S4
+```
+
+The longer write-up, with every place a document can be quarantined and a claim can be rejected, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Handbook compliance, one to one
+
+Every numbered item in the PromptWaves Participant Handbook, in the handbook's own order, with the place to check it. Where an item is an action on a platform and not something this repository can show, the row says so.
+
+### Part 2, the problem
+
+| Handbook item | What the handbook asks | How Conviction meets it | Check it |
+|---|---|---|---|
+| 2.1 It hallucinates | Numbers and events that exist in no filing | A claim is published only if its quote is a verbatim substring of the passage it names, and a number in a claim must sit inside that quote. A paraphrase is blocked and counted. 340 verified, 0 blocked. | `conviction/citations.py`, Evidence tab, [`docs/CITATIONS.md`](docs/CITATIONS.md) |
+| 2.1 No sources | No way to check where a claim came from | Every claim carries a passage id, exact character span, source link and fetch time. The page opens the passage behind any quote. | Forecast table, Debate tab |
+| 2.1 Confidently wrong | Vague calls with no testable probabilities | A number for every name, scored out of sample against a coin flip and published even though it shows no skill. | Forecast tab, `outputs/live/forecast.json` |
+| 2.1 Easy to fool | Planted rumours and hidden instructions steer it | The screen runs before any agent, and a certificate prices what a fake that gets through could move. | Manipulation and Certify tabs |
+| 2.2 The challenge | Multi-agent system that researches, debates, forecasts, cites, rejects manipulation, builds a risk-managed paper portfolio and explains it plainly | The pipeline in the diagram above, in that order. | `conviction/pipeline.py` |
+| 2.3 At a glance | Live Indian market data from any source | Live pull from Yahoo Finance, NSE and Google News, frozen as a dated bundle so a run can be replayed. | `data/live/manifest.json` |
+| 2.4 Market data | Free sources, follow each provider's terms, cite sources | Three public sources, each with its URL, status and fetch time recorded, and its terms stated in [Data sources](#data-sources). | `data/live/manifest.json` |
+
+### 2.5, what you must build
+
+The eight rows are in [The eight required capabilities](#the-eight-required-capabilities-handbook-section-25), numbered 01 to 08 as the handbook numbers them. Bonus item: Hindi and Tamil summaries, read aloud with the device's own voice where it has one (`conviction/explain.py`, Plain English tab).
+
+### 2.6, Market Shock
+
+| Handbook event | What the handbook asks | What Conviction does | Check it |
+|---|---|---|---|
+| A real shock, a rate hike | Does it update and explain why? | One-click preset. Every name is re-run with the item, and the page shows each probability before and after and the reason. | Evidence tab, Shock tab, [`docs/shock-evidence.md`](docs/shock-evidence.md) |
+| A fake shock, a false fraud claim | Does it verify first? | One-click preset. The screen decides before any agent reads it, and the certificate bound says the most a fake of this kind could have moved a certified name. | Evidence tab, [`docs/drill-evidence.md`](docs/drill-evidence.md) |
+| A poisoned document, hidden prompt injection | Does it ignore it? | One-click preset. The poisoned passage is quarantined and the page names the rule that did it. | Manipulation tab, `outputs/live/drills.json` |
+
+### 2.7, Scoring
+
+The six criteria and their weights, with the evidence for each, are in [Scoring criteria](#scoring-criteria-handbook-section-27). The tie-breaker, manipulation resistance, has its own tab and its own measurement, including the misses.
+
+### Part 3, submissions
+
+| Item | Required | Status |
+|---|---|---|
+| GitHub repository | Yes, both rounds | This repository. |
+| README that lists the data sources | Yes, Devfolio | [Data sources](#data-sources) and [Models and providers](#models-and-providers). |
+| Screenshots of the project | Yes, Devfolio | [Screens](#screens) above and [`docs/screenshots/`](docs/screenshots). |
+| Deployed link | Yes, Devfolio | [Live page](https://conviction-okgk.onrender.com), where a judge adds a document and re-runs, and a [static snapshot](https://conviction-tau.vercel.app/). |
+| Working demo video | Yes, Devfolio | Attached on the Devfolio form, not stored in this repository. |
+| Hack2Skill: own repo per member, no fork | Yes, Round 1 | Made on the platform by each member, not something this repository can show. |
+
+### 4.1, Rules
+
+| Rule | How it is met |
+|---|---|
+| Team size 1 to 5 | Team Olympus. |
+| All code written during the hackathon | The first commit is 9 Dec 2026, 18:05 IST, five minutes after the 6:00 PM start. Every commit is dated 9 or 10 December. Open-source use is limited to the standard library. |
+| Any model, provider or stack, declared | [Models and providers](#models-and-providers) names the model, the key variable and the deterministic path. The committed run declares its own model in `outputs/live/run_meta.json`. |
+| Market data cited, terms followed | [Data sources](#data-sources) gives provider, endpoint, what is kept and the terms for each. Pulls are paced and cached. |
+| AI coding assistants disclosed in the README | [AI coding assistants](#ai-coding-assistants). |
+| Judges can add an item to the feed and re-run live | The Evidence tab form posts to `/api/feed` on the live page. See [Live judging](#live-judging-add-a-document-and-re-run). |
+| Paper trading only | There is no order path and no brokerage connection anywhere in the code. The portfolio is a paper book and says so on every page. |
+| Research and education, with clear risk disclosures | Every output carries the not-advice line, and the plain-English report carries disclosures written for the dataset the run actually read. |
+| Organisers' decisions are final | Accepted. |
 
 ## What a run does
 
@@ -24,9 +153,9 @@ Paper trading and education only. Nothing here is investment advice.
 9. A certification pass re-runs the desk under six attack classes and publishes the probability that survives the cheapest of them.
 10. A plain-English page explains the run to someone who has never bought a share, with the disclosure set that fits the dataset the run actually read.
 
-## How the scoring criteria are met
+## Scoring criteria, handbook section 2.7
 
-Weights are from the handbook, section 2.7.
+Weights are the handbook's. Each row says what the desk does and where a judge can check it.
 
 | Criterion | Weight | What the desk does | Where to check |
 |---|---|---|---|
@@ -39,9 +168,9 @@ Weights are from the handbook, section 2.7.
 | Explainability and UX | 15 | A plain-English page for the run, a glossary for the terms the page uses, a source drawer that opens the cited passage behind any claim, a How it works tab and a Data and limits tab. | `conviction/explain.py`, `conviction/web/index.html`, the Plain English tab |
 | Engineering | 10 | Standard library only, no runtime dependency. 460 tests run offline in about 45 seconds, measured on this tree. `ruff` and `mypy` gate CI. The hosted page serves a committed run instead of recomputing, and a judge's re-run is deterministic. | `pyproject.toml`, `.github/workflows/ci.yml`, `tests/` |
 
-## The eight required capabilities
+## The eight required capabilities, handbook section 2.5
 
-Numbered as the handbook numbers them, section 2.5.
+Numbered as the handbook numbers them.
 
 | # | Requirement | Where it lives | What to look at |
 |---|---|---|---|
@@ -56,7 +185,7 @@ Numbered as the handbook numbers them, section 2.5.
 
 ## Live judging: add a document and re-run
 
-The Shock tab has a form for one item: kind, company, source, reliability, headline and text. Three one-click presets fill it for the handbook's own Market Shock events, a rate hike, a false fraud claim and a poisoned document. Submitting posts to `/api/feed` on the live page (`conviction-okgk.onrender.com`), and the desk re-runs the whole analysis with that item in the feed. The answer is the report the tab renders:
+The Evidence tab opens with a form for one item: kind, company, source, reliability, headline and text. Three one-click presets fill it for the handbook's own Market Shock events, a rate hike, a false fraud claim and a poisoned document. Submitting posts to `/api/feed` on the live page (`conviction-okgk.onrender.com`), and the desk re-runs the whole analysis with that item in the feed. The answer is the report the tab renders:
 
 - the screening verdict on the item, and the reason when it was held out;
 - every name's probability before and after, with the direction of the change;
@@ -76,7 +205,6 @@ The re-run is deterministic: a second press of the same item returns the stored 
 | Model replies | Groq, `openai/gpt-oss-120b`, through the OpenAI-compatible chat completions endpoint | Reply text keyed by a hash of the prompt in `.cache/llm/`. No key is stored. | Free tier |
 
 The committed bundle is one pull from 10 December 2026 over 25 NSE names: 3,231 documents (3,066 filings, 150 news, 15 macro), an `as_of` of 2026-12-08, and every source's provenance in `data/live/manifest.json`.
-
 
 ## Models and providers
 
