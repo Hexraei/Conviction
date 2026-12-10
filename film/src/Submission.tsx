@@ -118,13 +118,15 @@ export const Submission = () => {
       </Replay>
       <Sequence from={1560} durationInFrames={60}>
         <Caption lines={["A document tries to give orders.", "It never reaches an agent."]} />
+        {/* the footage skips the wait, so say how long it is */}
+        <Reveal from={12} style={at(112, 700, { fontSize: 48, color: C.muted })}>The run takes a few minutes.</Reveal>
       </Sequence>
       {/* typing and the press, then a jump over the wait to the result */}
       <Sequence from={1620} durationInFrames={270}>
         <Footage clip="C" />
       </Sequence>
       <Sequence from={1890} durationInFrames={150}>
-        <OffthreadVideo muted src={staticFile("clips/clip-C.mp4")} trimBefore={375} />
+        <OffthreadVideo muted src={staticFile("clips/clip-C.mp4")} trimBefore={4482} />
       </Sequence>
       <Replay from={2040} to={2400} map={(t) => Math.min(990 + t * 0.625, 1199)}>
         <S7 />
