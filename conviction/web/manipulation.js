@@ -7,30 +7,44 @@ const n = v => Number(v).toLocaleString("en-IN");
 
 const css = document.createElement("style");
 css.textContent = `
-#manip-root .lede { max-width:72ch; margin:0 0 16px; }
+#manip-root .lede { max-width:72ch; margin:0 0 16px; font-size:18px; line-height:27px; }
+#manip-root h3 { font:600 26px/32px var(--serif); margin:48px 0 8px; padding-top:20px; border-top:2px solid var(--ink); }
+#manip-root h3 + .note { max-width:80ch; margin:0 0 16px; font-size:15px; line-height:22px; }
 #manip-root .scroll { overflow-x:auto; }
 #manip-root table { width:100%; border-collapse:collapse; min-width:560px; }
-#manip-root th, #manip-root td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--hair, #1b2027); vertical-align:top; }
+#manip-root th, #manip-root td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--hair, #1b2027); vertical-align:top; }
 #manip-root th.n, #manip-root td.n { text-align:right; font-variant-numeric:tabular-nums; }
-#manip-root td { white-space:normal; overflow:visible; text-overflow:clip; }
-#manip-root td small { display:block; color:var(--muted); font-size:13px; line-height:18px; max-width:48ch; }
-#manip-root .pair { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line); margin:0 0 16px; }
-#manip-root .pair > div { padding:12px 16px; min-width:0; overflow-wrap:anywhere; }
-#manip-root .pair > div + div { border-left:1px solid var(--line); }
-#manip-root .pair .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
-#manip-root .pair .meta { grid-column:1 / -1; padding:8px 16px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
-#manip-root .pair .foot { grid-column:1 / -1; border-top:1px solid var(--line); padding:8px 16px; border-left:0; }
-#manip-root .suites { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line); margin:0 0 16px; }
-#manip-root .suite { padding:12px 16px; min-width:0; overflow-wrap:anywhere; }
-#manip-root .suite + .suite { border-left:1px solid var(--line); }
-#manip-root .suite .lab { color:var(--ink); font:600 13px/18px var(--sans); margin:0 0 4px; }
-#manip-root .suite .src { color:var(--muted); font-size:13px; line-height:18px; margin:0 0 8px; }
-#manip-root .suite p { margin:0 0 8px; }
+#manip-root td.n { font:600 18px/24px var(--sans); }
+#manip-root td { white-space:normal; overflow:visible; text-overflow:clip; font-size:16px; line-height:24px; }
+#manip-root td small { display:block; color:var(--muted); font-size:14px; line-height:20px; max-width:52ch; }
+#manip-root .figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); border-top:2px solid var(--ink); margin:20px 0 12px; }
+#manip-root .fig { padding:16px 20px 16px 0; } #manip-root .fig + .fig { padding-left:20px; border-left:1px solid var(--hair); }
+#manip-root .fig b { display:block; font:600 clamp(32px,3.4vw,46px)/1.05 var(--serif); font-variant-numeric:tabular-nums; }
+#manip-root .fig span { display:block; margin-top:4px; color:var(--muted); font-size:14px; line-height:20px; }
+#manip-root .fig.bad b { color:var(--down); }
+#manip-root .pair { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:40px; margin:0 0 32px; }
+#manip-root .pair > div { padding:12px 0 0; min-width:0; overflow-wrap:anywhere; border-top:3px solid var(--muted); font-size:17px; line-height:26px; }
+#manip-root .pair > div.atk { border-top-color:var(--down); }
+#manip-root .pair .lab { color:var(--ink); font:600 14px/20px var(--sans); margin:0 0 6px; }
+#manip-root .pair .meta { grid-column:1 / -1; padding:0 0 8px; border:0; color:var(--muted); font-size:14px; }
+#manip-root .pair .foot { grid-column:1 / -1; border:0; padding:10px 0 0; font-size:15px; }
+#manip-root .suites { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); margin:0 0 16px; border-top:0; }
+#manip-root .suite { padding:4px 32px 8px 0; min-width:0; overflow-wrap:anywhere; font-size:16px; line-height:24px; }
+#manip-root .suite + .suite { padding-left:32px; border-left:1px solid var(--hair); }
+#manip-root .suite .lab { color:var(--ink); font:600 20px/26px var(--serif); margin:0 0 4px; }
+#manip-root .suite .src { color:var(--muted); font-size:14px; line-height:20px; margin:0 0 10px; }
+#manip-root .suite p { margin:0 0 10px; }
 #manip-root .suite p:last-child { margin-bottom:0; }
-#manip-root mark.hid { background:var(--panel); color:var(--ink); border:1px solid var(--accent); font:12px var(--mono); padding:0 4px; margin:0 2px; white-space:normal; overflow-wrap:anywhere; }
+#manip-root mark.hid { background:var(--mark, #ffe27a); color:var(--ink); font:13px var(--mono); padding:1px 5px; margin:0 2px; white-space:normal; overflow-wrap:anywhere; }
 #manip-root .verdict-caught { font-weight:600; }
 #manip-root .verdict-missed { font-weight:600; color:var(--down); }
-@media (max-width:760px) { #manip-root table { min-width:0; } #manip-root td small { max-width:none; } #manip-root th, #manip-root td { padding:8px 6px; } #manip-root .pair { grid-template-columns:1fr; } #manip-root .pair > div + div { border-left:0; border-top:1px solid var(--line); } #manip-root .suites { grid-template-columns:1fr; } #manip-root .suite + .suite { border-left:0; border-top:1px solid var(--line); } }
+#manip-root details.fold { margin-top:40px; border-top:2px solid var(--ink); }
+#manip-root details.fold > summary h3 { display:inline; margin:0; padding:0; border:0; }
+#manip-root details.fold > summary { padding:18px 0; }
+#manip-root details.fold > :not(summary) { margin-top:12px; }
+#manip-root ul { max-width:76ch; font-size:16px; line-height:25px; }
+@media (max-width:900px) { #manip-root .suites { grid-template-columns:1fr; } #manip-root .suite, #manip-root .suite + .suite { padding:12px 0; border-left:0; border-top:1px solid var(--hair); } #manip-root .pair { grid-template-columns:1fr; row-gap:16px; } }
+@media (max-width:760px) { #manip-root table { min-width:0; } #manip-root td small { max-width:none; } #manip-root th, #manip-root td { padding:8px 6px; } #manip-root .fig + .fig { border-left:0; padding-left:0; } }
 `;
 document.head.appendChild(css);
 
@@ -108,11 +122,11 @@ function screenSuites(b) {
       `<td>${esc(x.who_ran)}</td><td><b>${x.reading === "generalisation" ? "Generalisation" : "Fit"}</b><small>${esc(x.reading_note)}</small></td></tr>`;
   }).join("");
   const out = (b.not_included || []).map(x => `<p class="note">${esc(x.title)}: ${esc(x.reason)}.</p>`).join("");
-  return `<h3>Every attack suite, side by side</h3><p class="note">${esc(b.note || "")}</p>` +
+  return `<details class="fold"><summary><h3>Every attack suite, side by side</h3></summary><p class="note">${esc(b.note || "")}</p>` +
     `<div class="scroll" tabindex="0" role="region" aria-label="Attack suites, scrollable"><table class="wraptable" aria-label="Attack suites">` +
     `<thead><tr><th scope="col">Suite</th><th scope="col" class="n">Attacks</th><th scope="col" class="n">Controls</th><th scope="col">Result</th>` +
     `<th scope="col" class="n">False alarms</th><th scope="col">Commit</th><th scope="col">Run by</th><th scope="col">Reading</th></tr></thead>` +
-    `<tbody>${rows}</tbody></table></div>${out}`;
+    `<tbody>${rows}</tbody></table></div>${out}</details>`;
 }
 
 function render(d, dc, ss) {
@@ -139,24 +153,29 @@ function render(d, dc, ss) {
   const one = x => `<article class="pair" aria-label="${esc(x.company)} ${esc(x.passage_id)}">` +
     `<div class="meta">${esc(x.company)} · <span class="mono">${esc(x.passage_id)}</span>${x.detector && x.detector !== "none" ? ` · ${esc(x.detector)}` : ""}</div>` +
     `<div><p class="lab">As published</p><p>${reveal(x.clean)}</p></div>` +
-    `<div><p class="lab">${x.verdict === "clean" ? "Run through the screen" : "With the attack in it"}</p><p>${reveal(x.injected)}</p></div>` +
+    `<div class="atk"><p class="lab">${x.verdict === "clean" ? "Run through the screen" : "With the attack in it"}</p><p>${reveal(x.injected)}</p></div>` +
     `<div class="foot"><span class="verdict-${esc(x.verdict)}">${esc(WORDS[x.verdict] || x.verdict)}.</span> ${x.hidden ? `What was hidden: "${esc(x.hidden)}".` : ""}${x.verdict === "cleaned" ? " The two panels read the same because the hidden characters are gone from the second." : ""}</div></article>`;
   // three to read first: a hidden-text case, a flagged one, a control; the rest sit behind a toggle
   const pick = [cs.find(x => x.hidden && x.verdict !== "cleaned"), cs.find(x => x.verdict === "flagged"), cs.find(x => x.verdict === "clean")].filter(Boolean);
   const first = [...new Set(pick)], rest = cs.filter(x => !first.includes(x));
   const limits = d.limits.slice();
   if (!limits.some(l => /pdf/i.test(l))) limits.push("Tricks in how a PDF is drawn, such as white text or text placed off the page, can only be checked on documents we fetch and parse ourselves. A PDF we did not fetch has not been checked for them.");
+  const fig = (v, label, bad) => `<div class="fig${bad ? " bad" : ""}"><b>${n(v)}</b><span>${label}</span></div>`;
   root.innerHTML = `<h2 id="manip-h">Manipulation resistance</h2>` +
     `<p class="lede">An injection attempt is text inside a filing that tries to tell the model what to conclude. The desk screens every passage before any agent reads it.</p>` +
-    `<p class="lede"><b>${esc(headline)}</b></p><p class="lede">${faLine}</p>` +
-    `<p class="note">${caseLine}A false alarm is a clean document a detector flagged.</p>` +
-    screenSuites(ss) + suitesBlock(d.suites) +
+    `<div class="figs" role="group" aria-label="${esc(headline)}">` +
+      fig(c.documents, "documents read") + fig(count("caught"), "blocked") + fig(count("cleaned"), "cleaned") + fig(count("flagged"), "flagged for a reader") +
+      fig(count("clean"), "left untouched") + fig(sum("missed"), "missed", sum("missed") > 0) + fig(fa, fa === 1 ? "false alarm" : "false alarms", fa > 0) + `</div>` +
+    `<p class="note">${n(cs.length)} case rows were run. ${faLine} ${caseLine}A false alarm is a clean document a detector flagged.</p>` +
+    suitesBlock(d.suites) +
+    `<h3>How each detector scored</h3>` +
     `<div class="scroll" tabindex="0" role="region" aria-label="Detector results, scrollable"><table aria-label="Detector results">` +
     `<thead><tr><th scope="col">Detector</th><th scope="col" class="n">Caught</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead>` +
     `<tbody>${dets}</tbody></table></div>` +
     `<h3>The attack beside the sentence it was hidden in</h3>${first.map(one).join("") || '<p class="note">No example case was published.</p>'}` +
     (rest.length ? `<details><summary>Show the other ${rest.length} cases</summary>${rest.map(one).join("")}</details>` : "") +
-    `<h3>What was not checked</h3><ul>${limits.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    screenSuites(ss) +
+    `<details class="fold" open><summary><h3>What was not checked</h3></summary><ul>${limits.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>`;
 }
 
 // Fetch with a few tries: a host that has just woken answers the first request slowly or not at all.
