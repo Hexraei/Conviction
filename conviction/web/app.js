@@ -106,9 +106,12 @@ function renderHonesty(d) {
     `<span class="note">${esc(c.brier_scored_on || "")}. Tested against a coin flip and published either way.</span>`;
   // The run bar says what the run is, in the same words as the footer. A missing value reads as a dash.
   $("chips").innerHTML = statusChip(failed ? "STUB BUNDLE" : (isLive ? "LIVE NSE" : "STUB BUNDLE"), isLive && !failed ? "live" : "amber", d.as_of ? dayMonth(d.as_of) : "\u2013");
-  $("scores").innerHTML = `<span class="chip"><span class="rl">Brier</span>${esc(b.calibrated == null ? "\u2013" : f4(b.calibrated))}` +
-    `<i class="sep" aria-hidden="true"></i><span class="rl">Coin flip</span>${esc(b.coin_flip_0_5 == null ? "\u2013" : f4(b.coin_flip_0_5))}</span>`;
-  $("sub").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why.`;
+  // the score's own record sits on the limits page, beside the number it qualifies, not in the header
+  $("data-brier").innerHTML = `Brier ${esc(b.calibrated == null ? "\u2013" : f4(b.calibrated))} against ` +
+    `${esc(b.coin_flip_0_5 == null ? "\u2013" : f4(b.coin_flip_0_5))} for a coin flip. ` +
+    `${esc(c.brier_scored_on || "")}${c.brier_scored_on ? ". " : ""}Tested against a coin flip and published either way.`;
+  // the question heads the forecast block: question first, answer second
+  $("verdict-q").textContent = `Which of ${n} ${isLive ? "NSE" : "anonymised"} names beat the index over the next ${d.horizon_days} trading days, and why?`;
   const fnd = ((d.screening || {}).findings || []);
   const cc = d.citations.counts || {};
   const quotes = cc.distinct == null ? cc.verified : cc.distinct;
@@ -161,7 +164,8 @@ function renderTable(d) {
       : '<span class="dash">no verified driver</span>';
     const cells = [
       [`<td class="n c-rank">`, String(r.rank)],
-      [`<th scope="row" class="c-name" title="${esc(f.company)}">`, esc(f.company)],
+      [`<th scope="row" class="c-name" title="${esc(f.company)}">`,
+       `<button type="button" class="lnk" data-company="${esc(f.company)}">${esc(f.company)}</button>`],
       [`<td class="c-sector" title="${esc(f.sector)}">`, f.sector ? esc(f.sector) : DASH],
       [`<td class="n c-prob">`, f.probability == null ? DASH : `<button type="button" class="lnk num" data-company="${esc(f.company)}">${(f.probability * 100).toFixed(1)}%</button>`],
       [`<td class="n c-delta ${moveClass(f.company, f.probability)}">`, moveText(f.company, f.probability)],
@@ -227,7 +231,6 @@ function renderVerdict(d) {
   const pf = d.portfolio, c = d.calibration || {};
   const n = Array.isArray(d.dataset.companies) ? d.dataset.companies.length : d.dataset.companies;
   const edge = d.policy ? d.policy.min_edge_to_act : 0.03;
-  const none = /no measurable skill/.test(c.reading || "");
   const ex = pf.expected_excess_return_horizon, dd = pf.estimated_max_drawdown_horizon;
   const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
   const k = (value, label) => `<div class="vk">${value}<span class="cap">${label}</span></div>`;
@@ -235,23 +238,21 @@ function renderVerdict(d) {
   const {clear, why} = edgeCount(d, edge);
   $("vcard").innerHTML = `<div class="vtext">` +
     `<p class="vhead vmain"><span class="num cu">${clear} of ${esc(n)}</span> <span class="cap">names clear the ${(edge * 100).toFixed(0)}-point edge, ${held} are held</span></p>` +
-    `<div class="vkeys">` + k(`<span class="num cu">${pct(pf.cash_weight)}</span>`, "cash") +
-    k(delta(ex, signed(ex)).replace('class="num ', 'class="num cu '), "expected excess over the horizon") +
-    k(delta(dd == null ? null : -dd, dd == null ? "" : signed(-dd)).replace('class="num ', 'class="num cu '), "estimated worst dip") + `</div>` +
+    `<p class="vline">${pct(pf.cash_weight)} in cash, ${ex == null ? "no excess estimate" : signed(ex) + " expected excess over the horizon"}, ` +
+    `${dd == null ? "no drawdown estimate" : signed(-dd) + " estimated worst dip"}.</p>` +
     `<p class="vsay">${held ? `The book holds ${held} of ${esc(n)} names at ${pct(pf.invested_weight)}; the rest stays in cash.${esc(why)} Paper only, no real orders.`
       : `No name clears the edge, so the whole book is cash. Paper only, no real orders.`}</p>` +
-    skillLine(c, none, none) +
+    skillLine(c) +
     `<p class="vact"><a class="act" href="#shock">Add an item and re-run</a></p></div>` +
     tilesHtml(d, pf);
   $("sec-proof-slot").innerHTML = reliabilityHtml(c);
 }
 // the figure and its caveat sit in one block: the expected excess is never read without the score's own record
 // the honest line next to the headline: the chip says it, the sentence gives the figures
-function skillLine(c, none) {
+function skillLine(c) {
   const b = c.brier || {};
   if (b.calibrated == null) return "";
-  return `<p class="vskill"><a href="#method" class="chip ${none ? "amber" : ""}">${none ? "No measurable skill" : "Skill: see method"}</a> ` +
-    `Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip. The expected excess is a model estimate, not a promise.</p>`;
+  return `<p class="vskill">Brier ${esc(b.calibrated)} against ${esc(b.coin_flip_0_5)} for a coin flip. The expected excess is a model estimate, not a promise.</p>`;
 }
 // the verdict as a picture: every name as a tile, the held ones filled, and the split between invested and cash
 function tilesHtml(d, pf) {
@@ -272,10 +273,12 @@ function reliabilityHtml(c) {
   if (!rows.length) return "";
   const range = r => { const m = /^(\d+)-(\d+)%$/.exec(r.bucket || ""); return m ? [Number(m[1]) / 100, Number(m[2]) / 100] : null; };
   const off = rows.filter(r => { const g = range(r); return g && (r.observed_rate < g[0] || r.observed_rate > g[1]); }).length;
+  // the most credible sentence on the page gets its own line above the table, at body size
   return `<div class="rel"><h3>How often each probability came true</h3>` +
+    `<p class="rel-lead">${off} of ${rows.length} buckets landed outside theirs.</p>` +
     `<table aria-label="Reliability by probability bucket"><thead><tr><th scope="col">Score gave</th><th scope="col" class="n">Calls</th><th scope="col" class="n">Beat the index</th></tr></thead><tbody>` +
     rows.map(r => `<tr><th scope="row">${esc(r.bucket)}</th><td class="n">${esc(r.n)}</td><td class="n">${(r.observed_rate * 100).toFixed(1)}%</td></tr>`).join("") +
-    `</tbody></table><p class="note">A calibrated score would land inside each range. ${off} of ${rows.length} buckets landed outside theirs.</p></div>`;
+    `</tbody></table></div>`;
 }
 // the four steps between a filing and a number, each with a count read from the run itself
 function renderStrip(d) {
@@ -302,9 +305,9 @@ function renderStrip(d) {
 // the certificate, read from the certificate itself and shown without a click
 function renderCertCard(d) {
   const c = d.certificate || {};
-  if (!c.companies || !c.companies.length) { $("certcard").innerHTML = '<h2>Certified under attack</h2><p class="note">No certificate on file for this run.</p>'; return; }
+  if (!c.companies || !c.companies.length) { $("certcard").innerHTML = '<h2>What a cheap fake could do to each call</h2><p class="note">No certificate on file for this run.</p>'; return; }
   const fr = c.fragility_range || [];
-  $("certcard").innerHTML = `<h2>Certified under attack</h2>` +
+  $("certcard").innerHTML = `<h2>What a cheap fake could do to each call</h2>` +
     `<p>${c.companies.length} names were re-run against the cheap fakes that get past the screen. The certified probability is the lowest any of them could force; ` +
     `fragility is the gap from the honest one: <b>${(fr[0] * 100).toFixed(2)} to ${(fr[1] * 100).toFixed(2)} percentage points</b>. The book is sized on the certified number.</p>` +
     `<table aria-label="Certified names"><thead><tr><th scope="col">Name</th><th scope="col" class="n">Honest</th><th scope="col" class="n">Certified</th><th scope="col" class="n">Fragility</th></tr></thead><tbody>` +

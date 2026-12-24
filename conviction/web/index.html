@@ -56,8 +56,9 @@
   .chips { display:flex; gap:12px; align-items:center; flex:0 0 auto; }
   .scores { display:flex; gap:12px; align-items:center; flex-shrink:0; }
   /* run status and score: soft grey pills; the live one carries a green dot */
-  .runbar .chip { display:inline-flex; align-items:baseline; gap:8px; border:0; border-radius:999px; background:var(--hair); padding:6px 16px; font:600 18px/26px var(--sans); font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
-  .runbar .chip .rl { font:500 13px/18px var(--sans); color:var(--muted); }
+  /* the run's status is an uppercase micro-label, its cutoff a hairline-separated note: no pill */
+  .runbar .chip { display:inline-flex; align-items:center; gap:8px; border:0; border-radius:0; background:none; padding:0; font:600 12px/18px var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
+  .runbar .chip .rl { margin-left:12px; padding-left:12px; border-left:1px solid var(--line); font:500 13px/18px var(--sans); letter-spacing:0; text-transform:none; color:var(--muted); }
   .runbar .brand { margin-left:40px; }
   @media (max-width: 640px) { .runbar .brand { margin-left:0; } }
   .runbar .chip .sep { align-self:center; width:1px; height:18px; margin:0 6px; background:var(--line); }
@@ -65,7 +66,7 @@
   .runbar #tour-btn:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
   .runbar .iconbtn { border:0; background:none; color:var(--muted); }
   .runbar .iconbtn:hover { background:var(--hair); color:var(--ink); }
-  .runbar .chip.live, .runbar .chip.amber { align-items:center; font:600 14px/20px var(--sans); }
+  .runbar .chip.live, .runbar .chip.amber { align-items:center; font:600 12px/18px var(--sans); letter-spacing:.09em; }
   .runbar .chip.live .rl, .runbar .chip.amber .rl { margin-left:4px; }
   .runbar .chip .dot { width:10px; height:10px; border-radius:50%; background:var(--up); box-shadow:0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); }
   .runbar .chip.amber .dot { background:var(--warn); box-shadow:0 0 0 4px color-mix(in srgb, var(--warn) 22%, transparent); }
@@ -105,7 +106,8 @@
   .strip li { padding:14px 18px 14px 0; min-width:0; }
     .strip b { display:block; font:600 14px/20px var(--sans); }
   .strip span { display:block; color:var(--muted); font-size:13px; line-height:18px; }
-  .certcard { margin-top:16px; background:var(--panel); border:1px solid var(--line); border-left:2px solid var(--accent); border-radius:4px; padding:18px 24px; box-shadow:var(--shadow); }
+  /* a printed block: one rule on top, no box, no fill */
+  .certcard { margin-top:16px; background:none; border:0; border-top:2px solid var(--ink); border-radius:0; padding:18px 0 0; box-shadow:none; }
   .certcard h2 { margin:0 0 4px; }
   .certcard p { margin:0 0 8px; max-width:72ch; }
   .certcard table { width:100%; max-width:640px; table-layout:auto; }
@@ -372,7 +374,9 @@
     main#main { padding:24px 16px 32px; }
     header { position:static; }
     .runbar { flex-wrap:wrap; gap:10px; }
-    .brand { flex-basis:100%; }
+    /* brand and the theme switch share a line now that the header carries no score and no tour */
+    .brand { flex:1 1 auto; }
+    .tools { flex:0 0 auto; }
     #sub { white-space:normal; }
     h1 { font-size:20px; }
     h2 { font-size:20px; line-height:26px; }
@@ -384,7 +388,7 @@
     #fc thead th { position:static; }
     .vcard { padding:16px; } .vrow { gap:16px; }
     .strip { grid-template-columns:1fr; } .strip li { border-right:0; border-bottom:1px solid var(--line); } .strip li:last-child { border-bottom:0; }
-    .certcard { padding:16px 14px 16px 12px; }
+    .certcard { padding:14px 0 0; }
     .certcard table { table-layout:fixed; font-size:13px; }
     .certcard th { font-size:11px; white-space:normal; height:auto; padding:6px 3px; }
     .certcard td { padding:0 3px; height:44px; overflow:visible; white-space:normal; overflow-wrap:anywhere; }
@@ -477,15 +481,16 @@
   #sec-proof, #sec-portfolio, #sec-stress { padding-bottom:12px; }
   #fc.short tbody tr:nth-child(n+11) { display:none; }
   .fc-more { margin:12px 0 4px; }
+  .c-name .lnk { font-weight:600; text-decoration:underline; text-decoration-color:var(--muted); text-underline-offset:3px; }
+  .c-name .lnk:hover { text-decoration-color:var(--ink); }
   .vcard.compact { padding:16px 24px; }
   /* the forecast hero: the verdict on the left, every name as a tile on the right */
   .vcard.vhero { background:none; border:0; border-radius:0; padding:64px 0; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:72px; align-items:center; }
+  .vq { margin:0 0 24px; font:600 22px/30px var(--serif); max-width:34em; }
+  .vq:empty { display:none; }
   .vhero .vhead { margin:0 0 32px; font:600 clamp(34px,4vw,56px)/1.08 var(--serif); letter-spacing:-.01em; max-width:14em; }
   .vhero .vhead .num, .vhero .vhead .cap { display:inline; font:inherit; letter-spacing:inherit; color:inherit; margin:0; }
-  .vhero .vkeys { display:flex; flex-wrap:wrap; border-top:2px solid var(--ink); border-bottom:1px solid var(--line); margin:0 0 24px; }
-  .vhero .vk { flex:1 1 150px; padding:16px 20px 14px 0; }
-  .vhero .vk + .vk { padding-left:20px; border-left:1px solid var(--line); }
-  .vhero .vk .num { font-size:30px; line-height:34px; }
+  .vhero .vline { margin:0 0 24px; padding:14px 0; border-top:2px solid var(--ink); border-bottom:1px solid var(--line); font-size:15px; line-height:22px; color:var(--ink); font-variant-numeric:tabular-nums; }
   .vhero .vsay { margin:0 0 12px; font-size:17px; line-height:26px; max-width:46ch; }
   .vhero .vskill { margin:0 0 28px; font-size:15px; line-height:24px; color:var(--muted); max-width:52ch; }
   .vhero .vskill .chip { margin-right:6px; text-decoration:none; }
@@ -829,6 +834,7 @@
   .hero-chart, .cal-dots, .cert-map { margin:14px 0 0; }
   .caveat { margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--warn); background:var(--amber-bg); color:var(--ink); max-width:78ch; }
   .rel { margin-top:16px; max-width:520px; }
+  .rel .rel-lead { margin:0 0 10px; font-size:15px; line-height:22px; color:var(--ink); }
   .rel h3 { margin:0 0 6px; }
   .rel table { table-layout:auto; }
   .rel th, .rel td { height:36px; }
@@ -854,7 +860,7 @@
   <div class="wrap runbar">
     <div class="chips" id="chips" aria-label="What this run is"></div>
     <div class="brand">
-      <div class="bt"><a class="home-link" href="#home"><h1>Conviction</h1></a><span id="sub" aria-live="polite">loading</span></div>
+      <div class="bt"><a class="home-link" href="#home"><h1>Conviction</h1></a></div>
     </div>
     <nav aria-label="Views" id="tabs">
       <a href="#home" data-view="home">Home</a>
@@ -862,17 +868,15 @@
       <a href="#debate" data-view="debate">Debate</a>
       <a href="#shock" data-view="shock">Shock</a>
       <a href="#certify" data-view="certify">Certify</a>
-      <a href="#plain" data-view="plain">Plain English</a>
+      <a href="#plain" data-view="plain">For an investor, in plain words</a>
       <a href="#evidence" data-view="evidence">Evidence</a>
       <a href="#manipulation" data-view="manipulation">Manipulation</a>
       <a href="#how" data-view="how">About</a>
     </nav>
     <div class="tools">
       <button class="act" type="button" id="retry" hidden>Retry</button>
-      <button class="ghost" type="button" id="tour-btn" aria-haspopup="dialog">Take the tour</button>
       <button class="ghost iconbtn" type="button" id="theme-seg" data-theme-toggle aria-label="Switch to the dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
-    <div class="scores" id="scores" role="group" aria-label="How good the forecast score is"></div>
   </div>
 </header>
 <!--NOSCRIPT-->
@@ -903,6 +907,8 @@
   </section>
 
   <section id="sec-verdict" data-tab="forecast" aria-label="Verdict">
+    <h2 class="vq" id="verdict-q"></h2>
+    <p class="sr" id="sub" aria-live="polite">loading</p>
     <div class="vcard vhero" id="vcard"><div class="vrow"><span class="sk" style="width:80px;height:44px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span><span class="sk" style="width:80px;height:24px"></span></div></div>
   </section>
 
@@ -1172,14 +1178,12 @@
       <li><b>Debate</b><span>The argument behind one probability, with its quoted evidence.</span></li>
       <li><b>Shock</b><span>Add one item and see what moves. The poisoned filing should be blocked.</span></li>
       <li><b>Certify</b><span>How hard each shortlisted probability is to fake.</span></li>
-      <li><b>Plain English</b><span>The same result without jargon.</span></li>
+      <li><b>For an investor, in plain words</b><span>The same result without jargon.</span></li>
       <li><b>Evidence</b><span>Every quote, what the screen caught, and a form to add your own document and re-run the desk.</span></li>
       <li><b>Manipulation</b><span>How the screen scored against attacks we planted, including its false alarms.</span></li>
     </ul>
     <h3>How to read a probability</h3>
     <p>50% is a coin flip. A probability above 50% means the desk thinks the name is more likely than not to beat the index; below 50%, less likely. The small tick on each bar marks 50%.</p>
-    <h3>Why the desk says it has no skill</h3>
-    <p>Beating the index over 20 days is hard, and a forecast must be scored honestly. On the history the desk was not fitted on, its score is no better than always answering 50%. The page says so in the open instead of hiding it. What the desk adds is not a better guess but a record you can check: quoted sources, a screen whose misses and false alarms are measured and published, and a measured limit on how far a fake can move a call.</p>
     <p class="note" id="how-live"></p>
   </section>
 
@@ -1194,6 +1198,10 @@
       <tr><th scope="row">Google News RSS</th><td>Headlines, with the publisher and a link, for each company and for rate, inflation and market-outlook queries.</td><td>Headline-level evidence and macro context. Article text is not copied.</td></tr>
     </tbody></table></div>
     <p class="note" id="data-live"></p>
+    <h3>How good the score is</h3>
+    <p id="data-brier">loading</p>
+    <h3>Why the desk says it has no skill</h3>
+    <p>Beating the index over 20 days is hard, and a forecast must be scored honestly. On the history the desk was not fitted on, its score is no better than always answering 50%. The page says so in the open instead of hiding it. What the desk adds is not a better guess but a record you can check: quoted sources, a screen whose misses and false alarms are measured and published, and a measured limit on how far a fake can move a call.</p>
     <h3>What this is not</h3>
     <ul class="plain">
       <li>It is not investment advice. It is a research prototype for education and demonstration, and the portfolio is paper only.</li>
@@ -1250,7 +1258,7 @@
         <li><a href="#forecast">Forecast</a></li><li><a href="#debate">Debate</a></li><li><a href="#shock">Shock</a></li><li><a href="#certify">Certify</a></li><li><a href="#manipulation">Manipulation</a></li></ul></div>
       <div><h2>About</h2><ul>
         <li><a href="#how">How it works</a></li><li><a href="#data">Data sources and limits</a></li><li><a href="#help">Help and accessibility</a></li>
-        <li><button class="flink" type="button" data-tour="start">Replay the tour</button></li></ul></div>
+        <li><button class="flink" type="button" id="tour-btn" aria-haspopup="dialog">Take the tour</button></li></ul></div>
       <div><h2>Project</h2><ul>
         <li><a href="https://github.com/Hexraei/conviction" rel="noopener">Source code on GitHub</a></li>
         <li><a href="https://github.com/Hexraei/conviction/blob/main/README.md" rel="noopener">README and data sources</a></li>
