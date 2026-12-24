@@ -83,6 +83,28 @@ class BudgetEnforcement(unittest.TestCase):
         self.assertEqual(kinds.count("filing"), 1)
         self.assertEqual(dropped, 19)
 
+    def test_newest_documents_are_admitted_first(self):
+        """A twelve-month filings window must score a name on its recent filings, not its oldest."""
+        docs = [
+            Doc(
+                doc_id=f"F{month}",
+                date=f"2026-{month:02d}-01",
+                kind="filing",
+                source="NSE corporate announcements",
+                title="filing",
+                text="Revenue grew 12% on the year.",
+                reliability=0.95,
+                company="AAA",
+            )
+            for month in range(1, 9)
+        ]
+        BUDGET["max_docs_per_company"] = 3
+        admitted, dropped, _cap = pipeline._admit_documents(docs)
+        self.assertEqual(
+            sorted(d.date for d in admitted), ["2026-06-01", "2026-07-01", "2026-08-01"]
+        )
+        self.assertEqual(dropped, 5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -77,8 +77,11 @@ def _admit_documents(docs: Sequence[Doc]) -> tuple[list[Doc], int, int]:
     # Filings arrive by the hundred per company now, so corpus order alone would let the
     # cap fill with filings and drop every headline. News and macro are admitted first,
     # which leaves the mix the run had before the filings went deep.
+    # Newest first inside each group: filings arrive oldest first, so the cap used to fill with
+    # the stalest announcements in the window. A stable sort keeps news before filings.
+    newest_first = sorted(docs, key=lambda d: d.date or "", reverse=True)
     ordered = sorted(
-        docs,
+        newest_first,
         key=lambda d: (
             0 if d.extra.get("injected_at_runtime") else 1,
             0 if getattr(d, "kind", None) in ("news", "macro") else 1,
