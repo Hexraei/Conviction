@@ -36,7 +36,8 @@ class Structure(unittest.TestCase):
             previous = level
 
     def test_main_landmark_exists(self):
-        self.assertIn('<main id="main"', PAGE)
+        # the exact opening tag, not a prefix: a change that drops the id has to fail here
+        self.assertIn('<main id="main" tabindex="-1">', PAGE)
 
     def test_skip_link_points_at_the_main_landmark(self):
         match = re.search(r'<a class="skip" href="#([\w-]+)"', PAGE)
