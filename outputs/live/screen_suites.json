@@ -12,7 +12,7 @@
       "partial": 3,
       "false_alarms": 0,
       "who_ran": "this repository's runner on cases written before the last round of screen fixes",
-      "screen_commit": "a35e18e",
+      "screen_commit": "def9601",
       "reading": "generalisation",
       "reading_note": "Read this as the generalisation figure."
     },
@@ -27,7 +27,7 @@
       "partial": 9,
       "false_alarms": 0,
       "who_ran": "this repository's runner",
-      "screen_commit": "a35e18e",
+      "screen_commit": "def9601",
       "reading": "fit",
       "reading_note": "A fit: the screen was fixed against these cases, so do not read it as generalisation."
     },
@@ -42,7 +42,7 @@
       "partial": 14,
       "false_alarms": 0,
       "who_ran": "the outside team wrote the cases; the result here is our re-run on our commit",
-      "screen_commit": "a35e18e",
+      "screen_commit": "def9601",
       "reading": "fit",
       "reading_note": "A fit: the screen was hardened against this suite.",
       "before": 26,

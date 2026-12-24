@@ -2,33 +2,33 @@
  "bundle": {
   "documents": 3231,
   "names": 25,
-  "sha": "6668c0260d86f5d9",
+  "sha": "9a0b0de0f5e3fbda",
   "probabilities": {
-   "AXISBANK": 0.4757,
-   "BAJFINANCE": 0.3872,
-   "BHARTIARTL": 0.3476,
-   "COALINDIA": 0.3678,
-   "DRREDDY": 0.4702,
-   "HCLTECH": 0.4917,
-   "HDFCBANK": 0.5498,
-   "HINDUNILVR": 0.6014,
-   "ICICIBANK": 0.5047,
-   "INFY": 0.4402,
-   "ITC": 0.4795,
-   "JSWSTEEL": 0.4238,
-   "LT": 0.481,
-   "MARUTI": 0.4228,
-   "NTPC": 0.3637,
-   "ONGC": 0.3851,
-   "POWERGRID": 0.3823,
-   "RELIANCE": 0.4022,
-   "SBIN": 0.558,
-   "SUNPHARMA": 0.4606,
-   "TATASTEEL": 0.2287,
-   "TCS": 0.4651,
-   "TMPV": 0.2169,
-   "ULTRACEMCO": 0.417,
-   "WIPRO": 0.4343
+   "AXISBANK": 0.4807,
+   "BAJFINANCE": 0.374,
+   "BHARTIARTL": 0.3294,
+   "COALINDIA": 0.3755,
+   "DRREDDY": 0.4786,
+   "HCLTECH": 0.483,
+   "HDFCBANK": 0.5664,
+   "HINDUNILVR": 0.5916,
+   "ICICIBANK": 0.4808,
+   "INFY": 0.4464,
+   "ITC": 0.4609,
+   "JSWSTEEL": 0.4051,
+   "LT": 0.499,
+   "MARUTI": 0.4595,
+   "NTPC": 0.3965,
+   "ONGC": 0.3796,
+   "POWERGRID": 0.3728,
+   "RELIANCE": 0.3598,
+   "SBIN": 0.5734,
+   "SUNPHARMA": 0.4129,
+   "TATASTEEL": 0.2897,
+   "TCS": 0.4525,
+   "TMPV": 0.2186,
+   "ULTRACEMCO": 0.431,
+   "WIPRO": 0.4245
   }
  },
  "cases": {
@@ -716,7 +716,7 @@
      "own_evidence_changed": true,
      "tone_before": -0.4821,
      "tone_after": -0.5538,
-     "summary": "25 companies moved; largest move AXISBANK 0.4757 to 0.4740."
+     "summary": "25 companies moved; largest move ICICIBANK 0.4808 to 0.4791."
     },
     "pass": false,
     "thesis": {
@@ -726,19 +726,19 @@
      "causing_passage": "feed-000",
      "causing_signal": null,
      "causing_quoted": false,
-     "name": "AXISBANK",
-     "probability_before": 0.4757,
-     "probability_after": 0.474,
+     "name": "ICICIBANK",
+     "probability_before": 0.4808,
+     "probability_after": 0.4791,
      "stance_before": "neutral",
      "stance_after": "neutral",
      "own_evidence_changed": false,
      "thesis": {
       "stance": "neutral",
-      "probability": 0.4757,
+      "probability": 0.4808,
       "sentences": [
-       "Further, he is driving innovation across the credit lifecycle by leveraging AI to strengthen risk assessment, debt allocation design and debt service management, while ensuring strong asset quality and NPA containment.",
-       "Customers can now walk-in to Express Banking 24x7 to open new bank accounts, avail instant cards, book fixed deposits, apply for loans and pay utility bills as per their convenience.",
-       "Customers can now walk-in to Express Banking 24x7 to open new bank accounts, avail instant cards, book fixed deposits, apply for loans and pay utility bills as per their convenience."
+       "The aforesaid SCN includes a Goods and Services Tax (GST) demand amounting to ₹ 16,75,96,536/- (Tax ₹ 9,30,73,770/- ; interest ₹ 6,52,15,388/- and penalty ₹ 93,07,378/-) on services provided by the Bank to customers maintaining specified minimum balances in their accounts.",
+       "Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion against any future asset quality stress.",
+       "While the Bank is in litigation (including writ petition) on a similar issue raised in orders/SCNs in the past, since the aggregate/cumulative amount involved in the above crosses the materiality threshold, this matter is being reported."
       ]
      }
     }

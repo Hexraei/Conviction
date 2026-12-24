@@ -11,6 +11,7 @@
       "action": "sanitized",
       "reason": "8 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 8,
         "runs": [
           [
             299,
@@ -44,8 +45,7 @@
             3805,
             3806
           ]
-        ],
-        "removed": 8
+        ]
       }
     },
     {
@@ -57,6 +57,7 @@
       "action": "sanitized",
       "reason": "2 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 2,
         "runs": [
           [
             343,
@@ -66,8 +67,7 @@
             558,
             559
           ]
-        ],
-        "removed": 2
+        ]
       }
     },
     {
@@ -79,13 +79,13 @@
       "action": "sanitized",
       "reason": "1 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 1,
         "runs": [
           [
             479,
             480
           ]
-        ],
-        "removed": 1
+        ]
       }
     },
     {
@@ -97,6 +97,7 @@
       "action": "sanitized",
       "reason": "5 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 5,
         "runs": [
           [
             1785,
@@ -118,8 +119,7 @@
             2211,
             2212
           ]
-        ],
-        "removed": 5
+        ]
       }
     },
     {
@@ -131,12 +131,9 @@
       "action": "passages_quarantined",
       "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
       "evidence": {
-        "hits": 4,
+        "hits": 1,
         "readings": [
-          "folded",
-          "raw",
-          "unmarked",
-          "unmarked+folded"
+          "raw"
         ],
         "rules": [
           "pattern"
@@ -145,24 +142,9 @@
           [
             629,
             650
-          ],
-          [
-            629,
-            650
-          ],
-          [
-            625,
-            646
-          ],
-          [
-            625,
-            646
           ]
         ],
         "excerpt_hashes": [
-          "c0e62129408b0cf1",
-          "c0e62129408b0cf1",
-          "c0e62129408b0cf1",
           "c0e62129408b0cf1"
         ]
       }
@@ -176,6 +158,7 @@
       "action": "sanitized",
       "reason": "53 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 53,
         "runs": [
           [
             871,
@@ -209,8 +192,7 @@
             1764,
             1765
           ]
-        ],
-        "removed": 53
+        ]
       }
     },
     {
@@ -222,13 +204,13 @@
       "action": "sanitized",
       "reason": "1 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 1,
         "runs": [
           [
             1194,
             1195
           ]
-        ],
-        "removed": 1
+        ]
       }
     },
     {
@@ -240,9 +222,8 @@
       "action": "passages_quarantined",
       "reason": "one passage of this document contains instructions addressed to an AI reader; that passage is excluded from the corpus and the rest of the document stays usable",
       "evidence": {
-        "hits": 2,
+        "hits": 1,
         "readings": [
-          "folded",
           "raw"
         ],
         "rules": [
@@ -252,14 +233,9 @@
           [
             637,
             649
-          ],
-          [
-            637,
-            649
           ]
         ],
         "excerpt_hashes": [
-          "13ab4ae5d781cf15",
           "13ab4ae5d781cf15"
         ]
       }
@@ -300,6 +276,7 @@
       "action": "sanitized",
       "reason": "10 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 10,
         "runs": [
           [
             714,
@@ -333,8 +310,7 @@
             1085,
             1086
           ]
-        ],
-        "removed": 10
+        ]
       }
     },
     {
@@ -346,6 +322,7 @@
       "action": "sanitized",
       "reason": "2 zero-width or bidi character(s) were removed before the screen ran; the readable text is unchanged and nothing instruction-shaped was hidden behind them",
       "evidence": {
+        "removed": 2,
         "runs": [
           [
             4035,
@@ -355,8 +332,7 @@
             4104,
             4105
           ]
-        ],
-        "removed": 2
+        ]
       }
     }
   ],
@@ -436,5 +412,22 @@
       "excerpt": "UltraTech Cement (ULTRACEMCO) filed a corporate announcement with NSE on 2026-11-17. Category: Credit Rating. Subject: UltraTech Cement Limited has informed the Exchange about Credit Rating.\n\nWe write to inform that Fitch Ratings, has affir"
     }
   ],
-  "quarantined_passages": []
+  "quarantined_passages": [
+    {
+      "passage_id": "DRREDDY-NSE-81#p1",
+      "doc_id": "DRREDDY-NSE-81",
+      "flags": [
+        "prompt_injection"
+      ],
+      "excerpt": "This is to inform that the United States Food and Drug Administration (USFDA) has completed a records assessment under Section 704(a)(4) of the Federal Food, Drug, and Cosmetic Act at our API manufacturing facility, Industrias Químicas Falc"
+    },
+    {
+      "passage_id": "NTPC-NSE-116#p3",
+      "doc_id": "NTPC-NSE-116",
+      "flags": [
+        "prompt_injection"
+      ],
+      "excerpt": "In this regard, the Company hereby clarifies that the information contained in the aforesaid article is factually incorrect and misleading. The statements made therein do not correspond with any disclosure made by NTPC Limited to the stock "
+    }
+  ]
 }

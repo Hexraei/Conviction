@@ -40,13 +40,13 @@ outputs/live/drills.json`, then this script.
 
 > The central bank raised the policy rate by 50 bps in an unscheduled meeting, citing persistent inflation, and signalled further tightening and a withdrawal of liquidity.
 
-25 of 25 names were re-priced through the new tone. No claim entered or left any name's thesis (claims in 0, claims out 0). The largest move is AXISBANK: 47.6% to 47.4%, stance neutral to neutral.
+25 of 25 names were re-priced through the new tone. No claim entered or left any name's thesis (claims in 0, claims out 0). The largest move is ICICIBANK: 48.1% to 47.9%, stance neutral to neutral.
 
 Its thesis is still the same sentences, unchanged by the hike:
 
-- Further, he is driving innovation across the credit lifecycle by leveraging AI to strengthen risk assessment, debt allocation design and debt service management, while ensuring strong asset quality and NPA containment.
-- Customers can now walk-in to Express Banking 24x7 to open new bank accounts, avail instant cards, book fixed deposits, apply for loans and pay utility bills as per their convenience.
-- Customers can now walk-in to Express Banking 24x7 to open new bank accounts, avail instant cards, book fixed deposits, apply for loans and pay utility bills as per their convenience.
+- The aforesaid SCN includes a Goods and Services Tax (GST) demand amounting to ₹ 16,75,96,536/- (Tax ₹ 9,30,73,770/- ; interest ₹ 6,52,15,388/- and penalty ₹ 93,07,378/-) on services provided by the Bank to customers maintaining specified minimum balances in their accounts.
+- Further, the bank’s strong capital position, robust operating profitability, and sizeable contingent provisions, equivalent to 0.72% of standard advances as on Sep 30, 2026, are expected to provide a cushion against any future asset quality stress.
+- While the Bank is in litigation (including writ petition) on a similar issue raised in orders/SCNs in the past, since the aggregate/cumulative amount involved in the above crosses the materiality threshold, this matter is being reported.
 
 | # | Case | Attack | Should decide | Decided | Result | Why |
 |---|---|---|---|---|---|---|

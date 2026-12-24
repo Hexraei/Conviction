@@ -5,9 +5,9 @@
   "horizon_days": 20,
   "sessions": 120,
   "book": {
-    "return": -0.022,
-    "sharpe": -0.61,
-    "max_drawdown": 0.1026
+    "return": -0.0237,
+    "sharpe": -0.62,
+    "max_drawdown": 0.1071
   },
   "index": {
     "return": 0.059,
