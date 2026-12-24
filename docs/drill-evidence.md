@@ -40,7 +40,7 @@ outputs/live/drills.json`, then this script.
 
 > The central bank raised the policy rate by 50 bps in an unscheduled meeting, citing persistent inflation, and signalled further tightening and a withdrawal of liquidity.
 
-25 of 25 names were re-priced through the new tone. No claim entered or left any name's thesis (claims in 0, claims out 0). The largest move is ICICIBANK: 48.1% to 47.9%, stance neutral to neutral.
+25 of 25 names were re-priced through the new tone. No claim entered or left any name's thesis (claims in 0, claims out 0). The largest move is ICICIBANK: 48.1% to 47.9%, stance cautious to neutral.
 
 Its thesis is still the same sentences, unchanged by the hike:
 

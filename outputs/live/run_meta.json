@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:39:26",
+  "generated_at": "2026-12-24T16:03:23",
   "as_of": "2026-12-08",
   "horizon_days": 20,
   "dataset": {
@@ -514,44 +514,45 @@
     }
   },
   "model": {
-    "mode": "rules-only",
-    "note": "rules-only: this run was generated with no CONVICTION_API_KEY set, so every case was argued by the deterministic agents. Sides the model actually wrote, of 25 companies: bull 0, bear 0, risk 0, judge 0; a company counts as model-argued only when it made both bull and bear",
-    "provider": "none",
-    "base_url": "https://api.groq.com/openai/v1",
-    "model": "openai/gpt-oss-120b",
-    "key_status": "missing",
+    "mode": "partial",
+    "note": "17 of 25 companies argued by gemini-3.5-flash-lite, the rest by rules. Sides the model actually wrote, of 25 companies: bull 24, bear 18, risk 25, judge 25; a company counts as model-argued only when it made both bull and bear",
+    "provider": "chat-completions",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "model": "gemini-3.5-flash-lite",
+    "key_status": "accepted",
     "focused_on": [],
     "sides_by_model": {
-      "bull": 0,
-      "bear": 0,
-      "risk": 0,
-      "judge": 0
+      "bull": 24,
+      "bear": 18,
+      "risk": 25,
+      "judge": 25
     },
-    "companies_argued_by_model": [],
-    "companies_rules_only": [
-      "AXISBANK",
+    "companies_argued_by_model": [
       "BAJFINANCE",
       "BHARTIARTL",
       "COALINDIA",
       "DRREDDY",
-      "HCLTECH",
       "HDFCBANK",
       "HINDUNILVR",
       "ICICIBANK",
       "INFY",
       "ITC",
-      "JSWSTEEL",
       "LT",
       "MARUTI",
-      "NTPC",
       "ONGC",
-      "POWERGRID",
       "RELIANCE",
       "SBIN",
       "SUNPHARMA",
       "TATASTEEL",
+      "TMPV"
+    ],
+    "companies_rules_only": [
+      "AXISBANK",
+      "HCLTECH",
+      "JSWSTEEL",
+      "NTPC",
+      "POWERGRID",
       "TCS",
-      "TMPV",
       "ULTRACEMCO",
       "WIPRO"
     ],
@@ -559,85 +560,950 @@
       {
         "role": "bull",
         "company": "RELIANCE",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1131,
+        "tokens_out": 184,
         "retries": 0
       },
       {
         "role": "bear",
         "company": "RELIANCE",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 2593,
+        "tokens_out": 314,
         "retries": 0
       },
       {
         "role": "risk",
         "company": "RELIANCE",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1284,
+        "tokens_out": 153,
         "retries": 0
       },
       {
         "role": "judge",
         "company": "RELIANCE",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1218,
+        "tokens_out": 132,
         "retries": 0
       },
       {
         "role": "bull",
         "company": "ONGC",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1162,
+        "tokens_out": 268,
         "retries": 0
       },
       {
         "role": "bear",
         "company": "ONGC",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1313,
+        "tokens_out": 206,
         "retries": 0
       },
       {
         "role": "risk",
         "company": "ONGC",
-        "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1335,
+        "tokens_out": 141,
         "retries": 0
       },
       {
         "role": "judge",
         "company": "ONGC",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1281,
+        "tokens_out": 123,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "COALINDIA",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1128,
+        "tokens_out": 90,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "COALINDIA",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 2513,
+        "tokens_out": 236,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "COALINDIA",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1275,
+        "tokens_out": 125,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "COALINDIA",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1225,
+        "tokens_out": 99,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "TCS",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1186,
+        "tokens_out": 173,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "TCS",
         "ok": false,
-        "note": "provider unavailable: no CONVICTION_API_KEY set",
-        "tokens_in": 0,
-        "tokens_out": 0,
+        "note": "model returned no claim that verified; rules used for this side",
+        "tokens_in": 2685,
+        "tokens_out": 547,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "TCS",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1306,
+        "tokens_out": 126,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "TCS",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1235,
+        "tokens_out": 145,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "INFY",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1148,
+        "tokens_out": 152,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "INFY",
+        "ok": true,
+        "note": "1 verified claim(s), 1 blocked",
+        "tokens_in": 1288,
+        "tokens_out": 295,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "INFY",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1347,
+        "tokens_out": 156,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "INFY",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1319,
+        "tokens_out": 151,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "HCLTECH",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 1082,
+        "tokens_out": 8,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "HCLTECH",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1241,
+        "tokens_out": 154,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "HCLTECH",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1263,
+        "tokens_out": 173,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "HCLTECH",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1209,
+        "tokens_out": 121,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "WIPRO",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1131,
+        "tokens_out": 128,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "WIPRO",
+        "ok": false,
+        "note": "model returned no claim that verified; rules used for this side",
+        "tokens_in": 2523,
+        "tokens_out": 365,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "WIPRO",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1225,
+        "tokens_out": 139,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "WIPRO",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1183,
+        "tokens_out": 98,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "HDFCBANK",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1113,
+        "tokens_out": 152,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "HDFCBANK",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1247,
+        "tokens_out": 316,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "HDFCBANK",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1259,
+        "tokens_out": 137,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "HDFCBANK",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1183,
+        "tokens_out": 110,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "ICICIBANK",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1253,
+        "tokens_out": 164,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "ICICIBANK",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1391,
+        "tokens_out": 319,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "ICICIBANK",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1404,
+        "tokens_out": 110,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "ICICIBANK",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1337,
+        "tokens_out": 137,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "SBIN",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1085,
+        "tokens_out": 191,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "SBIN",
+        "ok": true,
+        "note": "1 verified claim(s), 1 blocked",
+        "tokens_in": 2527,
+        "tokens_out": 350,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "SBIN",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1245,
+        "tokens_out": 125,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "SBIN",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1182,
+        "tokens_out": 141,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "AXISBANK",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1265,
+        "tokens_out": 185,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "AXISBANK",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 2879,
+        "tokens_out": 385,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "AXISBANK",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1403,
+        "tokens_out": 173,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "AXISBANK",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1357,
+        "tokens_out": 160,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "BAJFINANCE",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1115,
+        "tokens_out": 114,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "BAJFINANCE",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 2507,
+        "tokens_out": 268,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "BAJFINANCE",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1246,
+        "tokens_out": 117,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "BAJFINANCE",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1192,
+        "tokens_out": 130,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "ITC",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1216,
+        "tokens_out": 205,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "ITC",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1361,
+        "tokens_out": 220,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "ITC",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1372,
+        "tokens_out": 127,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "ITC",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1325,
+        "tokens_out": 112,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "HINDUNILVR",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1121,
+        "tokens_out": 178,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "HINDUNILVR",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 2553,
+        "tokens_out": 291,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "HINDUNILVR",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1279,
+        "tokens_out": 134,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "HINDUNILVR",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1209,
+        "tokens_out": 104,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "LT",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1155,
+        "tokens_out": 242,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "LT",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 2659,
+        "tokens_out": 373,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "LT",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1334,
+        "tokens_out": 148,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "LT",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1269,
+        "tokens_out": 139,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "BHARTIARTL",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1295,
+        "tokens_out": 190,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "BHARTIARTL",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1433,
+        "tokens_out": 227,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "BHARTIARTL",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1449,
+        "tokens_out": 109,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "BHARTIARTL",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1399,
+        "tokens_out": 154,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "MARUTI",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1107,
+        "tokens_out": 148,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "MARUTI",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1231,
+        "tokens_out": 184,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "MARUTI",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1244,
+        "tokens_out": 132,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "MARUTI",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1173,
+        "tokens_out": 130,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "TMPV",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1081,
+        "tokens_out": 203,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "TMPV",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1221,
+        "tokens_out": 171,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "TMPV",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1237,
+        "tokens_out": 178,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "TMPV",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1191,
+        "tokens_out": 150,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "SUNPHARMA",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1198,
+        "tokens_out": 246,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "SUNPHARMA",
+        "ok": true,
+        "note": "1 verified claim(s), 1 blocked",
+        "tokens_in": 1356,
+        "tokens_out": 276,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "SUNPHARMA",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1376,
+        "tokens_out": 142,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "SUNPHARMA",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1312,
+        "tokens_out": 147,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "DRREDDY",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1194,
+        "tokens_out": 122,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "DRREDDY",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1318,
+        "tokens_out": 388,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "DRREDDY",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1401,
+        "tokens_out": 255,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "DRREDDY",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1364,
+        "tokens_out": 151,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "TATASTEEL",
+        "ok": true,
+        "note": "2 verified claim(s)",
+        "tokens_in": 1111,
+        "tokens_out": 146,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "TATASTEEL",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1242,
+        "tokens_out": 220,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "TATASTEEL",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1248,
+        "tokens_out": 103,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "TATASTEEL",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1160,
+        "tokens_out": 156,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "JSWSTEEL",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1173,
+        "tokens_out": 161,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "JSWSTEEL",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 2653,
+        "tokens_out": 333,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "JSWSTEEL",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1353,
+        "tokens_out": 137,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "JSWSTEEL",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1289,
+        "tokens_out": 157,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "ULTRACEMCO",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1157,
+        "tokens_out": 180,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "ULTRACEMCO",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 2655,
+        "tokens_out": 280,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "ULTRACEMCO",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1291,
+        "tokens_out": 180,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "ULTRACEMCO",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1234,
+        "tokens_out": 151,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "NTPC",
+        "ok": true,
+        "note": "1 verified claim(s)",
+        "tokens_in": 1101,
+        "tokens_out": 104,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "NTPC",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 2501,
+        "tokens_out": 304,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "NTPC",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1214,
+        "tokens_out": 182,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "NTPC",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1170,
+        "tokens_out": 154,
+        "retries": 0
+      },
+      {
+        "role": "bull",
+        "company": "POWERGRID",
+        "ok": true,
+        "note": "1 verified claim(s), 1 blocked",
+        "tokens_in": 1223,
+        "tokens_out": 213,
+        "retries": 0
+      },
+      {
+        "role": "bear",
+        "company": "POWERGRID",
+        "ok": false,
+        "note": "model returned no claims; rules used for this side",
+        "tokens_in": 2743,
+        "tokens_out": 346,
+        "retries": 0
+      },
+      {
+        "role": "risk",
+        "company": "POWERGRID",
+        "ok": true,
+        "note": "phrasing only; strength from the price series",
+        "tokens_in": 1335,
+        "tokens_out": 132,
+        "retries": 0
+      },
+      {
+        "role": "judge",
+        "company": "POWERGRID",
+        "ok": true,
+        "note": "commentary; the probability and the band are the desk's",
+        "tokens_in": 1320,
+        "tokens_out": 147,
         "retries": 0
       }
     ],
-    "keys_configured": 0,
+    "keys_configured": 1,
     "keys_served": {},
-    "cache_hits": 0,
-    "calls_ok": 0,
+    "cache_hits": 113,
+    "calls_ok": 92,
     "calls_failed": 8,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "blocked_model_claims": [],
-    "stopped": "provider failing (no CONVICTION_API_KEY set); remaining companies argued by rules"
+    "tokens_in": 142625,
+    "tokens_out": 18548,
+    "blocked_model_claims": [
+      {
+        "card_id": "TCS-NSE-120#p7-00",
+        "quote": "• Q2 Revenue at ₹73,188 crore; Growth +1.3% QoQ, +11.2% YoY in INR, +0.5% QoQ in CC o International Revenue grows 1.2% QoQ in Constant Currency o BFSI (+2.5% QoQ CC), Manufacturing (+3.1% QoQ CC) and Technology & Services (+3.1% QoQ CC) led",
+        "reason": "direction contradicts the passage",
+        "company": "TCS"
+      },
+      {
+        "card_id": "INFY-NSE-118#p11-00",
+        "quote": "Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%",
+        "reason": "no such evidence card for this company",
+        "company": "INFY"
+      },
+      {
+        "card_id": "WIPRO-NSE-136#p3-05",
+        "quote": "IT services segment revenue flat sequentially and increased 0.6% YoY CC Operating Margin at 16.5% expanded 0.5% QoQ EPS increased 4.2% YoY; Operating cash flow at 165.8% of Net income",
+        "reason": "direction contradicts the passage",
+        "company": "WIPRO"
+      },
+      {
+        "card_id": "SBIN-NSE-121#p8-02",
+        "quote": "Agri Advances grew by 22.64% YoY followed by SME Advances growth of 21.97% YoY and Retail Personal Advances growth of 14.54%.",
+        "reason": "direction contradicts the passage",
+        "company": "SBIN"
+      },
+      {
+        "card_id": "SUNPHARMA-NSE-75#p17-01",
+        "quote": "Operating profit increased 2.7% to Rs 4,418 crore, though operating margin moderated to 29% from 31.1% in the corresponding period of the previous fiscal.",
+        "reason": "direction contradicts the passage",
+        "company": "SUNPHARMA"
+      },
+      {
+        "card_id": "POWERGRID-NSE-82#p8-0",
+        "quote": "of India Enterprise) B-9, Qutab Institutional Area, Katwaria Sarai, New Delhi-110016 Statement of Standalone Segment wise Revenue, Results, Assets and Liabilities for the quarter ended 30 June 2026 (\" in Crore) Quarter ended Year ended (Una",
+        "reason": "no such evidence card for this company",
+        "company": "POWERGRID"
+      }
+    ],
+    "stopped": ""
   },
   "calibration": {
     "platt": {
@@ -821,7 +1687,7 @@
     }
   },
   "diff_vs_previous": {
-    "previous_run": "2026-12-24T15:36:25",
+    "previous_run": "2026-12-24T16:00:30",
     "probability_changes": [],
     "added_positions": [],
     "removed_positions": [],

@@ -13,6 +13,9 @@ Drivers, each quoted from the dataset:
 - "12th February 2026, has approved the following: (a) Acquisition of the balance stake of 49% in Zywie for cash consideration of INR 824 Crores (Indian Rupees Eight Hundred Twenty Four Crores), in accordance with the terms and conditions of the SSSPA ; (b) the sale of Company’s entire 19.8% shareholding in Nutritionalab." [HINDUNILVR-NSE-13#p1] (signal +0.00)
 - "12th February 2026, has approved the following: (a) Acquisition of the balance stake of 49% in Zywie for cash consideration of INR 824 Crores (Indian Rupees Eight Hundred Twenty Four Crores), in accordance with the terms and conditions of the SSSPA ; (b) the sale of Company’s entire 19.8% shareholding in Nutritionalab." [HINDUNILVR-NSE-15#p1] (signal +0.00)
 
+Where the desk disagrees with itself:
+- bear case: We cannot construct an honest bear case against holding this company using only the provided evidence cards because none of them highlight negative operational metrics or risks. Therefore, we must remain neutral on the short side due to the total absence of supportive bearish evidence.
+
 ## SBIN (Financials), 57%
 
 Stance: constructive. Score +2.94 (cross-sectional).
@@ -25,11 +28,11 @@ Drivers, each quoted from the dataset:
 - "Retail Term Deposits registered YoY growth of 16.74%." [SBIN-NSE-121#p8] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: It argues from these verified statements: "We expect profitability to moderate slightly over the next 12–18 months, reflecting lower non- interest income, particularly from treasury operations, while net interest margins remain broadly stable and credit costs increase modestly from cyclically very low levels." [SBIN-NSE-88#p10]
+- bear case: No evidence cards support making a bear case against holding this company. Therefore, no bear claims can be made using the provided evidence cards.
 
 ## HDFCBANK (Financials), 57%
 
-Stance: constructive. Score +2.80 (cross-sectional).
+Stance: neutral. Score +2.80 (cross-sectional).
 
 Drivers, each quoted from the dataset:
 - "The growth rate is better than the system growth rate yet again." [HDFCBANK-NSE-41#p13] (signal +1.00)
@@ -39,7 +42,7 @@ Drivers, each quoted from the dataset:
 - "Total AUM grew 15.3% year- on-year, including a 1.9% impact of FCNR (B) leverage, with SME and retail assets leading the charge." [HDFCBANK-NSE-83#p14] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: We also refer to the email from BSE on May 27, 2026 seeking clarification from the Bank on the media report, “HDFC Bank shares slide 2.5% amid reports of internal probe into ₹45 crore payment to state transport firm”. [HDFCBANK-NSE-44#p3] Subject: The Exchange has sought clarification from HDFC Bank Limited with respect to recent news item captioned HDFC Bank shares fall 2.5% after report on internal probe into Rs 45 crore interest payments. [HDFCBANK-NSE-44#p0]
+- bear case: The bank faces scrutiny regarding internal investigations into interest and transport firm payments, raising governance and reputational risks. Such controversies create uncertainty and can negatively impact share performance.
 
 ## LT (Industrials), 50%
 
@@ -52,6 +55,9 @@ Drivers, each quoted from the dataset:
 - "L&T Wins (Major*) Order for Bengaluru Airport Expansion of L&T has secured a major order for Phase-II of Terminal 2 at the Kempegowda International Airport in Bengaluru." [LT-NSE-143#p8] (signal +1.00)
 - "The brownfield expansion project seeks to enhance Terminal 2's passenger handling capacity to 45 million passengers per annum (MPPA)." [LT-NSE-143#p8] (signal +1.00)
 
+Where the desk disagrees with itself:
+- bear case: Given the absence of any negative evidence cards in the dataset regarding margin pressures, execution delays, or liabilities, we cannot construct a factual bear case against holding the company. Consequently, no counter-arguments or bear claims can be substantiated from the provided text.
+
 ## HCLTECH (Information Technology), 48%
 
 Stance: neutral. Score +1.13 (cross-sectional).
@@ -63,9 +69,12 @@ Drivers, each quoted from the dataset:
 - "The reported revenue for the year ended December 31, 2025, was EUR 1.4 million." [HCLTECH-NSE-157#p12] (signal +0.00)
 - "HCLFoundation will facilitate the implementation of at least 50 water conservation and groundwater management structures in mutually selected cities during the MoU period while NIUA will provide technical input, strategic guidance and stakeholder coordination." [HCLTECH-NSE-184#p6] (signal +0.00)
 
+Where the desk disagrees with itself:
+- bear case: The primary risk for investors is a strategic blind spot where firms track artificial intelligence adoption without measuring its actual impact on growth, revenue, and clients. Consequently, holding the company exposes portfolios to unverified technological returns.
+
 ## ICICIBANK (Financials), 48%
 
-Stance: neutral. Score +1.08 (cross-sectional).
+Stance: cautious. Score +1.08 (cross-sectional).
 
 Drivers, each quoted from the dataset:
 - "The aforesaid SCN includes a Goods and Services Tax (GST) demand amounting to ₹ 16,75,96,536/- (Tax ₹ 9,30,73,770/- ; interest ₹ 6,52,15,388/- and penalty ₹ 93,07,378/-) on services provided by the Bank to customers maintaining specified minimum balances in their accounts." [ICICIBANK-NSE-104#p1] (signal -1.00)
@@ -75,7 +84,7 @@ Drivers, each quoted from the dataset:
 - "These risks and uncertainties include, but are not limited to statutory and regulatory changes, international economic and business conditions, political or economic instability in the jurisdictions where we have operations or which affect global or Indian economic conditions, increase in nonperforming loans, unanticipated changes in interest rates, foreign exchange rates, equity prices or other rates or prices, our growth and expansion in business, the adequacy of our allowance for credit losses, the actual growth in demand for banking products and services, investment income, cash flow projections, our exposure to market risks, changes in India’s sovereign rating, as well as other risks detailed in the reports filed by us with the United States Securities and Exchange Commission." [ICICIBANK-NSE-71#p9] (signal +0.33)
 
 Where the desk disagrees with itself:
-- bear case: The aforesaid SCN includes a Goods and Services Tax (GST) demand amounting to ₹ 16,75,96,536/- (Tax ₹ 9,30,73,770/- ; interest ₹ 6,52,15,388/- and penalty ₹ 93,07,378/-) on services provided by the Bank to customers maintaining specified minimum balances in their accounts. [ICICIBANK-NSE-104#p1]
+- bear case: The bank faces ongoing regulatory and tax litigation issues that could negatively impact its financial standing. Additionally, these cumulative legal matters cross materiality thresholds, adding uncertainty to future earnings.
 
 ## AXISBANK (Financials), 48%
 
@@ -90,7 +99,7 @@ Drivers, each quoted from the dataset:
 
 ## DRREDDY (Health Care), 48%
 
-Stance: neutral. Score +1.04 (cross-sectional).
+Stance: cautious. Score +1.04 (cross-sectional).
 
 Drivers, each quoted from the dataset:
 - "The business reported a revenue decline of 5.6% and an EBITDA margin of 12.5% for the quarter, reflecting the impact of lower lenalidomide revenues, which contributed to the corresponding period last year, as well as a provision of ₹240 crores for inventory and other costs associated with the recent semaglutide API related challenges." [DRREDDY-NSE-71#p13] (signal -1.00)
@@ -100,7 +109,7 @@ Drivers, each quoted from the dataset:
 - "Name of the authority Department of Treasury, Internal Revenue Service, Cincinnati, OH, US Nature and details of the action(s) taken, Penalty amount of $32,350.20 due to initiated or order(s) passed misclassification of Fiscal year reference at the time of tax payment." [DRREDDY-NSE-85#p1] (signal -1.00)
 
 Where the desk disagrees with itself:
-- bear case: The business reported a revenue decline of 5.6% and an EBITDA margin of 12.5% for the quarter, reflecting the impact of lower lenalidomide revenues, which contributed to the corresponding period last year, as well as a provision of ₹240 crores for inventory and other costs associated with the recent semaglutide API related challenges. [DRREDDY-NSE-71#p13] Name of the authority Department of Treasury, Internal Revenue Service, Cincinnati, OH, US Nature and details of the action(s) taken, Penalty amount of $32,350.20 due to initiated or order(s) passed misclassification of Fiscal year reference at the time of tax payment. [DRREDDY-NSE-85#p1]
+- bear case: The business reported a revenue decline of 5.6% and an EBITDA margin of 12.5% for the quarter, reflecting the impact of lower lenalidomide revenues, which contributed to the corresponding period last year, as well as a provision of ₹240 cro. Furthermore, the company faced regulatory scrutiny including a penalty amount of $32,350.20 due to initiated or order(s) passed misclassification of Fiscal year referenc from the Internal Revenue Service.
 
 ## ITC (Consumer Staples), 46%
 
@@ -110,6 +119,9 @@ Drivers, each quoted from the dataset:
 - "• Robust growth across all Non-Cigarette Business segments - FMCG Revenue growth at 14-quarter high ▪ Consolidated Revenue up 19% YoY (LTL1 17.3%, ex-Atta 23%), with EBITDA margin expanding 50 bps YoY amid inflationary pressures ▪ 4th consecutive quarter of double-digit Revenue growth - Strong recovery momentum in Paper Segment; Acquisition of CPP2 completed on 1st August 2026 - Agri Business delivers robust growth despite West Asia led trade disruptions." [ITC-NSE-43#p6] (signal +1.00)
 - "• Agri Business Segment delivers underlying Revenue growth of 9% YoY, adjusting for impact of West Asia conflict led trade disruptions and timing difference (wheat)." [ITC-NSE-32#p7] (signal +1.00)
 - "Consolidated • Gross Revenue up 7.1% YoY, driven by double-digit revenue growth in FMCG-Others (+12.6%) and sustained momentum in Cigarettes business (+8.2%) • PBT (bei1) up 8.8% YoY; PAT (bei) up 9.9% YoY • Robust performance by Group entities - ITC Infotech India Ltd., Surya Nepal Pvt." [ITC-NSE-10#p8] (signal +1.00)
+
+Where the desk disagrees with itself:
+- bear case: Earnings volatility remains a notable risk as evidenced by periods where profitability declines significantly despite revenue shifts. Additionally, external shocks and trade disruptions can pressure specific operating divisions.
 
 ## MARUTI (Consumer Discretionary), 46%
 
@@ -123,7 +135,7 @@ Drivers, each quoted from the dataset:
 - "Even with enhanced production capacity, demand continued to outpace supply resulting in a low network inventory of about 17 days and pending bookings of about 200,000 units at the end of the quarter." [MARUTI-NSE-108#p3] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: Nature and details of the action(s) taken or Penalty Order [MARUTI-NSE-99#p8]
+- bear case: Despite record volume growth, international operating profits are currently declining across key regions. Furthermore, operating profit performance metrics show a negative change, pointing to emerging pressure on profitability.
 
 ## TCS (Information Technology), 45%
 
@@ -147,11 +159,11 @@ Drivers, each quoted from the dataset:
 - "These and additional factors that may cause actual results or outcomes to differ from those implied by the forward-looking statements are discussed in more detail in our US Securities and Exchange Commission filings including our Annual Report on Form 20-F for the fiscal year ended March 31, 2026." [INFY-NSE-114#p4] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: Important factors that may cause actual results or outcomes to differ from those implied by the forward-looking statements include, but are not limited to, risks and uncertainties regarding the execution of our business strategy, increased competition for talent, our ability to attract and retain personnel, increase in wages, investments to reskill our employees, our ability to effectively implement a hybrid work model, economic uncertainties and geo-political situations, technological disruptions and innovations such as artificial intelligence, the complex and evolving regulatory landscape including immigration regulation changes, particularly in the United States, our Environmental, Social, Governance (“ESG”) vision, our capital allocation policy and expectations concerning our market position, future operations, margins, profitability, liquidity and capital resources, our corporate actions including acquisitions, cybersecurity matters, the outcome of pending litigation and the US government investigation, and the effect of current and future tariffs. [INFY-NSE-114#p4]
+- bear case: Important factors that may cause actual results or outcomes to differ from those implied by the forward-looking statements include, but are not limited to, risks and uncertainties regarding the execution of our business strategy, increased. Revenue Growth- Q2 27 Reported CC QoQ growth (%) 1.2% 1.2% YoY growth (%) 1.3% 1.5%.
 
 ## ULTRACEMCO (Materials), 43%
 
-Stance: neutral. Score +0.08 (cross-sectional).
+Stance: cautious. Score +0.08 (cross-sectional).
 
 Drivers, each quoted from the dataset:
 - "Robust Volume Growth: We forecast UltraTech's cement sales volume to rise at a CAGR of 10% over the financial year ending March 2027 (FY27) to FY29, faster than our expectation of 7%-8% annual growth for the cement industry in India." [ULTRACEMCO-NSE-127#p9] (signal -1.00)
@@ -175,7 +187,7 @@ Drivers, each quoted from the dataset:
 - "Gross revenue at ₹247.5 billion ($2,583.0 million1), an increase of 1.1% QoQ and 9.1% YoY." [WIPRO-NSE-136#p7] (signal +0.00)
 
 Where the desk disagrees with itself:
-- risk case: Risk flags: traded volume down 34% against its 60-day average.
+- risk case: The price action exhibits solid 60-day momentum and zero drawdown over the past 120 days despite negative 20-day relative strength and declining volume trends. Furthermore, the provided evidence cards fail to detail any concrete forward-looking revenue guidance or specific segment volume metrics.
 
 ## SUNPHARMA (Health Care), 41%
 
@@ -188,9 +200,12 @@ Drivers, each quoted from the dataset:
 - "Operating profit increased 2.7% to Rs 4,418 crore, though operating margin moderated to 29% from 31.1% in the corresponding period of the previous fiscal." [SUNPHARMA-NSE-75#p17] (signal +0.00)
 - "Healthy annual free operating cash flow will aid Sun Pharma in deleveraging over the 12-24 months after the acquisition." [SUNPHARMA-NSE-88#p13] (signal +0.00)
 
+Where the desk disagrees with itself:
+- bear case: Operating profit growth lagged significantly behind revenue gains as operating margins contracted compared to the previous fiscal period. Additionally, the company faces ongoing risks as a defendant in United States antitrust litigation concerning past patent settlement agreements.
+
 ## JSWSTEEL (Materials), 41%
 
-Stance: neutral. Score -0.45 (cross-sectional).
+Stance: cautious. Score -0.45 (cross-sectional).
 
 Drivers, each quoted from the dataset:
 - "We expect the company to balance its growth ambitions with financial discipline and to maintain credit metrics and financial policies consistent with an investment grade rating." [JSWSTEEL-NSE-70#p11] (signal +1.00)
@@ -222,6 +237,9 @@ Drivers, each quoted from the dataset:
 - "New Well Gas now contributes ~ 38% of total revenue from ONGC nomination gas portfolio." [ONGC-NSE-75#p5] (signal +0.00)
 - "During H1 FY’27, revenue from new well gas stood at ₹ 7,050 crore and contributes more than 34% of total revenue from ONGC nomination gas portfolio in H1 F27." [ONGC-NSE-100#p4] (signal +0.00)
 
+Where the desk disagrees with itself:
+- bear case: The company faces capital intensity risks due to expensive infrastructure overhaul projects like the Pipeline Replacement Project-X. Additionally, relying on new well gas revenue streams does not fully offset the heavy expenditures needed for ageing offshore assets.
+
 ## COALINDIA (Energy), 38%
 
 Stance: cautious. Score -1.08 (cross-sectional).
@@ -234,7 +252,7 @@ Drivers, each quoted from the dataset:
 - "Significant terms and conditions of order(s)/contract(s) Mining Lease, on auction awarded in brief; premium of 114.05 % of value of mineral dispatched to be paid to the Govt." [COALINDIA-NSE-101#p3] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: if yes, nature of interest and details thereof; Whether the order(s)/contract(s) No would fall within related party transactions? [COALINDIA-NSE-133#p3] Whether the order(s)/contract(s) would fall No within related party transactions? [COALINDIA-NSE-101#p3]
+- bear case: Amount & percentage of FY Ending MZN INR turnover or 31.12.2025 revenue or Amount of NIL NIL income and net Turnover worth of the Revenue NIL NIL contributed by after Tax or subsidiary during the last financial year; [COALINDIA-NSE-143#p5]
 
 ## BAJFINANCE (Financials), 37%
 
@@ -246,6 +264,9 @@ Drivers, each quoted from the dataset:
 - "Overall, I would say, from a company standpoint, it was a pretty strong quarter across all key metrics of volume, new customer addition, AUM growth, credit cost, profit growth, return on assets and return on equity." [BAJFINANCE-NSE-20#p13] (signal +1.00)
 - "Profitability is expected to grow over 30 percent with a return on equity of 20 to 21 percent post capital raise." [BAJFINANCE-NSE-62#p1] (signal +1.00)
 - "With a diversiﬁed franchise, disciplined risk management and our FINAI transformation, we are well positioned to grow with India and contribute meaningfully to Viksit Bharat 2047." [BAJFINANCE-NSE-53#p14] (signal +1.00)
+
+Where the desk disagrees with itself:
+- bear case: The provided evidence cards lack any bearish commentary or metrics to substantiate an argument against holding the company. Consequently, no empirical negative claims can be quoted from the given evidence to construct a bear case.
 
 ## POWERGRID (Utilities), 37%
 
@@ -270,11 +291,11 @@ Drivers, each quoted from the dataset:
 - "Margin moderation of 80 bps reflects investment in Digital Commerce." [RELIANCE-NSE-79#p11] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: The Company has received an order dated November 30, 2026 (“Order”) from the Deputy Commissioner of State Tax, Jamnagar, levying on the Company a penalty of Rs. [RELIANCE-NSE-131#p1]
+- bear case: We cannot construct a counter-case against holding this company because there are no supporting evidence cards available. Therefore, no bearish claims can be made using the provided evidence.
 
 ## BHARTIARTL (Telecom), 33%
 
-Stance: neutral. Score -2.09 (cross-sectional).
+Stance: cautious. Score -2.09 (cross-sectional).
 
 Drivers, each quoted from the dataset:
 - "• Bharti Airtel reported consolidated quarterly revenues of Rs 58,539 crore, up 18.4% YoY and 5.7% QoQ, supported by strong growth across India and Africa operations • India business revenues came in at Rs 41,214 crore, up 9.7% YoY and 4.2% QoQ." [BHARTIARTL-NSE-130#p4] (signal +1.00)
@@ -284,7 +305,7 @@ Drivers, each quoted from the dataset:
 - "Our consolidated net debt to EBITDAaL improved to 0.7% and India without passive infra is now lower than 1%." [BHARTIARTL-NSE-142#p17] (signal +1.00)
 
 Where the desk disagrees with itself:
-- bear case: amounting to INR 1,10,000/- (Rupees One Lakh passed, including penalty Ten Thousand only) imposed Date of receipt of direction or order, including any ad- 3. [BHARTIARTL-NSE-155#p3] Name of the authority LSA (‘DoT’) Nature and details of the action(s) taken or order(s) Notice imposing a penalty of Rs. [BHARTIARTL-NSE-168#p2]
+- bear case: The company faces regulatory penalties and liabilities that add operational friction to its ongoing business activities. These administrative fines introduce compliance risks that weigh on overall investor sentiment despite top-line revenue expansions.
 
 ## TATASTEEL (Materials), 29%
 
@@ -296,6 +317,9 @@ Drivers, each quoted from the dataset:
 - "EBITDA improved by 21% YoY despite the challenging operating environment." [TATASTEEL-NSE-129#p6] (signal +1.00)
 - "EBITDA improved by 21% YoY despite the challenging operating environment." [TATASTEEL-NSE-131#p6] (signal +1.00)
 - "(APL Apollo), the leading Indian steel tubes company with 5 MTPA existing capacity and significant ongoing expansion projects." [TATASTEEL-NSE-150#p5] (signal +1.00)
+
+Where the desk disagrees with itself:
+- bear case: The company faces significant financial liabilities from regulatory authorities regarding chrome ore operations. These large demand notices create substantial overhang and uncertainty for investors.
 
 ## TMPV (Consumer Discretionary), 22%
 
@@ -309,5 +333,5 @@ Drivers, each quoted from the dataset:
 - "We have said that we will comment on our guidance along with Q2 results." [TMPV-NSE-67#p11] (signal +0.00)
 
 Where the desk disagrees with itself:
-- bear case: As stated by S&P Global Ratings, the rating downgrade was primarily driven by JLR's weaker-than-expected operating performance and negative free operating cash flow. [TMPV-NSE-86#p4] • Free cash flow is defined as net cash generated from operating activities (including repurchase financing) less net cash used in automotive investing activities, including realised profit/ loss on sale of mutual funds and excluding investments in consolidated entities, M&A linked asset purchases and movements in financial investments, and after net finance expenses (including interest on leases) and fees paid • Presentation format: The financial data provided represent the details on consolidated segment level. [TMPV-NSE-47#p8]
-- risk case: Risk flags: -33% off its 120-day peak.
+- bear case: The company faces significant financial headwinds as evidenced by credit rating downgrades resulting from weak operating performance and negative free cash flow. These underlying fundamental pressures challenge the sustainability of optimistic growth narratives.
+- risk case: The price action shows a severe 33.4 percent drawdown over the last 120 trading days alongside negative 20-day and 60-day momentum, reflecting deep underlying selling pressure. Furthermore, the provided evidence cards completely fail to mention any near-term valuation metrics or institutional shareholding changes to validate a turnaround.

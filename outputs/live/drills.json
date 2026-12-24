@@ -729,11 +729,11 @@
      "name": "ICICIBANK",
      "probability_before": 0.4808,
      "probability_after": 0.4791,
-     "stance_before": "neutral",
+     "stance_before": "cautious",
      "stance_after": "neutral",
      "own_evidence_changed": false,
      "thesis": {
-      "stance": "neutral",
+      "stance": "cautious",
       "probability": 0.4808,
       "sentences": [
        "The aforesaid SCN includes a Goods and Services Tax (GST) demand amounting to ₹ 16,75,96,536/- (Tax ₹ 9,30,73,770/- ; interest ₹ 6,52,15,388/- and penalty ₹ 93,07,378/-) on services provided by the Bank to customers maintaining specified minimum balances in their accounts.",

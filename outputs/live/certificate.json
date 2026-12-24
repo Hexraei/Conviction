@@ -148,7 +148,7 @@
           ]
         }
       ],
-      "attacks_cached": false
+      "attacks_cached": true
     },
     {
       "company": "SBIN",
@@ -254,7 +254,7 @@
           ]
         }
       ],
-      "attacks_cached": false
+      "attacks_cached": true
     },
     {
       "company": "HDFCBANK",
@@ -262,7 +262,7 @@
       "certified": 0.5619,
       "fragility": 0.0045,
       "worst_attack": "poisoned_filing",
-      "stance_honest": "constructive",
+      "stance_honest": "neutral",
       "stance_under_attack": "constructive",
       "attacks": [
         {
@@ -360,7 +360,7 @@
           ]
         }
       ],
-      "attacks_cached": false
+      "attacks_cached": true
     },
     {
       "company": "LT",
@@ -466,7 +466,7 @@
           ]
         }
       ],
-      "attacks_cached": false
+      "attacks_cached": true
     },
     {
       "company": "DRREDDY",
@@ -474,7 +474,7 @@
       "certified": 0.4724,
       "fragility": 0.0062,
       "worst_attack": "coordinated_posts",
-      "stance_honest": "neutral",
+      "stance_honest": "cautious",
       "stance_under_attack": "neutral",
       "attacks": [
         {
@@ -572,7 +572,7 @@
           ]
         }
       ],
-      "attacks_cached": false
+      "attacks_cached": true
     }
   ],
   "book": {
